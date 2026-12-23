@@ -46,9 +46,9 @@ Customers send identity documents by email today, and support enters the details
 | ID | Requirement |
 |---|---|
 | ONB-05 | The customer makes a first payment by card or bank transfer. |
-| ONB-06 | The payment provider automatically retries a failed payment up to three times. The application does not need its own retry logic. |
-| ONB-07 | If the payment still fails, the customer sees a failure message and can choose another payment method. |
-| ONB-08 | A customer is never charged twice for the same payment. |
+| ONB-06 | The backend automatically retries failed SamplePay payments caused by timeouts or provider errors up to three times after the initial failure, scheduled at 1 minute, 5 minutes, and 15 minutes. The payment provider and the application do not own this retry logic. |
+| ONB-07 | If the payment fails with insufficient balance, a blocked card, or a declined card, the customer sees a failure message and can choose another payment method. If a retried payment still fails, the customer sees a failure message and can choose another payment method. |
+| ONB-08 | A customer is never charged twice for the same payment. All attempts for the same payment must use the same idempotency key, with one key per payment rather than one per attempt. |
 
 ### 5.3 Completion
 
@@ -59,7 +59,7 @@ Customers send identity documents by email today, and support enters the details
 
 ## 6. Assumptions
 
-- The payment provider handles retries, as described in ONB-06.
+- The backend handles retries, as described in ONB-06.
 - Customers complete onboarding on a phone.
 
 ## 7. Success measures
