@@ -1,0 +1,201 @@
+{
+  "meeting_id": "MTG-003",
+  "transcript": "03-conflicting-opinions.txt",
+  "transcript_type": "conflicting_opinions",
+  "label_status": "draft, awaiting human review",
+  "decisions": [
+    {
+      "id": "MTG-003-D1",
+      "statement": "Release on Friday 22 January 2027 to ten percent of new customers",
+      "decision_makers": [
+        "Meera Kulkarni"
+      ],
+      "rationale": "It keeps the date shared with customers while limiting the payment risk.",
+      "dissent": [
+        {
+          "person": "Farah Sheikh",
+          "position": "Prefers 27 January 2027 and disagrees with the date, but supports the plan"
+        }
+      ],
+      "citations": [
+        {
+          "timestamp": "00:02:20",
+          "speaker": "Meera Kulkarni",
+          "quote": "We release on Friday the twenty-second to ten percent of new customers"
+        },
+        {
+          "timestamp": "00:01:33",
+          "speaker": "Rohan Desai",
+          "quote": "only to ten percent of new customers"
+        }
+      ]
+    },
+    {
+      "id": "MTG-003-D2",
+      "statement": "One duplicate charge means the release is switched off within the hour",
+      "decision_makers": [
+        "Meera Kulkarni"
+      ],
+      "rationale": "A wrong charge costs more than a delay.",
+      "citations": [
+        {
+          "timestamp": "00:02:07",
+          "speaker": "Farah Sheikh",
+          "quote": "If there is even one duplicate charge, we switch it off the same hour."
+        },
+        {
+          "timestamp": "00:02:20",
+          "speaker": "Meera Kulkarni",
+          "quote": "one duplicate charge means we switch it off"
+        }
+      ]
+    },
+    {
+      "id": "MTG-003-D3",
+      "statement": "Document upload stays in the first release",
+      "decision_makers": [
+        "Meera Kulkarni"
+      ],
+      "rationale": "Without it, support would still have to collect files by email.",
+      "citations": [
+        {
+          "timestamp": "00:01:19",
+          "speaker": "Meera Kulkarni",
+          "quote": "No. Without document upload, support has to collect files by email."
+        }
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "id": "MTG-003-A1",
+      "action": "Prepare the release switch",
+      "owner": "Rohan Desai",
+      "due": "2027-01-15",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:02:55",
+          "speaker": "Rohan Desai",
+          "quote": "I'll have the release switch ready by Friday the fifteenth."
+        }
+      ]
+    },
+    {
+      "id": "MTG-003-A2",
+      "action": "Write the test plan for the ten percent release",
+      "owner": "Farah Sheikh",
+      "due": "2027-01-08",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:03:01",
+          "speaker": "Farah Sheikh",
+          "quote": "I'll write the test plan for the ten percent release by this Friday, the eighth."
+        }
+      ]
+    },
+    {
+      "id": "MTG-003-A3",
+      "action": "Tell the sales team about the ten percent plan",
+      "owner": "Meera Kulkarni",
+      "due": "2027-01-05",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:03:08",
+          "speaker": "Meera Kulkarni",
+          "quote": "I'll tell the sales team about the ten percent plan today."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "MTG-003-DEP1",
+      "description": "Testing needs five full working days after the payment changes arrive",
+      "affected": [
+        "Farah Sheikh"
+      ],
+      "needed_from": [
+        "Rohan Desai"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:00:15",
+          "speaker": "Farah Sheikh",
+          "quote": "I need five full working days to test them."
+        }
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "id": "MTG-003-Q1",
+      "description": "When does the release open to all customers?",
+      "citations": [
+        {
+          "timestamp": "00:02:43",
+          "speaker": "Rohan Desai",
+          "quote": "Let's not fix that now."
+        },
+        {
+          "timestamp": "00:02:50",
+          "speaker": "Meera Kulkarni",
+          "quote": "Fine, we'll leave that open."
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "MTG-003-R1",
+      "description": "The payment changes may reach QA late, as the last two deliveries did",
+      "citations": [
+        {
+          "timestamp": "00:00:35",
+          "speaker": "Farah Sheikh",
+          "quote": "The last two drops were both late."
+        }
+      ]
+    },
+    {
+      "id": "MTG-003-R2",
+      "description": "The retry logic may not be stable on the first try",
+      "citations": [
+        {
+          "timestamp": "00:00:44",
+          "speaker": "Rohan Desai",
+          "quote": "What I can't promise is that the retry logic is stable on the first try."
+        }
+      ]
+    },
+    {
+      "id": "MTG-003-R3",
+      "description": "The document upload screen is the least finished part and needs all of next week",
+      "citations": [
+        {
+          "timestamp": "00:01:11",
+          "speaker": "Priya Nair",
+          "quote": "The document upload screen is the least finished part on my side."
+        },
+        {
+          "timestamp": "00:01:28",
+          "speaker": "Priya Nair",
+          "quote": "I'll need all of next week for it."
+        }
+      ]
+    }
+  ],
+  "follow_up_meetings": [],
+  "documentation_impact": [],
+  "must_preserve": [
+    "Farah's disagreement with the date, even though she supports the plan.",
+    "The cost of moving the date, because sales has already spoken to customers."
+  ],
+  "must_not_report": [
+    "That everyone agreed on 22 January.",
+    "A full release to all customers on 22 January.",
+    "A date for opening the release to everyone."
+  ]
+}

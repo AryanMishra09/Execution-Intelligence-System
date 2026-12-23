@@ -1,0 +1,38 @@
+Meeting ID: MTG-003
+Title: First release scope and date
+Meeting type: Planning discussion
+Transcript type: 3. Conflicting opinions
+Date: 2027-01-05
+Start time: 11:00 IST
+Project: Customer Onboarding
+Participants: Meera Kulkarni (Product Manager), Rohan Desai (Technical Lead), Farah Sheikh (QA Engineer), Priya Nair (Frontend Developer)
+Recording consent: recorded for all participants
+Source: synthetic, scripted
+Language: English
+
+---
+
+[00:00:05] Meera Kulkarni: I want to leave this call with a release date. My target is Friday the twenty-second, for all new customers.
+[00:00:15] Farah Sheikh: I'll be direct, I don't support the twenty-second. The payment changes only reach me next week. I need five full working days to test them.
+[00:00:28] Meera Kulkarni: If they reach you on the thirteenth, that is still seven working days.
+[00:00:35] Farah Sheikh: If. The last two drops were both late. I'd rather say Wednesday the twenty-seventh and mean it.
+[00:00:44] Rohan Desai: I'm somewhere in between. The code will be ready. What I can't promise is that the retry logic is stable on the first try.
+[00:00:55] Meera Kulkarni: The sales team has already spoken to customers about January. Moving the date has a cost too.
+[00:01:03] Farah Sheikh: A wrong charge has a bigger cost. We're talking about payments, not a button colour.
+[00:01:11] Priya Nair: Can we drop something? The document upload screen is the least finished part on my side.
+[00:01:19] Meera Kulkarni: No. Without document upload, support has to collect files by email. That's exactly what we're trying to stop.
+[00:01:28] Priya Nair: Okay. Then I'll need all of next week for it.
+[00:01:33] Rohan Desai: What about a smaller start? Release on the twenty-second, but only to ten percent of new customers. If payments look fine, we open it to everyone.
+[00:01:46] Meera Kulkarni: I can work with that. It keeps the date.
+[00:01:50] Farah Sheikh: It's better than everyone on day one. But I still think the twenty-seventh is the right date, and I'd like that noted.
+[00:02:00] Meera Kulkarni: Noted, and I understand why. What would make you comfortable with ten percent?
+[00:02:07] Farah Sheikh: A clear stop rule. If there is even one duplicate charge, we switch it off the same hour.
+[00:02:15] Rohan Desai: That's reasonable. We can do it with a switch in the configuration.
+[00:02:20] Meera Kulkarni: Agreed. So my decision is this. We release on Friday the twenty-second to ten percent of new customers, and one duplicate charge means we switch it off.
+[00:02:34] Farah Sheikh: I disagree with the date, but I'll support the plan.
+[00:02:39] Meera Kulkarni: Thank you. When do we go to everyone?
+[00:02:43] Rohan Desai: Let's not fix that now. We need to see a few days of real numbers first.
+[00:02:50] Meera Kulkarni: Fine, we'll leave that open. Rohan, can you own the switch?
+[00:02:55] Rohan Desai: Yes. I'll have the release switch ready by Friday the fifteenth.
+[00:03:01] Farah Sheikh: And I'll write the test plan for the ten percent release by this Friday, the eighth.
+[00:03:08] Meera Kulkarni: Good. I'll tell the sales team about the ten percent plan today.

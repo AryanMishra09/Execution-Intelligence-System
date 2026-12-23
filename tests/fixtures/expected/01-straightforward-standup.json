@@ -1,0 +1,160 @@
+{
+  "meeting_id": "MTG-001",
+  "transcript": "01-straightforward-standup.txt",
+  "transcript_type": "straightforward_standup",
+  "label_status": "draft, awaiting human review",
+  "decisions": [],
+  "action_items": [
+    {
+      "id": "MTG-001-A1",
+      "action": "Fix the postcode validation on the address screen",
+      "owner": "Priya Nair",
+      "due": "2027-01-04, before lunch",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:00:55",
+          "speaker": "Priya Nair",
+          "quote": "I'll fix the postcode validation today, before lunch."
+        }
+      ]
+    },
+    {
+      "id": "MTG-001-A2",
+      "action": "Rerun the postcode test case after the fix",
+      "owner": "Farah Sheikh",
+      "due": "2027-01-04, afternoon",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:01:02",
+          "speaker": "Farah Sheikh",
+          "quote": "I'll rerun that case this afternoon."
+        }
+      ]
+    },
+    {
+      "id": "MTG-001-A3",
+      "action": "Bring Thursday's payment failure test results to the retry discussion",
+      "owner": "Karan Malhotra",
+      "due": "2027-01-04",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:02:28",
+          "speaker": "Karan Malhotra",
+          "quote": "I'll bring the Thursday test results."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "MTG-001-DEP1",
+      "description": "Payment failure handling is blocked until the team decides who owns payment retries",
+      "affected": [
+        "Karan Malhotra"
+      ],
+      "needed_from": [
+        "Ananya Iyer",
+        "Rohan Desai"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:01:43",
+          "speaker": "Karan Malhotra",
+          "quote": "I need a decision on who owns the retry, us or them"
+        }
+      ]
+    },
+    {
+      "id": "MTG-001-DEP2",
+      "description": "The payment failure message depends on the same decision",
+      "affected": [
+        "Priya Nair"
+      ],
+      "needed_from": [
+        "Ananya Iyer",
+        "Rohan Desai"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:02:08",
+          "speaker": "Priya Nair",
+          "quote": "My failure message depends on the answer too."
+        }
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "id": "MTG-001-Q1",
+      "description": "Who owns payment retries, the provider or the team?",
+      "citations": [
+        {
+          "timestamp": "00:01:43",
+          "speaker": "Karan Malhotra",
+          "quote": "who owns the retry, us or them"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "MTG-001-R1",
+      "description": "The PRD's statement about automatic provider retries may be wrong",
+      "citations": [
+        {
+          "timestamp": "00:01:25",
+          "speaker": "Karan Malhotra",
+          "quote": "The PRD says the provider retries failed payments for us."
+        },
+        {
+          "timestamp": "00:01:25",
+          "speaker": "Karan Malhotra",
+          "quote": "I don't see that happening"
+        }
+      ]
+    }
+  ],
+  "follow_up_meetings": [
+    {
+      "id": "MTG-001-F1",
+      "description": "Decide who owns payment retries and which failures are retried",
+      "required_participants": [
+        "Karan Malhotra",
+        "Rohan Desai",
+        "Ananya Iyer"
+      ],
+      "duration_minutes": 30,
+      "preferred_date": "2027-01-04",
+      "citations": [
+        {
+          "timestamp": "00:01:58",
+          "speaker": "Rohan Desai",
+          "quote": "Ananya has to be in that conversation"
+        },
+        {
+          "timestamp": "00:02:08",
+          "speaker": "Priya Nair",
+          "quote": "it needs a separate discussion with the architect"
+        },
+        {
+          "timestamp": "00:02:17",
+          "speaker": "Rohan Desai",
+          "quote": "Half an hour should be enough. Today if she's free"
+        }
+      ]
+    }
+  ],
+  "documentation_impact": [],
+  "must_preserve": [
+    "Karan is not fully certain that the sandbox reflects real provider behaviour.",
+    "Farah needs a written list of which failures are retried.",
+    "Priya can build the payment layout without the retry decision, so only her failure message is waiting."
+  ],
+  "must_not_report": [
+    "A decision about who owns retries. None was made in this meeting.",
+    "Ananya as a participant. She is only mentioned."
+  ]
+}

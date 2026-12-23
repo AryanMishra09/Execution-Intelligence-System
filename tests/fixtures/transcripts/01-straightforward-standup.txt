@@ -1,0 +1,35 @@
+Meeting ID: MTG-001
+Title: Daily stand-up
+Meeting type: Daily stand-up
+Transcript type: 1. Straightforward stand-up
+Date: 2027-01-04
+Start time: 10:00 IST
+Project: Customer Onboarding
+Participants: Rohan Desai (Technical Lead), Karan Malhotra (Backend Developer), Priya Nair (Frontend Developer), Farah Sheikh (QA Engineer)
+Recording consent: recorded for all participants
+Source: synthetic, scripted
+Language: English
+
+---
+
+[00:00:04] Rohan Desai: Morning everyone. Let's keep it to ten minutes. Priya, do you want to start?
+[00:00:11] Priya Nair: Sure. On Thursday I finished the address screen. It's merged and it's on the test build. Today I'm starting the payment screen.
+[00:00:24] Priya Nair: No blocker right now, but I'll need to know what to show the customer when a payment fails. I can build the layout without it.
+[00:00:37] Rohan Desai: Okay, noted. Farah?
+[00:00:40] Farah Sheikh: I ran the regression on the address screen. Eighteen cases, seventeen passed. The one failure is the postcode field, it accepts five digits. I've logged it with the screenshot.
+[00:00:55] Priya Nair: Ah, yes, that's mine. I'll fix the postcode validation today, before lunch.
+[00:01:02] Farah Sheikh: Thanks. Once that's in I'll rerun that case this afternoon.
+[00:01:09] Rohan Desai: Good. Karan?
+[00:01:12] Karan Malhotra: So, um, the payment call itself works. I can create a payment and get the result back from SamplePay. Where I'm stuck is retries.
+[00:01:25] Karan Malhotra: The PRD says the provider retries failed payments for us. I tested it on Thursday, and I don't see that happening. A failed payment just stays failed.
+[00:01:39] Rohan Desai: You're sure it isn't a sandbox thing?
+[00:01:43] Karan Malhotra: Not a hundred percent. But their documentation doesn't mention automatic retries either. So I need a decision on who owns the retry, us or them, before I can finish the failure handling.
+[00:01:58] Rohan Desai: That's not something we should settle in a stand-up. It touches the payment spec, so Ananya has to be in that conversation.
+[00:02:08] Priya Nair: Agreed, it needs a separate discussion with the architect. My failure message depends on the answer too.
+[00:02:17] Rohan Desai: Right. So Karan, me and Ananya. Half an hour should be enough. Today if she's free, because this blocks the payment work.
+[00:02:28] Karan Malhotra: Today works for me. I'll bring the Thursday test results.
+[00:02:33] Farah Sheikh: One thing from my side. Whatever you decide, please write down which failures get retried. I can't test it otherwise.
+[00:02:42] Rohan Desai: Fair point. We'll cover that. Anything else?
+[00:02:47] Priya Nair: Nothing from me.
+[00:02:49] Karan Malhotra: No, that's it.
+[00:02:51] Rohan Desai: Okay, thanks everyone.

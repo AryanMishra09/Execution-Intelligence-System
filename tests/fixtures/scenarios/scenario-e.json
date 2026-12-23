@@ -1,0 +1,46 @@
+{
+  "scenario": "E",
+  "title": "Missing and duplicated transcript",
+  "synthetic": true,
+  "transcripts": [
+    "MTG-008"
+  ],
+  "transcript_expected_within_minutes": 15,
+  "inputs": [
+    {
+      "at": "2027-01-11T10:01:00+05:30",
+      "kind": "meeting_completed",
+      "meeting_id": "MTG-008"
+    },
+    {
+      "at": "2027-01-11T10:16:00+05:30",
+      "kind": "transcript_fetch",
+      "meeting_id": "MTG-008",
+      "result": "error",
+      "error": "not_found"
+    },
+    {
+      "at": "2027-01-11T10:21:00+05:30",
+      "kind": "transcript_fetch",
+      "meeting_id": "MTG-008",
+      "result": "ok",
+      "delivery_id": "DEL-1"
+    },
+    {
+      "at": "2027-01-11T10:22:00+05:30",
+      "kind": "transcript_available",
+      "meeting_id": "MTG-008",
+      "delivery_id": "DEL-2",
+      "note": "Same transcript, delivered a second time"
+    }
+  ],
+  "expected": {
+    "failure_detected_at": "2027-01-11T10:16:00+05:30",
+    "failed_component": "transcript source",
+    "retries": 1,
+    "tasks_created": 2,
+    "tasks_created_by_second_delivery": 0,
+    "failure_recorded": true,
+    "workflow_resumed": true
+  }
+}

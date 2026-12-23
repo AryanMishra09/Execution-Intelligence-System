@@ -1,0 +1,32 @@
+Meeting ID: MTG-006
+Title: Release preparation check-in
+Meeting type: Progress review
+Transcript type: 6. Incomplete or ambiguous commitments
+Date: 2027-01-07
+Start time: 17:00 IST
+Project: Customer Onboarding
+Participants: Rohan Desai (Technical Lead), Karan Malhotra (Backend Developer), Dev Bhatt (Developer), Nikhil Rao (Developer)
+Recording consent: recorded for all participants
+Source: synthetic, scripted
+Language: English
+
+---
+
+[00:00:04] Rohan Desai: Quick check on what's left before the release. Karan, how's the retry work?
+[00:00:11] Karan Malhotra: It's going well. Almost complete.
+[00:00:15] Rohan Desai: Almost meaning what? What's left?
+[00:00:19] Karan Malhotra: The retry itself runs. The duplicate check isn't written yet. I should be able to finish it early next week, hopefully.
+[00:00:30] Rohan Desai: Okay. Monday or Tuesday?
+[00:00:33] Karan Malhotra: Let me see how tomorrow goes. I don't want to give you a date and miss it.
+[00:00:40] Rohan Desai: Alright. We also need alerts on payment failures before the release. Someone should set that up.
+[00:00:49] Dev Bhatt: Yeah, we definitely need that.
+[00:00:52] Nikhil Rao: I might be able to look at it, depends on how the upload testing goes.
+[00:00:59] Rohan Desai: Okay, good. And the support team needs a short guide.
+[00:01:05] Dev Bhatt: I can probably write something. When is it needed?
+[00:01:10] Rohan Desai: Before the release. Let's figure out the date later.
+[00:01:15] Dev Bhatt: Sure.
+[00:01:17] Rohan Desai: What about the test data clean-up?
+[00:01:21] Nikhil Rao: That one is mine. I'll finish it tomorrow by noon.
+[00:01:27] Rohan Desai: Great. We should also check the load at some point. Ten percent of customers isn't much, but still.
+[00:01:36] Karan Malhotra: Yeah, we should.
+[00:01:39] Rohan Desai: Okay. I think we're in decent shape. Let's talk again next week.

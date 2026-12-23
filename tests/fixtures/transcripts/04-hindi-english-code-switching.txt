@@ -1,0 +1,35 @@
+Meeting ID: MTG-004
+Title: Document upload failures
+Meeting type: Problem-solving discussion
+Transcript type: 4. Hindi-English code-switching
+Date: 2027-01-06
+Start time: 12:00 IST
+Project: Customer Onboarding
+Participants: Priya Nair (Frontend Developer), Karan Malhotra (Backend Developer), Dev Bhatt (Developer), Nikhil Rao (Developer)
+Recording consent: recorded for all participants
+Source: synthetic, scripted
+Language: Hindi and English (Roman and Devanagari script)
+
+---
+
+[00:00:04] Priya Nair: Haan, toh document upload ka issue dekhte hain. Kal se kaafi uploads fail ho rahe hain test build mein.
+[00:00:14] Dev Bhatt: Maine logs check kiye. Zyada tar failures badi files ke hain. Phone camera se jo photo aati hai, woh 8 ya 9 MB ki hoti hai.
+[00:00:27] Karan Malhotra: Aur backend ki limit 5 MB hai. Usse upar ki file reject ho jaati hai, 413 error ke saath.
+[00:00:37] Priya Nair: लेकिन user को तो बस "Something went wrong" दिखता है। उसे पता ही नहीं चलता कि file बड़ी है।
+[00:00:47] Nikhil Rao: Limit badha dete hain na, 10 MB kar do. Simple.
+[00:00:53] Karan Malhotra: Kar sakte hain, but slow network pe 10 MB upload hone mein bahut time lagega. Timeout aayega phir.
+[00:01:03] Dev Bhatt: Main bhi yahi bolunga. Limit badhane se problem solve nahi hogi, sirf shift hogi.
+[00:01:11] Priya Nair: Toh app mein hi compress kar lete hain, upload se pehle. 2 MB ke andar aa jayega, aur text phir bhi readable rahega.
+[00:01:23] Nikhil Rao: Theek hai, yeh better hai. Mera limit wala idea chhod do.
+[00:01:29] Karan Malhotra: Done, toh final yeh hai: app compress karegi 2 MB tak, aur backend ki 5 MB limit waisi hi rahegi.
+[00:01:40] Priya Nair: Haan, final. Compression main kar lungi, Friday tak.
+[00:01:46] Dev Bhatt: PDF ka kya? PDF toh aise compress nahi hogi.
+[00:01:52] Priya Nair: अच्छा point है। PDF के लिए अभी कुछ decide नहीं करते, पहले देखते हैं कि कितने लोग PDF upload करते हैं।
+[00:02:03] Dev Bhatt: Woh number main nikaal deta hoon, kal tak.
+[00:02:08] Karan Malhotra: Aur error message bhi theek karna hai. Main 413 ke saath ek clear code bhejunga, FILE_TOO_LARGE, kal shaam tak.
+[00:02:19] Priya Nair: Perfect. Uske baad main sahi message dikha dungi.
+[00:02:24] Nikhil Rao: Ek aur cheez, KYC vendor ne bola tha ki unko minimum [unclear] resolution chahiye. Compress karne se woh kam toh nahi ho jayega?
+[00:02:36] Priya Nair: Number clear nahi tha mujhe bhi. Nikhil, tum vendor se confirm kar loge?
+[00:02:43] Nikhil Rao: Haan, main aaj hi unko mail karta hoon.
+[00:02:48] Karan Malhotra: Jab tak woh confirm nahi hota, compression ko release mat karna.
+[00:02:54] Priya Nair: Haan bilkul. Build kar lungi, but release vendor ke answer ke baad hi.

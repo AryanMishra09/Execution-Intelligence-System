@@ -1,0 +1,55 @@
+Meeting ID: MTG-002
+Title: Payment retry behaviour
+Meeting type: Technical discussion
+Transcript type: 2. Complex technical discussion
+Date: 2027-01-04
+Start time: 15:00 IST
+Project: Customer Onboarding
+Participants: Ananya Iyer (Architect), Rohan Desai (Technical Lead), Karan Malhotra (Backend Developer)
+Recording consent: recorded for all participants
+Source: synthetic, scripted
+Language: English
+
+---
+
+[00:00:06] Rohan Desai: Thanks for making time, Ananya. We need to decide who owns payment retries, and what exactly gets retried. Karan, can you show what you found?
+[00:00:19] Karan Malhotra: Yes. I forced twelve failures in the sandbox on Thursday. I waited two hours. None of them were retried by SamplePay.
+[00:00:33] Ananya Iyer: And the PRD says they retry three times automatically.
+[00:00:38] Karan Malhotra: Right. The PRD says the app needs no retry logic because of that.
+[00:00:44] Ananya Iyer: I think that line came from the provider we looked at before SamplePay. SamplePay reports the result and stops there. So the assumption is out of date.
+[00:00:57] Rohan Desai: So the retry has to be ours. Where do we put it, the app or the backend?
+[00:01:05] Karan Malhotra: My first thought was the app. The customer is already there, they press the button again, and it's simple.
+[00:01:15] Ananya Iyer: I don't like that. If the app closes halfway we lose track of the attempt, and two quick taps can charge someone twice.
+[00:01:27] Karan Malhotra: Hmm. Yes, the double charge worries me too. Okay, I change my mind. Backend is safer.
+[00:01:36] Rohan Desai: Then let's say it clearly. The backend owns retries, not the provider and not the app. Ananya, are you fine with that?
+[00:01:46] Ananya Iyer: Yes, agreed. The backend owns it.
+[00:01:50] Karan Malhotra: Agreed.
+[00:01:53] Ananya Iyer: Now, not every failure should be retried. A timeout or a provider error, yes. An insufficient balance or a blocked card, no. Trying again won't change the answer.
+[00:02:09] Karan Malhotra: So retry only on timeouts and provider errors. A declined card fails straight away.
+[00:02:17] Ananya Iyer: Yes. And the customer should see that immediately, so they can use another method.
+[00:02:25] Rohan Desai: How many attempts? The PRD said three.
+[00:02:29] Karan Malhotra: I'd go with five. It gives us a better chance if the provider is down for a while.
+[00:02:36] Ananya Iyer: Five is a long wait for someone sitting on an onboarding screen. I'd keep three.
+[00:02:44] Rohan Desai: What gap between them?
+[00:02:47] Ananya Iyer: One minute, then five, then fifteen. So three retries after the first failure, and it's done in about twenty minutes.
+[00:02:58] Karan Malhotra: Okay. Three retries at one, five and fifteen minutes. I can live with that.
+[00:03:06] Rohan Desai: Good, that's decided. What about the double charge?
+[00:03:11] Ananya Iyer: Every attempt for the same payment has to carry the same idempotency key. One key per payment, not one per attempt. This is the part I care about most.
+[00:03:24] Karan Malhotra: SamplePay accepts a key in the request, I've seen the field. What I don't know is how long they remember it.
+[00:03:33] Ananya Iyer: That matters. If they forget it after ten minutes, our third retry could charge twice.
+[00:03:41] Rohan Desai: So that's an open question for SamplePay. Who's asking?
+[00:03:45] Karan Malhotra: I'll ask their support today and share the answer.
+[00:03:50] Rohan Desai: Thanks. Now the documents. The payment spec has nothing on retries at the moment.
+[00:03:57] Ananya Iyer: It's my document, but Karan knows the detail. Karan, could you draft the retry section, and I'll review it?
+[00:04:06] Karan Malhotra: Yes, I'll draft the retry section of the payment spec by end of day tomorrow.
+[00:04:13] Ananya Iyer: Then I'll review it by Wednesday noon.
+[00:04:18] Rohan Desai: Include the list of failures we retry and the ones we don't. Farah asked for that this morning.
+[00:04:26] Karan Malhotra: Sure, I'll put it in as a table.
+[00:04:30] Ananya Iyer: And the PRD needs correcting as well. That's Meera's document, so she has to approve the change.
+[00:04:38] Rohan Desai: Yes. The change should be proposed to her, not just edited.
+[00:04:44] Karan Malhotra: One risk. During the twenty minutes, what does the customer see? If the screen just says failed, they'll start a new payment.
+[00:04:55] Ananya Iyer: Then it should show as pending. But the wording is a product question, that's for Meera and Priya.
+[00:05:04] Rohan Desai: Let's leave the wording open and pass it to them. We're not deciding it here.
+[00:05:11] Rohan Desai: So, to repeat. Backend owns retries. Only timeouts and provider errors. Three retries at one, five and fifteen minutes. One key per payment. Karan drafts, Ananya reviews.
+[00:05:27] Ananya Iyer: Yes, that's right.
+[00:05:29] Karan Malhotra: All good. Thanks.

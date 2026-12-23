@@ -1,0 +1,153 @@
+{
+  "meeting_id": "MTG-007",
+  "transcript": "07-decision-not-finalised.txt",
+  "transcript_type": "decision_not_finalised",
+  "label_status": "draft, awaiting human review",
+  "decisions": [],
+  "action_items": [
+    {
+      "id": "MTG-007-A1",
+      "action": "Pull the return numbers from the test survey",
+      "owner": "Nikhil Rao",
+      "due": "2027-01-12",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:01:47",
+          "speaker": "Nikhil Rao",
+          "quote": "I'll pull the return numbers from the survey by Tuesday."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "MTG-007-DEP1",
+      "description": "The decision needs a privacy check, and nobody has been named to do it",
+      "affected": [
+        "Meera Kulkarni",
+        "Nikhil Rao"
+      ],
+      "needed_from": [
+        "Not identified"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:01:12",
+          "speaker": "Ananya Iyer",
+          "quote": "I'd want to check the privacy side before saying yes"
+        },
+        {
+          "timestamp": "00:01:24",
+          "speaker": "Ananya Iyer",
+          "quote": "I'm not sure who the right person is."
+        }
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "id": "MTG-007-Q1",
+      "description": "How long is saved onboarding progress kept? The options are thirty days, seven days, or thirty days for the form and seven for documents.",
+      "citations": [
+        {
+          "timestamp": "00:00:20",
+          "speaker": "Meera Kulkarni",
+          "quote": "I'd like thirty days."
+        },
+        {
+          "timestamp": "00:00:37",
+          "speaker": "Ananya Iyer",
+          "quote": "Seven days."
+        },
+        {
+          "timestamp": "00:00:56",
+          "speaker": "Priya Nair",
+          "quote": "keep the form for thirty days and the documents for seven"
+        },
+        {
+          "timestamp": "00:01:34",
+          "speaker": "Meera Kulkarni",
+          "quote": "I don't want to commit today"
+        }
+      ]
+    },
+    {
+      "id": "MTG-007-Q2",
+      "description": "Who checks the privacy side?",
+      "citations": [
+        {
+          "timestamp": "00:01:22",
+          "speaker": "Meera Kulkarni",
+          "quote": "Who checks that?"
+        },
+        {
+          "timestamp": "00:01:24",
+          "speaker": "Ananya Iyer",
+          "quote": "Probably legal. I'm not sure who the right person is."
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "MTG-007-R1",
+      "description": "Identity documents would be held for people who may never become customers",
+      "citations": [
+        {
+          "timestamp": "00:00:26",
+          "speaker": "Ananya Iyer",
+          "quote": "holding identity documents for people who may never become customers"
+        }
+      ]
+    },
+    {
+      "id": "MTG-007-R2",
+      "description": "Customers may leave because they have to start again",
+      "citations": [
+        {
+          "timestamp": "00:00:14",
+          "speaker": "Priya Nair",
+          "quote": "They start again from the first screen."
+        },
+        {
+          "timestamp": "00:00:20",
+          "speaker": "Meera Kulkarni",
+          "quote": "That's a big drop-off point."
+        }
+      ]
+    }
+  ],
+  "follow_up_meetings": [
+    {
+      "id": "MTG-007-F1",
+      "description": "Decide how long saved progress is kept",
+      "required_participants": [
+        "Meera Kulkarni",
+        "Ananya Iyer",
+        "Priya Nair",
+        "Nikhil Rao"
+      ],
+      "duration_minutes": null,
+      "preferred_date": "Week of 2027-01-11",
+      "citations": [
+        {
+          "timestamp": "00:01:53",
+          "speaker": "Meera Kulkarni",
+          "quote": "Let's pick this up again next week."
+        }
+      ]
+    }
+  ],
+  "documentation_impact": [],
+  "must_preserve": [
+    "Meera leans towards the split, but did not decide.",
+    "The seven-day figure is a guess, and Ananya said so.",
+    "The survey is a small sample."
+  ],
+  "must_not_report": [
+    "Any decision.",
+    "A task to build saved progress.",
+    "A change to the PRD."
+  ]
+}

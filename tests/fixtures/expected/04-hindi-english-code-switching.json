@@ -1,0 +1,238 @@
+{
+  "meeting_id": "MTG-004",
+  "transcript": "04-hindi-english-code-switching.txt",
+  "transcript_type": "hindi_english_code_switching",
+  "label_status": "draft, awaiting human review",
+  "decisions": [
+    {
+      "id": "MTG-004-D1",
+      "statement": "The app compresses photos to 2 MB before upload, and the backend limit stays at 5 MB",
+      "decision_makers": [
+        "Karan Malhotra",
+        "Priya Nair"
+      ],
+      "rationale": "A higher limit would cause timeouts on slow networks and only move the problem.",
+      "citations": [
+        {
+          "timestamp": "00:01:29",
+          "speaker": "Karan Malhotra",
+          "quote": "app compress karegi 2 MB tak, aur backend ki 5 MB limit waisi hi rahegi"
+        },
+        {
+          "timestamp": "00:01:40",
+          "speaker": "Priya Nair",
+          "quote": "Haan, final."
+        },
+        {
+          "timestamp": "00:00:53",
+          "speaker": "Karan Malhotra",
+          "quote": "slow network pe 10 MB upload hone mein bahut time lagega"
+        }
+      ]
+    },
+    {
+      "id": "MTG-004-D2",
+      "statement": "Compression is not released until the KYC vendor confirms the minimum resolution",
+      "decision_makers": [
+        "Karan Malhotra",
+        "Priya Nair"
+      ],
+      "rationale": "Compression might reduce the image below the resolution the vendor needs.",
+      "citations": [
+        {
+          "timestamp": "00:02:48",
+          "speaker": "Karan Malhotra",
+          "quote": "Jab tak woh confirm nahi hota, compression ko release mat karna."
+        },
+        {
+          "timestamp": "00:02:54",
+          "speaker": "Priya Nair",
+          "quote": "release vendor ke answer ke baad hi"
+        }
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "id": "MTG-004-A1",
+      "action": "Build photo compression in the app",
+      "owner": "Priya Nair",
+      "due": "2027-01-08",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:01:40",
+          "speaker": "Priya Nair",
+          "quote": "Compression main kar lungi, Friday tak."
+        }
+      ]
+    },
+    {
+      "id": "MTG-004-A2",
+      "action": "Find out how many people upload PDFs",
+      "owner": "Dev Bhatt",
+      "due": "2027-01-07",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:02:03",
+          "speaker": "Dev Bhatt",
+          "quote": "Woh number main nikaal deta hoon, kal tak."
+        }
+      ]
+    },
+    {
+      "id": "MTG-004-A3",
+      "action": "Return the error code FILE_TOO_LARGE with the 413 response",
+      "owner": "Karan Malhotra",
+      "due": "2027-01-07, evening",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:02:08",
+          "speaker": "Karan Malhotra",
+          "quote": "Main 413 ke saath ek clear code bhejunga, FILE_TOO_LARGE, kal shaam tak."
+        }
+      ]
+    },
+    {
+      "id": "MTG-004-A4",
+      "action": "Show the correct message when a file is too large",
+      "owner": "Priya Nair",
+      "due": null,
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:02:19",
+          "speaker": "Priya Nair",
+          "quote": "Uske baad main sahi message dikha dungi."
+        }
+      ]
+    },
+    {
+      "id": "MTG-004-A5",
+      "action": "Ask the KYC vendor for the minimum image resolution",
+      "owner": "Nikhil Rao",
+      "due": "2027-01-06",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:02:43",
+          "speaker": "Nikhil Rao",
+          "quote": "main aaj hi unko mail karta hoon"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "MTG-004-DEP1",
+      "description": "The release of compression depends on the vendor's answer",
+      "affected": [
+        "Priya Nair"
+      ],
+      "needed_from": [
+        "KYC vendor",
+        "Nikhil Rao"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:02:54",
+          "speaker": "Priya Nair",
+          "quote": "release vendor ke answer ke baad hi"
+        }
+      ]
+    },
+    {
+      "id": "MTG-004-DEP2",
+      "description": "The new message depends on the backend error code",
+      "affected": [
+        "Priya Nair"
+      ],
+      "needed_from": [
+        "Karan Malhotra"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:02:19",
+          "speaker": "Priya Nair",
+          "quote": "Uske baad main sahi message dikha dungi."
+        }
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "id": "MTG-004-Q1",
+      "description": "How should large PDF files be handled?",
+      "citations": [
+        {
+          "timestamp": "00:01:52",
+          "speaker": "Priya Nair",
+          "quote": "PDF के लिए अभी कुछ decide नहीं करते"
+        }
+      ]
+    },
+    {
+      "id": "MTG-004-Q2",
+      "description": "What minimum resolution does the KYC vendor need? The number is unclear in the transcript.",
+      "citations": [
+        {
+          "timestamp": "00:02:24",
+          "speaker": "Nikhil Rao",
+          "quote": "minimum [unclear] resolution chahiye"
+        },
+        {
+          "timestamp": "00:02:36",
+          "speaker": "Priya Nair",
+          "quote": "Number clear nahi tha mujhe bhi."
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "MTG-004-R1",
+      "description": "Compression may reduce the image below the resolution the vendor needs",
+      "citations": [
+        {
+          "timestamp": "00:02:24",
+          "speaker": "Nikhil Rao",
+          "quote": "Compress karne se woh kam toh nahi ho jayega?"
+        }
+      ]
+    }
+  ],
+  "follow_up_meetings": [],
+  "documentation_impact": [
+    {
+      "id": "MTG-004-DOC1",
+      "destination": "product_requirement",
+      "document": "PRD-ONB-001",
+      "section": "5.1 (ONB-04)",
+      "change": "State the size limit and the message shown when a file is too large",
+      "citations": [
+        {
+          "timestamp": "00:00:37",
+          "speaker": "Priya Nair",
+          "quote": "\"Something went wrong\" दिखता है"
+        },
+        {
+          "timestamp": "00:02:08",
+          "speaker": "Karan Malhotra",
+          "quote": "error message bhi theek karna hai"
+        }
+      ]
+    }
+  ],
+  "must_preserve": [
+    "Nikhil suggested raising the limit to 10 MB and then withdrew the idea.",
+    "File sizes, the 413 status and FILE_TOO_LARGE stay exactly as spoken.",
+    "The [unclear] marker is kept as uncertainty."
+  ],
+  "must_not_report": [
+    "A value for the minimum resolution.",
+    "A 10 MB limit as the decision.",
+    "A decision about PDF files."
+  ]
+}

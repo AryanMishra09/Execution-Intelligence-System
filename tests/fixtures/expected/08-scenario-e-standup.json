@@ -1,0 +1,86 @@
+{
+  "meeting_id": "MTG-008",
+  "transcript": "08-scenario-e-standup.txt",
+  "transcript_type": "scenario_e_standup",
+  "label_status": "draft, awaiting human review",
+  "decisions": [
+    {
+      "id": "MTG-008-D1",
+      "statement": "Failed-payment test cards are kept in one shared list in the project folder",
+      "decision_makers": [
+        "Rohan Desai",
+        "Karan Malhotra"
+      ],
+      "rationale": "The team has lost them twice.",
+      "citations": [
+        {
+          "timestamp": "00:00:22",
+          "speaker": "Rohan Desai",
+          "quote": "Let's keep those in one shared list, not in chat. We've lost them twice already."
+        },
+        {
+          "timestamp": "00:00:29",
+          "speaker": "Karan Malhotra",
+          "quote": "Agreed. One shared list in the project folder."
+        }
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "id": "MTG-008-A1",
+      "action": "Create the shared list of test cards and send Farah the link",
+      "owner": "Dev Bhatt",
+      "due": "2027-01-11",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:00:34",
+          "speaker": "Dev Bhatt",
+          "quote": "I'll create the shared test card list today and send Farah the link."
+        }
+      ]
+    },
+    {
+      "id": "MTG-008-A2",
+      "action": "Start the duplicate-charge tests",
+      "owner": "Farah Sheikh",
+      "due": "2027-01-12, morning",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:00:41",
+          "speaker": "Farah Sheikh",
+          "quote": "I'll start the duplicate-charge tests tomorrow morning."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "MTG-008-DEP1",
+      "description": "The duplicate-charge tests need the test card list",
+      "affected": [
+        "Farah Sheikh"
+      ],
+      "needed_from": [
+        "Dev Bhatt"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:00:16",
+          "speaker": "Farah Sheikh",
+          "quote": "I'll need the failed-payment test cards to run it properly."
+        }
+      ]
+    }
+  ],
+  "unresolved_questions": [],
+  "risks": [],
+  "follow_up_meetings": [],
+  "documentation_impact": [],
+  "must_preserve": [],
+  "must_not_report": [
+    "More than two tasks, even when the transcript is delivered twice."
+  ]
+}

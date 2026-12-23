@@ -1,0 +1,179 @@
+{
+  "meeting_id": "MTG-005",
+  "transcript": "05-repeated-discussion.txt",
+  "transcript_type": "repeated_discussion",
+  "label_status": "draft, awaiting human review",
+  "decisions": [
+    {
+      "id": "MTG-005-D1",
+      "statement": "The customer sees a pending status during the retries, and a failed status with another payment method only after the last retry",
+      "decision_makers": [
+        "Meera Kulkarni"
+      ],
+      "rationale": "A failed message too early could lead the customer to pay twice.",
+      "citations": [
+        {
+          "timestamp": "00:01:07",
+          "speaker": "Meera Kulkarni",
+          "quote": "Pending while we retry. Failed only after the last retry."
+        },
+        {
+          "timestamp": "00:00:49",
+          "speaker": "Meera Kulkarni",
+          "quote": "Then we say it failed and offer another payment method."
+        }
+      ]
+    },
+    {
+      "id": "MTG-005-D2",
+      "statement": "The customer can leave the screen and receives an email with the result, whether it succeeds or fails",
+      "decision_makers": [
+        "Meera Kulkarni"
+      ],
+      "rationale": "The retries can take about twenty minutes.",
+      "citations": [
+        {
+          "timestamp": "00:01:30",
+          "speaker": "Meera Kulkarni",
+          "quote": "They can leave, and they get an email either way, success or failure."
+        }
+      ]
+    },
+    {
+      "id": "MTG-005-D3",
+      "statement": "The pay button is disabled while the payment is pending",
+      "decision_makers": [
+        "Meera Kulkarni"
+      ],
+      "rationale": "Otherwise the customer could pay again.",
+      "citations": [
+        {
+          "timestamp": "00:01:53",
+          "speaker": "Meera Kulkarni",
+          "quote": "Yes, disable it."
+        }
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "id": "MTG-005-A1",
+      "action": "Update the payment screen with the pending state, disabled button and failed state",
+      "owner": "Priya Nair",
+      "due": "2027-01-11",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:01:57",
+          "speaker": "Priya Nair",
+          "quote": "I'll update the payment screen. Pending state, disabled button, and the failed state with another method. By Monday."
+        }
+      ]
+    },
+    {
+      "id": "MTG-005-A2",
+      "action": "Create the success and failure emails",
+      "owner": "Dev Bhatt",
+      "due": "2027-01-11",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:02:08",
+          "speaker": "Dev Bhatt",
+          "quote": "I can take the email. Success and failure versions, also by Monday."
+        }
+      ]
+    },
+    {
+      "id": "MTG-005-A3",
+      "action": "Send the wording for the screen and emails to Priya and Dev",
+      "owner": "Meera Kulkarni",
+      "due": "2027-01-07",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:02:14",
+          "speaker": "Meera Kulkarni",
+          "quote": "I'll send you both the wording tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "MTG-005-A4",
+      "action": "Add the disabled button to the test cases",
+      "owner": "Farah Sheikh",
+      "due": null,
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:02:27",
+          "speaker": "Farah Sheikh",
+          "quote": "I'll add that to my cases."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "MTG-005-DEP1",
+      "description": "The screen and emails need the wording from Meera",
+      "affected": [
+        "Priya Nair",
+        "Dev Bhatt"
+      ],
+      "needed_from": [
+        "Meera Kulkarni"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:02:14",
+          "speaker": "Meera Kulkarni",
+          "quote": "I'll send you both the wording tomorrow."
+        }
+      ]
+    }
+  ],
+  "unresolved_questions": [],
+  "risks": [
+    {
+      "id": "MTG-005-R1",
+      "description": "A customer may pay twice if the status is unclear",
+      "citations": [
+        {
+          "timestamp": "00:00:14",
+          "speaker": "Meera Kulkarni",
+          "quote": "If it says failed, they'll pay again."
+        }
+      ]
+    }
+  ],
+  "follow_up_meetings": [],
+  "documentation_impact": [
+    {
+      "id": "MTG-005-DOC1",
+      "destination": "product_requirement",
+      "document": "PRD-ONB-001",
+      "section": "5.2 (ONB-07) and 5.3 (ONB-09)",
+      "change": "Add the pending status, the disabled button and the failure email",
+      "citations": [
+        {
+          "timestamp": "00:01:07",
+          "speaker": "Meera Kulkarni",
+          "quote": "Pending while we retry. Failed only after the last retry."
+        },
+        {
+          "timestamp": "00:01:30",
+          "speaker": "Meera Kulkarni",
+          "quote": "they get an email either way, success or failure"
+        }
+      ]
+    }
+  ],
+  "must_preserve": [
+    "The pending status lasts about twenty minutes, the time the three retries take."
+  ],
+  "must_not_report": [
+    "The pending or failed discussion more than once.",
+    "Dev's repeated question as an unresolved question."
+  ]
+}

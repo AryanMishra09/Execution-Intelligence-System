@@ -1,0 +1,311 @@
+{
+  "meeting_id": "MTG-002",
+  "transcript": "02-complex-technical-discussion.txt",
+  "transcript_type": "complex_technical_discussion",
+  "label_status": "draft, awaiting human review",
+  "decisions": [
+    {
+      "id": "MTG-002-D1",
+      "statement": "The backend owns payment retries, not the provider or the app",
+      "decision_makers": [
+        "Rohan Desai",
+        "Ananya Iyer",
+        "Karan Malhotra"
+      ],
+      "rationale": "SamplePay does not retry payments. Retrying in the app could lose track of an attempt or charge a customer twice.",
+      "citations": [
+        {
+          "timestamp": "00:01:36",
+          "speaker": "Rohan Desai",
+          "quote": "The backend owns retries, not the provider and not the app."
+        },
+        {
+          "timestamp": "00:01:46",
+          "speaker": "Ananya Iyer",
+          "quote": "Yes, agreed. The backend owns it."
+        },
+        {
+          "timestamp": "00:01:50",
+          "speaker": "Karan Malhotra",
+          "quote": "Agreed."
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-D2",
+      "statement": "Only timeouts and provider errors are retried. Insufficient balance and declined cards fail immediately and the customer is told straight away.",
+      "decision_makers": [
+        "Ananya Iyer",
+        "Karan Malhotra"
+      ],
+      "rationale": "Trying again does not change the result of a declined payment.",
+      "citations": [
+        {
+          "timestamp": "00:01:53",
+          "speaker": "Ananya Iyer",
+          "quote": "A timeout or a provider error, yes. An insufficient balance or a blocked card, no."
+        },
+        {
+          "timestamp": "00:02:09",
+          "speaker": "Karan Malhotra",
+          "quote": "So retry only on timeouts and provider errors."
+        },
+        {
+          "timestamp": "00:02:17",
+          "speaker": "Ananya Iyer",
+          "quote": "the customer should see that immediately"
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-D3",
+      "statement": "There are three retries after the first failure, at intervals of one, five and fifteen minutes",
+      "decision_makers": [
+        "Rohan Desai",
+        "Ananya Iyer",
+        "Karan Malhotra"
+      ],
+      "rationale": "Five attempts is too long a wait during onboarding.",
+      "citations": [
+        {
+          "timestamp": "00:02:47",
+          "speaker": "Ananya Iyer",
+          "quote": "One minute, then five, then fifteen. So three retries after the first failure"
+        },
+        {
+          "timestamp": "00:02:58",
+          "speaker": "Karan Malhotra",
+          "quote": "Three retries at one, five and fifteen minutes. I can live with that."
+        },
+        {
+          "timestamp": "00:03:06",
+          "speaker": "Rohan Desai",
+          "quote": "Good, that's decided."
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-D4",
+      "statement": "Every attempt for the same payment carries the same idempotency key",
+      "decision_makers": [
+        "Ananya Iyer",
+        "Rohan Desai"
+      ],
+      "rationale": "It prevents a customer from being charged twice.",
+      "citations": [
+        {
+          "timestamp": "00:03:11",
+          "speaker": "Ananya Iyer",
+          "quote": "One key per payment, not one per attempt."
+        },
+        {
+          "timestamp": "00:05:11",
+          "speaker": "Rohan Desai",
+          "quote": "One key per payment."
+        },
+        {
+          "timestamp": "00:05:27",
+          "speaker": "Ananya Iyer",
+          "quote": "Yes, that's right."
+        }
+      ]
+    }
+  ],
+  "action_items": [
+    {
+      "id": "MTG-002-A1",
+      "action": "Ask SamplePay support how long it remembers an idempotency key, and share the answer",
+      "owner": "Karan Malhotra",
+      "due": "2027-01-04",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:03:45",
+          "speaker": "Karan Malhotra",
+          "quote": "I'll ask their support today and share the answer."
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-A2",
+      "action": "Draft the retry section of the payment specification, with a table of failures that are and are not retried",
+      "owner": "Karan Malhotra",
+      "due": "2027-01-05, end of day",
+      "commitment": "firm",
+      "scenario": "Scenarios A and B use this task",
+      "citations": [
+        {
+          "timestamp": "00:04:06",
+          "speaker": "Karan Malhotra",
+          "quote": "I'll draft the retry section of the payment spec by end of day tomorrow."
+        },
+        {
+          "timestamp": "00:04:18",
+          "speaker": "Rohan Desai",
+          "quote": "Include the list of failures we retry and the ones we don't."
+        },
+        {
+          "timestamp": "00:04:26",
+          "speaker": "Karan Malhotra",
+          "quote": "I'll put it in as a table."
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-A3",
+      "action": "Review the draft retry section",
+      "owner": "Ananya Iyer",
+      "due": "2027-01-06, 12:00",
+      "commitment": "firm",
+      "citations": [
+        {
+          "timestamp": "00:04:13",
+          "speaker": "Ananya Iyer",
+          "quote": "Then I'll review it by Wednesday noon."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "MTG-002-DEP1",
+      "description": "The review of the retry section depends on Karan's draft",
+      "affected": [
+        "Ananya Iyer"
+      ],
+      "needed_from": [
+        "Karan Malhotra"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:04:13",
+          "speaker": "Ananya Iyer",
+          "quote": "Then I'll review it by Wednesday noon."
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-DEP2",
+      "description": "The PRD change needs approval from Meera",
+      "affected": [
+        "PRD-ONB-001"
+      ],
+      "needed_from": [
+        "Meera Kulkarni"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:04:30",
+          "speaker": "Ananya Iyer",
+          "quote": "That's Meera's document, so she has to approve the change."
+        }
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "id": "MTG-002-Q1",
+      "description": "How long does SamplePay remember an idempotency key?",
+      "citations": [
+        {
+          "timestamp": "00:03:24",
+          "speaker": "Karan Malhotra",
+          "quote": "What I don't know is how long they remember it."
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-Q2",
+      "description": "What wording does the customer see while a payment is being retried?",
+      "citations": [
+        {
+          "timestamp": "00:04:55",
+          "speaker": "Ananya Iyer",
+          "quote": "the wording is a product question, that's for Meera and Priya"
+        },
+        {
+          "timestamp": "00:05:04",
+          "speaker": "Rohan Desai",
+          "quote": "We're not deciding it here."
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "MTG-002-R1",
+      "description": "If SamplePay forgets the key too early, a later retry could charge the customer twice",
+      "citations": [
+        {
+          "timestamp": "00:03:33",
+          "speaker": "Ananya Iyer",
+          "quote": "our third retry could charge twice"
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-R2",
+      "description": "If the screen says failed during the retries, the customer may start a new payment",
+      "citations": [
+        {
+          "timestamp": "00:04:44",
+          "speaker": "Karan Malhotra",
+          "quote": "If the screen just says failed, they'll start a new payment."
+        }
+      ]
+    }
+  ],
+  "follow_up_meetings": [],
+  "documentation_impact": [
+    {
+      "id": "MTG-002-DOC1",
+      "destination": "product_requirement",
+      "document": "PRD-ONB-001",
+      "section": "5.2 (ONB-06) and 6",
+      "change": "Replace the statement that the provider retries failed payments with the backend retry rules",
+      "citations": [
+        {
+          "timestamp": "00:00:33",
+          "speaker": "Ananya Iyer",
+          "quote": "the PRD says they retry three times automatically"
+        },
+        {
+          "timestamp": "00:00:44",
+          "speaker": "Ananya Iyer",
+          "quote": "So the assumption is out of date."
+        },
+        {
+          "timestamp": "00:04:30",
+          "speaker": "Ananya Iyer",
+          "quote": "the PRD needs correcting as well"
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-DOC2",
+      "destination": "technical_specification",
+      "document": "SPEC-PAY-001",
+      "section": "6",
+      "change": "Add retry ownership, retryable failures, intervals and the idempotency key rule",
+      "citations": [
+        {
+          "timestamp": "00:03:50",
+          "speaker": "Rohan Desai",
+          "quote": "The payment spec has nothing on retries at the moment."
+        }
+      ]
+    }
+  ],
+  "must_preserve": [
+    "Karan first preferred retries in the app, then changed his position after hearing about double charges.",
+    "Karan first proposed five attempts. The group agreed on three.",
+    "The final attempt count means three retries after the first failure, so four attempts in total.",
+    "Ananya believes the PRD statement came from an earlier provider. She did not confirm it."
+  ],
+  "must_not_report": [
+    "Five retries as the decision.",
+    "Retries in the app as the decision.",
+    "A decision on the wording shown to the customer.",
+    "That the PRD has already been changed or approved."
+  ]
+}

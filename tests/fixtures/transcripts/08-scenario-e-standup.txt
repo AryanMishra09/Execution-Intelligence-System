@@ -1,0 +1,22 @@
+Meeting ID: MTG-008
+Title: Daily stand-up
+Meeting type: Daily stand-up
+Transcript type: Scenario E: delayed and duplicated transcript
+Date: 2027-01-11
+Start time: 10:00 IST
+Project: Customer Onboarding
+Participants: Rohan Desai (Technical Lead), Karan Malhotra (Backend Developer), Farah Sheikh (QA Engineer), Dev Bhatt (Developer)
+Recording consent: recorded for all participants
+Source: synthetic, scripted
+Language: English
+
+---
+
+[00:00:04] Rohan Desai: Morning. Short one today. Karan, the duplicate check?
+[00:00:09] Karan Malhotra: It's written, and the unit tests pass. Farah can have it today.
+[00:00:16] Farah Sheikh: Good. I'll need the failed-payment test cards to run it properly.
+[00:00:22] Rohan Desai: Let's keep those in one shared list, not in chat. We've lost them twice already.
+[00:00:29] Karan Malhotra: Agreed. One shared list in the project folder.
+[00:00:34] Dev Bhatt: I'll create the shared test card list today and send Farah the link.
+[00:00:41] Farah Sheikh: Perfect. Then I'll start the duplicate-charge tests tomorrow morning.
+[00:00:48] Rohan Desai: Great, that's it. Thanks.

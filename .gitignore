@@ -1,0 +1,39 @@
+# Secrets — never commit (brief §6)
+.env
+.env.local
+*.local
+secrets/
+*.pem
+*.key
+
+# Personal notes
+notes-private/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Data store (synthetic, but local-only)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Logs
+logs/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Test / coverage
+coverage/
+.nyc_output/

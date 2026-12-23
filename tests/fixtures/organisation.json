@@ -1,0 +1,90 @@
+{
+  "synthetic": true,
+  "organisation": {
+    "id": "ORG-01",
+    "name": "Onboarding Demo"
+  },
+  "team": {
+    "id": "TEAM-01",
+    "name": "Customer Onboarding"
+  },
+  "project": {
+    "id": "PRJ-01",
+    "name": "Customer Onboarding"
+  },
+  "time_zone": "Asia/Kolkata",
+  "working_hours": {
+    "start": "10:00",
+    "end": "19:00",
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ]
+  },
+  "users": [
+    {
+      "id": "USR-01",
+      "name": "Meera Kulkarni",
+      "role": "Product Manager",
+      "responsibility": "Owns requirements and approves scope changes",
+      "email": "meera@onboarding-demo.example"
+    },
+    {
+      "id": "USR-02",
+      "name": "Rohan Desai",
+      "role": "Technical Lead",
+      "responsibility": "Owns technical decisions within the team",
+      "email": "rohan@onboarding-demo.example"
+    },
+    {
+      "id": "USR-03",
+      "name": "Ananya Iyer",
+      "role": "Architect",
+      "responsibility": "Owns technical specifications",
+      "email": "ananya@onboarding-demo.example"
+    },
+    {
+      "id": "USR-04",
+      "name": "Karan Malhotra",
+      "role": "Backend Developer",
+      "responsibility": "Works on the payment integration",
+      "email": "karan@onboarding-demo.example"
+    },
+    {
+      "id": "USR-05",
+      "name": "Priya Nair",
+      "role": "Frontend Developer",
+      "responsibility": "Works on the onboarding screens",
+      "email": "priya@onboarding-demo.example"
+    },
+    {
+      "id": "USR-06",
+      "name": "Farah Sheikh",
+      "role": "QA Engineer",
+      "responsibility": "Validates deliverables against acceptance criteria",
+      "email": "farah@onboarding-demo.example"
+    },
+    {
+      "id": "USR-07",
+      "name": "Dev Bhatt",
+      "role": "Developer",
+      "responsibility": "Supports the team",
+      "email": "dev@onboarding-demo.example"
+    },
+    {
+      "id": "USR-08",
+      "name": "Nikhil Rao",
+      "role": "Developer",
+      "responsibility": "Supports the team",
+      "email": "nikhil@onboarding-demo.example"
+    }
+  ],
+  "document_owners": {
+    "PRD-ONB-001": "USR-01",
+    "SPEC-PAY-001": "USR-03",
+    "SOP-REL-001": "USR-02"
+  }
+}

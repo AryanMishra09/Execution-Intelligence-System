@@ -1,0 +1,150 @@
+# Technology Assessment
+
+**Status:** draft for the Day 1 checkpoint. **Facts checked:** 23 December 2026.
+
+## Recommendation
+
+| Need | Choice | Main reason | Main condition |
+|---|---|---|---|
+| Team conversation | Google Chat | Shares accounts, calendar and meetings with Workspace | Needs a Workspace account (Q1) |
+| Task platform | Fibery | Custom fields and a remote MCP server on the free plan | API and webhooks must work on the free plan. The team may already use Zoho Projects (Q6) |
+| AI model | Claude | Structured output and tool use fit the pipeline | Prepaid credit. No free tier |
+
+## How to read the scores
+
+Scores run from 0 to 5. They are my judgement from public documentation, not from testing. I will revise them after the Day 2 connection tests. The weights favour what Scenarios A, B and E need.
+
+## Communication platforms
+
+| Criterion | Weight | Google Chat | Slack | Mattermost | Huly |
+|---|---:|---:|---:|---:|---:|
+| Conversations and threads | 10 | 4 | 5 | 4 | 3 |
+| Bots and interactive agents | 15 | 4 | 5 | 4 | 2 |
+| API and webhooks | 15 | 5 | 5 | 4 | 2 |
+| MCP | 10 | 4 | 4 | 2 | 1 |
+| Meetings and calendar | 15 | 5 | 3 | 2 | 3 |
+| Task tracking | 5 | 2 | 2 | 3 | 4 |
+| Identity, roles and permissions | 10 | 5 | 4 | 4 | 3 |
+| Search of past conversations | 5 | 4 | 2 | 3 | 3 |
+| Event-based automation | 10 | 5 | 5 | 4 | 2 |
+| Self-hosting or free use | 5 | 1 | 3 | 5 | 5 |
+| **Weighted total (out of 5)** | **100** | **4.25** | **4.10** | **3.45** | **2.55** |
+
+Google Chat and Slack are close. Without the meetings and calendar criterion, Slack leads with 4.29 against 4.12. So the choice depends on the team using Google Workspace, as the brief sets out.
+
+| Platform | Checked facts |
+|---|---|
+| Google Chat | Building an app needs a Workspace account. A synchronous reply is due within 30 seconds; longer work replies later through the API. [Account rule](https://developers.google.com/workspace/chat/troubleshoot-chat-apps), [events](https://developers.google.com/workspace/chat/receive-respond-interactions) |
+| Slack | The free plan has 90 days of history and up to 10 apps. An official MCP server exists; the pages read do not state its plan requirement. [Limits](https://slack.com/help/articles/27204752526611), [MCP](https://docs.slack.dev/ai/slack-mcp-server) |
+| Mattermost | Free self-hosted editions exist. MCP tools that change data need an Enterprise licence. [Editions](https://docs.mattermost.com/product-overview/editions-and-offerings), [MCP](https://docs.mattermost.com/agents/docs/mcp_integrations) |
+| Huly | Free plan with unlimited users, and self-hosting from 2 vCPU and 8 GB of memory. The pages read mention no MCP server. [Pricing](https://huly.io/pricing), [self-hosting](https://github.com/hcengineering/huly-selfhost) |
+
+Zulip and Rocket.Chat are not scored, because the brief asks for a shortlist. Zulip is a reference for topic-based threads. Rocket.Chat overlaps with Mattermost as a self-hosted option.
+
+**The "B" Slack alternative:** I do not assume it is Berty, because the brief describes Berty as mainly a decentralised messaging project (Q18).
+
+### Can each workflow be built?
+
+| Workflow | Google Chat | Slack | Mattermost | Huly |
+|---|---|---|---|---|
+| Bot replies in a thread | Yes | Yes | Yes | To be tested |
+| Reminder to one person | Yes | Yes | Yes | To be tested |
+| Accept or reject with a button | Yes, with cards | Yes | Yes | Not found in the pages read |
+| Check calendars and book | Yes, with Calendar | Needs Calendar as well | Needs Calendar as well | To be tested |
+| Agent writes through MCP | Yes, with a configured Chat app | Yes, for approved apps | Enterprise licence | Would need a custom server |
+
+## Project management platforms
+
+| Criterion | Weight | Fibery | Zoho Projects | Huly |
+|---|---:|---:|---:|---:|
+| Tasks | 10 | 5 | 5 | 4 |
+| Dependencies | 12 | 4 | 3 | 3 |
+| Custom fields | 10 | 5 | 1 | 2 |
+| Assignment | 8 | 4 | 5 | 4 |
+| Dates and estimates | 6 | 4 | 5 | 4 |
+| Workflow automation | 8 | 4 | 3 | 2 |
+| Comments and history | 8 | 4 | 4 | 3 |
+| API and MCP | 14 | 5 | 4 | 2 |
+| Webhooks and events | 10 | 4 | 3 | 1 |
+| Reporting | 4 | 4 | 4 | 2 |
+| GitHub and Drive | 4 | 2 | 2 | 3 |
+| Free plan and cost | 6 | 3 | 3 | 4 |
+| **Weighted total (out of 5)** | **100** | **4.20** | **3.50** | **2.74** |
+
+Zoho Projects loses mainly on custom fields, which its free and Premium plans do not include for tasks. If the team already runs on Zoho, the cost of moving could outweigh this.
+
+| Platform | Checked facts |
+|---|---|
+| Fibery | The free plan has 10 users, 10 databases, 250 automation runs and 14 days of version history. The MCP server is on every plan and uses browser sign-in, not API tokens. Its documentation lists about 100 tools, by my count. Webhooks report old and new values for one database. [Pricing](https://fibery.com/pricing), [MCP tools](https://developers.fibery.com/guides/mcp/server-tools.md), [webhooks](https://developers.fibery.com/guides/http-api/webhooks.md) |
+| Zoho Projects | The free plan has 5 users, finish-to-start dependencies and 20 automation webhooks a day. Custom task fields need Enterprise. MCP is listed on all plans. [Comparison](https://www.zoho.com/projects/pricing-comparison.html) |
+| Huly | Free cloud plan and an example API client that creates issues. Webhooks and MCP were not found in the pages read. [API examples](https://github.com/hcengineering/huly-examples) |
+
+Because Fibery's MCP server needs browser sign-in, the service will use the Fibery HTTP API with a token. The MCP server remains useful for interactive work.
+
+## AI platforms
+
+This table scores the developer platform, not the intelligence of the model. Model quality needs the same test set for all three, which is a P2 item.
+
+| Criterion | Weight | Claude | Gemini | Grok |
+|---|---:|---:|---:|---:|
+| Structured output | 25 | 5 | 4 | 3 |
+| Tools and MCP | 25 | 5 | 3 | 3 |
+| Workspace and meeting fit | 15 | 2 | 5 | 1 |
+| Cost of use | 15 | 4 | 4 | 4 |
+| Free testing | 10 | 1 | 5 | 1 |
+| Coding support | 10 | 5 | 4 | 4 |
+| **Weighted total (out of 5)** | **100** | **4.00** | **4.00** | **2.75** |
+
+Claude and Gemini tie. I recommend Claude because structured output and tool use matter most to the main workflow, and the brief sets it as the default. Gemini has two clear advantages: a free tier and closer Workspace links.
+
+| Platform | Checked facts |
+|---|---|
+| Claude | `claude-opus-5-6` costs $4 for input and $20 for output per million tokens. `claude-sonnet-5-6` costs $2 and $10. Structured output is stable. There is no free tier. [Models](https://platform.claude.com/docs/en/about-claude/models/overview), [pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
+| Gemini | Several models have a free tier. `gemini-3.8-flash` costs $0.75 and $3.75 until 31 December 2026, then $1.50 and $7.50. [Pricing](https://aistudio.google.com/docs/pricing) |
+| Grok | `grok-4.7` costs $2 and $6 per million tokens for prompts below 200,000 tokens. [Models](https://docs.grok.com/docs/models) |
+
+**Possible bias:** I used Claude Code to prepare this assessment. The brief already sets Claude as the default, and the test in P2 would be a fairer comparison.
+
+### Assistant compared with execution system
+
+| Product | What it does | What it does not replace |
+|---|---|---|
+| Claude Meetings | Joins a Google Meet call, takes notes and answers questions | Task records, approval rules and latency events. Programmatic access to its output is not confirmed |
+| Claude Duet | Prepares work and asks before acting | Latency detection. It is reported to check accounts every few hours, and our shortest threshold is 30 minutes |
+| Gemini meeting notes | Summarises a Meet call | Links from a decision to a task and document change |
+| Grok Build | Coding agent in the terminal | Execution records and governance |
+
+These entries use the sources listed in the brief's Appendix A. I have not tested the products.
+
+## Costs
+
+| Item | Cost for this assignment | Limit to watch |
+|---|---|---|
+| Google Workspace | $0 with a provided tenant or a trial | The trial lasts 14 days, allows 10 users and becomes a paid plan unless cancelled |
+| Google Cloud | Expected $0 for Calendar, Drive and Meet APIs. To be confirmed in the console | API quotas |
+| GitHub | $0 | Protected branches on private repositories are listed only for paid plans |
+| Fibery | $0 | 10 databases, 250 automation runs |
+| Zoho Projects | $0 | 5 users |
+| Claude API | Prepaid credit | Credits are non-refundable and expire after one year |
+
+As an estimate, one transcript report with 6,000 input and 4,000 output tokens on `claude-opus-5-6` costs about $0.10. One run of the seven transcripts then costs about $0.73. Actual use will be measured on Day 3.
+
+## Architecture rationale
+
+- One service with one database is enough for eight users and can be started with one command.
+- Each integration sits behind an interface with live and simulated versions, so missing access does not stop the work.
+- Transcripts are processed after the meeting. The Meet Media API is not an option: Google announced its turn-down on 28 October 2026, effective 15 January 2027. [Release notes](https://developers.google.com/workspace/meet/release-notes)
+- Meet saves recordings and transcripts to the organiser's Drive, and transcript entries expire from the API after 30 days. The service therefore stores the transcript text it processes. [Artifacts](https://developers.google.com/workspace/meet/api/guides/artifacts)
+
+## Dependencies
+
+1. A Workspace account is needed before live Chat and Meet.
+2. Fibery API access must be confirmed before task creation on Day 3.
+3. A model key is needed before the first evaluation run.
+4. The approver needs GitHub access before the pull request step.
+
+## Limits of this assessment
+
+- Nothing has been tested hands-on yet.
+- "Not found" means the pages I read do not mention it. It does not prove that the feature is missing.
+- Fibery API rate limits, and API and webhook access on its free plan, are not stated in the pages read.

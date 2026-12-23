@@ -1,0 +1,34 @@
+Meeting ID: MTG-007
+Title: Saved onboarding progress
+Meeting type: Product discussion
+Transcript type: 7. Decision discussed but never finalised
+Date: 2027-01-08
+Start time: 11:30 IST
+Project: Customer Onboarding
+Participants: Meera Kulkarni (Product Manager), Ananya Iyer (Architect), Priya Nair (Frontend Developer), Nikhil Rao (Developer)
+Recording consent: recorded for all participants
+Source: synthetic, scripted
+Language: English
+
+---
+
+[00:00:05] Meera Kulkarni: If a customer leaves halfway through onboarding, how long do we keep what they've filled in?
+[00:00:14] Priya Nair: Right now we don't keep anything. They start again from the first screen.
+[00:00:20] Meera Kulkarni: That's a big drop-off point. I'd like thirty days.
+[00:00:26] Ananya Iyer: Thirty days is long. We'd be holding identity documents for people who may never become customers.
+[00:00:35] Meera Kulkarni: What would you suggest?
+[00:00:37] Ananya Iyer: Seven days. Most people who come back will do it within a week.
+[00:00:44] Meera Kulkarni: Do we know that, or are we guessing?
+[00:00:47] Ananya Iyer: Guessing, honestly.
+[00:00:50] Nikhil Rao: I can check the test survey, but that's a small sample.
+[00:00:56] Priya Nair: What if we keep the form for thirty days and the documents for seven? The customer would only upload the files again.
+[00:01:06] Meera Kulkarni: That's interesting. I like it more than seven for everything.
+[00:01:12] Ananya Iyer: It could work. But then we have two clean-up rules, and I'd want to check the privacy side before saying yes.
+[00:01:22] Meera Kulkarni: Who checks that?
+[00:01:24] Ananya Iyer: Probably legal. I'm not sure who the right person is.
+[00:01:30] Nikhil Rao: So should I build for seven or thirty?
+[00:01:34] Meera Kulkarni: I'm leaning towards the split. But let me think about it, I don't want to commit today.
+[00:01:42] Priya Nair: Either way it doesn't change my screens this week.
+[00:01:47] Nikhil Rao: I'll pull the return numbers from the survey by Tuesday. That might help.
+[00:01:53] Meera Kulkarni: Yes, please. Let's pick this up again next week.
+[00:01:58] Ananya Iyer: Fine with me.

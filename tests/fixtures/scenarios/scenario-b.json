@@ -1,0 +1,55 @@
+{
+  "scenario": "B",
+  "title": "Missing acknowledgement",
+  "synthetic": true,
+  "starts_from": "A separate run of Scenario A, after step 14: the task exists and is assigned",
+  "source_item": "MTG-002-A2",
+  "priority": "critical",
+  "acknowledgement_threshold_minutes": 30,
+  "inputs": [
+    {
+      "at": "2027-01-04T15:43:00+05:30",
+      "kind": "task_assigned",
+      "user": "USR-04"
+    },
+    {
+      "at": "2027-01-04T16:24:00+05:30",
+      "kind": "chat_reply",
+      "user": "USR-04",
+      "text": "Sorry, I missed this. I can take it, but I can't check the timeout cases. My access to the SamplePay sandbox has expired, and Ananya holds the credentials."
+    },
+    {
+      "at": "2027-01-04T16:52:00+05:30",
+      "kind": "chat_reply",
+      "user": "USR-03",
+      "text": "I've renewed Karan's sandbox access. Please try again."
+    },
+    {
+      "at": "2027-01-04T16:58:00+05:30",
+      "kind": "chat_reply",
+      "user": "USR-04",
+      "text": "It works now. I'm continuing with the draft, still on track for tomorrow evening."
+    }
+  ],
+  "expected": {
+    "acknowledgement_overdue_at": "2027-01-04T16:13:00+05:30",
+    "reminder_sent": true,
+    "reminder_mentions": [
+      "the task title",
+      "the due date",
+      "MTG-002"
+    ],
+    "acknowledged_at": "2027-01-04T16:24:00+05:30",
+    "acknowledgement_latency_minutes": 41,
+    "dependency": {
+      "description": "Access to the SamplePay sandbox",
+      "owner": "USR-03"
+    },
+    "resolution_latency_minutes": 28,
+    "notified": [
+      "USR-03",
+      "USR-02"
+    ],
+    "task_status_after_resolution": "in progress"
+  }
+}

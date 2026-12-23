@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Execution event",
+  "version": "0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "execution_id",
+    "event_type",
+    "timestamp",
+    "actor",
+    "stakeholder",
+    "source_system",
+    "related",
+    "previous_state",
+    "new_state",
+    "evidence",
+    "correlation_id",
+    "status",
+    "mode",
+    "clock_scale",
+    "model",
+    "skill_version",
+    "prompt_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Unique event ID"
+    },
+    "execution_id": {
+      "type": "string",
+      "description": "Execution instance"
+    },
+    "event_type": {
+      "enum": [
+        "meeting_completed",
+        "transcript_received",
+        "transcript_processing_started",
+        "report_generated",
+        "intelligence_extracted",
+        "task_created",
+        "task_assigned",
+        "task_acknowledged",
+        "work_started",
+        "dependency_raised",
+        "handoff_initiated",
+        "handoff_accepted",
+        "deliverable_submitted",
+        "validation_initiated",
+        "validation_failed",
+        "task_accepted",
+        "task_closed",
+        "follow_up_identified",
+        "meeting_proposed",
+        "proposal_answered",
+        "meeting_scheduled",
+        "extraction_confirmed",
+        "document_change_proposed",
+        "document_change_reviewed",
+        "threshold_exceeded",
+        "reminder_sent",
+        "escalation_sent",
+        "dependency_owner_notified",
+        "dependency_resolved",
+        "work_resumed",
+        "expected_event_missing",
+        "retry_started",
+        "recovery_verified",
+        "duplicate_ignored",
+        "action_queued_for_approval",
+        "approval_recorded",
+        "improvement_logged"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Time with offset. On the demonstration clock, this is scenario time"
+    },
+    "actor": {
+      "type": "string",
+      "description": "Person, agent or system that acted"
+    },
+    "stakeholder": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Person affected"
+    },
+    "source_system": {
+      "enum": [
+        "meet",
+        "chat",
+        "calendar",
+        "drive",
+        "github",
+        "fibery",
+        "claude",
+        "service"
+      ]
+    },
+    "related": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "meeting_id"
+      ],
+      "properties": {
+        "task_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Task"
+        },
+        "meeting_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Meeting"
+        }
+      }
+    },
+    "previous_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "State before"
+    },
+    "new_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "State after"
+    },
+    "evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Link or citation that supports the event"
+    },
+    "correlation_id": {
+      "type": "string",
+      "description": "Links every step of one flow"
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result",
+        "error"
+      ],
+      "properties": {
+        "result": {
+          "enum": [
+            "ok",
+            "error"
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Error message"
+        }
+      },
+      "if": {
+        "properties": {
+          "result": {
+            "const": "error"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "mode": {
+      "enum": [
+        "live",
+        "simulated"
+      ]
+    },
+    "clock_scale": {
+      "type": "number",
+      "minimum": 1
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Exact model ID, for AI steps"
+    },
+    "skill_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Skill and version"
+    },
+    "prompt_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Prompt and version"
+    }
+  }
+}

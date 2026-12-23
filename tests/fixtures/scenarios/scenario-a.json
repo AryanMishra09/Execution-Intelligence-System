@@ -1,0 +1,152 @@
+{
+  "scenario": "A",
+  "title": "Stand-up to task execution",
+  "synthetic": true,
+  "transcripts": [
+    "MTG-001",
+    "MTG-002"
+  ],
+  "calendars": {
+    "date": "2027-01-04",
+    "busy": {
+      "USR-02": [
+        [
+          "10:00",
+          "10:15"
+        ],
+        [
+          "11:00",
+          "12:00"
+        ],
+        [
+          "16:00",
+          "17:00"
+        ]
+      ],
+      "USR-03": [
+        [
+          "10:00",
+          "11:30"
+        ],
+        [
+          "12:00",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "18:00"
+        ]
+      ],
+      "USR-04": [
+        [
+          "10:00",
+          "10:15"
+        ],
+        [
+          "14:00",
+          "14:30"
+        ]
+      ]
+    }
+  },
+  "scheduling": {
+    "required_participants": [
+      "USR-02",
+      "USR-03",
+      "USR-04"
+    ],
+    "duration_minutes": 30,
+    "earliest_start_after_response_window": true,
+    "response_window_minutes": 120,
+    "expected_slot": [
+      "2027-01-04T15:00:00+05:30",
+      "2027-01-04T15:30:00+05:30"
+    ]
+  },
+  "inputs": [
+    {
+      "at": "2027-01-04T10:05:00+05:30",
+      "kind": "transcript_available",
+      "meeting_id": "MTG-001"
+    },
+    {
+      "at": "2027-01-04T10:20:00+05:30",
+      "kind": "proposal_response",
+      "user": "USR-04",
+      "response": "accept",
+      "text": "Works for me."
+    },
+    {
+      "at": "2027-01-04T10:26:00+05:30",
+      "kind": "proposal_response",
+      "user": "USR-02",
+      "response": "accept",
+      "text": "Fine."
+    },
+    {
+      "at": "2027-01-04T11:34:00+05:30",
+      "kind": "proposal_response",
+      "user": "USR-03",
+      "response": "accept",
+      "text": "I'm free from three. Please share the test results before that."
+    },
+    {
+      "at": "2027-01-04T15:36:00+05:30",
+      "kind": "transcript_available",
+      "meeting_id": "MTG-002"
+    },
+    {
+      "at": "2027-01-04T15:41:00+05:30",
+      "kind": "extraction_confirmed",
+      "user": "USR-02",
+      "text": "The decisions and tasks are correct. Go ahead."
+    },
+    {
+      "at": "2027-01-04T15:52:00+05:30",
+      "kind": "task_acknowledged",
+      "user": "USR-04",
+      "text": "Got it. I'll have the draft ready tomorrow evening."
+    },
+    {
+      "at": "2027-01-05T16:40:00+05:30",
+      "kind": "deliverable_submitted",
+      "user": "USR-04",
+      "document": "SPEC-PAY-001",
+      "text": "The retry section is ready, with the failure table."
+    },
+    {
+      "at": "2027-01-06T11:10:00+05:30",
+      "kind": "validation_result",
+      "user": "USR-03",
+      "result": "accepted",
+      "text": "Checked against the acceptance criteria. All five are covered."
+    }
+  ],
+  "task": {
+    "source_item": "MTG-002-A2",
+    "title": "Add the retry rules to the payment specification",
+    "category": "documentation",
+    "owner": "USR-04",
+    "reviewer": "USR-03",
+    "priority": "critical",
+    "due": "2027-01-05T19:00:00+05:30",
+    "acceptance_criteria": [
+      "The section says that the backend owns retries.",
+      "A table lists the failures that are retried and those that are not.",
+      "Three retries at one, five and fifteen minutes are described.",
+      "One idempotency key per payment is described.",
+      "The open question about how long SamplePay remembers the key is recorded."
+    ]
+  },
+  "expected": {
+    "tasks_for_source_item": 1,
+    "pull_requests_for_prd": 1,
+    "pull_request_merged_by_agent": false,
+    "document_changed": "PRD-ONB-001",
+    "sections": [
+      "5.2 (ONB-06)",
+      "6"
+    ],
+    "final_task_status": "closed"
+  }
+}
