@@ -1,7 +1,9 @@
 import { expect, test } from 'vitest';
 import { fromChatEvent, toChatEvent } from '../../integrations/google-workspace/chat-format.ts';
 import { transcriptFromMeet } from '../../integrations/google-workspace/meet-format.ts';
-import { meetFile, readProjectFile, transcriptFile } from '../../integrations/simulated.ts';
+import type { Db } from '../../src/db.ts';
+import { DOCUMENTS } from '../../src/organisation.ts';
+import { meetFile, readProjectFile, simulatedGitHub, startingDocument, transcriptFile } from '../../integrations/simulated.ts';
 import { MEETINGS } from '../../src/evaluation.ts';
 
 const at = new Date('2027-01-04T15:52:00+05:30');
@@ -26,4 +28,10 @@ test('nobody can answer for somebody else, and strangers are refused', () => {
   event.common!.parameters.kind = '"validation_result"';
   expect(fromChatEvent(event)).toMatchObject({ user: 'USR-04', kind: 'task_acknowledged' });
   expect(() => fromChatEvent({ ...event, user: { ...event.user, email: 'x@example.com' } })).toThrow('not a team member');
+});
+test('a simulated run reads the starting documents, so a merged proposal cannot break it', async () => {
+  const github = simulatedGitHub({} as Db);
+  for (const { path } of Object.values(DOCUMENTS)) expect(await github.readFile(path)).toBe(readProjectFile(startingDocument(path)));
+  expect(startingDocument(DOCUMENTS['PRD-ONB-001']!.path)).not.toBe(DOCUMENTS['PRD-ONB-001']!.path);
+  expect(await github.readFile(DOCUMENTS['PRD-ONB-001']!.path)).toContain('The payment provider automatically retries a failed payment');
 });

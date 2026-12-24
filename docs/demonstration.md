@@ -36,7 +36,7 @@ docker compose up -d --build
 1. Run `docker compose up -d --build` and open Scenarios.
 2. Run `npm run clean:demo`, look at the list, then `npm run clean:demo -- --yes`. Every line must say "none left".
 3. Run `npm test`, then click "Check all connections". Note which services answer.
-4. Practise Scenario C once with GitHub ticked, including the merge. Then clean up again.
+4. Practise Scenario C once with GitHub ticked, including the merge. It goes into a copy of `main` (D-28). Then clean up again. Do not merge the pull request of a live Scenario A or B: it goes to `main`, and the next live run would find the PRD already corrected. If it happens, use "Revert" on the merged pull request in GitHub.
 5. Open tabs for Fibery, the test calendar on 4 January 2027, the Drive folder and the GitHub repository. Close `.env`.
 
 ## Walkthrough, 10 minutes

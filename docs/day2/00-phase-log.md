@@ -143,6 +143,14 @@ I built what was still only written in the SOPs and needs neither a Workspace no
 - Every scenario now runs the hourly check, as the service does. Scenario A shows a reminder for the late review because of this.
 - Scenario A ran once more with live Fibery, GitHub, Calendar and Drive, started from the page in Docker: 11 of 11 checks in 74 seconds.
 
+## Phase 19: a red check on GitHub (24 December 2026)
+
+- GitHub Actions failed for pull request 9, which a live run of Scenario A had opened. The code on `main` was not affected, and its own check was green.
+- **Cause:** the pull request corrected the retry rule in the PRD. The tests and the simulated runs read the same file and looked for the old sentence. I repeated it on my computer: with the corrected PRD, 28 of 253 tests failed.
+- **Repair:** tests and simulated runs now read a fixed copy of the documents. See D-46. One new test covers this.
+- **Check:** all 254 tests pass with the old PRD and with the corrected one.
+- This was more than a wrong color. A merge of that pull request into `main` would have broken the simulated Scenarios A, B and C.
+
 ## What did not work
 
 - **Branch protection.** GitHub refused it while the repository was private. I later decided to leave it off, because this is a test repository. See D-27.

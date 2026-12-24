@@ -353,3 +353,13 @@ The format follows the [Day 1 decisions](../day1/01-decisions.md).
 - **Honesty:** the assignment check is a list that I keep by hand. A test only checks that each named file and page exists.
 - **Cost to change:** low. The pages only read.
 - **In one line:** the story first, the proof one click away.
+
+## D-46: Tests and simulated runs read a fixed copy of the project documents
+
+- **Choice:** the three project documents exist twice. `sample-project/` is the living version that a live run reads and changes through GitHub. `tests/fixtures/documents/` is the text as it was at the start, for tests and simulated runs.
+- **Alternative:** one version for both, as before.
+- **Reason:** the first live pull request had a red check on GitHub. It corrected the PRD, and the tests expected the uncorrected PRD. A correct proposal must not look like broken code.
+- **Technical trade-off:** two copies can differ. This is intended, and the README of the test data says so.
+- **Product trade-off:** after a real merge, a simulated run still shows the old text.
+- **Cost to change:** one line.
+- **In one line:** the test data stands still, the project moves on.

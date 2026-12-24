@@ -56,7 +56,7 @@ The brief writes "CLCI/CD". I read it as CI/CD (SQ-12).
 | Stage | What happens | Built |
 |---|---|---|
 | Change | A branch with a new version of the file | Yes |
-| Integrate | GitHub Actions checks types and runs all tests | Written. It runs after the next push |
+| Integrate | GitHub Actions checks types and runs all tests | Yes, on every push and pull request |
 | Evaluate | The prompt runs on all prepared transcripts, and the scores of both versions are compared | Yes, with one command |
 | Approve | A person reviews the pull request | Yes, by hand |
 | Release | A Git tag marks the approved version | Convention only. No version is approved yet |

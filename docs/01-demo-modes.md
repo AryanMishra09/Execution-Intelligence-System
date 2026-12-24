@@ -5,7 +5,7 @@
 Each external integration has two modes behind the same interface. The agents, rules, idempotency checks and event records are the same in both. Only the connection at the edge changes.
 
 - **Live** calls the real service, using synthetic data and test users.
-- **Simulated** uses the prepared data in [`tests/fixtures/`](../tests/fixtures/README.md) and [`sample-project/`](../sample-project/README.md).
+- **Simulated** uses the prepared data in [`tests/fixtures/`](../tests/fixtures/README.md). Live GitHub reads the project documents from [`sample-project/`](../sample-project/README.md).
 
 ## What each mode does
 

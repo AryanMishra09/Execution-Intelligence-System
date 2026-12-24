@@ -18,6 +18,8 @@ export const transcriptFile = (meetingId: string) => {
   return `tests/fixtures/transcripts/${name}.txt`;
 };
 export const meetFile = (meetingId: string) => `tests/fixtures/google-meet/${meetingId}.json`;
+/** The project documents as they were at the start. A merged proposal changes `sample-project/`, and a simulated run must not depend on that. */
+export const startingDocument = (path: string) => `tests/fixtures/documents/${path.split('/').at(-1)}`;
 export const readProjectFile = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 /**
@@ -119,7 +121,7 @@ export const closePullRequestAsPerson = (db: Db, ref: string, userId: string, st
 export function simulatedGitHub(db: Db): GitHub {
   const pulls = store(db, 'github');
   return {
-    readFile: async (path) => readProjectFile(path),
+    readFile: async (path) => readProjectFile(startingDocument(path)),
     openPullRequest: (key, pr) => pulls.add(key, 'sim-pull-request-', pr),
     findPullRequest: pulls.find,
     proposalState: async (key) => (await db.outside(`SELECT coalesce(body->>'state', 'open') AS state, md5(body->>'content') AS head, body->>'closed_by' AS by, body ? 'closed_by' AS "byPerson" FROM simulated_record WHERE system = 'github' AND key = $1`, [key]))[0] as ProposalState,

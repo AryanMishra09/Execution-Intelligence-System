@@ -13,7 +13,7 @@ Each entry gives the item affected, the reason, its impact and the next step. SO
 | L5 | Branch protection on GitHub | This is a test repository, and I decided to leave `main` unprotected | The code has no merge operation, but the token itself could write to `main` | Protect `main` in any repository that a team uses |
 | L6 | Merge in a live run of Scenario C | Only a person may merge. The live runs so far stopped at this step, as they should | The steps after the merge were tested with a simulated pull request and against a fake GitHub server. The pull request itself was opened live | Merge once by hand during a live run |
 | L7 | Language model | No Claude key is available | An OpenAI model is used. Its scores say nothing about Claude | Record and score again if a key arrives (Q19) |
-| L8 | Continuous integration | The workflow is written, and the current code is not pushed yet | The tests have run on one computer and in Docker, not on GitHub | Push, then check the result |
+| L8 | Continuous integration | It runs on every push since 24 December 2026, but nothing enforces it | A pull request with a red check could still be merged | Require the check when `main` is protected (L5) |
 
 ## Quality of the evidence
 
