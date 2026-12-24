@@ -46,7 +46,7 @@ Customers send identity documents by email today, and support enters the details
 | ID | Requirement |
 |---|---|
 | ONB-05 | The customer makes a first payment by card or bank transfer. |
-| ONB-06 | The payment provider automatically retries a failed payment up to three times. The application does not need its own retry logic. |
+| ONB-06 | The backend automatically retries an onboarding payment up to three times after the first failure, only for timeouts and provider errors. The retries occur 1 minute, 5 minutes and 15 minutes after the failed attempt that they follow. |
 | ONB-07 | If the payment still fails, the customer sees a failure message and can choose another payment method. |
 | ONB-08 | A customer is never charged twice for the same payment. |
 
@@ -59,7 +59,7 @@ Customers send identity documents by email today, and support enters the details
 
 ## 6. Assumptions
 
-- The payment provider handles retries, as described in ONB-06.
+- The backend handles retries, as described in ONB-06.
 - Customers complete onboarding on a phone.
 
 ## 7. Success measures
