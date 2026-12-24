@@ -1,142 +1,174 @@
+import type { Mode, System } from '../../src/config.ts';
 import type { Demo, Session } from '../../src/demo.ts';
 import { connectable } from '../../src/demo.ts';
 import { ACTIONS } from '../../src/governance.ts';
 import { workingMinutesBetween } from '../../src/time.ts';
-import type { Mode, System } from '../../src/config.ts';
-import { at, duration, h, type Html, page, PLACES, site, state, table, words } from './dashboard.ts';
+import { boardOf, conversation, lanes, talk, itemsOf, reportsOf } from './graphics.ts';
 import { EXPLAIN, STAGES, STORY, type StoredEvent } from './story.ts';
+import { AGENTS, at, capital, duration, face, h, type Html, type Icon, icon, page, ring, road, short, state, table, words } from './ui.ts';
 
-export const CSS = `main,header{max-width:1480px}button,select,input{font:inherit}button{background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:8px;padding:8px 14px;cursor:pointer}button:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}button.main{background:var(--ink);color:var(--page);border-color:var(--ink)}:focus-visible{outline:2px solid var(--series);outline-offset:2px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 16px}.card h2{margin:0 0 10px;font-size:15px}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}.pick button{text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:4px;border-radius:12px;border-color:var(--line)}.pick b{font-size:16px}.pick small{line-height:1.4}
-.bar2{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px}.bar2 .clock{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.bar2 .grow{flex:1;min-width:220px}
-.cols{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(270px,330px);gap:16px;align-items:start}@media(max-width:1100px){.cols{grid-template-columns:1fr}}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;padding:5px 0;color:var(--ink2)}.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;border:1px solid var(--axis);display:grid;place-items:center;font-size:12px}.steps .done{color:var(--ink)}.steps .done::before{content:"✓";border-color:var(--good);color:var(--good);font-weight:700}.steps .last::before{background:var(--good);color:var(--surface)}
-.now{min-height:190px}.now .what{font-size:24px;line-height:1.25;font-weight:600;margin:6px 0 8px}.now .why{font-size:16px;margin:0 0 8px}.strip{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}.strip span{padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink2);font-size:13px}.strip .on{background:var(--ink);color:var(--page);border-color:var(--ink)}.strip b{font-weight:500;font-size:13px;color:var(--ink2);width:58px;align-self:center}
-.chain{display:flex;flex-wrap:wrap;gap:8px 0;margin:0 0 6px}.chain a,.chain span.node{display:block;min-width:92px;padding:8px 10px;border:1px dashed var(--axis);border-radius:8px;color:var(--ink2);text-decoration:none;font-size:13px}.chain .has{border:1px solid var(--series);color:var(--ink)}.chain b{display:block;font-size:18px;font-weight:600}.chain i{align-self:center;padding:0 5px;color:var(--ink2);font-style:normal}
-.feed{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}.feed li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.feed li:first-child{border-top:0}.feed time{color:var(--ink2);font-variant-numeric:tabular-nums}.chip{font-size:12px;border:1px solid var(--axis);border-radius:99px;padding:0 8px;height:20px;line-height:19px;white-space:nowrap;color:var(--ink2)}.chip.live{border-color:var(--good);color:var(--ink)}.chip.live::before{content:"● ";color:var(--good)}
-.sys{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line)}.sys:first-of-type{border-top:0}.sys small{grid-column:1/-1}.wait{padding:8px 0;border-top:1px solid var(--line)}.wait:first-of-type{border-top:0}.meter{height:8px;border-radius:4px;background:var(--line);margin:6px 0 2px;overflow:hidden}.meter i{display:block;height:100%;background:var(--series)}.meter.over i{background:var(--critical)}
-.ask{border:2px solid var(--series)}.ask p{font-size:18px}.diff{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.diff{grid-template-columns:1fr}}.diff div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;font-size:14px}.diff .old{border-left:4px solid var(--critical)}.diff .new{border-left:4px solid var(--good)}.wait .state{white-space:normal}.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}label.opt{display:inline-flex;gap:6px;align-items:center;margin-right:14px}.lines p{margin:0;padding:6px 0;max-width:none}.lines .note{margin:4px 0 8px 74px;padding:8px 12px;border-left:3px solid var(--series);background:var(--page);border-radius:0 8px 8px 0}.lines .quietly{border-left-color:var(--axis)}#problem{color:var(--ink);border-color:var(--critical)}[hidden]{display:none!important}`;
+/** The scenario page: choose a story, then watch it step by step. It starts the same runs as the command line and only reads what they stored. */
 
-const AGENTS = ['Meeting Intelligence', 'Communication', 'Project Management', 'Documentation', 'Observability', 'Orchestration'];
 /** The service itself writes some events. They belong to the agent that keeps the order of the steps. */
-const who = (e: StoredEvent) => (AGENTS.includes(e.actor) ? e.actor : e.source_system === 'meet' && e.actor === 'Google Meet' ? 'Google Meet' : 'A person');
-const SYSTEMS: [System | 'mcp', string][] = [['ai', 'AI model'], ['fibery', 'Fibery, tasks'], ['github', 'GitHub, documents'], ['calendar', 'Google Calendar'], ['drive', 'Google Drive'], ['chat', 'Google Chat'], ['meet', 'Google Meet'], ['mcp', 'MCP']];
+const who = (e: StoredEvent) => (AGENTS[e.actor] ? e.actor : 'People');
+const PLACES: Record<string, string> = { meeting: 'Said in the meeting', private: 'Written to one person', later: 'Kept for the end', none: 'Stayed silent' };
+const SYSTEMS: [System | 'mcp', string, string, Icon][] = [['ai', 'AI model', 'Reads and writes text', 'brain'], ['fibery', 'Fibery', 'Owns the tasks', 'task'], ['github', 'GitHub', 'Owns approved documents', 'branch'], ['calendar', 'Google Calendar', 'Owns the appointments', 'calendar'],
+  ['drive', 'Google Drive', 'Keeps working documents', 'folder'], ['chat', 'Google Chat', 'Messages with people', 'chat'], ['meet', 'Google Meet', 'Source of transcripts', 'meeting'], ['mcp', 'MCP', 'Lets other AI tools ask', 'plug']];
 const chip = (mode: Mode, detail = '') => h`<span class="chip ${mode}">${mode === 'live' ? 'Live' : detail || 'Simulated'}</span>`;
 const link = (url: unknown, text: unknown) => (/^https:\/\//.test(String(url)) ? h`<a href="${url}" target="_blank" rel="noreferrer">${text}</a>` : h`${text}`);
 
-export function demoShell(): string {
-  return page('Demonstration', h`<header><h1>Execution Intelligence System</h1><p class="quiet">From a conversation to an accepted result. The model reads, the code decides, and people commit. All people, meetings and data are synthetic.</p>${site('/')}</header>
-  <main id="demo"><p id="problem" class="card" role="alert" hidden></p><div id="view" aria-live="polite"><p class="quiet">Loading…</p></div></main>`, CSS);
-}
+/** What each story means for a product manager, and where the brief asks for it. */
+export const PITCH: Record<string, { icon: Icon; question: string; brief: string; say: string[] }> = {
+  a: { icon: 'flow', question: 'Does a decision in a meeting really turn into finished work?', brief: 'Scenario A, P0', say: ['Four people talk for a few minutes. Nobody writes minutes, a ticket or a document change by hand.', 'Watch the two moments where the system stops and waits for a person.', 'At the end, one task can be traced back to the sentence that caused it.'] },
+  b: { icon: 'clock', question: 'What happens when somebody does not answer?', brief: 'Scenario B, P0', say: ['Without a system, this silence is found days later in a status meeting. Here it is found in the minute the limit is reached.', 'The system sends one reminder, not five.', 'The delay is counted against the blocker, not against the person who waits.'] },
+  c: { icon: 'document', question: 'How does an outdated document get corrected?', brief: 'Scenario C, P1', say: ['The approved requirement says the opposite of what was decided. The system finds the exact lines.', 'It can only propose. A person reviews, and a person merges.'] },
+  d: { icon: 'learn', question: 'Does the system get better from complaints?', brief: 'Scenario D, P2', say: ['One complaint is watched. Two in different meetings are a pattern.', 'The new version failed one of five checks. The Product Manager has to accept that openly.'] },
+  e: { icon: 'alert', question: 'What happens when a tool fails?', brief: 'Scenario E, P0', say: ['The system knows what should come next, so it notices when nothing comes.', 'The transcript then arrives twice, and still each task exists once.'] },
+  f: { icon: 'handoff', question: 'Does it help during a meeting, and when work changes hands?', brief: 'Modules 2 and 4, my addition', say: ['The assistant decides for each signal whether to speak, write to one person, wait or stay silent.', 'The first review fails. That is a normal part of work, so the system has to carry it.'] },
+};
+
+export const demoShell = (): string => page('/demo', 'Scenarios', '', h`<p id="problem" class="card" role="alert" hidden></p><div id="view"><p class="quiet">Loading…</p></div>`);
 
 function chooser(demo: Demo): Html {
   const open = connectable();
-  return h`<form class="card" id="start"><h2>Choose what to show</h2>
-    <p style="max-width:none">${open.length ? h`Use the real service for: ${open.map((c) => h`<label class="opt"><input type="checkbox" name="live" value="${c.system}"> ${c.name}</label>`)}` : 'No keys were found, so every service is simulated.'}</p>
-    <p class="quiet">Everything that is not ticked is simulated. Then the AI model gives answers that were recorded from the real model. Google Chat and Google Meet are always simulated.</p>
-    <p><label class="opt"><input type="checkbox" name="ask" value="1"> Ask me at the main approvals. The others are scripted</label> <label class="opt"><input type="checkbox" name="auto" value="1"> Play without clicking</label></p>
-    <div class="pick">${Object.entries(STORY).map(([k, v]) => h`<button name="scenario" value="${k}"><b>${k.toUpperCase()}. ${v.title}</b><small>${v.proves}</small></button>`)}</div></form>
-  <section class="card"><h2>Connections</h2><p>One read-only call to each real service, now.</p><button data-do="connections">Check all connections</button>
+  return h`<form id="start"><p class="lead">Choose a story. Each click on "Next step" shows one thing that happens, who did it and why.</p>
+    <div class="stories">${Object.entries(STORY).map(([k, v]) => h`<button name="scenario" value="${k}"><span class="face agent">${icon(PITCH[k]!.icon, 24)}</span><b>${PITCH[k]!.question}</b><span>${v.proves}</span><small>${PITCH[k]!.brief}</small></button>`)}</div>
+    <h2>How to run it</h2>
+    <div class="row"><label class="opt"><input type="checkbox" name="ask" value="1"> Ask me at the main approvals</label><label class="opt"><input type="checkbox" name="auto" value="1"> Play without clicking</label></div>
+    <h2>Use the real service for</h2>
+    ${open.length ? h`<div class="row">${open.map((c) => h`<label class="opt"><input type="checkbox" name="live" value="${c.system}"> ${c.name}</label>`)}</div>` : h`<p>No keys were found, so every service is simulated.</p>`}
+    <p class="quiet">What is not ticked is simulated, with answers recorded from the real model. Google Chat and Google Meet are always simulated.</p></form>
+  <section class="card"><div class="row"><button data-do="connections">${icon('plug', 18)} Check all connections</button><span class="quiet">One read-only call to each real service</span></div>
     ${demo.connections ? h`<pre>${demo.connections.lines.join('\n')}</pre><small>Checked at ${at(demo.connections.at)} IST</small>` : ''}</section>`;
 }
 
 const STATUS: Record<Session['status'], string> = { starting: 'Starting', running: 'Working', waiting: 'Waiting for the next step', question: 'Waiting for your decision', finished: 'Finished', stopped: 'Stopped', failed: 'Failed' };
 
-function controls(s: Session, clock: Date | undefined, active: boolean): Html {
-  return h`<div class="bar2"><strong>Scenario ${s.name.toUpperCase()}. ${STORY[s.name]!.title}</strong><span class="clock">${clock ? at(clock) : ''}</span>
-    <span class="grow">${s.mergeRef ? h`Waiting for a person: ${link(s.mergeRef, 'open the pull request on GitHub')} and merge it.` : s.next && s.status === 'waiting' ? h`<span class="quiet">Next, at ${at(s.next.at).slice(11)}:</span> ${s.next.what}` : STATUS[s.status]}</span>
-    ${active ? h`<button class="main" data-do="step"${s.status === 'waiting' ? '' : h` disabled`}>Next step</button><button data-do="pace" data-auto="${s.auto ? '' : '1'}">${s.auto ? 'Pause' : 'Play'}</button>
-    <label>Speed <select id="seconds" name="seconds">${[[6, 'Slow'], [3, 'Normal'], [1, 'Fast']].map(([v, t]) => h`<option value="${v}"${v === s.seconds ? h` selected` : ''}>${t}</option>`)}</select></label><button data-do="stop">Stop</button>` : h`<button class="main" data-do="new">New run</button>`}</div>`;
+function controls(s: Session, clock: Date | undefined, active: boolean, share: number): Html {
+  return h`<div class="bar2"><div><strong>${PITCH[s.name]!.question}</strong><br><span class="quiet">${clock ? h`${short(clock)} · ` : ''}${s.mergeRef ? h`Waiting for a person: ${link(s.mergeRef, 'open the pull request on GitHub')} and merge it` : s.next && s.status === 'waiting' ? h`Next: ${s.next.what}` : STATUS[s.status]}</span></div>
+    <div class="row">${active ? h`<button class="main" data-do="step"${s.status === 'waiting' ? '' : h` disabled`}>Next step</button><button data-do="pace" data-auto="${s.auto ? '' : '1'}">${s.auto ? 'Pause' : 'Play'}</button>
+    <select id="seconds" name="seconds" aria-label="Speed">${[[6, 'Slow'], [3, 'Normal'], [1, 'Fast']].map(([v, t]) => h`<option value="${v}"${v === s.seconds ? h` selected` : ''}>${t}</option>`)}</select><button data-do="stop">Stop</button>` : h`<button class="main" data-do="new">Choose another story</button>`}</div><div class="done"><i style="width:${Math.round(share * 100)}%"></i></div></div>`;
 }
+
+/** Where on the road an event belongs. */
+const PLACE: [RegExp, number][] = [[/^meeting_|^moderation|^follow_up|^availability|^proposal_answered|^transcript|^expected_event|^retry|^recovery|^duplicate/, 0], [/^report_|^working_document|^feedback_/, 1], [/^intelligence/, 2], [/^extraction_confirmed|^action_queued|^approval/, 3], [/^task_(created|assigned|acknowledged|change)|^work_|^progress|^update|^handoff|^threshold|^reminder|^escalation|^dependency|^status|^anomaly/, 4], [/^document_|^knowledge|^task_record/, 5], [/^deliverable|^validation|^task_(accepted|closed)/, 6], [/^improvement|^revision|^release/, 7]];
 
 /** What happened in the last step. Several events of one moment are shown together, the most important one large. */
 const QUIET = new Set(['action_queued_for_approval', 'approval_recorded', 'transcript_processing_started', 'validation_initiated', 'working_document_saved', 'availability_checked', 'task_change_requested']);
-function now(s: Session, events: StoredEvent[]): Html {
+function latest(s: Session, events: StoredEvent[]) {
   const fresh = events.slice(s.before);
   const recent = fresh.length ? fresh : events.slice(-1);
+  // One click can read a meeting and do all that follows. The reading is the news, unless something went wrong or was repaired.
+  const read = recent.some((x) => /^(step_failed|retry|recovery|expected)/.test(x.type)) ? undefined : recent.findLast((x) => x.type === 'report_generated');
   // An event that completes a step of the story says more than what follows from it.
-  const e = recent.findLast((x) => STORY[s.name]!.steps.some(([, match]) => match(x))) ?? recent.findLast((x) => !QUIET.has(x.type)) ?? recent.at(-1);
-  const [stage, what, why] = e ? EXPLAIN[e.type]! : ['Observe', 'The run is ready', 'Click "Next step" to see what happens first.'];
+  return { recent, e: read ?? recent.findLast((x) => STORY[s.name]!.steps.some(([, match]) => match(x))) ?? recent.findLast((x) => !QUIET.has(x.type)) ?? recent.at(-1) };
+}
+
+function scene(s: Session, events: StoredEvent[]): Html {
+  const { recent, e } = latest(s, events);
+  const [stage, what, why] = e ? EXPLAIN[e.type]! : ['', 'The run is ready', 'Click "Next step" to see what happens first.'];
   const active = new Set(recent.map(who));
-  return h`<section class="card now"><h2>What is happening</h2><div class="strip"><b>Stage</b>${STAGES.map((x) => h`<span class="${x === stage ? 'on' : ''}">${x}</span>`)}</div><div class="strip"><b>Working</b>${['A person', ...AGENTS].map((x) => h`<span class="${active.has(x) ? 'on' : ''}">${x}</span>`)}</div>
-    <p class="what">${what}</p><p class="why">${why}</p>${e ? h`<p class="quiet">${e.actor}, ${at(e.occurred_at)}: ${e.error ?? e.evidence ?? ''}</p>` : ''}</section>`;
+  const found = e?.type === 'report_generated' ? recent.findLast((x) => x.type === 'intelligence_extracted')?.evidence : undefined;
+  const also = [...new Set(recent.filter((x) => x.type !== e?.type && !QUIET.has(x.type)).map((x) => EXPLAIN[x.type]![1]))];
+  return h`<div class="crew">${['People', ...Object.keys(AGENTS)].map((x) => h`<span class="${active.has(x) ? 'on' : ''}">${x === 'People' ? h`<span class="face">${icon('person', 16)}</span>` : face(x, 's')}${x}</span>`)}</div>
+  <section class="card"><div class="scene">${e ? face(e.actor, 'l') : h`<span class="face agent l">${icon('play', 24)}</span>`}<div><p class="what">${what}</p><p class="why">${why}</p>${e ? h`<p class="proof"><small>${e.actor}, ${short(e.occurred_at)}</small><br>${e.error ?? e.evidence ?? ''}${found ? h`<br>Found: ${found}. Read it in the tab "Meeting report" below.` : ''}</p>` : ''}${also.length ? h`<p class="also">In the same step: ${also.join('. ')}.</p>` : ''}</div></div>
+    <ol class="life" aria-label="Stage of the lifecycle">${STAGES.map((x) => h`<li class="${x === stage ? 'on' : ''}">${x}</li>`)}</ol></section>`;
 }
 
+const progress = (s: Session, events: StoredEvent[]) => STORY[s.name]!.steps.map(([, match]) => events.findIndex(match));
 function story(s: Session, events: StoredEvent[]): Html {
-  const done = STORY[s.name]!.steps.map(([, match]) => events.findIndex(match));
+  const done = progress(s, events);
   const newest = Math.max(...done);
-  return h`<section class="card"><h2>${s.name === 'f' ? 'Steps' : 'Steps in the brief'}</h2><ol class="steps">${STORY[s.name]!.steps.map(([text], i) => h`<li class="${done[i]! >= 0 ? 'done' : ''} ${newest >= 0 && done[i] === newest ? 'last' : ''}"><span>${text}</span></li>`)}</ol></section>`;
+  return h`<section class="card"><h2>${s.name === 'f' ? 'Steps' : 'Steps of the assignment'}</h2><ol class="steps" data-keep="steps">${STORY[s.name]!.steps.map(([text], i) => h`<li class="${done[i]! >= 0 ? 'done' : ''} ${newest >= 0 && done[i] === newest ? 'last' : ''}"><span>${text}</span></li>`)}</ol></section>`;
 }
 
-async function chain(s: Session): Promise<Html> {
+async function journey(s: Session, events: StoredEvent[]): Promise<Html> {
   const { db } = s.ctx!;
-  const [c] = await db.q(`SELECT (SELECT count(*) FROM meeting)::int AS meetings, (SELECT count(*) FROM transcript)::int AS transcripts, (SELECT count(*) FROM transcript_report)::int AS reports, (SELECT count(*) FROM decision)::int AS decisions, (SELECT count(*) FROM task)::int AS tasks,
-    (SELECT count(*) FROM document_change)::int AS changes, (SELECT count(*) FROM handoff)::int AS handoffs, (SELECT count(*) FROM deliverable)::int AS results, (SELECT count(*) FROM validation WHERE result IS NOT NULL)::int AS reviews, (SELECT count(*) FROM improvement_proposal)::int AS improvements, (SELECT id FROM task ORDER BY status = 'draft', id LIMIT 1) AS task`);
+  const [c] = await db.q(`SELECT (SELECT count(*) FROM meeting)::int AS meetings, (SELECT count(*) FROM transcript_report)::int AS reports, (SELECT count(*) FROM decision)::int AS decisions, (SELECT count(*) FROM approval WHERE decision = 'approved')::int AS approvals, (SELECT count(*) FROM task)::int AS tasks,
+    (SELECT count(*) FROM document_change)::int AS changes, (SELECT count(*) FROM deliverable)::int AS results, (SELECT count(*) FROM improvement_proposal)::int AS improvements`);
+  const { e } = latest(s, events);
+  const here = e ? PLACE.find(([type]) => type.test(e.type))?.[1] : undefined;
   const base = `/runs/${db.schema}`;
-  const task = c!.task ? `${base}/chronology?task=${c!.task}` : undefined;
-  const nodes: [string, number, string | undefined][] = [['Meetings', c!.meetings, `${base}/workspace`], ['Transcripts', c!.transcripts, `${base}/workspace`], ['Reports', c!.reports, `${base}/events?type=report_generated`], ['Decisions', c!.decisions, `${base}/events?type=intelligence_extracted`], ['Tasks', c!.tasks, `${base}/overview`], ['Document changes', c!.changes, `${base}/events?type=document_change_proposed`],
-    ['Handoffs', c!.handoffs, `${base}/events?type=handoff_initiated`], ['Results', c!.results, `${base}/events?type=deliverable_submitted`], ['Reviews', c!.reviews, `${base}/events?type=validation_initiated`], ['Improvements', c!.improvements, `${base}/kpis`]];
-  return h`<section class="card"><h2>From the conversation to the result</h2><div class="chain">${nodes.map(([name, n, url], i) => h`${i ? h`<i aria-hidden="true">→</i>` : ''}${n ? h`<a class="has" href="${url}" target="_blank"><b>${n}</b>${name}</a>` : h`<span class="node"><b>0</b>${name}</span>`}`)}</div>
-    <small>Every box opens the stored records.${task ? h` <a href="${task}" target="_blank">Trace one task backwards and forwards</a>` : ''}</small></section>`;
+  const n: [Icon, string, number, string][] = [['meeting', 'Meetings', c!.meetings, 'workspace'], ['report', 'Reports', c!.reports, 'report'], ['decision', 'Decisions', c!.decisions, 'report'], ['approve', 'Approved by people', c!.approvals, 'events?type=approval_recorded'],
+    ['task', 'Tasks', c!.tasks, 'overview'], ['document', 'Document changes', c!.changes, 'events?type=document_change_proposed'], ['result', 'Results', c!.results, 'events?type=deliverable_submitted'], ['learn', 'Improvements', c!.improvements, 'kpis']];
+  return h`<section class="card">${road(n.map(([i, name, count, view], at) => ({ icon: i, name, note: count, on: count > 0, now: at === here, href: count ? `${base}/${view}` : undefined })))}</section>`;
 }
 
 async function waits(s: Session): Promise<Html> {
   const now = s.ctx!.clock.now();
   const rows = await s.ctx!.db.q(`SELECT c.expected_outcome, c.sent_at, c.response_due_at, u.name FROM communication_event c JOIN app_user u ON u.id = c.responder_id WHERE c.responded_at IS NULL AND c.expected_outcome <> 'None' AND c.response_due_at IS NOT NULL ORDER BY c.response_due_at LIMIT 6`);
-  return h`<section class="card"><h2>Who has to answer</h2>${rows.length ? rows.map((r) => {
+  return h`<section class="card"><h2>Who has to answer</h2>${rows.length ? h`<div class="owe">${rows.map((r) => {
     const [used, all] = [workingMinutesBetween(r.sent_at, now), Math.max(1, workingMinutesBetween(r.sent_at, r.response_due_at))];
     const over = r.response_due_at < now;
-    return h`<div class="wait"><strong>${r.name}</strong><br><small>${r.expected_outcome}</small><div class="meter ${over ? 'over' : ''}"><i style="width:${Math.min(100, Math.round((used / all) * 100))}%"></i></div><small>${over ? state('critical', `Late: ${duration(used)} of ${duration(all)}`) : `${duration(used)} of ${duration(all)}`}</small></div>`;
-  }) : h`<p class="quiet">Nobody. Everyone has answered.</p>`}</section>`;
+    return h`<div>${face(r.name)}<div><strong>${r.name}</strong><br><small>${r.expected_outcome}</small><div class="meter ${over ? 'over' : ''}"><i style="width:${Math.min(100, Math.round((used / all) * 100))}%"></i></div><small>${over ? state('critical', `Late: ${duration(used)} of ${duration(all)}`) : `${duration(used)} of ${duration(all)}`}</small></div></div>`;
+  })}</div>` : h`<p class="quiet">Nobody. Everyone has answered.</p>`}</section>`;
 }
 
 /** The newest reference of each service, so a live record can be opened. */
-async function systems(s: Session, events: StoredEvent[], extras: Session['extras']): Promise<Html> {
+async function systems(s: Session, events: StoredEvent[]): Promise<Html> {
   const refs = Object.fromEntries((await s.ctx!.db.q(`SELECT DISTINCT ON (target_system) target_system, result_ref FROM idempotency_key WHERE result_ref IS NOT NULL ORDER BY target_system, created_at DESC`)).map((r) => [r.target_system === 'tasks' ? 'fibery' : r.target_system, r.result_ref]));
-  return h`<section class="card"><h2>Connections</h2>${SYSTEMS.map(([system, name]) => {
-    if (system === 'mcp') return h`<div class="sys"><span>${name}</span>${chip('live')}<small>${extras.some((x) => x.title.startsWith('An MCP')) ? 'Answered a client in this run' : 'Ready. Ask it when the run has ended'}</small></div>`;
+  return h`<div class="owe">${SYSTEMS.map(([system, name, role, i]) => {
     const last = events.findLast((e) => e.source_system === system);
-    return h`<div class="sys"><span>${name}</span>${chip(s.config.modes[system], system === 'ai' ? 'Recorded' : '')}<small>${last ? h`Last used ${at(last.occurred_at)}${refs[system] ? h`: ${link(refs[system], /^https/.test(refs[system]) ? 'open the record' : refs[system])}` : ''}` : 'Not used yet'}</small></div>`;
-  })}</section>`;
+    const asked = s.extras.some((x) => x.title.startsWith('An MCP'));
+    return h`<div><span class="face agent">${icon(i)}</span><div><strong>${name}</strong> ${system === 'mcp' ? chip('live', '') : chip(s.config.modes[system], system === 'ai' ? 'Recorded' : '')}<br><small>${role}<br>${system === 'mcp' ? (asked ? 'Answered a client in this run' : 'Ready. Ask it when the run has ended') : last ? h`Last used ${short(last.occurred_at)}${/^https/.test(refs[system] ?? '') ? h`, ${link(refs[system], 'open the record')}` : ''}` : 'Not used yet'}</small></div></div>`;
+  })}</div>`;
 }
 
-const feed = (events: StoredEvent[]) => h`<section class="card"><h2>Everything so far</h2><ul class="feed" data-keep="feed">${events.toReversed().map((e) => h`<li><time>${at(e.occurred_at).slice(11)}</time><div>${e.status === 'error' ? state('critical', '') : ''}<strong>${EXPLAIN[e.type]![1]}</strong><br><small>${e.actor}: ${e.error ?? e.evidence ?? ''}</small>${e.model || e.skill_version ? h`<details data-key="${e.seq}"><summary><small>Versions</small></summary><small>${[e.model && `Model ${e.model}`, e.prompt_version && `Prompt ${e.prompt_version}`, e.skill_version && `Skill ${e.skill_version}`].filter(Boolean).join(' · ')}</small></details>` : ''}</div>${chip(e.mode as Mode, e.source_system === 'ai' ? 'Recorded' : '')}</li>`)}</ul></section>`;
+const log = (events: StoredEvent[]) => h`<ol class="time">${events.toReversed().map((e) => h`<li><time>${short(e.occurred_at)}</time>${face(e.actor)}<div><b class="${e.status === 'error' ? 'bad' : ''}">${EXPLAIN[e.type]![1]}</b> ${chip(e.mode as Mode, e.source_system === 'ai' ? 'Recorded' : '')}<br><small>${[e.actor, e.error ?? e.evidence].filter(Boolean).join(': ')}</small>${e.model || e.skill_version ? h`<details data-key="${e.seq}"><summary><small>Versions of model, prompt and skill</small></summary><small>${[e.model && `Model ${e.model}`, e.prompt_version && `Prompt ${e.prompt_version}`, e.skill_version && `Skill ${e.skill_version}`].filter(Boolean).join(' · ')}</small></details>` : ''}</div></li>`)}</ol>`;
 
 /** Without the signs of a Markdown table. */
 const bare = (t: string) => t.replace(/^\s*\|\s*|\s*\|\s*$/g, '').replaceAll(' | ', ': ');
-async function documents(s: Session): Promise<Html | ''> {
+async function documents(s: Session): Promise<Html> {
   const changes = await s.ctx!.db.q('SELECT * FROM document_change WHERE proposal IS NOT NULL ORDER BY id');
-  if (!changes.length) return '';
   const decisions = new Map((await s.ctx!.db.q('SELECT id, statement, citations FROM decision')).map((d) => [d.id, d]));
-  return h`${changes.map((c) => h`<section class="card"><h2>${c.document_id}: ${c.state === 'merged' ? 'merged by a person' : `proposed change, state "${c.state}"`}</h2><p>${c.proposal.summary} ${c.pull_request_url ? link(c.pull_request_url, /^https/.test(c.pull_request_url) ? 'Open the pull request' : `Simulated pull request ${c.pull_request_url}`) : ''}</p>
-    ${(c.proposal.findings ?? []).length ? h`<details data-key="findings-${c.id}"><summary>What the comparison found (${c.proposal.findings.length})</summary><ul>${c.proposal.findings.map((f: any) => h`<li><strong>${words(f.kind)}</strong>: ${f.explanation}</li>`)}</ul></details>` : ''}
-    ${c.proposal.edits.map((e: any) => h`<div class="diff"><div class="old"><small>Approved text today</small><br>${bare(e.find)}</div><div class="new"><small>Proposed text</small><br>${bare(e.replace)}</div></div>
-    ${e.decision_ids.map((id: string) => decisions.get(id)).filter(Boolean).map((d: any) => h`<p class="quiet">Because of ${d.id}: ${d.statement} "${d.citations[0]?.quote}" (${d.citations[0]?.speaker}, ${d.citations[0]?.timestamp})</p>`)}`)}</section>`)}`;
+  return changes.length ? h`${changes.map((c) => h`<h3>${c.document_id}: ${c.state === 'merged' ? 'merged by a person' : `only ${c.state}, the approved text has not changed`}</h3><p>${c.proposal.summary} ${c.pull_request_url ? link(c.pull_request_url, /^https/.test(c.pull_request_url) ? 'Open the pull request' : '(simulated pull request)') : ''}</p>
+    ${c.proposal.edits.map((e: any) => h`<div class="diff"><div class="old"><small>Approved today</small>${bare(e.find)}</div><i aria-hidden="true">→</i><div class="new"><small>Proposed</small>${bare(e.replace)}</div></div>
+    ${e.decision_ids.map((id: string) => decisions.get(id)).filter(Boolean).map((d: any) => h`<div class="because">${face(d.citations[0]?.speaker ?? '?', 's')}<span><q>${d.citations[0]?.quote}</q><br>${d.citations[0]?.speaker} at ${d.citations[0]?.timestamp}, decision ${d.id}</span></div>`)}`)}
+    ${(c.proposal.findings ?? []).length ? h`<details data-key="findings-${c.id}"><summary>What the comparison found (${c.proposal.findings.length})</summary><ul>${c.proposal.findings.map((f: any) => h`<li><strong>${words(f.kind)}</strong>: ${f.explanation}</li>`)}</ul></details>` : ''}`)}` : h`<p class="empty">No document change yet. It appears when a decision contradicts an approved document.</p>`;
 }
 
 async function permissions(s: Session): Promise<Html> {
   const rows = await s.ctx!.db.q(`SELECT a.*, u.name FROM approval a LEFT JOIN app_user u ON u.id = a.decided_by ORDER BY a.requested_at DESC, a.id LIMIT 12`);
-  return h`<section class="card"><h2>What an agent may not do alone</h2>${rows.length ? rows.map((a) => h`<div class="wait"><strong>${words(a.action).replace(/^./, (c) => c.toUpperCase())}</strong> <small>level ${a.autonomy_level}, ${a.payload.target}</small><br>${a.decision ? state(a.decision === 'approved' ? 'good' : 'critical', `${a.decision === 'approved' ? 'Approved' : 'Rejected'} by ${a.name}${a.simulated ? ', scripted' : ', answered by you'}`) : state('wait', a.autonomy_level === 4 ? 'Waits. Only a person can do it' : 'Waits for a person')}</div>`) : h`<p class="quiet">No approval was needed yet.</p>`}
-    <p class="quiet">Level 1: the agent acts alone. 2: after a person acknowledged it. 3: after an approval. 4: only a person acts. ${Object.values(ACTIONS).filter((a) => a.level === 1).length} of ${Object.keys(ACTIONS).length} actions are level 1.</p></section>`;
+  const at = (level: number) => Object.entries(ACTIONS).filter(([, a]) => a.level === level);
+  const example = (level: number) => at(level).slice(0, 2).map(([name]) => words(name)).join(', ');
+  return h`<div class="ladder">${['Acts alone', 'After a person acknowledged it', 'After an approval', 'Only a person can do it'].map((name, i) => h`<div><b>${i + 1}. ${name}</b>${at(i + 1).length} actions<br><small>For example ${example(i + 1)}</small></div>`)}</div>
+    ${table(['Asked for', 'Level', 'Answer', 'When'], rows.map((a) => h`<tr><td><strong>${capital(a.action)}</strong><br><small>${a.payload.target}</small></td><td>${a.autonomy_level}</td><td>${a.decision ? state(a.decision === 'approved' ? 'good' : 'critical', `${a.decision === 'approved' ? 'Approved' : 'Rejected'} by ${a.name}${a.simulated ? ', scripted' : ', answered by you'}`) : state('wait', a.autonomy_level === 4 ? 'Waits. Only a person can do it' : 'Waits for a person')}</td><td class="t">${short(a.decided_at ?? a.requested_at)}</td></tr>`), 'No approval was needed yet.')}`;
 }
 
-const PROOFS = [['merge', 'Let an agent try to merge'], ['unknown', 'Let an agent try something forbidden'], ['again', 'Deliver the transcript again'], ['mcp', 'Ask through MCP']] as const;
-const result = (s: Session) => h`${s.message ? h`<section class="card"><h2>${STATUS[s.status]}</h2><p>${s.message}</p></section>` : ''}
-  ${s.checks.length ? h`<section class="card"><h2>${s.checks.filter((c) => c.passed).length} of ${s.checks.length} checks passed</h2><p class="quiet">The expected results were written in the scenario file before the run.</p>${table(['Check', 'Result'], s.checks.map((c) => h`<tr><td>${c.name}</td><td>${c.passed ? state('good', 'Passed') : state('critical', `Found ${JSON.stringify(c.found)}`)}</td></tr>`), '')}</section>` : ''}
-  ${s.status === 'finished' ? h`<section class="card"><h2>Try it yourself</h2><div class="row">${PROOFS.map(([k, text]) => h`<button data-do="extra" data-kind="${k}">${text}</button>`)}</div>${s.extras.map((x) => h`<h3>${state(x.good ? 'good' : 'critical', x.title)}</h3><pre>${x.lines.join('\n')}</pre>`)}</section>` : ''}`;
+const PROOFS = [['merge', 'Let an agent try to merge', 'branch'], ['unknown', 'Let an agent try something forbidden', 'lock'], ['again', 'Deliver the transcript again', 'report'], ['mcp', 'Ask through MCP', 'plug']] as const;
+function result(s: Session, merge = false): Html {
+  const good = s.checks.filter((c) => c.passed).length;
+  return h`${s.message ? h`<section class="card"><h2>${STATUS[s.status]}</h2><p>${s.message}</p></section>` : ''}
+  ${s.checks.length ? h`<section class="card"><div class="finish"><span class="${good === s.checks.length ? 'full' : ''}">${ring(good, s.checks.length, `${good}/${s.checks.length}`, 'Checks passed', good < s.checks.length)}</span><div><h2>${good} of ${s.checks.length} checks passed</h2><p>${STORY[s.name]!.proves}</p>
+    <details data-key="checks"${good < s.checks.length ? h` open` : ''}><summary>What was checked. The expected results were written before the run</summary>${table(['Check', 'Result'], s.checks.map((c) => h`<tr><td>${c.name}</td><td>${c.passed ? state('good', 'Passed') : state('critical', `Found ${JSON.stringify(c.found)}`)}</td></tr>`), '')}</details></div></div></section>` : ''}
+  ${s.status === 'finished' ? h`<section class="card"><h2>Now try to break it</h2><div class="row">${PROOFS.filter(([k]) => k !== 'merge' || merge).map(([k, text, i]) => h`<button data-do="extra" data-kind="${k}">${icon(i, 18)}${text}</button>`)}</div>${s.extras.map((x) => h`<h3><span class="state ${x.good ? 'good' : 'critical'}" data-icon="${x.good ? '✓' : '!'}">${x.title}</span></h3><pre>${x.lines.join('\n')}</pre>`)}</section>` : ''}`;
+}
 
 export async function demoView(demo: Demo): Promise<string> {
   return demo.read(async () => {
-  const s = demo.session;
-  if (!s) return chooser(demo).text;
-  if (!s.ctx) return h`${controls(s, undefined, demo.active)}${s.message ? result(s) : ''}`.text;
-  const events = await s.ctx.db.q<StoredEvent>('SELECT * FROM execution_event ORDER BY seq');
-  const [nodes, open, links, docs, rights] = await Promise.all([chain(s), waits(s), systems(s, events, s.extras), documents(s), permissions(s)]);
-  const notes = await s.ctx.db.q('SELECT said_at, signal, summary, place, reason FROM moderation_note ORDER BY id');
-  return h`${controls(s, s.ctx.clock.now(), demo.active)}
-    ${s.question ? h`<section class="card ask"><h2>Your decision</h2><p>${s.question}</p><div class="row"><button class="main" data-do="reply" data-yes="1">Yes</button><button data-do="reply">No</button></div></section>` : ''}
-    ${demo.active ? '' : result(s)}
-    <div class="cols"><div>${story(s, events)}</div><div>${now(s, events)}${nodes}${notes.length ? h`<section class="card"><h2>The assistant in the running meeting</h2>${notes.map((n) => h`<p><strong>${PLACES[n.place]}</strong>: ${words(n.signal)}, ${n.summary}<br><small>${n.said_at}. ${n.reason}</small></p>`)}</section>` : ''}${docs}${feed(events)}</div><div>${open}${links}${rights}</div></div>
-`.text;
+    const s = demo.session;
+    if (!s) return chooser(demo).text;
+    if (!s.ctx) return h`${controls(s, undefined, demo.active, 0)}${s.message ? result(s) : ''}`.text;
+    const { ctx } = s;
+    const events = await ctx.db.q<StoredEvent>('SELECT * FROM execution_event ORDER BY seq');
+    const [way, open, links, docs, rights, board, messages, report, items] = await Promise.all([journey(s, events), waits(s), systems(s, events), documents(s), permissions(s), boardOf(ctx), conversation(ctx), reportsOf(ctx), itemsOf(ctx, /^You are the Technical Lead\. Confirm.*?(MTG-\d+)/.exec(s.question ?? '')?.[1] ?? '')]);
+    const notes = await ctx.db.q('SELECT said_at, signal, summary, place, reason FROM moderation_note ORDER BY id');
+    const done = progress(s, events);
+    const base = `/runs/${ctx.db.schema}`;
+    const tabs: [string, string, Html][] = [
+      ['board', 'Task board', h`${board}<p><a href="${base}/chronology" target="_blank">Trace one task from the meeting to the result</a></p>`],
+      ['report', 'Meeting report', report],
+      ['lanes', 'Who did what', lanes(events)],
+      ['document', 'Document change', docs],
+      ['talk', 'Messages', talk(messages.toReversed().slice(0, 30), 'Newest first. The people answer from a script, and nothing went through Google Chat.')],
+      ...(notes.length ? [['assistant', 'Meeting assistant', table(['Time', 'Assistant', 'Noticed', 'Why'], notes.map((n) => h`<tr><td class="t">${n.said_at}</td><td class="t"><strong>${PLACES[n.place]}</strong></td><td>${capital(n.signal)}: ${n.summary}</td><td>${n.reason}</td></tr>`), '')] as [string, string, Html]] : []),
+      ['rights', 'Approvals', rights], ['links', 'Connections', links], ['log', `Event log (${events.length})`, log(events)],
+    ];
+    return h`${controls(s, ctx.clock.now(), demo.active, done.filter((i) => i >= 0).length / done.length)}
+    ${s.question ? h`<section class="card ask"><h2>Your decision</h2><p>${s.question}</p>${items}<div class="row"><button class="main" data-do="reply" data-yes="1">Yes, go on</button><button data-do="reply">No, stop here</button></div></section>` : ''}
+    ${demo.active ? '' : result(s, events.some((e) => e.type === 'document_change_proposed'))}
+    ${way}
+    <div class="stagebox"><div>${scene(s, events)}${open}<details class="card" data-key="say"><summary>Speaker notes</summary><ul>${PITCH[s.name]!.say.map((x) => h`<li>${x}</li>`)}</ul></details></div><div>${story(s, events)}</div></div>
+    <section class="card"><div class="tabs" role="tablist">${tabs.map(([key, name], i) => h`<button role="tab" data-tab="${key}" aria-selected="${i === 0}">${name}</button>`)}</div>${tabs.map(([key, , body], i) => h`<div role="tabpanel" data-panel="${key}"${i ? h` hidden` : ''}>${body}</div>`)}</section>`.text;
   });
 }

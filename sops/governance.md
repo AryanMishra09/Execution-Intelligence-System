@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | Draft, awaiting approval |
 | Approver | To be confirmed (Q2) |
 
@@ -21,6 +21,7 @@
 | Notify a dependency owner | 1 | Low risk and time-sensitive |
 | Propose a meeting slot | 1 | It is only a proposal |
 | Create a calendar event | 3 | It uses people's time. Every required participant must accept |
+| Cancel or move a booked meeting (added) | 3 | It changes the plans of several people. The organiser may cancel, and a required participant may ask for another time |
 | Open a pull request that changes a document | 1 | The approved document does not change |
 | Merge a pull request | 4 | Only a person can change approved knowledge |
 | Change a task's scope or deadline | 3 | It changes a commitment. The Product Manager approves scope |
@@ -48,7 +49,7 @@ If an action is not in this table, it is refused and logged.
 | Recording consent | A meeting without recorded consent is not processed | Check before a transcript is stored | Built |
 | Confidential discussions | Access is limited to participants and the document owner | The dashboard opens only on the computer that runs the service. It has no user accounts, so it cannot separate readers | Planned |
 | Private conversations | Content is never posted to a shared space | All messages go to one person. The service does not read private conversations. The private flag in the database is not used yet | Partly built |
-| Data retention | Transcripts 90 days, events one year, decisions for the life of the project (Q17) | A daily job proposes the deletion of old transcripts, and the Product Manager approves. Short quotes stay in reports and decisions. Events are not deleted yet | Built for transcripts |
+| Data retention | Transcripts 90 days, events one year, decisions for the life of the project (Q17) | A daily job proposes the deletion of old transcripts and old events, and the Product Manager approves. Short quotes stay in reports and decisions. Events of open tasks and of the meetings they came from stay. The audit log is never changed | Built |
 | Role-based access | Each role approves only what it may | Fixed checks: the lead confirms, the owner accepts, the reviewer validates. An approval can be decided only for the action it was asked for | Built for these steps |
 | Auditability | Every action in the table above is recorded with its level and result, including refused ones. Reading is not recorded | Audit log that the database does not allow anyone to edit | Built |
 | Sensitive information | Credentials are removed before storage, logs and model calls | Known formats of keys, passwords and card numbers are removed from transcripts and all messages. Names and other personal data are not recognised | Partly built |

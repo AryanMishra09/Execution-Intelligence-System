@@ -90,11 +90,11 @@ test('an overdue task is detected, and submitted work is not reported as overdue
   await until('2027-01-05T19:00:00+05:30');
   expect(await count(ctx, `execution_event WHERE evidence LIKE 'Overdue%'`)).toBe(0);
 });
-test('nobody answers: one reminder, then one escalation', async () => {
+test('nobody answers: one reminder, then the lead, then the Product Manager, and no one twice', async () => {
   await confirm();
   await until('2027-01-04T18:59:00+05:30');
   expect(await count(ctx, `execution_event WHERE type = 'reminder_sent'`)).toBe(1);
-  expect(await count(ctx, `execution_event WHERE type = 'escalation_sent'`)).toBe(1);
+  expect((await ctx.db.q(`SELECT stakeholder FROM execution_event WHERE type = 'escalation_sent' ORDER BY seq`)).map((e) => e.stakeholder)).toEqual(['USR-02', 'USR-01']);
 });
 test('a transcript that is pushed before the retry still counts as recovered', async () => {
   ctx = await testContext({ failures: ['not_found'] });

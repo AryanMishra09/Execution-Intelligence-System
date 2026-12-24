@@ -5,7 +5,7 @@ import { handleInput, type Input } from '../agents/orchestration/orchestrator.ts
 import { createMcpServer } from '../integrations/mcp/server.ts';
 import { dashboardPage, isView, runsPage, type RunInfo } from '../observability/dashboards/dashboard.ts';
 import { demoShell, demoView } from '../observability/dashboards/demo-page.ts';
-import { limitsPage, measuresPage, meetingPage } from '../observability/dashboards/pages.ts';
+import { assignmentPage, homePage, limitsPage, measuresPage, meetingPage } from '../observability/dashboards/pages.ts';
 import { readProjectFile } from '../integrations/simulated.ts';
 import { Demo, isScenario } from './demo.ts';
 import type { Context } from './context.ts';
@@ -23,14 +23,16 @@ const message = (kind: string, properties: object, optional: object = {}) => ({ 
 const INPUTS = validator({ oneOf: [
   message('meeting_started', { user: id, meeting_id: id }), message('meeting_completed', { meeting_id: id }), message('transcript_delivered', { content: { type: 'string', minLength: 1 }, source_ref: id }),
   message('proposal_response', { user: id, response: { enum: ['accept', 'reject'] }, text }, { proposal: id, suggested: id }),
-  message('change_requested', { user: id, task_id: id, text, change: { oneOf: ['due', 'scope', 'owner'].map((f) => ({ type: 'object', additionalProperties: false, required: [f], properties: { [f]: text } })) } }), message('change_answered', { user: id, task_id: id, accepted: { type: 'boolean' }, text }),
+  message('change_requested', { user: id, task_id: id, text, change: { oneOf: ['due', 'scope', 'owner'].map((f) => ({ type: 'object', additionalProperties: false, required: [f], properties: { [f]: text, ...(f === 'due' ? { milestones: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'due'], properties: { title: text, due: text } } } } : {}) } })) } }), message('change_answered', { user: id, task_id: id, accepted: { type: 'boolean' }, text }),
   message('extraction_confirmed', { user: id, text, meeting_id: id, tasks: { type: 'array', items: { type: 'object', required: ['action_id', 'details'], properties: { action_id: id, details: { type: 'object' } } } } }),
   message('task_acknowledged', { user: id, task_id: id, text }), message('chat_reply', { user: id, task_id: id, text }),
-  message('deliverable_submitted', { user: id, task_id: id, document: id, text }), message('validation_result', { user: id, task_id: id, result: { enum: ['accepted', 'failed'] }, text }),
+  message('deliverable_submitted', { user: id, task_id: id, document: id, text }, { test_evidence: text }), message('validation_result', { user: id, task_id: id, result: { enum: ['accepted', 'failed'] }, text }),
   message('handoff_started', { user: id, task_id: id, to: id, package: { type: 'object', additionalProperties: false, properties: Object.fromEntries(HANDOFF_PARTS.map((p) => [p, { type: 'string', maxLength: 5_000 }])) } }), message('handoff_answered', { user: id, task_id: id, accepted: { type: 'boolean' }, text }),
   message('document_reviewed', { user: id, change_id: id, result: { enum: ['approved', 'changes_requested'] }, text }),
   message('feedback_given', { user: id, meeting_id: id, expected: text, happened: text }), message('feedback_answered', { user: id, feedback_id: id, timestamp: { type: 'string', pattern: '^\\d\\d:\\d\\d:\\d\\d$' }, missing: { enum: ['decision', 'reason'] }, text, impact: text }),
   message('revision_ready', { user: id, proposal_id: id, version: { type: 'string', pattern: '^\\d+\\.\\d+\\.\\d+$' } }), message('improvement_decided', { user: id, proposal_id: id, version: id, accepted: { type: 'boolean' }, text }, { accept_failed_checks: { type: 'boolean' } }),
+  message('milestone_reached', { user: id, task_id: id, milestone: text, text }), message('meeting_cancelled', { user: id, proposal: id, text }, { reschedule: { type: 'boolean' }, suggested: id }),
+  message('request_answered', { user: id, request: id, result: { enum: ['done', 'problem'] }, text }),
   message('release_reversed', { user: id, proposal_id: id, text }),
   message('deletion_answered', { user: id, approval_id: id, accepted: { type: 'boolean' } }),
 ] });
@@ -91,7 +93,9 @@ export function createService(ctx: Context, secrets: Secrets): Server {
   }
 
   async function dashboard(url: URL): Promise<string> {
-    if (url.pathname === '/') return demoShell();
+    if (url.pathname === '/') return homePage();
+    if (url.pathname === '/demo') return demoShell();
+    if (url.pathname === '/assignment') return assignmentPage();
     if (url.pathname === '/runs') return runsPage(await runs());
     if (url.pathname === '/meeting') return meetingPage(ctx.ports.ai, url.searchParams.get('id'));
     if (url.pathname === '/limits') return limitsPage();

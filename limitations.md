@@ -34,9 +34,9 @@ Each entry gives the item affected, the reason, its impact and the next step. SO
 | L16 | Identity of people in messages | Without Chat, there is no real sender | A signed message states who the person is. Whoever has the secret can speak for anyone | Take the identity from Chat |
 | L17 | Removing sensitive data | Rules recognise known formats only | Names and unusual secrets stay in transcripts | Add a detection step, if real data is used |
 | L18 | Private conversations | The service does not read any | The private flag in the database has no code behind it | Build it together with Chat |
-| L19 | Retention | Built for the text of transcripts only | Short quotes stay in reports, decisions and working documents. Events older than one year are not deleted | Add after Q17 |
+| L19 | Retention | Transcripts and events are deleted after approval. Copies of short quotes are not searched | Short quotes stay in reports, decisions and working documents. A deleted event is missing in the figures | Confirm the periods (Q17) |
 | L20 | Tentative commitments | Confirming them needs a new conversation step | The lead sees them in the summary. The person who spoke is not asked | IMP-005 |
-| L21 | Changes to specifications and SOPs | The Documentation Agent edits PRDs only | The lead is told about a specification. A needed SOP or skill becomes a proposal, and a person writes the text | Extend after the PRD path has been used |
+| L21 | Changes to specifications and SOPs | The Documentation Agent proposes them for project documents, if no confirmed task already produces that document. Only tested with prepared model answers, because no scenario needs it | The prompt was evaluated on PRDs only. A new SOP or skill still becomes a proposal, and a person writes it | Evaluate the prompt on a specification and an SOP |
 | L22 | Live assistant | It was tested with simulated captions, once a minute | It has never listened to a real meeting. In the test it recognised all 14 kinds of meeting and missed two signals: a disagreement in MTG-007 and a knowledge gap in the knowledge-sharing meeting. I wrote these meetings myself | Test in Google Meet when a tenant exists (Q1) |
 | L23 | Slower than similar work | This rule needs three closed tasks of the same category | It has a test and never fires in a demonstration | Real history |
 | L24 | Quality of progress updates | Fixed word rules decide | A vague update with a date can pass, and an unusual good one can be questioned | Compare with a model once real updates exist |
@@ -49,10 +49,11 @@ Each entry gives the item affected, the reason, its impact and the next step. SO
 | L31 | What counts as a pattern | A missing decision and a missing reason are counted as the same problem | Two different complaints in two meetings can start one proposal. The lead is asked to check first | Separate them when there is more feedback |
 | L32 | The score of prompt 1.4.0 on MTG-006 | One rule in 1.4.0 is worded almost like a line in that meeting | Its result there is not independent. It was rejected for other reasons | Test new versions on transcripts that the author has not used |
 | L33 | Size of a cleanup | It reads at most 1,000 tasks from Fibery | More tasks need a second run of the command | Read all pages |
-| L34 | Escalation levels 2 and 3 | The Product Manager and the immediate path for an incident are written in the SOP only | A problem stops at the Technical Lead | Add after the levels are agreed (Q15) |
-| L35 | Milestones, cancelling a booked meeting, test evidence of engineering tasks | Written in the SOPs only | A person has to watch them | Add when a team uses the system |
-| L36 | Verification, consultation and knowledge transfer | They have a contract in the SOP and no own type in the system | They appear as normal messages | Add with live Chat |
+| L34 | Escalation levels | Roles and waiting times are my proposal. Limits count working time, also in an incident | An incident at night is escalated at once when it is reported. A missed limit is only noticed in working time | Agree on the levels and on-call times (Q15) |
+| L35 | Milestones, cancelled meetings and test evidence | A milestone belongs to one task. Word rules see whether tests are mentioned. Cancelling has not been tried with live Calendar | A milestone across tasks is not followed. A false statement about tests passes until the reviewer looks | Connect the test system of the team |
+| L36 | Verification, consultation and knowledge transfer | Each is sent in one situation only. People cannot start one themselves | Other cases appear as normal messages | Add a command with live Chat |
 | L37 | Demonstration page | A run lives in the memory of the service | A restart ends it. The stored events stay, and the run cannot be continued | Not needed for a demonstration |
+| L38 | Tags for approved versions and for the freeze on Day 4 | A tag should mark something that a person has approved. That has not happened yet | The versions are in the files and in the change log, and Git has no tag | Set the tags after the approval |
 
 ## Simulated steps in the demonstration
 

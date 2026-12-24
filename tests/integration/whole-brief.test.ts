@@ -95,7 +95,7 @@ describe('a change of a commitment', () => {
 
 describe('what the regular check finds', () => {
   test('work that was accepted and never started, then no word, then nothing to look at', async () => {
-    await assigned({ due: '2027-01-20T19:00:00+05:30' });
+    await assigned({ due: '2027-01-20T19:00:00+05:30', milestones: [{ title: 'First draft', due: '2027-01-19T19:00:00+05:30' }] });
     await input('task_acknowledged', { user: OWNER });
     expect(await kinds()).toEqual([]);
     at('05T11:00');
@@ -138,7 +138,7 @@ describe('what the regular check finds', () => {
     expect(await kinds()).not.toContain('Missing deliverable');
   });
   test('a finding that went away and came back is reported again', async () => {
-    await assigned({ due: '2027-01-20T19:00:00+05:30' });
+    await assigned({ due: '2027-01-20T19:00:00+05:30', milestones: [{ title: 'First draft', due: '2027-01-19T19:00:00+05:30' }] });
     at('04T16:30'); await watch(ctx);
     await ctx.db.q(`UPDATE task SET status = 'acknowledged' WHERE id = $1`, [id]); await watch(ctx);
     await ctx.db.q(`UPDATE task SET status = 'assigned' WHERE id = $1`, [id]); at('04T17:30'); await watch(ctx);

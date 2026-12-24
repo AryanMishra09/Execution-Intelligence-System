@@ -75,13 +75,13 @@ Every external connection has a simulated version, and all except Meet and Chat 
 | Stage | Component | In Scenario A |
 |---|---|---|
 | Observe | Webhook endpoint, Observability Agent | The transcript of MTG-001 arrives |
-| Contextualise | Meeting Intelligence Agent | It links the meeting to the project and people |
-| Evaluate | Meeting Intelligence Agent | It finds the retry dependency |
+| Contextualise | Meeting Intelligence and Communication Agents | The model reads the transcript with the team and document lists. The calendars are checked |
+| Evaluate | Meeting Intelligence and Observability Agents | The code checks every quote of the report. A late review is noticed |
 | Decide or approve | Orchestration and a person | Participants accept the meeting. The Technical Lead confirms the extracted items |
-| Orchestrate | Orchestration Agent | It orders the steps and checks permissions |
+| Orchestrate | Orchestration and Communication Agents | A meeting time is proposed, and the jobs run in order |
 | Act | Communication, Project Management and Documentation Agents | They book the meeting, create the task and open the pull request |
-| Verify | Observability Agent and the reviewer | The specification is checked against its criteria |
-| Learn | Observability Agent | Latency and problems go to the improvement backlog |
+| Verify | The reviewer | The specification is checked against its criteria |
+| Learn | Observability Agent | Not part of this scenario. Scenario D shows it: a complaint becomes a tested version |
 
 ## Authority
 
@@ -135,5 +135,5 @@ I would connect Observability first. It only sends, it has a schema, and nothing
 
 ## Known gaps
 
-- Live meeting moderation has rules but no component, because live audio is out of scope.
+- The live meeting assistant is built and was tested with simulated captions only. It has not listened to a real meeting.
 - The Learn stage works for the report prompt only. Changes to other prompts, skills and SOPs are tested by hand.

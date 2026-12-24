@@ -6,14 +6,20 @@ export type Priority = 'critical' | 'normal' | 'low';
 type Limits = Record<Priority, number>;
 /** Execution has no fixed limit. It is measured against the due date of the task. */
 export type Metric = 'acknowledgement' | 'response' | 'decision' | 'validation' | 'resolution' | 'scheduling' | 'handoff' | 'approval' | 'documentation' | 'start' | 'update' | 'deadline_warning';
+export type Level = 1 | 2 | 3;
 export type Circumstances = { type?: string; context?: string | null };
 
 /** The limits are data, not code. Proposals until Q12 is answered. */
 const CONFIG = JSON.parse(readFileSync(new URL('../../observability/metrics/thresholds.json', import.meta.url), 'utf8')) as {
   limits: Record<Metric, Limits>; communication_types: Record<string, Partial<Record<Metric, Limits>>>; contexts: Record<string, { use_limits_of: Priority }>;
+  escalation: { levels: Record<Level, { roles: string[]; wait_share_of_limit: number; wait_at_least: number }>; immediate_contexts: string[] }; milestones: { required_from_working_days: number };
 };
 export const THRESHOLDS = CONFIG.limits;
 export const CONTEXTS = Object.keys(CONFIG.contexts);
+export const ESCALATION = CONFIG.escalation;
+export const MILESTONES_FROM_MINUTES = CONFIG.milestones.required_from_working_days * 540;
+/** Work in one of these contexts does not wait for levels 1 and 2. */
+export const isImmediate = (context?: string | null) => Boolean(context && ESCALATION.immediate_contexts.includes(context));
 
 /** The kind of message and the context of the work can change the limit of the priority. In an incident everything is critical. */
 export function limitFor(metric: Metric, priority: Priority, { type, context }: Circumstances = {}): number {
@@ -21,8 +27,8 @@ export function limitFor(metric: Metric, priority: Priority, { type, context }: 
   return (CONFIG.communication_types[type ?? '']?.[metric] ?? THRESHOLDS[metric])[p];
 }
 export const dueAt = (metric: Metric, priority: Priority, from: Date, more: Circumstances = {}) => addWorkingMinutes(from, limitFor(metric, priority, more));
-/** Level 1 of the escalation matrix: half the threshold later, at least 15 minutes. */
-export const escalateAt = (metric: Metric, priority: Priority, exceededAt: Date, more: Circumstances = {}) => addWorkingMinutes(exceededAt, Math.max(15, limitFor(metric, priority, more) / 2));
+/** The escalation matrix: a level comes a share of the limit after the one before it, and never faster than the smallest wait. */
+export const escalateAt = (metric: Metric, priority: Priority, from: Date, more: Circumstances = {}, level: Level = 1) => addWorkingMinutes(from, Math.max(ESCALATION.levels[level].wait_at_least, limitFor(metric, priority, more) * ESCALATION.levels[level].wait_share_of_limit));
 
 const PAIRS: Partial<Record<Metric, [start: string, ends: string[]]>> = {
   acknowledgement: ['task_assigned', ['task_acknowledged']],
@@ -40,7 +46,7 @@ async function eventsFor(ctx: Context, taskId: string) {
 
 /** These can happen several times for one task, so each case is measured from its own record. */
 const RECORDS: [Metric | 'execution', string][] = [
-  ['response', `SELECT sent_at AS a, responded_at AS b, type FROM communication_event WHERE task_id = $1 AND responded_at IS NOT NULL AND type IN ('clarification','escalation','reporting') AND expected_outcome <> 'None' ORDER BY a`],
+  ['response', `SELECT sent_at AS a, responded_at AS b, type FROM communication_event WHERE task_id = $1 AND responded_at IS NOT NULL AND type IN ('clarification','escalation','reporting','verification','consultation','knowledge_transfer') AND expected_outcome <> 'None' ORDER BY a`],
   // From the meeting that left the question open to the end of the meeting that answered it.
   ['decision', `SELECT min(o.occurred_at) AS a, (SELECT min(c.occurred_at) FROM execution_event c WHERE c.meeting_id = m.id AND c.type = 'meeting_completed') AS b FROM task t JOIN meeting m ON m.id = t.meeting_id JOIN execution_event o ON o.meeting_id = m.requested_by_meeting_id AND o.type = 'follow_up_identified' WHERE t.id = $1 AND t.decision_id IS NOT NULL GROUP BY m.id`],
   ['execution', `SELECT min(e.occurred_at) AS a, (SELECT min(submitted_at) FROM deliverable WHERE task_id = $1) AS b FROM execution_event e WHERE e.task_id = $1 AND e.type IN ('task_acknowledged','work_started')`],

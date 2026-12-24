@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { afterAll, beforeAll, expect, test } from 'vitest';
@@ -103,7 +104,7 @@ test('a stop ends the run at once', async () => {
   expect(await view()).toContain('You stopped this run.');
 });
 test('the other pages open, and text from a transcript cannot become code', async () => {
-  for (const [path, text] of [['/', 'Demonstration'], ['/meeting?id=incident', 'incident'], ['/meeting?id=%3Cscript%3E', 'Live meeting assistant'], ['/measures', 'Acknowledgement latency'], ['/limits', 'Live Google Chat'], ['/runs', 'All runs']] as const) {
+  for (const [path, text] of [['/', 'Meetings turn into finished work'], ['/demo', 'Scenarios'], ['/assignment', 'The ten modules'], ['/meeting?id=incident', 'incident'], ['/meeting?id=%3Cscript%3E', 'Live meeting assistant'], ['/measures', 'Acknowledgement latency'], ['/limits', 'Live Google Chat'], ['/runs', 'All runs']] as const) {
     const reply = await fetch(url + path);
     const html = await reply.text();
     expect(reply.status, path).toBe(200);
@@ -112,3 +113,22 @@ test('the other pages open, and text from a transcript cannot become code', asyn
     expect(reply.headers.get('content-security-policy')).toContain("default-src 'none'");
   }
 });
+test('every proof named on the assignment page exists', async () => {
+  const { all, SHOW } = await import('../../observability/dashboards/assignment.ts');
+  for (const where of all.map(([, , w]) => w).filter((w) => !w.startsWith('/'))) expect(existsSync(where), where).toBe(true);
+  for (const path of new Set([...all.map(([, , w]) => w), ...SHOW.map(([, , , w]) => w)].filter((w) => w.startsWith('/')))) expect((await fetch(url + path)).status, path).toBe(200);
+});
+test('a person sees what the model found before they confirm it, and can read the report', async () => {
+  await click({ do: 'new' });
+  await start('a', { ask: true });
+  let html = '';
+  for (let i = 0; i < 12; i++) {
+    html = await until((h) => ready(h) || h.includes('Your decision'));
+    if (html.includes('Your decision')) break;
+    await click({ do: 'step' });
+  }
+  expect(html).toContain('Actions it found');
+  expect(html).toContain('Fix postcode validation on the address screen');
+  expect(html).toContain('Ah, yes, that&#39;s mine.');
+  await click({ do: 'stop' });
+}, 20_000);

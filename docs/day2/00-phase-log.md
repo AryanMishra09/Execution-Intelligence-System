@@ -119,6 +119,30 @@ I went through the brief section by section and listed what was only written, on
 - Scenario A also ran from the page with live Fibery, GitHub, Calendar and Drive: 11 of 11 checks. A live step takes about three seconds.
 - That run showed a weakness. Many clicks did nothing visible, because the system asks GitHub every hour. One click now goes on until something happens.
 
+## Phase 17: last gaps without a new account (24 December 2026)
+
+I built what was still only written in the SOPs and needs neither a Workspace nor an answer:
+
+- **Escalation levels 2 and 3** for late answers, handoffs, blockers, reviews and late work. See D-41.
+- **Cancelling and moving a booked meeting**, in the simulated calendar and in the code for Google. I did not try it with the live calendar. See D-42.
+- **Milestones** for assignments of more than five working days. The hourly check reports a missed one.
+- **Test evidence** is asked for when engineering work is submitted without it. See D-43.
+- **Verification, consultation and knowledge transfer** are own message types. Their contracts are in the code, and each has one real use.
+- **Specifications and project SOPs** can get a proposed change, not only the PRD. See D-44.
+- **Old execution events** are deleted after one year, with the approval of the Product Manager. Events of open tasks and the audit log stay.
+- Two older tests changed because the rules changed: a long task now needs a milestone, and a missing answer now reaches the Product Manager as well.
+- No prompt changed. All 63 scenario checks still pass. 23 new tests cover the new rules.
+
+## Phase 18: a new interface (24 December 2026)
+
+- The first demonstration page was correct and hard to read. It showed everything at once, mostly as text and tables. I replaced the whole interface. See D-45.
+- **Overview** explains the problem and the answer with two pictures. **Scenarios** shows one event at a time in a large card, with the road from the meeting to the result above it. Details are in tabs: task board, who did what, document change, messages, approvals, connections and event log.
+- **Assignment check** lists what each module of the brief asks for, its state and where to see it.
+- I looked at the pages in a browser in light and dark mode and at the width of a phone. This showed problems that no test finds: names that scrolled out of the picture, a dark icon on a dark ground, and a button that could only fail in some stories.
+- Two AI agents reviewed the new rules and the interface. Their 24 findings are repaired and listed in the [review record](03-review.md#review-7-last-gaps-and-the-new-interface). The worst one was invisible in all tests: with a real clock, a task that nobody accepted got no reminder.
+- Every scenario now runs the hourly check, as the service does. Scenario A shows a reminder for the late review because of this.
+- Scenario A ran once more with live Fibery, GitHub, Calendar and Drive, started from the page in Docker: 11 of 11 checks in 74 seconds.
+
 ## What did not work
 
 - **Branch protection.** GitHub refused it while the repository was private. I later decided to leave it off, because this is a test repository. See D-27.

@@ -42,7 +42,7 @@ function description(f: Record<string, any>): string | undefined {
     ['Problem', f.problem_statement], ['Intended outcome', f.intended_outcome], ['Scope', f.scope], ['Out of scope', f.out_of_scope], ['Acceptance criteria', f.acceptance_criteria],
     ['Expected work product', f.expected_work_product], ['Validation requirements', f.validation_requirements], ['Estimated effort', f.estimated_effort], ['Start date', f.start_date],
     ['Contributors', f.contributors], ['Dependencies', f.dependencies], ['Required inputs', f.required_inputs], ['Reference documents', f.reference_documents], ['Meetings', f.meetings],
-    ['Decisions', f.decisions], ['Work products', f.work_products], ['Validation results', f.validation_results], ['Document changes', f.document_changes],
+    ['Decisions', f.decisions], ['Work products', f.work_products], ['Validation results', f.validation_results], ['Document changes', f.document_changes], ['Milestones', f.milestones], ['Notes', f.notes],
   ];
   const used = parts.filter(([, v]) => v !== undefined && !(Array.isArray(v) && !v.length));
   return used.length ? used.map(([title, v]) => `## ${title}\n\n${bullets(v)}`).join('\n\n') : undefined;

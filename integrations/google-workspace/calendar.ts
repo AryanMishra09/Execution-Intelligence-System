@@ -49,6 +49,11 @@ export function googleCalendar(token: GoogleToken, calendarId: string | undefine
         throw error;
       }
     },
+    async cancelEvent(ref) {
+      try { await call('DELETE', `/${ref.replace('google-event-', '')}?sendUpdates=none`); } catch (error) {
+        if (!(error instanceof HttpError && [404, 410].includes(error.status))) throw error;
+      }
+    },
     /** Prepares the test calendar. Running it twice adds nothing. */
     addBusy: (userId, from, to) => insert(eventId(`busy:${userId}:${iso(from)}`), { summary: '[Test] Busy', start: time(from), end: time(to), extendedProperties: { private: { people: userId } } }),
   };

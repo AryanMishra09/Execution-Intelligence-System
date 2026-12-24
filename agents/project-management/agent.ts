@@ -3,15 +3,18 @@ import { emit, type NewEvent } from '../../src/events.ts';
 import { act } from '../../src/governance.ts';
 import { once } from '../../src/idempotency.ts';
 import { organisation, userById, userByName } from '../../src/organisation.ts';
-import { iso } from '../../src/time.ts';
-import { CONTEXTS } from '../observability/agent.ts';
+import { iso, workingMinutesBetween } from '../../src/time.ts';
+import { CONTEXTS, MILESTONES_FROM_MINUTES } from '../observability/agent.ts';
 
 const ACTOR = 'Project Management';
+
+/** A result inside a larger assignment, with its own date. */
+export type Milestone = { title: string; due: string; reached_at?: string };
 
 export type TaskDetails = {
   title: string; project: string; category: 'engineering' | 'documentation'; owner: string; reviewer: string; priority: 'critical' | 'normal' | 'low'; due: string;
   intended_outcome: string; scope: string; acceptance_criteria: string[]; expected_work_product: string;
-  reference_documents?: string[]; out_of_scope?: string; contributors?: string[]; start_date?: string; required_inputs?: string[]; context?: string; problem_statement?: string; estimated_effort?: string; dependencies?: string; validation_requirements?: string;
+  reference_documents?: string[]; out_of_scope?: string; contributors?: string[]; start_date?: string; required_inputs?: string[]; context?: string; problem_statement?: string; estimated_effort?: string; dependencies?: string; validation_requirements?: string; milestones?: Milestone[];
 };
 
 /** Mandatory at assignment, from the field table in the Project Management SOP. */
@@ -21,12 +24,17 @@ const BY_CATEGORY = {
   documentation: ['reference_documents'],
 } as const;
 
+/** The offset is required. Without it the time would depend on the computer that runs the service. */
+const WITH_OFFSET = /^\d{4}-\d\d-\d\dT.*(Z|[+-]\d\d:\d\d)$/;
+const isMoment = (v: unknown) => typeof v === 'string' && WITH_OFFSET.test(v) && !Number.isNaN(Date.parse(v));
+
 /** Takes a number for a write to the task platform. See migration 004. */
 const startWrite = async (ctx: Context, taskId: string): Promise<string> =>
   (await ctx.db.outside(`INSERT INTO platform_write (task_id, number) VALUES ($1, nextval('platform_write_number')) ON CONFLICT (task_id) DO UPDATE SET number = EXCLUDED.number RETURNING number`, [taskId]))[0]!.number;
 
-export function missingFields(details: Partial<TaskDetails>): string[] {
-  const needed = [...ALWAYS, ...((details.category && BY_CATEGORY[details.category]) || [])];
+export function missingFields(details: Partial<TaskDetails>, now?: Date): string[] {
+  const long = now && WITH_OFFSET.test(details.due ?? '') && workingMinutesBetween(now, new Date(details.due!)) > MILESTONES_FROM_MINUTES;
+  const needed = [...ALWAYS, ...((details.category && BY_CATEGORY[details.category]) || []), ...(long ? ['milestones' as const] : [])];
   return needed.filter((f) => { const v = details[f]; return v === undefined || v === null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length); });
 }
 
@@ -40,8 +48,8 @@ export function wrongFields(details: Partial<TaskDetails>, now?: Date): string[]
     ...lists.map((f): [keyof TaskDetails, boolean] => [f, texts(details[f])]), ...plain.map((f): [keyof TaskDetails, boolean] => [f, typeof details[f] === 'string']),
     ['category', Object.hasOwn(BY_CATEGORY, details.category ?? '')], ['priority', ['critical', 'normal', 'low'].includes(details.priority ?? '')],
     ['owner', known(details.owner)], ['reviewer', known(details.reviewer) && details.reviewer !== details.owner],
-    // The offset is required. Without it the time would depend on the computer that runs the service.
-    ['due', /T.*(Z|[+-]\d\d:\d\d)$/.test(details.due ?? '') && !Number.isNaN(Date.parse(details.due!)) && !(now && new Date(details.due!) <= now)],
+    ['due', isMoment(details.due) && !(now && new Date(details.due!) <= now)],
+    ['milestones', Array.isArray(details.milestones) && new Set(details.milestones.map((m) => m?.title)).size === details.milestones.length && details.milestones.every((m) => typeof m?.title === 'string' && m.title.trim() && isMoment(m.due) && !(now && new Date(m.due) <= now) && !(new Date(m.due) > new Date(details.due ?? '')))],
     ['contributors', Array.isArray(details.contributors) && details.contributors.every(known)], ['context', CONTEXTS.includes(details.context ?? '')],
     ['start_date', !Number.isNaN(Date.parse(details.start_date ?? '')) && !(details.due && Date.parse(details.start_date!) > Date.parse(details.due))],
   ];
@@ -50,13 +58,14 @@ export function wrongFields(details: Partial<TaskDetails>, now?: Date): string[]
 
 /** Everything a person needs on the page of the task: its description, what was submitted, what the reviewer said and which documents changed. */
 export async function platformFields(ctx: Context, task: any): Promise<Record<string, unknown>> {
-  const { decision_ids: decisions, document_changes, updates: _, spoken_due: _due, owner: _owner, due: _date, ...details } = task.details;
-  const work = await ctx.db.q('SELECT d.url, d.submitted_at, v.result, v.evidence, v.completed_at, u.name FROM deliverable d LEFT JOIN validation v ON v.deliverable_id = d.id LEFT JOIN app_user u ON u.id = v.reviewer_id WHERE d.task_id = $1 ORDER BY d.submitted_at, d.id', [task.id]);
+  const { decision_ids: decisions, document_changes, updates: _, spoken_due: _due, owner: _owner, due: _date, milestones, ...details } = task.details;
+  const work = await ctx.db.q('SELECT d.url, d.test_evidence, d.submitted_at, v.result, v.evidence, v.completed_at, u.name FROM deliverable d LEFT JOIN validation v ON v.deliverable_id = d.id LEFT JOIN app_user u ON u.id = v.reviewer_id WHERE d.task_id = $1 ORDER BY d.submitted_at, d.id', [task.id]);
   const [meeting] = await ctx.db.q('SELECT id, requested_by_meeting_id AS origin, calendar_ref FROM meeting WHERE id = $1', [task.meeting_id]);
   return {
     ...details, decisions,
     meetings: meeting && [`${meeting.id}${meeting.origin ? `, requested by ${meeting.origin}` : ''}${meeting.calendar_ref ? `, calendar event ${meeting.calendar_ref}` : ''}`],
-    ...(work.length ? { work_products: work.map((w) => `${iso(w.submitted_at).slice(0, 16)}: ${w.url}`), validation_results: work.filter((w) => w.result).map((w) => `${iso(w.completed_at).slice(0, 16)}: ${w.result} by ${w.name}. ${w.evidence}`) } : {}),
+    ...(milestones ? { milestones: milestones.map((m: Milestone) => `${m.title}, due ${m.due.slice(0, 16)}${m.reached_at ? `, reached ${m.reached_at.slice(0, 16)}` : ''}`) } : {}),
+    ...(work.length ? { work_products: work.map((w) => `${iso(w.submitted_at).slice(0, 16)}: ${w.url}${w.test_evidence ? `. Tests: ${w.test_evidence}` : ''}`), validation_results: work.filter((w) => w.result).map((w) => `${iso(w.completed_at).slice(0, 16)}: ${w.result} by ${w.name}. ${w.evidence}`) } : {}),
     ...(document_changes ? { document_changes: document_changes.map((c: any) => `${c.document}, sections ${c.sections}: ${c.pull_request}`) } : {}),
   };
 }
@@ -97,6 +106,10 @@ export async function assignTask(ctx: Context, taskId: string, details: TaskDeta
   await emit(ctx, { type: 'task_assigned', actor: ACTOR, source: 'fibery', taskId, meetingId: task.meeting_id, stakeholder: details.owner, from: 'draft', to: 'assigned', evidence: `${details.title}. Owner ${userById(details.owner).name}, reviewer ${userById(details.reviewer).name}, due ${iso(new Date(details.due)).slice(0, 16)}` });
   return true;
 }
+
+/** When the present owner got the task. Every check compares with this stored time and not with its own clock, which is a moment earlier. */
+export const lastAssignment = async (ctx: Context, taskId: string): Promise<Date | undefined> =>
+  (await ctx.db.q(`SELECT max(occurred_at) AS at FROM execution_event WHERE task_id = $1 AND type = 'task_assigned'`, [taskId]))[0]!.at ?? undefined;
 
 /** Moves a task to a new status in the task platform first, because the platform owns the status. */
 export async function setStatus(ctx: Context, taskId: string, to: string, event: Omit<NewEvent, 'taskId' | 'meetingId' | 'from' | 'to'>, more: { approvalId?: string; fields?: Record<string, unknown> } = {}): Promise<boolean> {

@@ -1,41 +1,92 @@
 # Communication & Execution Intelligence System
 
-An AI-powered execution intelligence system that turns conversations into structured
-organisational knowledge, turns meetings into accountable work, keeps tasks and documents
-consistent with decisions, and detects execution delays before people report them.
+This system turns meetings into finished work. It reads a meeting transcript, finds the decisions and promises, drafts the tasks and the document changes, and asks the right person before anything counts. After that it watches the clock, so a delay is noticed before somebody has to ask.
 
-Built for the interview assignment (brief v2.0, 22 December 2026).
+I built it for an interview assignment (brief v2.0, 22 December 2026). It is a working prototype with synthetic people, meetings and documents. It is not a finished product.
+
+## The problem
+
+A team talks in one tool, plans in a second, writes documents in a third and builds in a fourth. People carry each decision from one tool to the next. On the way, promises have no owner, documents contradict what was decided, and nobody sees a blocker until the date has passed.
+
+## What the system does
+
+```mermaid
+flowchart LR
+  A[Meeting transcript] --> B[Report<br/>every quote checked]
+  B --> C[Drafts<br/>decisions, tasks, document changes]
+  C --> D{A person<br/>approves}
+  D -->|yes| E[Task in Fibery]
+  D -->|yes| F[Meeting in Calendar]
+  C --> G[Pull request in GitHub]
+  G --> H{The owner<br/>merges}
+  E --> I[Work, reminders, review]
+  I --> J[Accepted result]
+  J --> K[Measures and feedback]
+  K -->|tested change| B
+```
+
+| Part | Job | Example |
+|---|---|---|
+| The model reads | Understands language | Finds who promised what in a stand-up |
+| The code decides | Checks quotes, permissions, time limits and duplicates | A critical task without an answer is late after 30 minutes |
+| People commit | Approve, merge, choose owners | An agent can propose a document change, but it cannot merge it |
+
+Six agents share the work: Meeting Intelligence, Communication, Project Management, Documentation, Observability and Orchestration. Each step is stored as an event with its source, so any result can be traced back to the sentence in the meeting that caused it.
+
+## See it in five minutes
+
+You need Docker. No account and no key is needed.
+
+```bash
+cp .env.example .env          # enter POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB and DATABASE_URL
+docker compose up -d --build
+open http://localhost:3000
+```
+
+Click "Watch it work", choose the first story, then click "Next step" until it ends.
+
+| Page | What it answers |
+|---|---|
+| `/` Overview | What is this, and why does it exist? |
+| `/demo` Scenarios | Does it work? Six stories, step by step, with the reason for each step |
+| `/meeting` Live meeting | When does the assistant speak in a meeting, and when is it silent? |
+| `/assignment` Assignment check | Which points of the brief are built, partly built or open? |
+| `/measures` Measures | How fast do people answer, and does the work get finished? |
+| `/limits` Limits | What was not tested, and where is a person needed? |
+| `/runs` All runs | The stored records and the dashboard of each run |
+
+The same stories run in the terminal with `docker compose run --rm app node src/main.ts scenario all`.
+
+## The scenarios
+
+| | Question | What happens |
+|---|---|---|
+| A | Does a decision in a meeting turn into finished work? | Stand-up, follow-up meeting, decision, document change, task, review, closure |
+| B | What happens when somebody does not answer? | One reminder, a reported blocker, the right people told, the delay measured |
+| C | How does an outdated document get corrected? | Contradiction found, change proposed, owner approves and merges |
+| D | Does the system get better from complaints? | Feedback, pattern, proposal, test, approved release |
+| E | What happens when a tool fails? | Missing transcript, retry, recovery, no duplicate task |
+| F | Does it help in a meeting, and when work changes hands? | My addition: live assistant, handoff, new date, failed review |
 
 ## Status
 
-All five scenarios of the brief, A to E, run from start to end with one command. I added Scenario F for handoffs, rework and the live meeting assistant. The language model, GitHub, Fibery, Google Calendar and Google Drive also run live. Google Chat and Meet are simulated until there is a Workspace account.
+| State | Parts |
+|---|---|
+| Works with the real service | AI model (OpenAI), Fibery, GitHub, Google Calendar, Google Drive, MCP server |
+| Simulated | Google Chat and Google Meet. They need a Google Workspace account. The people in the scenarios answer from a script |
+| Waits for a person | Approval of the SOPs, skills and expected results, and the answers to my clarifying questions |
 
-| Read first | Content |
+Live Google Chat is a P0 item of the brief, so this gap matters. All gaps are listed in [limitations](limitations.md).
+
+## Read next
+
+| Document | Content |
 |---|---|
 | [How it works](docs/07-how-it-works.md) | The system in plain language |
 | [Submission map](docs/submission-map.md) | The 18 required items and where they are |
 | [Demonstration script](docs/demonstration.md) | What is shown, and in which order |
+| [Architecture](architecture/system-architecture/README.md) | Components, data and permissions |
 | [Evaluation report](evaluation/performance/evaluation-report.md) | Results, baselines and honest answers about impact |
-| [Limitations](limitations.md) | What is missing, and why |
-
-## Quick start
-
-```bash
-# 1. Copy the template and enter your own values (never commit the real file)
-cp .env.example .env
-# Required: POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, DATABASE_URL
-
-# 2. Start the database, the service and the dashboard
-docker compose up -d --build
-
-# 3. Open the demonstration page, choose a scenario and click "Next step"
-open http://localhost:3000
-
-# Or run all six scenarios in the terminal
-docker compose run --rm app node src/main.ts scenario all
-```
-
-No account and no key is needed for this. Without other settings, everything runs in simulated mode with recorded answers from a real model.
 
 ## Development
 
@@ -61,9 +112,8 @@ Each integration can use the real service or prepared synthetic data. The mode i
 
 | Address | Purpose | Protection |
 |---|---|---|
-| `GET /` | Demonstration page | Opens only on this computer |
-| `GET /runs`, `/meeting`, `/measures`, `/limits` | Dashboard of each run, live assistant, KPIs, limitations | Opens only on this computer |
-| `POST /demo/do` | Buttons of the demonstration page | Only from the page itself, on this computer |
+| `GET /`, `/demo`, `/meeting`, `/assignment`, `/measures`, `/limits`, `/runs` | The pages described above | Open only on this computer |
+| `POST /demo/do` | Buttons of the scenario page | Only from the page itself, on this computer |
 | `GET /health` | State of the service | None |
 | `POST /webhooks/transcript` | Receive a transcript | HMAC signature |
 | `POST /inputs` | Receive an answer from a person | HMAC signature |

@@ -18,9 +18,23 @@
     "meeting_proposal": { "response": { "critical": 120, "normal": 120, "low": 120 } },
     "approval": { "response": { "critical": 240, "normal": 540, "low": 1620 } },
     "handoff": { "response": { "critical": 120, "normal": 540, "low": 1620 } },
-    "reporting": { "response": { "critical": 240, "normal": 540, "low": 1620 } }
+    "reporting": { "response": { "critical": 240, "normal": 540, "low": 1620 } },
+    "verification": { "response": { "critical": 240, "normal": 540, "low": 1620 } },
+    "consultation": { "response": { "critical": 60, "normal": 240, "low": 540 } },
+    "knowledge_transfer": { "response": { "critical": 120, "normal": 540, "low": 1620 } }
   },
   "contexts": {
-    "incident": { "use_limits_of": "critical" }
-  }
+    "incident": { "use_limits_of": "critical" },
+    "payment_risk": { "use_limits_of": "critical" },
+    "privacy_risk": { "use_limits_of": "critical" }
+  },
+  "escalation": {
+    "levels": {
+      "1": { "roles": ["Technical Lead"], "wait_share_of_limit": 0.5, "wait_at_least": 15 },
+      "2": { "roles": ["Product Manager"], "wait_share_of_limit": 1, "wait_at_least": 15 },
+      "3": { "roles": ["Product Manager", "Architect"], "wait_share_of_limit": 0, "wait_at_least": 0 }
+    },
+    "immediate_contexts": ["incident", "payment_risk", "privacy_risk"]
+  },
+  "milestones": { "required_from_working_days": 5 }
 }

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-PM-001, 0.3.0 |
+| ID and version | SOP-PM-001, 0.4.0 |
 | Status | Draft, awaiting approval |
 | Owner | Technical Lead |
 
@@ -76,7 +76,7 @@ M = mandatory at assignment, S = mandatory at submission, O = optional.
 | 21 | Validation requirements | M | O |
 | 22 | Current status | M | M |
 
-At submission, a link to the work product is mandatory for both categories. Engineering tasks also need test evidence.
+At submission, a link to the work product is mandatory for both categories. Engineering tasks also need test evidence: which tests ran, and with what result. Without it, the system asks for it, and the status does not change. The reviewer judges whether the evidence is good enough.
 
 A task with a missing mandatory field stays a draft. The system asks for the missing information and does not invent it.
 
@@ -154,7 +154,9 @@ An agent is accountable only for reminders and records, never for a decision.
 
 - A critical task gets an update at least every working day, a normal one every two days and a low one every three days. The hourly check asks when an update is missing.
 - A blocker is reported at once, not with the next update.
-- A milestone is a date by which a named group of tasks is accepted. It is met when all of them are closed. The Technical Lead looks at milestones once a week.
+- A milestone is a named result inside a larger assignment, with its own date before the due date.
+- An assignment that lasts longer than five working days needs at least one milestone. Without it, the task stays a draft. The same rule applies when the due date moves, and the request can bring the milestones with it. The limit is in [thresholds.json](../../observability/metrics/thresholds.json).
+- The owner reports a milestone when it is reached. The hourly check reports a missed one once, to the owner and the Technical Lead.
 
 ## Closure
 
@@ -184,6 +186,6 @@ Each task links to its source meeting, decision, documents, pull request and val
 | Change of date, scope or owner with approval | Built. Part of Scenario F for the date |
 | Reporting rhythm | Built. The hourly check asks for a missing update |
 | Contributors, start date, required inputs and out of scope | Stored and shown on the task page. No rule uses them yet |
-| Milestones | Written only |
+| Milestones | Built for one assignment. A milestone across several tasks is not built |
 | Finding tasks affected by a changed document | Built for tasks from the same decisions. The owner is told after the merge |
-| Test evidence for engineering tasks | Written only. The system does not check for it |
+| Test evidence for engineering tasks | Built. Plain rules see whether tests are mentioned. They do not check whether the tests ran |

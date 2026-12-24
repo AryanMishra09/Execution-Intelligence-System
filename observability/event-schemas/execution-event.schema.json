@@ -94,7 +94,8 @@
         "task_change_requested",
         "task_changed",
         "anomaly_found",
-        "revision_received"
+        "revision_received",
+        "meeting_cancelled"
       ]
     },
     "timestamp": {

@@ -26,3 +26,15 @@ export function evaluateProgress(update: string, earlier: string[]): Progress {
   ];
   return { useful, repeated, ask };
 }
+
+/** Rules for a text about tests. They look at each part of a sentence alone, so "The fix is in, not tested yet" has no evidence. */
+const NOT_DONE = /\b(no|not|without|never|haven't|didn't|isn't|wasn't)\b.{0,25}\btest|\buntested\b/i;
+const PLANNED = /\b(will|going to|to be|needs?( to)?|has to|have to|must|please|should|can you|could you|ready for|waiting for|before)\b.{0,25}\btest|\btest(s|ing|ed)?\b.{0,20}\b(missing|later|tomorrow|pending|outstanding|to do|will|should|follows?)\b/i;
+const NO_FAILURE = /\bno\b.{0,20}\b(fail(ed|ing|ures?|s)?|errors?)\b/i;
+const EMPTY = /^\W*(none|no|nothing|n\/?a|later|tbd|not( \w+){0,3}|)\W*$/i;
+const parts = (text: string) => text.split(/[.;,!?\n]+/);
+const claims = (part: string) => !EMPTY.test(part) && !PLANNED.test(part) && (NO_FAILURE.test(part) || !NOT_DONE.test(part));
+/** The field for test evidence. It does not need the word "test". */
+export const isEvidence = (text: string): boolean => parts(text).some(claims) && !parts(text).some((p) => NOT_DONE.test(p) && !NO_FAILURE.test(p));
+/** Does a free text say how the work was tested? The reviewer judges the content. */
+export const hasTestEvidence = (text: string): boolean => parts(text).some((p) => /\btest(s|ed|ing)?\b|\bci\b/i.test(p) && claims(p));

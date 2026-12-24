@@ -18,4 +18,7 @@ Git keeps the author, date and text of every change. This page gives the reason 
 | 24 December 2026 | PRD extraction | 1.4.0 | Compares the document with the decisions before it writes an edit |
 | 24 December 2026 | Delegation, progress, handoff, scheduling, latency and trace skills | 1.1.0 | New rules from the same check |
 | 24 December 2026 | Prompts meeting-classification, live-context, document-comparison | 1.0.0 | First version |
+| 24 December 2026 | Communication SOP | 0.4.0 | Escalation levels 2 and 3, cancelling a meeting, and three message types are built, so their rules are exact now |
+| 24 December 2026 | Project Management SOP | 0.4.0 | Milestones belong to one assignment. Test evidence is asked for |
+| 24 December 2026 | Governance | 0.4.0 | Cancelling a meeting is an action of level 3. Retention covers events |
 | 24 December 2026 | Prompt document-change | 1.4.0 | Tested and not used. It wrote the retry times less clearly |

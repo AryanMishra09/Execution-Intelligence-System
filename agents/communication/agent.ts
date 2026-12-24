@@ -33,7 +33,7 @@ export async function send(ctx: Context, m: Message): Promise<void> {
 }
 
 type FollowUp = { description: string; required_participants: string[]; duration_minutes: number | null };
-type Proposal = { target: string; people: string[]; from: string; to: string; minutes: number; title: string; source_meeting: string; accepted: string[]; round: number; expired?: boolean; event_ref?: string; also?: string[] };
+type Proposal = { target: string; people: string[]; from: string; to: string; minutes: number; title: string; source_meeting: string; accepted: string[]; round: number; expired?: boolean; event_ref?: string; also?: string[]; cancel?: { by: string; reason: string; again: boolean; suggested?: string }; cancelled?: boolean };
 const MAX_ROUNDS = 3;
 const OPEN = `action = 'create_calendar_event' AND decision IS NULL AND NOT coalesce((payload->>'expired')::boolean, false)`;
 
@@ -53,7 +53,7 @@ export async function proposeMeeting(ctx: Context, sourceMeetingId: string, inde
     return;
   }
   // Somebody may already have asked for the same people. Then the topic joins that meeting instead of taking another half hour.
-  const [same] = await ctx.db.q(`SELECT id, payload->>'target' AS target, payload->>'title' AS title FROM approval WHERE action = 'create_calendar_event' AND coalesce(decision, 'approved') = 'approved' AND NOT coalesce((payload->>'expired')::boolean, false) AND payload->>'event_ref' IS NULL AND payload->'people' @> $1::jsonb AND (payload->>'from')::timestamptz > $2 AND payload->>'target' <> $3 ORDER BY requested_at LIMIT 1`, [JSON.stringify(people), ctx.clock.now(), target]);
+  const [same] = await ctx.db.q(`SELECT id, payload->>'target' AS target, payload->>'title' AS title FROM approval WHERE action = 'create_calendar_event' AND coalesce(decision, 'approved') = 'approved' AND NOT coalesce((payload->>'expired')::boolean, false) AND payload->>'event_ref' IS NULL AND NOT payload ? 'cancel' AND payload->'people' @> $1::jsonb AND (payload->>'from')::timestamptz > $2 AND payload->>'target' <> $3 ORDER BY requested_at LIMIT 1`, [JSON.stringify(people), ctx.clock.now(), target]);
   if (same) {
     await ctx.db.q(`UPDATE approval SET payload = jsonb_set(payload, '{also}', coalesce(payload->'also', '[]') || $2::jsonb) WHERE id = $1`, [same.id, JSON.stringify([`${f.description} (from ${sourceMeetingId})`])]);
     await emit(ctx, { type: 'follow_up_identified', actor: ACTOR, meetingId: sourceMeetingId, to: 'joined_another_meeting', evidence: `The same people are already asked for ${same.target}, "${same.title}". This topic was added to it` });
@@ -64,7 +64,7 @@ export async function proposeMeeting(ctx: Context, sourceMeetingId: string, inde
 }
 
 /** Proposes the first time from `earliest` that suits everyone. Nothing is booked yet. */
-async function proposeSlot(ctx: Context, p: Pick<Proposal, 'target' | 'people' | 'minutes' | 'title' | 'source_meeting' | 'round'>, earliest: Date): Promise<void> {
+async function proposeSlot(ctx: Context, p: Pick<Proposal, 'target' | 'people' | 'minutes' | 'title' | 'source_meeting' | 'round' | 'also'>, earliest: Date): Promise<void> {
   const deadline = addWorkingMinutes(ctx.clock.now(), RESPONSE_WINDOW_MINUTES);
   const calendars = new Map<string, string[]>();
   const slot = p.round <= MAX_ROUNDS ? await firstCommonSlot(p.people, p.minutes, earliest, async (user, date) => {
@@ -88,7 +88,7 @@ async function proposeSlot(ctx: Context, p: Pick<Proposal, 'target' | 'people' |
   await enqueue(ctx, `deadline:${p.target}`, 'proposal_deadline', { target: p.target }, deadline);
 }
 
-const nextRound = (p: Proposal) => ({ ...p, target: `${p.target.replace(/-R\d+$/, '')}-R${p.round + 1}`, round: p.round + 1 });
+const nextRound = (p: Proposal) => ({ ...p, target: `${p.target.replace(/-R\d+$/, '')}-R${Number(p.target.match(/-R(\d+)$/)?.[1] ?? 1) + 1}`, round: p.round + 1 });
 
 /** Records one answer. The event is created only when every required participant has accepted. */
 export async function answerProposal(ctx: Context, user: User, accepted: boolean, text: string, target?: string, suggested?: string): Promise<void> {
@@ -149,20 +149,66 @@ async function invitation(ctx: Context, p: Proposal): Promise<string> {
 export async function bookMeeting(ctx: Context, approvalId: string): Promise<void> {
   const [row] = await ctx.db.q('SELECT payload FROM approval WHERE id = $1', [approvalId]);
   const p = row!.payload as Proposal;
-  if (p.event_ref) return;
+  if (p.event_ref || p.cancel) return;
   const outcome = await act(ctx, 'communication', 'create_calendar_event', p.target, async () => {
     const { ref } = await once(ctx, { meetingId: p.source_meeting, itemId: p.target, target: 'calendar' },
     (key) => ctx.ports.calendar.findEvent(key),
-    async (key) => ctx.ports.calendar.createEvent(key, {
+    async (key) => {
+      // Somebody may have cancelled in this moment. Then the next attempt ends without an event.
+      if ((await ctx.db.q('SELECT payload FROM approval WHERE id = $1', [approvalId]))[0]!.payload.cancel) throw new Error(`${p.target} was cancelled before it was booked`);
+      return ctx.ports.calendar.createEvent(key, {
       title: p.title, from: new Date(p.from), to: new Date(p.to), attendees: p.people.map((id) => userById(id).email),
       description: await invitation(ctx, p),
-    }));
-    await ctx.db.q('UPDATE approval SET payload = payload || $2 WHERE id = $1', [approvalId, { event_ref: ref }]);
-    return ref;
+      });
+    });
+    const [saved] = await ctx.db.q('UPDATE approval SET payload = payload || $2 WHERE id = $1 RETURNING payload', [approvalId, { event_ref: ref }]);
+    return saved!.payload.cancelled ? undefined : ref;
   }, approvalId);
-  if (!outcome.done) return;
+  if (!outcome.done || !outcome.result) return;
   await emit(ctx, { type: 'meeting_scheduled', actor: ACTOR, source: 'calendar', meetingId: p.source_meeting, evidence: `${outcome.result} (${p.target}) at ${when(new Date(p.from))}. Everyone accepted.` });
 }
+
+/**
+ * The organiser can cancel a meeting. A required participant can ask for another time, which starts a new proposal.
+ * The request of the entitled person is the approval that level 3 needs. The calendar is changed by a job, so a failure is retried.
+ */
+export async function cancelMeeting(ctx: Context, user: User, target: string, reason: string, again = false, suggested?: string): Promise<void> {
+  const [row] = await ctx.db.q(`SELECT id, payload, decision FROM approval WHERE action = 'create_calendar_event' AND payload->>'target' = $1 ORDER BY requested_at DESC LIMIT 1 FOR UPDATE`, [target]);
+  const p = row?.payload as Proposal | undefined;
+  if (!p || p.expired || row!.decision === 'rejected') throw new InputRefused(`${target} is not a planned meeting`);
+  if (p.cancel) return; // Cancelled before.
+  const organiser = p.people[0]!;
+  if (again ? !p.people.includes(user.id) : user.id !== organiser) throw new InputRefused(again ? 'Only a participant can ask for another time' : `Only ${userById(organiser).name} can cancel this meeting, not ${user.name}. A participant can ask for another time`);
+  if (again && !row!.decision) throw new InputRefused('This meeting is not agreed yet. Please decline the proposal and name another time');
+  if (new Date(p.from) <= ctx.clock.now()) throw new InputRefused('This meeting has already started');
+  if (suggested && !(again && new Date(suggested) > ctx.clock.now())) throw new InputRefused('Another time needs a request to move the meeting, and it must be in the future');
+  await ctx.db.q('UPDATE approval SET payload = payload || $2 WHERE id = $1', [row!.id, { cancel: { by: user.id, reason, again, suggested } }]);
+  if (!row!.decision) await decide(ctx, row!.id, user, 'rejected', 'create_calendar_event');
+  const permission = await requestApproval(ctx, 'communication', 'cancel_calendar_event', target, { source_meeting: p.source_meeting });
+  await decide(ctx, permission, user, 'approved', 'cancel_calendar_event');
+  await enqueue(ctx, `cancel:${target}`, 'cancel_meeting', { approvalId: row!.id, permission, meetingId: p.source_meeting });
+}
+
+/** Takes the event out of the calendar, tells everybody and proposes a new time if one was asked for. A repeated job changes nothing twice. */
+export const withdrawMeeting = (ctx: Context, approvalId: string, permission: string): Promise<void> => ctx.db.tx(async () => {
+  const [row] = await ctx.db.q('SELECT payload FROM approval WHERE id = $1 FOR UPDATE', [approvalId]);
+  const p = row!.payload as Proposal;
+  if (p.cancelled || !p.cancel) return;
+  const { by, reason, again, suggested } = p.cancel;
+  let booked = p.event_ref;
+  const outcome = await act(ctx, 'communication', 'cancel_calendar_event', p.target, async () => {
+    // The event can exist although its reference was never saved, because the reply was lost. The lock waits for a booking that is running.
+    const key = `${p.source_meeting}:${p.target}:calendar`;
+    booked ??= await ctx.db.tx(() => ctx.ports.calendar.findEvent(key), key, true);
+    if (booked) await ctx.ports.calendar.cancelEvent(booked);
+    await ctx.db.q(`UPDATE approval SET payload = payload || '{"cancelled": true}' WHERE id = $1`, [approvalId]);
+  }, permission);
+  if (!outcome.done) return;
+  await emit(ctx, { type: 'meeting_cancelled', actor: userById(by).name, source: 'calendar', meetingId: p.source_meeting, from: booked ? 'booked' : 'proposed', to: again ? 'rescheduled' : 'cancelled', evidence: `${p.target}, planned for ${when(new Date(p.from))}: "${reason}"` });
+  for (const person of p.people) await send(ctx, { key: `${p.target}:cancelled:${person}`, type: 'reporting', action: 'send_request', to: person, meetingId: p.source_meeting, expected: 'None', text: `"${p.title}" on ${when(new Date(p.from))} is cancelled. ${userById(by).name}: "${reason}"${again ? ' I will propose another time.' : p.also?.length ? `\nThese topics were planned for it too and need another place:\n${p.also.map((t) => `- ${t}`).join('\n')}` : ''}` });
+  // An agreed meeting that has to move gets the full number of rounds again.
+  if (again) await proposeSlot(ctx, { target: nextRound(p).target, people: p.people, minutes: p.minutes, title: p.title, source_meeting: p.source_meeting, round: 1, ...(p.also ? { also: p.also } : {}) }, suggested ? new Date(suggested) : addWorkingMinutes(new Date(Math.max(new Date(p.to).getTime(), ctx.clock.now().getTime())), 0));
+}, undefined, true);
 
 /** No reply means no booking. At the deadline the organiser is told who has not answered. */
 export async function proposalDeadline(ctx: Context, target: string): Promise<void> {

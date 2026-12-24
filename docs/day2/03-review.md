@@ -192,6 +192,26 @@ Another AI agent checked the page, the live assistant and the documents. All 197
 
 Eight new tests cover these repairs. No further review followed. One point stays open: a run on the page lives in memory, so a restart of the service ends it.
 
+## Review 7: last gaps and the new interface
+
+Two AI agents only reviewed. One tried to break the rules from Phase 17, the other compared the pages and claims with the brief. All 24 numbered findings are repaired. The most important ones:
+
+| Finding | Repair |
+|---|---|
+| With a real clock, no reminder was ever sent for a task that nobody accepted. The check compared two times that were a few milliseconds apart. All tests used a clock that stands still, so they could not see it | The stored time of the assignment is used everywhere. One test now uses a clock that moves |
+| A meeting could stay in the calendar after it was cancelled, if the reply of the booking had been lost | The system looks for the event before it cancels |
+| The Architect could be left out if the message to them failed once | Each person is checked, not only the first |
+| Late work after a failed review did not reach the Product Manager again | Each submission counts as a new case |
+| A second confirmation could start a document proposal that competes with a task | All known tasks are checked, not only those in the message |
+| "Not tested yet" was accepted as test evidence in its own field, and "no tests failed" was refused | Rules for each part of a sentence, with nine examples as tests |
+| An answer to a request could be lost during a change of the same task | Both now use the same lock |
+| The report of the AI could not be read in the browser, and a person confirmed items without seeing them | New tab "Meeting report", and the items are part of the question |
+| Scenarios A and D ended with late requests and no reminder, because only F ran the hourly check | All scenarios run it. The late review in A now gets a reminder |
+| The page stood still while the list of speeds was open, and the keyboard lost its place after each step | Both repaired. Scenario A was run with the keyboard only |
+| The assignment check named the wrong scenario for the permission boundary and left out Git tags and branch protection | Corrected |
+
+I repaired these points and tested them again. No further review followed. The tests cover the repaired rules. The keyboard and the layout were checked in a browser and have no automatic test.
+
 ## Check of every section of the brief (24 December 2026)
 
 | Section | Asked for | State | What is missing |
@@ -203,12 +223,12 @@ Eight new tests cover these repairs. No further review followed. One point stays
 | 6 | Accounts and secrets | Done, without a Workspace | Workspace account |
 | 7 | Stack, defaults, decision records | Done | An OpenAI model runs instead of Claude, because I have no Claude key |
 | 8.3 to 8.6 | Definitions, lifecycle, authority, entity chain | Done | |
-| 8.7, 8.8 | Autonomy levels, governance | Done. 23 actions with a level | Protection of `main` is off by my decision (D-27) |
+| 8.7, 8.8 | Autonomy levels, governance | Done. 24 actions with a level | Protection of `main` is off by my decision (D-27) |
 | 8.9 | Nine agents | Combined into six, with reasons | |
 | 9.1 | Technology research | Done from documentation | Hands-on checks of Chat, Meet, Gemini and Grok |
-| 9.2 | Communication SOP and behaviour | Done | Escalation levels 2 and 3 are written only (L34) |
+| 9.2 | Communication SOP and behaviour | Done | Escalation levels 2 and 3 were built afterwards, in Phase 17 |
 | 9.3 | Transcripts, reports, extraction, languages | Done | Live Meet. Scores by a person. The meaning in Hindi was not checked |
-| 9.4 | Project Management SOP and tasks | Done, live in Fibery | Milestones and test evidence are written only (L35) |
+| 9.4 | Project Management SOP and tasks | Done, live in Fibery | Milestones and test evidence were built afterwards, in Phase 17 |
 | 9.5 | Agents, 18 skills, MCP | Done | **Live Google Chat (P0)** |
 | 9.6 | Events, latency, interventions, dashboard | Done, with all five views | "Slower than similar work" needs history (L23) |
 | 9.7 | Feedback and improvement | Done up to the approval | Approval, release and measurement with real users |

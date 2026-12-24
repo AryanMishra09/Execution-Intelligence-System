@@ -16,7 +16,8 @@ async function askFor(ctx: Context, a: Anomaly): Promise<{ to: string[]; expecte
   const owner = a.taskId ? (await ctx.db.q('SELECT owner_id FROM task WHERE id = $1', [a.taskId]))[0]?.owner_id as string : lead;
   switch (a.kind) {
     case 'Deadline at risk': return { to: [owner, lead, ...(a.waitsFor ? [a.waitsFor] : [])], type: 'escalation', expected: 'Confirm the date or propose a new one', text: `${a.detail}. Can it still be ready in time? If not, please propose a new date. It changes only when the Technical Lead agrees.` };
-    case 'Clarification pending': return { to: [a.waitsFor!], expected: 'Answer the open question', text: `Reminder: ${a.detail}. Somebody cannot continue without it.` };
+    case 'Clarification pending': return { to: [a.waitsFor!], expected: 'Answer the open question', text: `Reminder: ${a.detail}. Somebody may need your answer to continue.` };
+    case 'Milestone missed': return { to: [owner, lead], type: 'escalation', expected: 'Report the milestone or propose a new date for the task', text: `${a.detail}. The final date may be at risk. Is it reached, or what is missing?` };
     case 'Repeated validation failure': return { to: [lead], type: 'escalation', expected: 'Look at the work together with the owner and the reviewer', text: `${a.detail}. Another round alone will probably not help. Please check with both of them whether the acceptance criteria are clear.` };
     case 'Decision pending too long': {
       const [row] = await ctx.db.q('SELECT action FROM approval WHERE id = $1', [a.target]);

@@ -46,6 +46,7 @@ export const EXPLAIN: Record<string, [Stage, string, string]> = {
   meeting_proposed: ['Orchestrate', 'A time is proposed to each person', 'No answer is not a yes. Without all answers, nothing is booked.'],
   proposal_answered: ['Decide', 'A person answered the proposal', 'Each required person answers for themselves.'],
   meeting_scheduled: ['Act', 'The meeting is booked', 'Everyone accepted, and the calendars were checked once more just before.'],
+  meeting_cancelled: ['Act', 'A meeting was cancelled', 'The organiser may cancel it, and each participant may ask for another time. Everybody is told.'],
   extraction_confirmed: ['Decide', 'The Technical Lead confirmed the items', 'Until this moment, every task was only a draft.'],
   action_queued_for_approval: ['Decide', 'The agent waits for a person', 'This action commits somebody or changes approved knowledge, so an agent may not do it alone.'],
   approval_recorded: ['Decide', 'A person decided', 'The approval counts for this one action on this one thing, and only once.'],
@@ -100,11 +101,12 @@ export const JOBS: Record<string, string> = {
   propose_document: 'Compare the document with the decision and propose a change', assign_task: 'Check the fields of the task and assign it', book_meeting: 'Everyone accepted. Check the calendars again and book', proposal_deadline: 'The time to answer the proposal is over',
   check_acknowledgement: 'The time to accept the task is over. Did the owner answer?', check_due_date: 'The due date is reached. Is the work there?', check_dependency: 'The time to resolve the blocker is over', check_handoff: 'The time to accept the handoff is over', check_validation: 'The time for the review is over',
   check_merge: 'Ask GitHub whether a person merged the change', save_change_record: 'Save a record of the change', update_task_document: 'Tell the task about the new document', test_revision: 'Test the new version on all prepared meetings', measure_release: 'Look whether the new version helped',
+  escalate_further: 'It is still open. Tell the next level', cancel_meeting: 'Take the meeting out of the calendar and tell everybody',
   listen: 'Listen to the next minute of the meeting', watch: 'Regular check of all open work', propose_retention: 'Look for old transcripts',
 };
 const INPUTS: Record<string, string> = {
   meeting_started: 'switches the assistant on', extraction_confirmed: 'confirms the extracted items', task_acknowledged: 'accepts the task', deliverable_submitted: 'submits the work', validation_result: 'gives the result of the review', handoff_started: 'offers a handoff', handoff_answered: 'answers the handoff',
-  change_requested: 'asks for a change of the task', change_answered: 'decides about the change', document_reviewed: 'reviews the document change', pull_request_merged: 'merges the pull request on GitHub', feedback_given: 'gives feedback', feedback_answered: 'gives an example', revision_ready: 'hands in a new prompt version', improvement_decided: 'decides about the new version', proposal_response: 'answers the meeting proposal', chat_reply: 'writes a message',
+  change_requested: 'asks for a change of the task', change_answered: 'decides about the change', document_reviewed: 'reviews the document change', pull_request_merged: 'merges the pull request on GitHub', feedback_given: 'gives feedback', feedback_answered: 'gives an example', revision_ready: 'hands in a new prompt version', improvement_decided: 'decides about the new version', proposal_response: 'answers the meeting proposal', chat_reply: 'writes a message', meeting_cancelled: 'cancels or moves a meeting', milestone_reached: 'reports a milestone', request_answered: 'answers a request',
 };
 export const jobWords = (type: string) => JOBS[type] ?? type.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
 export const inputWords = (kind: string, name?: string) => (name ? `${name} ${INPUTS[kind] ?? kind.replaceAll('_', ' ')}` : { meeting_completed: 'A meeting ends', transcript_available: 'A meeting has ended, and its transcript is ready', transcript_delivered: 'The transcript is delivered once more' }[kind] ?? kind.replaceAll('_', ' '));

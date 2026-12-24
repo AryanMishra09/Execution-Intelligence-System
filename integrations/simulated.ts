@@ -91,11 +91,12 @@ export function simulatedCalendar(db: Db, busy: Record<string, [string, string][
   return {
     async busy(userId, day) {
       const prepared = day === date ? (busy[userId] ?? []).map(([from, to]) => ({ from: atIst(day, from), to: atIst(day, to) })) : [];
-      const booked = await db.outside(`SELECT body FROM simulated_record WHERE system = 'calendar' AND body->'attendees' ? $1`, [userById(userId).email]);
+      const booked = await db.outside(`SELECT body FROM simulated_record WHERE system = 'calendar' AND body->'attendees' ? $1 AND NOT body ? 'cancelled'`, [userById(userId).email]);
       return [...prepared, ...booked.map((b) => ({ from: new Date(b.body.from), to: new Date(b.body.to) }))];
     },
     createEvent: (key, event) => events.add(key, 'sim-calendar-event-', event),
-    findEvent: events.find,
+    async findEvent(key) { return (await db.outside(`SELECT ref FROM simulated_record WHERE system = 'calendar' AND key = $1 AND NOT body ? 'cancelled'`, [key]))[0]?.ref; },
+    cancelEvent: (ref) => events.update(ref, { cancelled: true }),
   };
 }
 

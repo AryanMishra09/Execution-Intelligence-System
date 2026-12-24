@@ -27,7 +27,7 @@ const BEHIND: Record<string, string[]> = {
   report_generated: ['transcript-to-report', 'transcript-normalisation'], intelligence_extracted: ['decision-extraction', 'action-item-extraction'],
   document_change_proposed: ['prd-extraction'], task_created: ['task-delegation'], task_assigned: ['task-delegation'],
   handoff_initiated: ['handoff-validation'], handoff_accepted: ['handoff-validation'], handoff_rejected: ['handoff-validation'],
-  threshold_exceeded: ['latency-detection'], expected_event_missing: ['latency-detection'], meeting_proposed: ['meeting-scheduling'], meeting_scheduled: ['meeting-scheduling'],
+  threshold_exceeded: ['latency-detection'], expected_event_missing: ['latency-detection'], meeting_proposed: ['meeting-scheduling'], meeting_scheduled: ['meeting-scheduling'], meeting_cancelled: ['meeting-scheduling'],
   document_change_merged: ['prd-extraction'], feedback_checked: ['feedback-analysis'], improvement_tested: ['research-to-improvement', 'versioning'], release_measured: ['research-to-improvement'],
   update_requested: ['progress-evaluation'], improvement_logged: ['research-to-improvement'],
 };

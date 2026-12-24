@@ -14,7 +14,7 @@
 | Suite | Tests | Passed | What it covers |
 |---|---:|---:|---|
 | Unit | 29 | 29 | Working time, permissions, citations, mandatory fields, progress updates, feedback, redaction, rules of the live assistant, skill files |
-| Integration | 170 | 170 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
+| Integration | 218 | 218 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, escalation levels, milestones, cancelled meetings, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
 | End to end | 6 | 6 | All six scenarios from recorded model answers |
 | Scenario checks | 63 | 63 | Expected outcomes written in the scenario files |
 
@@ -82,7 +82,7 @@ The [baseline](../baseline/baseline.md) is generated from the runs. Three values
 
 ### Do the agents create more work?
 
-In Scenario A, the system took 26 actions without a person and sent 8 messages that needed an answer. So a person was asked about once for every three actions. Two things worry me:
+In Scenario A, the system took 27 actions without a person and sent 9 messages that needed an answer. So a person was asked about once for every three actions. Two things worry me:
 
 - **Drafts stay open.** Scenarios A and B each leave five draft tasks, because the script confirms only one. In a real team, somebody must review all of them. If most drafts are not useful, the system moves work to the lead instead of removing it.
 - **Checking takes time.** The model gave wrong retry times in good English. A reader who trusts the text would miss it.

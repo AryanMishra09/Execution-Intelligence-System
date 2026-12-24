@@ -302,3 +302,54 @@ The format follows the [Day 1 decisions](../day1/01-decisions.md).
 - **Product trade-off:** none that I can see.
 - **Cost to change:** one line.
 - **In one line:** a quote is a quote only if every word matches.
+
+## D-41: Each escalation level looks again before it speaks
+
+- **Choice:** the levels, roles and waiting times are data in one file. Before each level, the system reads the records again and stops if the matter is settled. An incident, a payment risk or a privacy risk goes to the Product Manager and the Architect at once.
+- **Alternative:** plan all messages when the first limit passes, or send every delay to everybody.
+- **Reason:** a message to the Product Manager about something that is already done costs trust.
+- **Technical trade-off:** one more job for each open matter.
+- **Product trade-off:** the Product Manager gets more messages than before. The waiting times decide how many.
+- **Cost to change:** one line in the file.
+- **In one line:** the next level hears only about what is still open.
+
+## D-42: Whoever may cancel gives the approval by asking
+
+- **Choice:** cancelling a meeting is an action of level 3. The organiser may cancel. A required participant may ask for another time, and this ends the old meeting and starts a new proposal.
+- **Alternative:** ask all participants again before a meeting is cancelled.
+- **Reason:** a meeting works only if everybody accepted. If one required person cannot come, that is no longer true.
+- **Technical trade-off:** the calendar is changed by a job, so a short moment passes before the event is gone.
+- **Product trade-off:** one participant can move a meeting of many. Everybody sees who did it and why.
+- **Cost to change:** low.
+- **In one line:** a yes from everybody is needed to meet, and one no is enough to move it.
+
+## D-43: Ask for test evidence, and do not judge it
+
+- **Choice:** engineering work without a word about tests is not accepted for review. Fixed word rules decide. "Not tested yet" does not count.
+- **Alternative:** let the model judge the evidence, or accept the work and leave it to the reviewer.
+- **Reason:** the reviewer should not lose a round only to ask for tests. Whether the tests are good is a question for a person.
+- **Technical trade-off:** an unusual wording can be asked for once more. A separate field avoids this.
+- **Product trade-off:** a false statement passes this step.
+- **Cost to change:** low.
+- **In one line:** the system checks that evidence is there, and the reviewer checks that it is true.
+
+## D-44: No second author for the same document
+
+- **Choice:** the Documentation Agent now also proposes changes of specifications and SOPs of the project. It stays silent if a confirmed task already produces that document.
+- **Alternative:** always propose, or never touch these documents.
+- **Reason:** in Scenario A, Karan has the task to write the retry section of the specification. A proposal from an agent for the same section would compete with this work.
+- **Technical trade-off:** the task has to name the document in its scope or its work product.
+- **Product trade-off:** the lead decides by creating a task or not. The summary to the lead says so.
+- **Cost to change:** one function.
+- **In one line:** the agent writes only what nobody else was asked to write.
+
+## D-45: Show one thing at a time
+
+- **Choice:** the scenario page has one large card for the last event. Everything else is a picture or a tab. Every page is about one question of the viewer.
+- **Alternative:** keep all information on one screen, or use a dashboard tool.
+- **Reason:** a person who sees the system for the first time needs the story first and the records second. A Product Manager asks what is open and who it waits for, so the task board and the open requests are the easiest to reach.
+- **Technical trade-off:** the graphics are written by hand as SVG. There is still no framework and nothing is loaded from outside.
+- **Product trade-off:** some details need one more click.
+- **Honesty:** the assignment check is a list that I keep by hand. A test only checks that each named file and page exists.
+- **Cost to change:** low. The pages only read.
+- **In one line:** the story first, the proof one click away.

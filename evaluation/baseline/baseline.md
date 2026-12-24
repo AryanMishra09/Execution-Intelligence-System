@@ -14,8 +14,8 @@ Times are in working minutes, except 14 and 15, which are in normal minutes. The
 | 1. Transcripts processed successfully | 100% (2) | 100% (2) | 100% (1) | 100% (3) | 100% (1) | 100% (1) |
 | 4. Approved document changes incorporated | no data | no data | 100% (1) | no data | no data | no data |
 | 5. Acknowledgement latency | 11 min (1) | 41 min (1) | 11 min (1) | no data | no data | 10.5 min (2, longest 14) |
-| 6. Response latency | 51.4 min (7, longest 210) | 25.2 min (9, longest 89) | 79 min (4, longest 269) | 159.4 min (8, longest 1035) | no data | 17.6 min (13, longest 45) |
-| 7. Requests past their due time without an answer | 13% (8) | 0% (10) | 0% (5) | 27% (11) | 0% (1) | 0% (14) |
+| 6. Response latency | 51.4 min (7, longest 210) | 25.2 min (9, longest 89) | 79 min (4, longest 269) | 159.4 min (8, longest 1035) | no data | 29.6 min (14, longest 185) |
+| 7. Requests past their due time without an answer | 13% (8) | 0% (10) | 0% (5) | 27% (11) | 0% (1) | 0% (16) |
 | 8. Tasks with owner, reviewer and due date | 0% (5) | 17% (6) | 33% (3) | 0% (11) | 0% (3) | 50% (2) |
 | 9. Tasks accepted by their due date | 0% (1) | no data | no data | no data | no data | 100% (1) |
 | 10. Status updates without new information | 0% (1) | no data | no data | no data | no data | 50% (2) |
@@ -53,8 +53,8 @@ Prompt transcript-report@1.1.0, eight transcripts, F1 score.
 
 | Count | Scenario A | Scenario B | Scenario C | Scenario D | Scenario E | Scenario F |
 |---|---:|---:|---:|---:|---:|---:|
-| Messages sent | 8 | 11 | 6 | 15 | 1 | 18 |
-| People asked | 8 | 9 | 5 | 9 | 1 | 10 |
+| Messages sent | 9 | 11 | 7 | 19 | 1 | 21 |
+| People asked | 9 | 9 | 6 | 9 | 1 | 11 |
 | Approvals requested | 5 | 3 | 1 | 6 | 1 | 5 |
 | Approvals rejected | 0 | 0 | 0 | 2 | 0 | 0 |
 | Approvals waiting | 1 | 0 | 0 | 3 | 1 | 0 |
@@ -62,8 +62,8 @@ Prompt transcript-report@1.1.0, eight transcripts, F1 score.
 | Steps that needed a person | 0 | 0 | 0 | 0 | 0 | 0 |
 | Refused merge requests | 1 | 0 | 0 | 0 | 0 | 0 |
 | Drafts left open | 5 | 5 | 2 | 11 | 3 | 1 |
-| Reminders sent | 0 | 1 | 0 | 0 | 0 | 0 |
-| Actions without a person | 26 | 27 | 18 | 38 | 10 | 33 |
+| Reminders sent | 1 | 1 | 1 | 0 | 0 | 1 |
+| Actions without a person | 27 | 27 | 19 | 42 | 10 | 36 |
 | Refused | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Scenario checks

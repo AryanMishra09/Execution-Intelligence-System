@@ -18,7 +18,7 @@ The 18 items in Section 10.2 of the brief, and where they are. SOPs, skills and 
 | 12 | Source code | [src](../src/), [agents](../agents/), [integrations](../integrations/) | Complete for six scenarios |
 | 13 | Data architecture | [Data model](../architecture/data-model/README.md), [migrations](../migrations/) | Complete |
 | 14 | Integrations | [Integration code](../integrations/) | Model, GitHub, Fibery, Calendar, Drive and MCP used live. **Chat and Meet are simulated, so this item does not meet the P0 requirement yet** |
-| 15 | Dashboard | [Demonstration page](../observability/dashboards/demo-page.ts), [dashboard](../observability/dashboards/dashboard.ts), `http://localhost:3000` | A page that runs the scenarios step by step, the five views of the brief, and pages for Chat and Meet, KPIs, the live assistant and limits |
+| 15 | Dashboard | [Demonstration page](../observability/dashboards/demo-page.ts), [dashboard](../observability/dashboards/dashboard.ts), `http://localhost:3000` | An overview with pictures, a page that runs the scenarios step by step, the five views of the brief, a check of every module, and pages for Chat and Meet, KPIs, the live assistant and limits |
 | 16 | Test suite | [Tests](../tests/) | Unit, integration and end to end |
 | 17 | Demonstration | [Script](demonstration.md), [traces](../observability/execution-traces/) | Scenarios A to E, and F for functions that the first five do not show |
 | 18 | Evaluation report | [Report](../evaluation/performance/evaluation-report.md), [baseline](../evaluation/baseline/baseline.md), [roadmap](../evaluation/improvement-roadmap/README.md) | Complete for synthetic runs. Scores by a person are open |

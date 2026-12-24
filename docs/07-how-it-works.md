@@ -18,7 +18,7 @@ A meeting transcript arrives. A language model turns it into a structured report
 
 ## See it running
 
-Open `http://localhost:3000` and choose a scenario. Each click on "Next step" shows what happened, which agent worked, who has to answer and what is stored. The page only starts the same scenarios as the command line. It has no logic of its own.
+Open `http://localhost:3000`. The first page explains the idea with pictures. "Watch it work" leads to the scenarios. Each click on "Next step" shows what happened, which agent worked, who has to answer and what is stored. The page starts the same scenarios as the command line. It has no logic of its own.
 
 ## Scenario A, step by step
 
@@ -52,8 +52,9 @@ The stored trace is in [scenario-a.md](../observability/execution-traces/scenari
 | Events | Checks, stores and prints each step | [events.ts](../src/events.ts) |
 | Integrations | The connections to other tools, live or simulated | [integrations/](../integrations/ports.ts) |
 | Service | Receives signed messages, runs waiting jobs and shows the dashboard | [server.ts](../src/server.ts), [main.ts](../src/main.ts) |
-| Demonstration page | Runs a scenario step by step and explains each step | [demo.ts](../src/demo.ts), [demo-page.ts](../observability/dashboards/demo-page.ts), [story.ts](../observability/dashboards/story.ts) |
-| Dashboard | Pages for one run, read from the stored events | [dashboard.ts](../observability/dashboards/dashboard.ts) |
+| Scenario page | Runs a scenario step by step and explains each step | [demo.ts](../src/demo.ts), [demo-page.ts](../observability/dashboards/demo-page.ts), [story.ts](../observability/dashboards/story.ts) |
+| Dashboard | Pages for one run, read from the stored events | [dashboard.ts](../observability/dashboards/dashboard.ts), [graphics.ts](../observability/dashboards/graphics.ts) |
+| Other pages | Overview, assignment check, live meeting, measures and limits | [pages.ts](../observability/dashboards/pages.ts), [assignment.ts](../observability/dashboards/assignment.ts) |
 | Live assistant | Reads a meeting minute by minute. The model names a signal, and a table decides whether to speak, write or stay silent | [moderation.ts](../agents/communication/moderation.ts) |
 | MCP server | Lets another AI client use the same functions, with the same limits | [registry.ts](../integrations/mcp/registry.ts) |
 | Skills | One file for each method: rules, limits and tests | [skills/](../skills/README.md) |
@@ -111,6 +112,6 @@ docker compose up -d --build                                   # database and se
 docker compose run --rm app node src/main.ts scenario all      # all six scenarios
 ```
 
-For development, start only the database with `docker compose up -d db`, then use `npm run scenario a`, `npm test`, `npm run evaluate` and `npm run check:connections`. The demonstration page and the dashboard are at `http://localhost:3000`.
+For development, start only the database with `docker compose up -d db`, then use `npm run scenario a`, `npm test`, `npm run evaluate` and `npm run check:connections`. All pages are at `http://localhost:3000`.
 
 To run slowly for an audience, set `DEMO_CLOCK_SCALE=60` and `DEMO_MAX_WAIT_SECONDS=2` in `.env`. Each pause is then at most two seconds.

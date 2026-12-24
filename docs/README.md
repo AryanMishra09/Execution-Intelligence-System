@@ -12,7 +12,7 @@ SOPs, decision records and final architecture documents are in `sops/`, `researc
 | [Risk register](05-risk-register.md) | Risks and prepared responses |
 | [Requirements ledger](06-requirements-ledger.md) | Checklist of the brief's requirements |
 | [How it works](07-how-it-works.md) | Plain guide to the running system, with one run explained step by step |
-| [Demonstration script](demonstration.md) | The demonstration page, the order and the times |
+| [Demonstration script](demonstration.md) | The pages, the order and the times |
 | [Submission map](submission-map.md) | The 18 required items and where they are |
 | [Working rules](WORKING-RULES.md) | How work is reviewed and recorded |
 | [Decision records](../research/architecture-decisions/README.md) | One record for each layer of the stack |

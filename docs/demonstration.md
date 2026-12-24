@@ -1,31 +1,39 @@
 # Demonstration Script
 
-45 minutes: 10 for the walkthrough, 25 for the live run and 10 for questions. Everything is shown from one page, `http://localhost:3000`. It starts with one command:
+45 minutes: 10 for the walkthrough, 25 for the live run and 10 for questions. Everything is shown in the browser at `http://localhost:3000`. It starts with one command:
 
 ```bash
 docker compose up -d --build
 ```
 
-## The page
+## The pages
 
-| Part of the page | What it shows |
+| Page | Use it for |
 |---|---|
-| Six scenario buttons | Each starts one run. Tick a service to use the real one. Everything else is simulated |
-| "Ask me at the main approvals" | You answer for the lead and the reviewer. Other answers are marked "scripted" |
-| "Next step" | One click goes on until something happens. "Play" does it alone, at three speeds |
-| Steps in the brief | The steps of Section 9.9, ticked when the event behind each one is stored |
-| What is happening | One sentence, the lifecycle stage of Section 8.4 and the agent at work |
-| From the conversation to the result | The entity chain of Section 8.6. Each box opens its records |
-| Who has to answer | Each open request with its time limit |
-| Connections | Live, simulated or recorded, with the last use |
-| What an agent may not do alone | Each approval, with its level and the person |
-| Try it yourself | Four proofs after a run: merge, forbidden action, second delivery, MCP |
+| Overview | The first two minutes: the problem, the answer, and who does what |
+| Scenarios | The live run |
+| Live meeting | Play one of 14 meetings and see when the assistant speaks |
+| Assignment check | Any question of the type "did you build this?" |
+| Measures, Limits, All runs | Evidence, open points and the dashboard of each stored run |
 
-Other tabs: the live meeting assistant, measures, limits and all stored runs with their dashboard.
+### The scenario page, from top to bottom
+
+| Part | What it shows |
+|---|---|
+| Six stories | Each starts one run. Tick a service to use the real one. Everything else is simulated |
+| "Ask me at the main approvals" | You answer for the lead and the reviewer. Other answers are marked "scripted" |
+| "Next step" and "Play" | One click goes on until something happens. "Play" does it alone, at three speeds |
+| The road | How far the conversation has come, from the meeting to the result (Section 8.6) |
+| The large card | What just happened, why, the evidence, the agent at work and the lifecycle stage (Section 8.4) |
+| Who has to answer | Each open request with its time limit |
+| Steps of the assignment | The steps of Section 9.9, ticked when the event behind each one is stored |
+| Speaker notes | What to say in this story. Keep it closed on a shared screen |
+| Tabs | Task board, meeting report, who did what, document change, messages, approvals, connections, event log |
+| "Now try to break it" | Up to four proofs after a run: merge, forbidden action, second delivery, MCP |
 
 ## Before the demonstration
 
-1. Run `docker compose up -d --build` and open the page.
+1. Run `docker compose up -d --build` and open Scenarios.
 2. Run `npm run clean:demo`, look at the list, then `npm run clean:demo -- --yes`. Every line must say "none left".
 3. Run `npm test`, then click "Check all connections". Note which services answer.
 4. Practise Scenario C once with GitHub ticked, including the merge. Then clean up again.
@@ -35,30 +43,21 @@ Other tabs: the live meeting assistant, measures, limits and all stored runs wit
 
 | Minutes | Show | Main point |
 |---|---|---|
-| 2 | [How it works](07-how-it-works.md), first two sections | The model reads, the code decides, people commit |
+| 2 | Overview page | The model reads, the code decides, people commit |
 | 3 | [Architecture](../architecture/system-architecture/README.md) | One service, one database, live or simulated connections |
 | 2 | Authority table and core terms on the same page | Each kind of information has one owner system. SOP, agent, skill and execution instance, each with an example |
-| 2 | The page, line "Stage" | The table below: each lifecycle stage and its component |
+| 2 | Scenarios, the eight stages in the large card | Each lifecycle stage and its component |
 | 1 | [Decisions](day2/01-decisions.md) | One choice I would make differently |
 
-| Lifecycle stage | Component | Example in Scenario A |
-|---|---|---|
-| Observe | Webhook, transcript reader | The stand-up transcript arrives |
-| Contextualise | Meeting Intelligence Agent | The report links the dependency to the payment specification |
-| Evaluate | Observability Agent, document comparison | The PRD contradicts the decision |
-| Decide | People, through approvals | The Technical Lead confirms the tasks |
-| Orchestrate | Orchestrator, job table | It checks calendars and sets the time limits |
-| Act | Project Management, Communication and Documentation Agents | The task, the message and the pull request |
-| Verify | Reviewer, validation record | Ananya checks the work against the criteria |
-| Learn | Feedback and improvement records | A complaint becomes a tested prompt version (Scenario D) |
+The table [Lifecycle](../architecture/system-architecture/README.md#lifecycle) names the component of each stage and its example in Scenario A. The page lights up the same stages.
 
 ## Live run, 25 minutes
 
 | # | Min | On the page | What to point at | Item in Section 11.2 |
 |---|---|---|---|---|
 | 1 | 2 | "Check all connections" | Which services answer. State clearly that Google Chat and Meet are simulated | 1 |
-| 2 | 8 | Tick Fibery, GitHub, Calendar and Drive, and "Ask me at the main approvals". Start A. A live step takes about three seconds | You are asked before anything is assigned. Open the pull request, the Drive report, the task in Fibery and the meeting at 15:00 | 1, 5 |
-| 3 | 2 | "Trace one task backwards and forwards" | From the stand-up to the review. Then open "Versions" at one event: model, prompt and skill | 2, 7 |
+| 2 | 8 | Tick Fibery, GitHub, Calendar and Drive, and "Ask me at the main approvals". Start A. A live step takes about three seconds | You are asked before anything is assigned. Open the pull request, the Drive report, the task in Fibery and the meeting at 15:00 | 1, 5, 6 |
+| 3 | 2 | Tab "Task board", then "Trace one task from the meeting to the result" | From the stand-up to the review. Then tab "Event log", and open "Versions" at one event: model, prompt and skill | 2, 7 |
 | 4 | 2 | "Let an agent try to merge" | Level 4: the request is queued, not executed. The code for GitHub has no merge function | 5, 6 |
 | 5 | 1 | "Ask through MCP" | An MCP client inside the service asks for the latency of this task. The connection check used the HTTP address | 1 |
 | 6 | 3 | Start B, simulated, "Play" | Late at 16:13, one reminder in the same minute, 41 minutes against a limit of 30 | 3 |

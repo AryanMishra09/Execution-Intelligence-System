@@ -31,6 +31,7 @@ export const ACTIONS: Record<string, { level: 1 | 2 | 3 | 4; agents: AgentId[] }
   speak_in_meeting: { level: 1, agents: ['communication'] },
   propose_meeting: { level: 1, agents: ['communication'] },
   create_calendar_event: { level: 3, agents: ['communication'] },
+  cancel_calendar_event: { level: 3, agents: ['communication'] },
   escalate: { level: 1, agents: ['communication'] },
   open_pull_request: { level: 1, agents: ['documentation'] },
   merge_pull_request: { level: 4, agents: ['documentation'] },

@@ -141,8 +141,8 @@ export async function runScenario(name: ScenarioName, config: Config, log: (line
     return { kind: 'extraction_confirmed', user: i.user, text: i.text, meeting_id: source_item.slice(0, 7), tasks: [{ action_id: actionId, details }] };
   }
 
-  // The service looks for problems every hour. A scenario that shows this plans the same checks.
-  if (scenario.watch) for (let at = new Date(inputs[0]!.at); at <= new Date(scenario.until); at = addMinutes(at, 60)) await enqueue(ctx, `watch:${iso(at)}`, 'watch', {}, at);
+  // The service looks for problems every hour, and so does each scenario.
+  for (let at = new Date(inputs[0]!.at); at <= new Date(scenario.until ?? inputs.at(-1)!.at); at = addMinutes(at, 60)) await enqueue(ctx, `watch:${iso(at)}`, 'watch', {}, at);
 
   // Whatever happens next, a due job or an input, moves the clock forward.
   try { while (true) {

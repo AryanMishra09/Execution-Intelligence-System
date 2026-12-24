@@ -21,6 +21,8 @@ export interface Calendar {
   busy(userId: string, date: string): Promise<Busy[]>;
   createEvent(key: string, event: { title: string; from: Date; to: Date; attendees: string[]; description: string }): Promise<string>;
   findEvent(key: string): Promise<string | undefined>;
+  /** Cancelling an event that is already gone is not an error. */
+  cancelEvent(ref: string): Promise<void>;
 }
 
 export interface Tasks {

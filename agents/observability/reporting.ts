@@ -15,7 +15,7 @@ const TIMED: { id: number; name: string; sql: string; elapsed?: boolean; less?: 
   { id: 14, name: 'Time to detect a missing transcript', sql: `SELECT s.occurred_at AS a, min(e.occurred_at) AS b FROM execution_event s JOIN execution_event e ON e.meeting_id = s.meeting_id AND e.type = 'expected_event_missing' AND e.seq > s.seq WHERE s.type = 'meeting_completed' GROUP BY s.seq, s.occurred_at`, elapsed: true, less: 15, note: 'Counted from the time the transcript was due' },
   { id: 15, name: 'Time to recover from a failure', sql: `SELECT s.occurred_at AS a, min(e.occurred_at) AS b FROM execution_event s JOIN execution_event e ON e.meeting_id = s.meeting_id AND e.type = 'recovery_verified' AND e.seq > s.seq WHERE s.type = 'expected_event_missing' GROUP BY s.seq, s.occurred_at`, elapsed: true },
   // A closure and a transfer are decided in the moment they are asked, so they are not a wait.
-  { id: 0, name: 'Approval latency', sql: `SELECT requested_at AS a, decided_at AS b FROM approval WHERE decided_at IS NOT NULL AND action NOT IN ('close_task', 'transfer_ownership')`, note: 'Without steps that are approved in the moment they are requested' },
+  { id: 0, name: 'Approval latency', sql: `SELECT requested_at AS a, decided_at AS b FROM approval WHERE decided_at IS NOT NULL AND action NOT IN ('close_task', 'transfer_ownership', 'cancel_calendar_event')`, note: 'Without steps that are approved in the moment they are requested' },
 ];
 const mean = (n: number[]) => (n.length ? Math.round((n.reduce((a, b) => a + b, 0) / n.length) * 10) / 10 : null);
 
@@ -26,7 +26,7 @@ export async function kpis(ctx: Context): Promise<Kpi[]> {
     const minutes = (await ctx.db.q(sql)).map(({ a, b }) => (elapsed ? Math.round((b.getTime() - a.getTime()) / 60_000) : workingMinutesBetween(a, b)) - less);
     return { id, name, value: mean(minutes), unit: elapsed ? 'minutes' : 'working minutes', cases: minutes.length, max: minutes.length ? Math.max(...minutes) : undefined, note };
   }));
-  const requests = await ctx.db.q(`SELECT sent_at, responded_at, response_due_at FROM communication_event WHERE expected_outcome <> 'None'`);
+  const requests = await ctx.db.q(`SELECT sent_at, responded_at, response_due_at FROM communication_event WHERE expected_outcome <> 'None' AND NOT starts_with(id, 'COM-finding:')`);
   const updates = (await ctx.db.q(`SELECT coalesce(sum(jsonb_array_length(details->'updates')), 0)::int AS n FROM task WHERE details ? 'updates'`))[0]!.n as number;
   const version = await activeVersion(ctx);
   const scores = JSON.parse(readFileSync(new URL('../../prompts/evaluation/scores.json', import.meta.url), 'utf8'))[version] as { decisions: number[]; actions: number[] } | undefined;
@@ -40,7 +40,7 @@ export async function kpis(ctx: Context): Promise<Kpi[]> {
     share(4, 'Approved document changes incorporated', await count('document_change WHERE merged_as_reviewed'), await count(`document_change WHERE merged_as_reviewed IS NOT NULL OR review_result = 'approved'`), 'Merged with exactly the text that the owner had approved. An approval after the merge does not repair the figure'),
     share(17, 'Released improvements that worked', await count(`improvement_proposal WHERE effect = 'better'`), await count('improvement_proposal WHERE effect IS NOT NULL'), 'Counted after at least five new reports, or when a version is taken back'),
     share(7, 'Requests past their due time without an answer', requests.filter((r) => !r.responded_at && r.response_due_at && r.response_due_at < ctx.clock.now()).length, requests.length),
-    share(10, 'Status updates without new information', await count(`execution_event WHERE type = 'update_requested'`), updates),
+    share(10, 'Status updates without new information', await count(`execution_event WHERE type = 'update_requested' AND new_state IS NULL`), updates),
     share(8, 'Tasks with owner, reviewer and due date', await count(`task WHERE status NOT IN ('accepted','closed') AND owner_id IS NOT NULL AND reviewer_id IS NOT NULL AND due_at IS NOT NULL`), await count(`task WHERE status NOT IN ('accepted','closed')`), 'Open tasks. The rest are drafts that wait for the lead, because an assigned task always has all three'),
     share(9, 'Tasks accepted by their due date', accepted.filter((a) => a.at <= a.due_at).length, accepted.length, 'Review time counts too. Work can be submitted on time and still miss this'),
     share(13, 'Work accepted at the first review', validated.filter((v) => v.first === 'accepted').length, validated.length),

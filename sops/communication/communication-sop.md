@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-COM-001, 0.3.0 |
+| ID and version | SOP-COM-001, 0.4.0 |
 | Status | Draft, awaiting approval |
 | Owner | Product Manager |
 
@@ -171,7 +171,14 @@ After the meeting, the organiser gets one message with the points that are still
 | 2 | One full threshold after level 1 | Product Manager | Decide on scope, priority or date |
 | 3 | Incident, payment or privacy risk | Product Manager and Architect at once | Decide whether to stop the work |
 
-A pending decision goes to its decision-maker first. Reminders are paused outside working hours, except at level 3.
+A pending decision goes to its decision-maker first. Limits count working time only, also in an incident. The message at level 3 is sent in the moment the problem is known.
+
+- The levels, their roles and their waiting times are in [thresholds.json](../../observability/metrics/thresholds.json).
+- Before each level, the system looks again. If the matter is settled, nobody else is told.
+- Level 3 applies to tasks with the context incident, payment risk or privacy risk. It is used when somebody reports a blocker, and when the limit for an acceptance, a handoff, a blocker, a review or the due date passes. Level 1 still follows, and level 2 is left out.
+- For late work, the lead is told together with the owner. The Product Manager follows one response limit later.
+- Nobody is told about their own delay as if it were somebody else's. If the Technical Lead is late, the next message goes to the Product Manager.
+- The review of a document change has no timer of its own. The hourly check sends one reminder when it is late.
 
 ## Scheduling a follow-up meeting
 
@@ -192,7 +199,9 @@ A pending decision goes to its decision-maker first. Reminders are paused outsid
 - If the only common slot falls inside the response window, it can be booked as soon as everyone accepts.
 - Times are stored with an offset and shown in each person's time zone. The default is IST.
 - If two people ask for the same discussion, the system proposes one meeting.
-- The organiser can cancel. A required participant can ask to reschedule, which starts a new proposal.
+- The organiser can cancel. A required participant can ask to reschedule, which starts a new proposal. The organiser is the first person named for the meeting.
+- The request of the entitled person is the approval. Everybody is told who cancelled and why, and the time in the calendars is free again.
+- A meeting that has started cannot be cancelled.
 
 ## What the system does today
 
@@ -200,12 +209,21 @@ A pending decision goes to its decision-maker first. Reminders are paused outsid
 |---|---|
 | Delegation, handoff, clarification, escalation, reporting, approval, validation and feedback | Built. Chat itself is simulated |
 | Decision-making, review, collaboration | Partly built. Decisions and follow-ups are taken from meetings, and document reviews are requested and watched |
-| Verification, consultation, knowledge transfer | Contracts only. The system does not track them as their own type |
+| Verification, consultation, knowledge transfer | Built. The contract is checked in [code](../../agents/communication/contracts.ts), and a request with a missing part is not sent. See the table below |
 | Handoff with eight parts, acceptance, rejection, reminder and escalation | Built. Part of Scenario F |
 | Live moderation in all eight kinds of meeting | Built with simulated captions, and tested on 14 prepared meetings. Scenario F shows a stand-up. Not tested in Google Meet |
 | Follow-up meetings: steps 1 to 10 | Built. For step 3, two people who need ten minutes or less are asked to use a message |
 | One meeting for the same discussion, and a time suggested by a participant | Built |
-| Escalation levels 0 and 1 | Built |
-| Escalation levels 2 and 3 | Written only |
+| Escalation levels 0 to 3 | Built for late answers, handoffs, blockers, reviews and late work |
 | Commitment confirmation | Written only. The lead sees tentative actions in the summary |
-| Cancelling a booked meeting | Written only |
+| Cancelling and moving a booked meeting | Built. Tested with the simulated calendar. The live call has only been tested against prepared answers |
+
+**When the system uses the three types**
+
+| Type | Sent when | Asked | What happens with the answer |
+|---|---|---|---|
+| Verification | An engineering task was accepted and closed | QA, or the lead if QA had a part in the task | A note on the task. A defect goes to the lead, who decides about a new task |
+| Consultation | A review failed for the second time | The Architect, or the lead if the Architect had a part in the task | A note on the task. The owner gets the advice and still decides |
+| Knowledge transfer | A handoff was accepted | The new owner | A note on the task. If something is unclear, the earlier owner is asked to explain it |
+
+An unanswered request is found by the hourly check. If the new owner submits the work, the knowledge transfer counts as answered.

@@ -51,6 +51,12 @@ test('a person who may not do something gets a clear refusal', async () => {
   expect(reply.status).toBe(422);
   expect(await reply.text()).toContain('Only Rohan Desai can confirm');
 });
+test('the newer messages pass the form check and reach their rules', async () => {
+  // 422 comes from the rule behind the form. 400 would mean that the form refuses the message.
+  const inputs = [{ kind: 'milestone_reached', task_id: 'x', milestone: 'draft' }, { kind: 'meeting_cancelled', proposal: 'x', reschedule: true, suggested: '2027-01-05T15:00:00+05:30' }, { kind: 'request_answered', request: 'x', result: 'done' }, { kind: 'deliverable_submitted', task_id: 'x', document: 'd', test_evidence: 'Two tests pass' }];
+  for (const input of inputs) expect((await post('/inputs', { user: 'USR-04', text: 'x', ...input })).status, input.kind).toBe(422);
+  expect((await post('/inputs', { user: 'USR-04', text: 'x', kind: 'request_answered', request: 'x', result: 'maybe' })).status).toBe(400);
+});
 test('the same signed message counts once, and a failure on our side can be sent again', async () => {
   const input = { kind: 'meeting_completed', meeting_id: 'MTG-006' };
   const time = Date.now();

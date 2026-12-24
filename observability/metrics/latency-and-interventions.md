@@ -1,6 +1,6 @@
 # Latency, Anomalies and Interventions
 
-**Status:** version 0.5.0. All ten kinds of latency are measured for each task or meeting. The limits are proposals until Q12 is answered. They count working hours, 10:00 to 19:00 IST. The service reads them from [thresholds.json](thresholds.json).
+**Status:** version 0.6.0. All ten kinds of latency are measured for each task or meeting. The limits are proposals until Q12 is answered. They count working hours, 10:00 to 19:00 IST. The service reads them from [thresholds.json](thresholds.json).
 
 ## Latency metrics
 
@@ -28,7 +28,19 @@ Three more limits belong to the regular check:
 The kind of message and the context change a limit:
 
 - A meeting proposal has to be answered in 2 hours. An approval, a handoff and a report have their own response times in the file.
-- A task with the context "incident" uses the critical column for everything.
+- A task with the context "incident", "payment risk" or "privacy risk" uses the critical column for everything.
+- A verification, a consultation and a knowledge transfer have their own response times in the file.
+
+**Escalation after a limit**
+
+| Level | Who | Waits | Example: a critical task is not accepted |
+|---|---|---|---|
+| 0 | The person who has to answer | Until the limit | 30 min |
+| 1 | Technical Lead | Half the limit, at least 15 min | 45 min |
+| 2 | Product Manager | One full limit, at least 15 min | 75 min |
+| 3 | Product Manager and Architect | Not at all, for an incident, a payment risk or a privacy risk | 30 min |
+
+An assignment of more than five working days needs milestones. This limit is in the same file.
 
 A meaningful reply answers the question, gives a date or names a blocker. "OK" to a question does not stop the clock.
 
@@ -53,7 +65,9 @@ A meaningful reply answers the question, gives a date or names a blocker. "OK" t
 | Update without information | Ask for what is missing | 1 | Implement |
 | Deadline missed | Ask for the work or a new date, and tell the lead | 1. Changing the date is 3 | Implement |
 | Deadline at risk | Ask the owner and the lead to confirm the date or propose a new one, and tell the person the task waits for | 1. Changing the date is 3 | Implement |
-| Repeated validation failure | Ask the lead for a deeper review with the owner and the reviewer | 1 | Implement |
+| Repeated validation failure | Ask the lead for a deeper review with the owner and the reviewer, and an expert for advice | 1 | Implement |
+| Milestone missed (added) | Ask the owner and the lead whether the final date is at risk | 1 | Implement |
+| Review or blocker still open after the reminder (added) | Tell the next level | 1 | Implement |
 | Decision pending too long | Escalate to the decision-maker | 1 | Implement |
 | Documentation not updated | Open a change proposal, and tell the document owner if it stays open too long | 1 | Implement |
 | Accepted but not started, no update, or progress without a work product (added) | Ask the owner for a specific update | 1 | Implement |
@@ -80,7 +94,7 @@ The hourly check applies these rules and sends the message above. A problem is r
 | Document changes not incorporated | Pull requests that are open too long |
 | Work slower than similar earlier work | More than twice the median of at least three closed tasks of the same category |
 
-Added: deadline at risk, late after a change of scope, reviews and clarifications without an answer, open questions from a meeting, meetings that were not processed, and steps that stopped.
+Added: missed milestones, deadline at risk, late after a change of scope, reviews and clarifications without an answer, open questions from a meeting, meetings that were not processed, and steps that stopped.
 
 ## Bottlenecks
 

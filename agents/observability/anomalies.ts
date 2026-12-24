@@ -1,6 +1,7 @@
 import type { Context } from '../../src/context.ts';
 import { userById } from '../../src/organisation.ts';
-import { addWorkingMinutes, workingMinutesBetween } from '../../src/time.ts';
+import { addWorkingMinutes, iso, workingMinutesBetween } from '../../src/time.ts';
+import type { Milestone } from '../project-management/agent.ts';
 import { dueAt, limitFor, type Metric, type Priority } from './agent.ts';
 
 /** `expected` separates a delay with a known and current reason from a real problem. */
@@ -16,7 +17,9 @@ export async function findAnomalies(ctx: Context): Promise<Anomaly[]> {
   const late = (metric: Metric, r: { priority?: string | null; context?: string | null }, from: Date) => dueAt(metric, (r.priority ?? 'normal') as Priority, from, { context: r.context }) < now;
   const add = (kind: string, r: any, detail: string, since: Date, expected = false) => found.push({ kind, target: r.id, taskId: r.task_id ?? null, meetingId: r.meeting_id ?? null, detail, expected, since, ...(r.waits_for === undefined ? {} : { waitsFor: r.waits_for }) });
 
-  const open = await ctx.db.q(`SELECT t.id, t.id AS task_id, t.meeting_id, t.title, t.priority, t.status, t.category, t.due_at, t.details->>'context' AS context, u.name AS owner,
+  // A milestone that was missed stays missed while the work is reviewed. Otherwise a failed review would report it a second time.
+  const missedBefore = new Set((await ctx.db.q(`SELECT target FROM finding WHERE kind = 'Milestone missed' AND cleared_at IS NULL`)).map((f) => f.target));
+  const open = await ctx.db.q(`SELECT t.id, t.id AS task_id, t.meeting_id, t.title, t.priority, t.status, t.category, t.due_at, t.details->>'context' AS context, t.details->'milestones' AS milestones, u.name AS owner,
       (SELECT max(e.occurred_at) FROM execution_event e WHERE e.task_id = t.id AND e.type = 'task_assigned') AS assigned_at,
       (SELECT max(e.occurred_at) FROM execution_event e WHERE e.task_id = t.id AND e.type = 'task_acknowledged') AS acknowledged_at,
       (SELECT max(e.occurred_at) FROM execution_event e WHERE e.task_id = t.id AND (e.actor = u.name OR e.type = 'task_changed')) AS last_word,
@@ -52,6 +55,7 @@ export async function findAnomalies(ctx: Context): Promise<Anomaly[]> {
     if (t.moved >= 2) add('Completion date moves repeatedly', t, `The due date of "${t.title}" moved ${t.moved} times`, t.last_word ?? now);
     const usual = median(finished.filter((f) => f.category === t.category).map((f) => workingMinutesBetween(f.a, f.b)));
     if (working && usual && t.acknowledged_at && workingMinutesBetween(t.acknowledged_at, now) > 2 * usual) add('Slower than similar work', t, `"${t.title}" has taken more than twice the usual ${usual} working minutes of closed ${t.category} tasks`, t.acknowledged_at);
+    for (const m of (t.milestones ?? []) as Milestone[]) if ((!['submitted', 'in_validation'].includes(t.status) || missedBefore.has(`${t.id}:${m.title}`)) && !m.reached_at && new Date(m.due) < now) add('Milestone missed', { ...t, id: `${t.id}:${m.title}` }, `"${m.title}" of "${t.title}" was due ${iso(new Date(m.due)).slice(0, 16).replace('T', ' ')} and ${t.owner} has not reported it`, new Date(m.due));
     if (t.failed >= 2) add('Repeated validation failure', t, `"${t.title}" failed its review ${t.failed} times`, t.assigned_at ?? now);
   }
   for (const d of dependencies) {
@@ -77,12 +81,13 @@ export async function findAnomalies(ctx: Context): Promise<Anomaly[]> {
     const overdue = late('documentation', {}, c.at);
     add(overdue ? 'Document not updated' : 'Document change waits for a person', c, `${c.document_id}: ${c.pull_request_url ?? 'no pull request yet'}`, c.at, !overdue);
   }
-  for (const u of await ctx.db.q(`SELECT task_id AS id, task_id, meeting_id, count(*)::int AS n, max(occurred_at) AS at FROM execution_event e WHERE type = 'update_requested' AND EXISTS (SELECT 1 FROM task t WHERE t.id = e.task_id AND t.status IN ('acknowledged','in_progress','blocked')) GROUP BY task_id, meeting_id HAVING count(*) >= 2`)) add('Updates without progress', u, `${u.n} updates gave no new information`, u.at);
-  for (const c of await ctx.db.q(`SELECT c.id, c.task_id, c.meeting_id, c.response_due_at AS at, c.expected_outcome, c.responder_id, t.priority FROM communication_event c LEFT JOIN task t ON t.id = c.task_id WHERE c.type = 'clarification' AND c.responded_at IS NULL AND c.expected_outcome <> 'None' AND c.response_due_at < $1 AND NOT starts_with(c.id, 'COM-finding:')`, [now])) {
+  for (const u of await ctx.db.q(`SELECT task_id AS id, task_id, meeting_id, count(*)::int AS n, max(occurred_at) AS at FROM execution_event e WHERE type = 'update_requested' AND new_state IS NULL AND EXISTS (SELECT 1 FROM task t WHERE t.id = e.task_id AND t.status IN ('acknowledged','in_progress','blocked')) GROUP BY task_id, meeting_id HAVING count(*) >= 2`)) add('Updates without progress', u, `${u.n} updates gave no new information`, u.at);
+  for (const c of await ctx.db.q(`SELECT c.id, c.task_id, c.meeting_id, c.response_due_at AS at, c.expected_outcome, c.responder_id, t.priority FROM communication_event c LEFT JOIN task t ON t.id = c.task_id WHERE (c.type IN ('clarification','verification','consultation','knowledge_transfer') OR (c.type = 'approval' AND c.task_id IS NULL AND c.id LIKE '%:review')) AND c.responded_at IS NULL AND c.expected_outcome <> 'None' AND c.response_due_at < $1 AND NOT starts_with(c.id, 'COM-finding:')`, [now])) {
+    // The review of a document change has no timer of its own. The other approvals have one or are open decisions.
     add('Clarification pending', { ...c, waits_for: c.responder_id }, `${userById(c.responder_id).name} has not answered: ${c.expected_outcome.toLowerCase()}`, c.at);
   }
-  for (const m of await ctx.db.q(`SELECT m.id, m.id AS meeting_id, min(e.occurred_at) AS at, count(*)::int AS n, (SELECT count(*)::int FROM execution_event s WHERE s.meeting_id = m.id AND s.type = 'meeting_scheduled') AS done FROM meeting m JOIN execution_event e ON e.meeting_id = m.id AND e.type = 'follow_up_identified' AND e.new_state IS NULL GROUP BY m.id`)) {
-    if (m.n > m.done && late('scheduling', {}, m.at)) add('Follow-up meeting not scheduled', m, `${m.id} needed ${m.n} follow-up${m.n > 1 ? 's' : ''}, and ${m.done} ${m.done === 1 ? 'is' : 'are'} booked`, m.at);
+  for (const m of await ctx.db.q(`SELECT m.id, m.id AS meeting_id, min(e.occurred_at) AS at, count(*)::int AS n, (SELECT count(*)::int FROM execution_event s WHERE s.meeting_id = m.id AND s.type = 'meeting_scheduled') - (SELECT count(*)::int FROM execution_event s WHERE s.meeting_id = m.id AND s.type = 'meeting_cancelled' AND s.new_state = 'rescheduled' AND s.previous_state = 'booked') + (SELECT count(*)::int FROM execution_event s WHERE s.meeting_id = m.id AND s.type = 'meeting_cancelled' AND s.new_state = 'cancelled' AND s.previous_state = 'proposed') AS done FROM meeting m JOIN execution_event e ON e.meeting_id = m.id AND e.type = 'follow_up_identified' AND e.new_state IS NULL GROUP BY m.id`)) {
+    if (m.n > m.done && late('scheduling', {}, m.at)) add('Follow-up meeting not scheduled', m, `${m.id} needed ${m.n} follow-up${m.n > 1 ? 's' : ''}, and ${m.done} ${m.done === 1 ? 'is' : 'are'} settled`, m.at);
   }
   for (const q of await ctx.db.q(`SELECT m.id, m.id AS meeting_id, r.created_at AS at, jsonb_array_length(r.body->'unresolved_questions') AS n FROM transcript_report r JOIN transcript t ON t.id = r.transcript_id JOIN meeting m ON m.id = t.meeting_id
       WHERE jsonb_array_length(r.body->'unresolved_questions') > 0 AND NOT EXISTS (SELECT 1 FROM meeting next WHERE next.requested_by_meeting_id = m.id)`)) {

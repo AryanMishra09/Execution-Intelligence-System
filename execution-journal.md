@@ -84,3 +84,17 @@ All records of 23 and 24 December are in the folder `docs/day2`, because I moved
 9. **What I would improve next:** live Google Chat, a merge by hand, and the first scores by a person.
 
 **AI assistance:** Claude Code wrote the code, tests and documents under my direction. An OpenAI model produced the model answers.
+
+## Day 2 work, third part of 24 December 2026
+
+1. **What I understood from the assignment:** the demonstration is also a test of how clearly I can explain. My first page showed everything and explained little.
+2. **What I researched:** which parts of the brief were still only written in an SOP and need neither an account nor an answer.
+3. **What assumptions I made:** a viewer first wants the story and then the records. The levels of the escalation and their waiting times are my proposal until Q15 is answered.
+4. **What decisions I took:** D-41 to D-45 in the [Day 2 decisions](docs/day2/01-decisions.md).
+5. **Why I took those decisions:** each level of an escalation costs trust if it comes for nothing, so the system looks again before it speaks. In the interface, one thing at a time is easier to follow.
+6. **What I implemented:** escalation to the Product Manager and Architect, milestones, cancelling a meeting, test evidence, three more message types, changes of specifications and SOPs, deletion of old events, and a new interface with a check of the assignment.
+7. **What did not work:** with a real clock, the reminder for an unaccepted task was never sent. All tests used a clock that stands still, so they passed.
+8. **What I changed:** the stored time is used everywhere, and one test uses a clock that moves. All scenarios now run the hourly check.
+9. **What I would improve next:** the same as before: live Google Chat, a merge by hand and scores by a person.
+
+**AI assistance:** Claude Code wrote the code, tests and documents under my direction. An OpenAI model produced the model answers.
