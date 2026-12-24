@@ -30,7 +30,9 @@ Open `http://localhost:3000`. The first page explains the idea with pictures. "W
 | 15:36 | The second transcript arrives. The report finds four decisions and drafts three tasks | Drafts commit nobody |
 | 15:41 | The Technical Lead confirms. A pull request proposes the PRD correction, and the task goes to Karan | The approved PRD itself has not changed |
 | 15:52 | Karan accepts | The 30-minute clock stops |
-| 5 Jan, 16:40 | Karan submits. Ananya gets the acceptance criteria | "Done" from the owner does not close a task |
+| 5 Jan, 11:30 | Karan hands the task to Nikhil, with the state of the work and the open question | A handoff without its eight parts is refused |
+| 11:45 | Nikhil accepts, and becomes the owner | Until then, Karan stays responsible |
+| 16:40 | Nikhil submits. Ananya gets the acceptance criteria | "Done" from the owner does not close a task |
 | 6 Jan, 11:10 | Ananya accepts, and the task closes | The reviewer is never the owner |
 | After | The agent asks to merge the pull request. The request waits for a person | The agent cannot change approved knowledge |
 
@@ -49,7 +51,7 @@ The stored trace is in [scenario-a.md](../observability/execution-traces/scenari
 | Permission check | Every agent action passes through one function | [governance.ts](../src/governance.ts) |
 | Duplicate protection | Creates something in another system at most once | [idempotency.ts](../src/idempotency.ts) |
 | Job table | A to-do list with times. It also works as the alarm clock | [jobs.ts](../src/jobs.ts) |
-| Events | Checks, stores and prints each step | [events.ts](../src/events.ts) |
+| Events | Checks and stores each step. The running service also prints it as one line of JSON | [events.ts](../src/events.ts) |
 | Integrations | The connections to other tools, live or simulated | [integrations/](../integrations/ports.ts) |
 | Service | Receives signed messages, runs waiting jobs and shows the dashboard | [server.ts](../src/server.ts), [main.ts](../src/main.ts) |
 | Scenario page | Runs a scenario step by step and explains each step | [demo.ts](../src/demo.ts), [demo-page.ts](../observability/dashboards/demo-page.ts), [story.ts](../observability/dashboards/story.ts) |
@@ -59,7 +61,7 @@ The stored trace is in [scenario-a.md](../observability/execution-traces/scenari
 | MCP server | Lets another AI client use the same functions, with the same limits | [registry.ts](../integrations/mcp/registry.ts) |
 | Skills | One file for each method: rules, limits and tests | [skills/](../skills/README.md) |
 
-## Seven ideas to understand
+## Ten ideas to understand
 
 **1. Duplicate protection.** Each created item has a key made of the meeting, the item and the target system, for example `MTG-002:MTG-002-A2:tasks`. The system saves the key before it creates anything. If the same request comes again, it returns the first result. If the reply was lost, it searches the other system for the key before it tries again.
 
@@ -75,11 +77,17 @@ The stored trace is in [scenario-a.md](../observability/execution-traces/scenari
 
 **7. An expected delay is not a problem.** A task that waits for an answer is listed as an expected delay until the time limit for that answer has passed. After that it is a problem, and it belongs to the person who owes the answer.
 
+**8. Some conversations stay out.** A one-to-one is not kept: no report, no transcript, only a note that it was left out. If somebody does not agree to the recording, nothing is processed. A private matter goes to a higher level only after a person has approved it. A meeting marked as confidential gets its tasks, but its words are not copied to Drive, GitHub, the calendar or the dashboard.
+
+**9. Every request has a way back.** An owner can ask a question, and the lead's answer becomes a note on the task. The lead can say that a draft is not needed. Who gives no answer gets one reminder. Then the next person is told.
+
+**10. Fibery owns the task, but not the approval.** If somebody changes the owner or the date there, the system follows within an hour. If somebody sets a task to "accepted" by hand, the system sets it back, because the reviewer has not answered.
+
 ## The six scenarios in one line each
 
 | Scenario | Story |
 |---|---|
-| A | A stand-up shows a missing decision. The system finds a time for the right people, reads the second meeting, proposes the document change and follows the task until it is accepted |
+| A | A stand-up shows a missing decision. The system finds a time for the right people, reads the second meeting, proposes the document change and follows the task through a handoff until it is accepted |
 | B | A developer does not answer. The system reminds once, finds the person who can remove the blocker, and measures the delay |
 | C | The document owner checks the proposed change and a person merges it. Then the decision counts as approved, and the task and the meeting record name the new text |
 | D | Two people complain about reports. The system checks both complaints, sees a pattern, tests a new prompt version and lets the Product Manager decide |

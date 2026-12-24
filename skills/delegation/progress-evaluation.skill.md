@@ -1,6 +1,6 @@
 ---
 id: progress-evaluation
-version: 1.1.0
+version: 1.1.1
 status: draft
 built: yes
 owner: Project Management
@@ -25,7 +25,7 @@ The new update and the earlier updates on the same task.
 
 ## 4. Execution instructions
 
-1. Look for facts: a document, a number, a date, a remaining step or a blocker.
+1. Look for facts that somebody can check: a work product, what is left, or a date. A number alone is not enough. A blocker takes its own path.
 2. Compare the words with the earlier updates.
 3. If the update is empty or repeated, ask for what is missing.
 4. Store a useful update as an event, so that silence can be noticed.
@@ -45,7 +45,7 @@ None. The check is plain code, so it gives the same answer every time.
 
 ## 8. Error handling
 
-When unsure, accept the update. A wrong question costs more trust than a missed one.
+One fact that somebody can check is enough: a work product, what is left or a date. An update without any of them gets a question, whatever words it uses.
 
 ## 9. Validation criteria
 

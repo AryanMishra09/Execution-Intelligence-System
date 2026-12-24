@@ -24,10 +24,10 @@
 | 11 | Handoff acceptance latency | Mean of accepted − initiated | Events | Weekly | Technical Lead |
 | 12 | Blocker resolution time | Mean of resolved − raised | Events | Weekly | Technical Lead |
 | 13 | First-pass acceptance rate | Tasks accepted at first validation ÷ tasks validated | Events | Weekly | QA Engineer |
-| 14 | Time to detect failures | Mean of detected − time the event was due | Events | Each failure | Technical Lead |
+| 14 | Time to detect a missing transcript | Mean of detected − time the transcript was due. Other failed steps are recorded in the moment they fail, so their time to detect is zero by design | Events | Each missing transcript | Technical Lead |
 | 15 | Time to recover from failures | Mean of recovery verified − failure detected | Events | Each failure | Technical Lead |
 | 16 | Actionable feedback | Items with a behaviour, evidence and impact ÷ feedback items | Feedback records | Weekly | Product Manager |
-| 17 | Improvement effectiveness | Confirmed complaints for each report after the release, compared with before. It needs at least five reports on each side | Feedback and events | Each improvement | Product Manager |
+| 17 | Improvement effectiveness | Share of released versions that got fewer confirmed complaints for each report than the version before. A version is judged after at least five reports made with it, or when it is taken back | Feedback and events | Each improvement | Product Manager |
 
 The F1 score combines precision and recall in one number. Averages are reported with the number of cases and the highest value, because a small set can hide one long delay. KPIs with no cases are reported as "no data", not as zero.
 

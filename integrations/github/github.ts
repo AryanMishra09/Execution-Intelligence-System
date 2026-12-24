@@ -18,12 +18,16 @@ export function github(repo: Repo, run: string, options: Partial<HttpOptions> = 
   const branchFor = (key: string) => `proposal/${run}/${key}`.toLowerCase().replace(/[^a-z0-9/_-]+/g, '-');
   const alreadyExists = (e: unknown) => e instanceof HttpError && e.status === 422;
 
-  const pullsOf = (key: string): Promise<{ number: number; html_url: string }[]> => call('GET', `/pulls?state=all&head=${encodeURIComponent(`${owner}:${branchFor(key)}`)}`);
+  const pullsOf = (key: string): Promise<{ number: number; html_url: string; labels?: { name: string }[] }[]> => call('GET', `/pulls?state=all&head=${encodeURIComponent(`${owner}:${branchFor(key)}`)}`);
 
   const adapter: GitHub = {
     async readFile(path) { return decode((await fileAt(path, base)).content); },
     async readProposal(key, path) { return decode((await fileAt(path, branchFor(key))).content); },
-    async findPullRequest(key) { return (await pullsOf(key))[0]?.html_url; },
+    async findPullRequest(key, labels = []) {
+      const [found] = await pullsOf(key);
+      if (found && labels.some((l) => !found.labels?.some((x) => x.name === l))) await call('POST', `/issues/${found.number}/labels`, { labels });
+      return found?.html_url;
+    },
     async proposalState(key) {
       const [found] = await pullsOf(key);
       if (!found) throw new Error('GitHub has no pull request for this change');
@@ -43,17 +47,16 @@ export function github(repo: Repo, run: string, options: Partial<HttpOptions> = 
       if (decode(current.content) !== pr.content) {
         await call('PUT', filePath(pr.path), { message: pr.title, content: Buffer.from(pr.content).toString('base64'), sha: current.sha, branch });
       }
-      let url: string;
+      let pull: { number: number; html_url: string } | undefined;
       try {
-        const created = await call('POST', '/pulls', { title: pr.title, body: pr.body, head: branch, base });
-        url = created.html_url;
-        await call('POST', `/issues/${created.number}/labels`, { labels: pr.labels });
+        pull = await call('POST', '/pulls', { title: pr.title, body: pr.body, head: branch, base });
       } catch (error) {
-        const found = alreadyExists(error) ? await adapter.findPullRequest(key) : undefined;
-        if (!found) throw error;
-        url = found;
+        pull = alreadyExists(error) ? (await pullsOf(key))[0] : undefined;
+        if (!pull) throw error;
       }
-      return url;
+      // Also for a pull request from an earlier attempt, which may have stopped before its labels were set.
+      await call('POST', `/issues/${pull!.number}/labels`, { labels: pr.labels });
+      return pull!.html_url;
     },
   };
   return adapter;

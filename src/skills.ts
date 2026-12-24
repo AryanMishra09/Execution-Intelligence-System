@@ -34,6 +34,16 @@ const BEHIND: Record<string, string[]> = {
 export const skillsBehind = (eventType: string): string | null => BEHIND[eventType]?.map(skillRef).join(', ') ?? null;
 export const readSkill = (skill: Skill): string => readFileSync(new URL(skill.path, ROOT), 'utf8');
 
+/** Which skills carry out which SOP, as in the table of sops/governance.md. */
+export const SOP_SKILLS: Record<string, string[]> = {
+  'SOP-COM-001': ['latency-detection', 'meeting-scheduling', 'handoff-validation', 'live-context-analysis', 'meeting-moderation'],
+  'SOP-PM-001': ['task-delegation', 'progress-evaluation', 'handoff-validation'],
+  'SOP-MTG-001': ['transcript-to-report', 'transcript-normalisation', 'decision-extraction', 'action-item-extraction', 'meeting-classification'],
+  'SOP-PRD-001': ['prd-extraction', 'sop-extraction'],
+  'SOP-OBS-001': ['trace-analysis', 'latency-detection'],
+  'SOP-FDB-001': ['feedback-analysis'], 'SOP-IMP-001': ['research-to-improvement', 'versioning'], 'SOP-ENG-001': ['versioning'],
+};
+
 /** The SOP files with their versions, for the record of what was in force during a run. */
 export const sops = (): { id: string; version: string; path: string }[] => readdirSync(new URL('../sops/', import.meta.url), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('-sop.md')).sort().map((f) => {
   const [, id, version] = readFileSync(new URL(`../sops/${f}`, import.meta.url), 'utf8').match(/ID and version \| (SOP-[A-Z]+-\d+), (\d+\.\d+\.\d+)/) ?? [];

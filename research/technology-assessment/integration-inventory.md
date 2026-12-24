@@ -8,6 +8,8 @@
 | Google Calendar | A personal account can read free and busy times and create events in one test calendar | Verified with one calendar | Several real calendars |
 | Google Drive | The service can save working documents in one project folder and find them again. It sees only files it created | Verified | None |
 | GitHub | One repository follows Section 10.3. A token for this repository can create branches and pull requests | Verified | None |
+| Drive folder structure | One folder for the project, created by the service. Each document is named after its meeting. How the folders of the team look is not known | Assumed | Q1 |
+| GitHub conventions | One branch and one pull request for each document change, named after the meeting. A person merges. Rules of the team for names and reviewers are not known | Assumed | Q2 |
 | GitHub branch protection | Refused on a private repository of the free plan. Now the repository is public and `main` is unprotected by my decision | Verified | None |
 | PRDs, SOPs and specifications | One of each exists for Customer Onboarding, in the sample project | Assumed, synthetic | None |
 | Fibery | API access with a token works on the free plan. Databases can be created through the API, a Space cannot | Verified | Webhooks were not tested |

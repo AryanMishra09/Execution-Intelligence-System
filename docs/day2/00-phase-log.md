@@ -151,6 +151,42 @@ I built what was still only written in the SOPs and needs neither a Workspace no
 - **Check:** all 254 tests pass with the old PRD and with the corrected one.
 - This was more than a wrong color. A merge of that pull request into `main` would have broken the simulated Scenarios A, B and C.
 
+## Phase 20: every section once more (24 December 2026)
+
+Four AI agents compared the whole repository with the brief, each with its own sections. They found 58 gaps. This was more than I expected after 254 passing tests.
+
+- **Service:** a lost connection to the database stopped the whole program. It now survives this, and Docker starts it again if it stops for another reason. I tested it by restarting the database. The running service writes its log as JSON lines.
+- **Sensitive matters:** a private matter needs an approval before it goes up. One-to-ones are not kept. See D-47 and D-50.
+- **Tasks:** the right person decides about scope, and an accepted task stays open while a dependency or a document change is missing. The lead can give an owner to an action that nobody took, or drop it. See D-48 and D-49.
+- **Meetings:** only the same subject is joined. A date named in the meeting is used for the search. An incident gets one question about its severity, and the questions of a webinar are grouped. See D-51.
+- **Documents:** after a merge, owners of other tasks that name the document are asked whether their task needs a change. The search also covers the working documents of the system in Drive. A checked report is saved as a second document. See D-53.
+- **Messages:** each request says until when an answer is needed. The time follows from the priority of the task.
+- **Feedback:** the quality check has eight criteria, and a pattern also stores how often it happens.
+- **Scenario A** contains a handoff, as Section 9.9 asks. See D-52.
+- **Research:** I checked the 16 sources of the brief again and settled the two conflicts between them. See the [technology assessment](../../research/technology-assessment/report.md#the-sources-of-the-brief-checked-again).
+- **Second look:** another agent checked these repairs and found 17 more points. They are repaired, see [Review 9](03-review.md#review-9-the-repairs-of-review-8).
+- **Check:** all 300 tests and all 64 scenario checks pass, also with the corrected PRD. No prompt was changed.
+
+One full test run had 25 timeouts. The laptop had gone to sleep during it. The next run was clean. For the demonstration this means: keep it awake.
+
+## Phase 21: the last check before the demonstration (24 December 2026)
+
+Four AI agents compared every section of the brief with the repository again. The gaps were smaller than in Phase 20. Most of them had one thing in common: the system asked something, and there was no way to answer.
+
+- **Answers:** a question of an owner reaches the lead. An open question of a meeting gets a person who decides. A missing person or time for a follow-up can be named, and the planning continues. See D-55.
+- **Drafts:** the lead can say that a draft is not needed. See D-56.
+- **Fibery:** changes made there are compared once an hour, with a rule for each kind of change. See D-54.
+- **Meetings:** the same subject with at least two shared people is one meeting. At the deadline, each missing person is reminded once.
+- **Confidential meetings** leave no copy of what was said. See D-57.
+- **Escalation:** requests without their own timer now also reach the lead and the Product Manager. See D-58.
+- **Feedback:** the two missing moments to ask are built: after a corrected report, and after the same correction in two meetings.
+- **Demonstration page:** it stayed blank when the cleanup had deleted the run on screen. It now starts fresh. A run from an older version gets a clear message. There is a fifth proof, a transcript without consent.
+- **Settings:** in `.env.example`, comments stood behind the values. Docker reads such a comment as part of the value. Each comment has its own line now.
+- **Documents:** pull request form, OpenAI in the comparison of models, four open points of the research checked, the mapping from nine agents to six, and corrected claims in several files.
+- **Database:** migration 009.
+- **Second look:** another agent checked these repairs and found 13 more points. They are repaired, see [Review 11](03-review.md#review-11-the-repairs-of-review-10).
+- **Check:** all 339 tests and all 64 scenario checks pass. No prompt was changed.
+
 ## What did not work
 
 - **Branch protection.** GitHub refused it while the repository was private. I later decided to leave it off, because this is a test repository. See D-27.

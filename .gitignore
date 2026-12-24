@@ -38,4 +38,5 @@ logs/
 
 # Test / coverage
 coverage/
+.vitest/
 .nyc_output/

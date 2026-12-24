@@ -12,6 +12,9 @@ export type Feedback = {
   provided_by: string; capability: string; goal: string; expected: string; happened: string; worked_well: string | null; did_not_work: string | null; difficult: string | null;
   manual_intervention: string | null; missing: string | null; frequency: string | null; impact: string | null; suggestion: string | null; evidence: string | null;
 };
+/** What a person can add in the first message. Nobody has to. */
+export const FEEDBACK_EXTRAS = ['goal', 'worked_well', 'did_not_work', 'difficult', 'manual_intervention', 'missing', 'frequency', 'impact', 'suggestion'] as const;
+export type FeedbackExtras = Partial<Record<(typeof FEEDBACK_EXTRAS)[number], string>>;
 export type Level = 'execution' | 'skill' | 'sop' | 'architecture';
 
 /** The questions to ask when a record is too general to act on. Only the missing parts are asked. */
@@ -23,12 +26,22 @@ export function followUpQuestions(f: Feedback): string[] {
   return questions;
 }
 
+/** The eight quality criteria of the Feedback SOP. Each one is a plain question to the record, so the same record always gets the same result. */
+export function assessFeedback(f: Partial<Feedback>, confirmed = false): Record<string, boolean> {
+  const has = (v?: string | null) => Boolean(v?.trim());
+  const [specific, evidence, impact] = [has(f.did_not_work) || has(f.missing), has(f.evidence), has(f.impact)];
+  return {
+    specificity: specific, contextual_completeness: has(f.goal) && has(f.expected) && has(f.happened), evidence,
+    reproducibility: confirmed, frequency: has(f.frequency), severity: impact || has(f.manual_intervention), operational_impact: impact, actionability: specific && evidence && impact,
+  };
+}
+
 /** Stores one record with its 14 fields. It is actionable when it names a problem, evidence and an effect. */
 export async function recordFeedback(ctx: Context, id: string, f: Feedback): Promise<{ actionable: boolean; questions: string[] }> {
   const problems = check(f);
   if (problems.length) throw new Error(`Invalid feedback: ${problems.join('; ')}`);
   const questions = followUpQuestions(f);
-  const rows = await ctx.db.q('INSERT INTO feedback (id, capability, details, created_at) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING RETURNING id', [id, f.capability, redactAll({ ...f, actionable: !questions.length }), ctx.clock.now()]);
+  const rows = await ctx.db.q('INSERT INTO feedback (id, capability, details, created_at) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING RETURNING id', [id, f.capability, redactAll({ ...f, actionable: !questions.length, quality: assessFeedback(f) }), ctx.clock.now()]);
   if (!rows.length) throw new Error(`${id} already exists. Nothing was changed`);
   return { actionable: !questions.length, questions };
 }

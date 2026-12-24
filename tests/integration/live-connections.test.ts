@@ -82,9 +82,12 @@ test('GitHub: after a lost reply, the existing branch and pull request are used'
   const calls = fakeServer(({ method, url }) => {
     if (url.includes('/git/ref/')) return { body: { object: { sha: 'c1' } } };
     if (url.includes('/contents/')) return { body: { ...old, content: Buffer.from('new').toString('base64') } };
-    if (url.includes('/pulls?')) return { body: [{ html_url: 'https://pr/1' }] };
+    if (url.includes('/pulls?')) return { body: [{ html_url: 'https://pr/1', number: 7 }] };
+    if (url.includes('/labels')) return { body: [] };
     return method === 'POST' ? { status: 422, body: { message: 'already exists' } } : {};
   });
   expect(await repo().openPullRequest('k', pr)).toBe('https://pr/1');
   expect(calls.some((c) => c.method === 'PUT')).toBe(false);
+  // The first attempt may have stopped before the labels were set.
+  expect(calls.find((c) => c.url.endsWith('/issues/7/labels'))?.body).toEqual({ labels: ['MTG-002'] });
 });

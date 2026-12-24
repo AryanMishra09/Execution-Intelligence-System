@@ -18,7 +18,7 @@ Each P0 minimum of the brief, compared with what exists. "Simulated" means that 
 | 5 | Skills with eleven elements | Written | 18 files, checked by a test |
 | 5 | All skills through MCP, with a registry | Built | 18 resources and 18 tools |
 | 5 | Entity model and a query for one chain | Built | View `task_chain` |
-| 5 | Authority table in code | Built for status, owner and due date | The task platform is written first, then the copy. A status that was changed there is taken over when the service next works on the task. A task closed there also releases the tasks that waited for it |
+| 5 | Authority table in code | Built for status, owner and due date | The task platform is written first, then the copy. Changes made there are found within an hour. A submission or review that was only set by hand is set back (D-54). A task closed there also releases the tasks that waited for it |
 | 6 | Event schema, events for A, B and E, chronology | Built | [Traces](../../observability/execution-traces/) |
 | 6 | Acknowledgement latency triggers a reminder | Built | Scenario B |
 | 6 | Intervention matrix | Written and built | [Latency and interventions](../../observability/metrics/latency-and-interventions.md) |

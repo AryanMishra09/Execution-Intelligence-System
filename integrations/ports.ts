@@ -40,7 +40,8 @@ export type ProposalState = { state: 'open' | 'closed' | 'merged'; head: string;
 export interface GitHub {
   readFile(path: string): Promise<string>;
   openPullRequest(key: string, pr: PullRequest): Promise<string>;
-  findPullRequest(key: string): Promise<string | undefined>;
+  /** With labels, a pull request that lost them after a failure gets them. */
+  findPullRequest(key: string, labels?: string[]): Promise<string | undefined>;
   /** The document as it would look after the pull request. */
   readProposal(key: string, path: string): Promise<string>;
   proposalState(key: string): Promise<ProposalState>;
@@ -50,6 +51,8 @@ export interface GitHub {
 export interface Drive {
   saveDocument(key: string, title: string, markdown: string): Promise<string>;
   findDocument(key: string): Promise<string | undefined>;
+  /** Working documents of this run that contain one of the words, with their text. */
+  search(words: string[]): Promise<{ ref: string; title: string; text: string }[]>;
 }
 
 export type Ports = { ai: Ai; meet: Meet; drive: Drive; chat: Chat; calendar: Calendar; tasks: Tasks; github: GitHub };

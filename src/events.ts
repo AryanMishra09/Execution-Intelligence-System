@@ -35,5 +35,5 @@ export async function emit(ctx: Context, e: NewEvent): Promise<void> {
       record.new_state, record.evidence, record.correlation_id, record.status.result, record.status.error, record.mode, record.clock_scale, record.model, record.skill_version, record.prompt_version],
   );
   const detail = e.error ? `ERROR ${e.error}` : e.evidence ?? '';
-  ctx.log(`${istDate(at).slice(5)} ${istTime(at)}  ${record.mode === 'live' ? 'LIVE' : 'sim '}  ${e.type.padEnd(30)} ${e.actor.padEnd(22)} ${detail}`);
+  ctx.log(`${istDate(at).slice(5)} ${istTime(at)}  ${record.mode === 'live' ? 'LIVE' : 'sim '}  ${e.type.padEnd(30)} ${e.actor.padEnd(22)} ${detail}`, record);
 }

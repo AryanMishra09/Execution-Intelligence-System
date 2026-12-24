@@ -363,3 +363,123 @@ The format follows the [Day 1 decisions](../day1/01-decisions.md).
 - **Product trade-off:** after a real merge, a simulated run still shows the old text.
 - **Cost to change:** one line.
 - **In one line:** the test data stands still, the project moves on.
+
+## D-47: A private matter goes up only after a person agrees
+
+- **Choice:** a task with the context "privacy risk" does not reach the Product Manager and the Architect automatically. The Technical Lead is asked first. If the lead is the late person, the Product Manager is asked. Only the person who was asked can answer.
+- **Alternative:** escalate like every other task.
+- **Reason:** the brief asks for human oversight of sensitive escalations. An escalation spreads information, and this cannot be taken back.
+- **Technical trade-off:** one more action with a level, and one more kind of answer.
+- **Product trade-off:** the matter waits until somebody decides. The question itself names no details.
+- **Cost to change:** low.
+- **In one line:** the system may ask whether to spread it, and a person decides.
+
+## D-48: The Product Manager decides about scope, the lead about date and owner
+
+- **Choice:** a change of scope needs the approval of the Product Manager. A new date or owner still needs the Technical Lead.
+- **Alternative:** one person for all changes, as before.
+- **Reason:** scope says what the product does. Date and owner say how the team works.
+- **Technical trade-off:** the request must know which field changes before it asks.
+- **Product trade-off:** a change of both needs two answers.
+- **Cost to change:** one rule.
+- **In one line:** who owns the question gives the answer.
+
+## D-49: Accepted is not closed while something is open
+
+- **Choice:** a task that the reviewer accepted closes only when no dependency is open and every document change of its meeting has been proposed.
+- **Alternative:** close it with the acceptance.
+- **Reason:** a closed task is no longer watched. An open dependency in it would be lost. At the acceptance, the dependency gets a new time limit.
+- **Technical trade-off:** the closing is checked again after each later answer.
+- **Product trade-off:** a task can stay "accepted" for some time, and somebody may ask why.
+- **Cost to change:** low.
+- **In one line:** done means that nothing still waits for it.
+
+## D-50: A one-to-one leaves only a note
+
+- **Choice:** the transcript of a one-to-one is not stored and the model never sees it. The two people are told. The event says only that a meeting was left out.
+- **Alternative:** store it with limited access.
+- **Reason:** what is not stored cannot leak. People speak openly only if they can rely on this.
+- **Technical trade-off:** it is recognised by its type, its title or the live assistant. An unusual title is not recognised (L18).
+- **Product trade-off:** agreements from such a meeting must be entered by hand.
+- **Cost to change:** one function.
+- **In one line:** the safest record of a private talk is none.
+
+## D-51: One meeting for one subject, not for the same people
+
+- **Choice:** a second request joins a planned meeting only if the subject is also the same. Since Phase 21, two shared people are enough, and the missing ones are added. If it needs more time and nobody has agreed yet, a longer time is proposed.
+- **Alternative:** join whenever the people are the same, as before.
+- **Reason:** two different subjects in one short meeting mean that one of them is not discussed.
+- **Technical trade-off:** shared words decide, which is not exact (L39).
+- **Product trade-off:** the same people can get two invitations.
+- **Cost to change:** one function.
+- **In one line:** same people is not the same question.
+
+## D-52: Scenario A contains a handoff
+
+- **Choice:** Karan hands the task to Nikhil on the second day. Nikhil accepts, asks what is missing, and submits.
+- **Alternative:** show the handoff only in Scenario F, as before.
+- **Reason:** Section 9.9 lists the handoff as a step of Scenario A. My scenario had an exception for it, and an exception in a test is a gap.
+- **Technical trade-off:** the story has more steps and one more person.
+- **Product trade-off:** the live run gets a little longer.
+- **Cost to change:** only the scenario file.
+- **In one line:** the main story shows the whole chain.
+
+## D-53: A checked report is a second document
+
+- **Choice:** after the lead has confirmed the items, a second document "meeting report, checked" is saved with the state of each decision. The first one stays.
+- **Alternative:** change the first document.
+- **Reason:** the first document shows what the system understood. The second shows what people agreed to. The difference is evidence for the quality of the model.
+- **Technical trade-off:** a changed text needs a new key, so that a repeated job does not create a third copy.
+- **Product trade-off:** two documents for one meeting in the Drive folder.
+- **Cost to change:** low.
+- **In one line:** keep what the machine said and what people confirmed.
+
+## D-54: Fibery owns the task, but nobody accepts work there
+
+- **Choice:** a change of owner, date or an early status in Fibery is taken over. A submission, a review or a closing without submitted work is set back, and the owner and the lead are told.
+- **Alternative:** take over every change, or none.
+- **Reason:** the brief makes the task platform the owner of the status. It also asks for a check of each result. A status that was only clicked has no work and no reviewer behind it.
+- **Technical trade-off:** all open tasks are compared once an hour, which costs one request for each task.
+- **Product trade-off:** somebody who is used to clicking "done" in Fibery has to answer in the chat instead.
+- **Cost to change:** one function.
+- **In one line:** the platform keeps the record, and the reviewer gives the answer.
+
+## D-55: A question stops the reminder
+
+- **Choice:** a question of the owner goes to the lead. Until it is answered, the owner is not reminded to accept the task. The lead gets the reminder.
+- **Alternative:** treat the question as no answer, as before.
+- **Reason:** somebody who asks is not late. The person who owes the answer is.
+- **Technical trade-off:** a question is recognised by the question mark and at least four words (L47).
+- **Product trade-off:** an owner can win time with a question. The lead sees it at once.
+- **Cost to change:** low.
+- **In one line:** the clock runs for the person who has to answer.
+
+## D-56: A draft ends with a decision
+
+- **Choice:** the lead can say that a draft is not needed. It is closed with the reason, and tasks that waited for it can continue.
+- **Alternative:** leave it open, or delete it.
+- **Reason:** open drafts were the largest cause of extra work in my own evaluation. A deleted draft would lose the reason.
+- **Technical trade-off:** a closed task may have no reviewer and no date if it was dismissed. The database rule makes this one exception.
+- **Product trade-off:** the lead has one more thing to answer, and is asked once after a day.
+- **Cost to change:** low.
+- **In one line:** no is also an answer, and it is stored.
+
+## D-57: A confidential meeting leaves tasks and no copies
+
+- **Choice:** the line `Confidential: yes` keeps the words of a meeting out of Drive, GitHub, the calendar, the dashboard and MCP. The tasks are created as usual.
+- **Alternative:** do not process it at all, as with a one-to-one, or limit who can read it.
+- **Reason:** the brief asks for confidential discussions to be handled. Here people still want the tasks. Limited access needs user accounts, which do not exist (Q17).
+- **Technical trade-off:** each new output has to ask whether the meeting is confidential.
+- **Product trade-off:** the line has to be set by a person, and the title of a task can still say too much.
+- **Cost to change:** low. It would be replaced by roles.
+- **In one line:** share the work and not the words.
+
+## D-58: An unanswered request climbs two levels
+
+- **Choice:** after one reminder, the lead is told, and then the Product Manager. The person who is late is never the one who gets the escalation. A question about private data stops at the lead.
+- **Alternative:** only one reminder, as before, for requests without a timer.
+- **Reason:** the escalation matrix of my own SOP promised it, and the code did it only for some kinds of request.
+- **Technical trade-off:** the hourly check stores which level was told.
+- **Product trade-off:** more messages when nobody answers.
+- **Cost to change:** the limits are data.
+- **In one line:** a reminder without a next step is only a hope.

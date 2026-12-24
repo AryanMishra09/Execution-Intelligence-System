@@ -2,6 +2,7 @@ import { afterEach, expect, test } from 'vitest';
 import { handleInput, work } from '../../agents/orchestration/orchestrator.ts';
 import type { GitHub } from '../../integrations/ports.ts';
 import type { Context } from '../../src/context.ts';
+import { Db } from '../../src/db.ts';
 import { nextJobAt } from '../../src/jobs.ts';
 import { findAction, scenarioTask } from '../../src/scenario.ts';
 import { taskIdFor } from '../../agents/project-management/agent.ts';
@@ -103,4 +104,21 @@ test('a transcript that is pushed before the retry still counts as recovered', a
   await handleInput(ctx, { kind: 'transcript_available', meeting_id: 'MTG-008' });
   await until('2027-01-04T10:40:00+05:30');
   expect(await count(ctx, `execution_event WHERE type = 'recovery_verified'`)).toBe(1);
+});
+test('a lost database connection does not stop the service', async () => {
+  ctx = await testContext();
+  const other = new Db(ctx.config.databaseUrl, 'service');
+  const pid = async () => (await ctx.db.q('SELECT pg_backend_pid() AS pid'))[0]!.pid as number;
+  const lose = async (p: number) => { await other.q('SELECT pg_terminate_backend($1)', [p]); await new Promise((r) => setTimeout(r, 100)); };
+  const idle = await pid();
+  await lose(idle);
+  expect(await pid()).not.toBe(idle);
+  // Lost in the middle of a transaction: the caller gets the error, nothing is kept, and the next call works.
+  await expect(ctx.db.tx(async (t) => {
+    await t.q(`CREATE TABLE half_done (id INT)`);
+    await lose((await t.q('SELECT pg_backend_pid() AS pid'))[0]!.pid);
+    await t.q('SELECT 1');
+  })).rejects.toThrow();
+  expect((await ctx.db.q(`SELECT to_regclass('half_done') AS found`))[0]!.found).toBeNull();
+  await other.close();
 });

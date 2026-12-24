@@ -33,6 +33,7 @@ export const ACTIONS: Record<string, { level: 1 | 2 | 3 | 4; agents: AgentId[] }
   create_calendar_event: { level: 3, agents: ['communication'] },
   cancel_calendar_event: { level: 3, agents: ['communication'] },
   escalate: { level: 1, agents: ['communication'] },
+  escalate_sensitive: { level: 3, agents: ['communication'] },
   open_pull_request: { level: 1, agents: ['documentation'] },
   merge_pull_request: { level: 4, agents: ['documentation'] },
   approve_knowledge: { level: 4, agents: ['documentation', 'meeting-intelligence'] },
@@ -68,7 +69,7 @@ export async function requestApproval(ctx: Context, agent: AgentId, action: stri
   const { level } = ACTIONS[action]!;
   const id = `APR-${randomUUID().slice(0, 8)}`;
   const existing = await ctx.db.tx(async (t) => {
-    const [open] = await t.q(`SELECT id FROM approval WHERE action = $1 AND payload->>'target' = $2 AND decision IS NULL`, [action, target]);
+    const [open] = await t.q(`SELECT id FROM approval WHERE action = $1 AND payload->>'target' = $2 AND decision IS NULL AND NOT coalesce((payload->>'expired')::boolean, false)`, [action, target]);
     if (open) return open.id as string;
     await t.q('INSERT INTO approval (id, action, autonomy_level, payload, requested_at, simulated) VALUES ($1,$2,$3,$4,$5,$6)',
       [id, action, level, { ...payload, target }, ctx.clock.now(), ctx.config.modes.approver === 'simulated']);

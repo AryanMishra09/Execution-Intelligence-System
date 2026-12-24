@@ -1,6 +1,6 @@
 ---
 id: task-delegation
-version: 1.1.0
+version: 1.2.0
 status: draft
 built: yes
 owner: Project Management
@@ -44,7 +44,8 @@ The task platform and Chat.
 - A task with a missing field stays a draft.
 - One source item creates one task.
 - A due date in the past is refused.
-- A later change of the date, scope or owner needs the agreement of the Technical Lead. A new owner has to accept again.
+- A later change of the date or owner needs the agreement of the Technical Lead. A change of the scope needs the Product Manager. A new owner has to accept again, also if the owner was changed in the task platform.
+- A draft ends with a decision: it is assigned, or closed as not needed with the reason.
 
 ## 8. Error handling
 

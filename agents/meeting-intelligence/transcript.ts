@@ -5,7 +5,7 @@ import { userByName } from '../../src/organisation.ts';
 
 export type Citation = { timestamp: string; speaker: string; quote: string };
 export type Transcript = {
-  meetingId: string; title: string; type: string; date: string; startsAt: Date; participants: string[]; consent: boolean;
+  meetingId: string; title: string; type: string; project: string | null; date: string; startsAt: Date; participants: string[]; consent: boolean; confidential: boolean;
   lines: { timestamp: string; speaker: string; text: string }[]; hash: string; forModel: string;
 };
 
@@ -22,9 +22,10 @@ export function parseTranscript(content: string): Transcript {
   if (!lines.length) throw new InputRefused('The transcript has no spoken lines');
   const date = field('Date');
   return {
-    meetingId: field('Meeting ID'), title: field('Title'), type: field('Meeting type'), date, startsAt: atIst(date, field('Start time').slice(0, 5)),
+    meetingId: field('Meeting ID'), title: field('Title'), type: field('Meeting type'), project: content.match(/^Project: (.+)$/m)?.[1]?.trim() ?? null, date, startsAt: atIst(date, field('Start time').slice(0, 5)),
     participants: field('Participants').split(/,\s*(?![^(]*\))/).map((p) => p.replace(/\s*\(.*\)$/, '')),
     consent: /^recorded for all participants$/i.test(content.match(/^Recording consent: (.+)$/m)?.[1]?.trim() ?? ''),
+    confidential: /^Confidential: *(yes|true)\s*$/im.test(content.split('\n---')[0]!),
     lines, hash: createHash('sha256').update(content).digest('hex'), forModel: content.replace(HIDDEN_FROM_MODEL, ''),
   };
 }

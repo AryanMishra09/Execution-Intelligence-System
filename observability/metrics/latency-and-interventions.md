@@ -1,6 +1,6 @@
 # Latency, Anomalies and Interventions
 
-**Status:** version 0.6.0. All ten kinds of latency are measured for each task or meeting. The limits are proposals until Q12 is answered. They count working hours, 10:00 to 19:00 IST. The service reads them from [thresholds.json](thresholds.json).
+**Status:** version 0.8.0. All ten kinds of latency are measured for each task or meeting. The limits are proposals until Q12 is answered. They count working hours, 10:00 to 19:00 IST. The service reads them from [thresholds.json](thresholds.json).
 
 ## Latency metrics
 
@@ -10,7 +10,7 @@
 | Response | Request sent | Meaningful reply | 1 h | 4 h | 1 day |
 | Decision | Decision requested | Final decision | 4 h | 1 day | 3 days |
 | Handoff | `handoff_initiated` | `handoff_accepted` | 2 h | 1 day | 3 days |
-| Execution | `work_started` | `deliverable_submitted` | Task due date | Task due date | Task due date |
+| Execution | `work_started`, or the acceptance if no start was reported | `deliverable_submitted` | Task due date | Task due date | Task due date |
 | Validation | `deliverable_submitted` | Validation result | 4 h | 1 day | 3 days |
 | Resolution | `dependency_raised` | `dependency_resolved` | 2 h | 1 day | 3 days |
 | Scheduling | `follow_up_identified` | `meeting_scheduled` | 3 h | 1 day | 3 days |
@@ -38,7 +38,7 @@ The kind of message and the context change a limit:
 | 0 | The person who has to answer | Until the limit | 30 min |
 | 1 | Technical Lead | Half the limit, at least 15 min | 45 min |
 | 2 | Product Manager | One full limit, at least 15 min | 75 min |
-| 3 | Product Manager and Architect | Not at all, for an incident, a payment risk or a privacy risk | 30 min |
+| 3 | Product Manager and Architect | Not at all, for an incident or a payment risk. For a privacy risk, until the lead or the Product Manager agrees | 30 min |
 
 An assignment of more than five working days needs milestones. This limit is in the same file.
 
@@ -48,7 +48,7 @@ A meaningful reply answers the question, gives a date or names a blocker. "OK" t
 
 | Situation | Treated as |
 |---|---|
-| The task waits on a recorded dependency that is not yet due | Expected delay |
+| The task waits on a recorded dependency that is not yet due, or for which somebody promised a date | Expected delay |
 | The dependency is past its due time | Problem for the dependency owner, not the task owner |
 | Progress is reported, but there is no work product for three days | Problem to investigate |
 | An update is empty or repeats an earlier one | Request for a meaningful update |
@@ -59,21 +59,25 @@ A meaningful reply answers the question, gives a date or names a blocker. "OK" t
 | Condition | Action | Autonomy level | Window |
 |---|---|---|---|
 | Assignment not acknowledged | Send a contextual reminder | 1 | Implement |
-| Clarification pending | Remind the person who can answer | 1 | Implement |
+| Clarification pending | Remind the person who can answer, then tell the lead, then the Product Manager | 1 | Implement |
+| Drafts without a decision (added) | Ask the lead to assign or dismiss them, one message for each meeting | 1 | Implement |
+| No answer to a meeting proposal (added) | Remind each missing person once and tell somebody who has answered | 1 | Implement |
 | Dependency overdue | Alert its owner and the affected task owner | 1 | Implement for Scenario B |
 | Handoff rejected | Reopen coordination with the missing items listed | 1 | Implement |
 | Update without information | Ask for what is missing | 1 | Implement |
 | Deadline missed | Ask for the work or a new date, and tell the lead | 1. Changing the date is 3 | Implement |
 | Deadline at risk | Ask the owner and the lead to confirm the date or propose a new one, and tell the person the task waits for | 1. Changing the date is 3 | Implement |
 | Repeated validation failure | Ask the lead for a deeper review with the owner and the reviewer, and an expert for advice | 1 | Implement |
+| Action without an owner (added) | Ask the lead for an owner, or whether it is needed | 1 | Implement |
+| Document changed directly on GitHub (added) | Ask the owners of open tasks that name it | 1 | Implement |
 | Milestone missed (added) | Ask the owner and the lead whether the final date is at risk | 1 | Implement |
 | Review or blocker still open after the reminder (added) | Tell the next level | 1 | Implement |
 | Decision pending too long | Escalate to the decision-maker | 1 | Implement |
 | Documentation not updated | Open a change proposal, and tell the document owner if it stays open too long | 1 | Implement |
 | Accepted but not started, no update, or progress without a work product (added) | Ask the owner for a specific update | 1 | Implement |
-| Date moves repeatedly, work slower than similar work, follow-up not booked, questions still open, meeting not processed, late after a change of scope (added) | Ask the lead how to continue | 1 | Implement |
+| Date moves repeatedly, work slower than similar work, follow-up not booked, questions still open, meeting not processed (added) | Ask the lead how to continue | 1 | Implement |
 
-A request without its own limit is due after one working day. A condition triggers one reminder. The next action is the next escalation level, not another copy of the reminder.
+A request without its own limit uses the response limit of its task, or the normal one without a task. A condition triggers one reminder. The next action is the next escalation level, not another copy of the reminder.
 
 ## Findings
 
@@ -86,7 +90,7 @@ The hourly check applies these rules and sends the message above. A problem is r
 | Updates without progress | From the second empty update. Also "Progress without a work product" after three working days |
 | Missing deliverables | Past the due date without submitted work |
 | Handoffs that stay unaccepted | One reminder, then the lead and the sender are told |
-| Overdue dependencies | "Expected delay" before the limit, a problem after it |
+| Overdue dependencies | "Expected delay" before the limit, a problem after it. Work that waits for a draft has the limit of a blocker |
 | Decisions that stay pending | Open approvals past their limit |
 | Completion dates that move repeatedly | From the second move |
 | Repeated validation failures | From the second failure |
@@ -94,7 +98,7 @@ The hourly check applies these rules and sends the message above. A problem is r
 | Document changes not incorporated | Pull requests that are open too long |
 | Work slower than similar earlier work | More than twice the median of at least three closed tasks of the same category |
 
-Added: missed milestones, deadline at risk, late after a change of scope, reviews and clarifications without an answer, open questions from a meeting, meetings that were not processed, and steps that stopped.
+Added: missed milestones, deadline at risk, late after a change of scope, reviews and clarifications without an answer, open questions from a meeting, meetings that were not processed, booked meetings of which nothing was heard, actions without an owner, and steps that stopped. Approvals, documents and follow-ups without a task use the priority of the most urgent task of their meeting.
 
 ## Bottlenecks
 

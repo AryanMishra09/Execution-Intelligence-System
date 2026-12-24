@@ -1,6 +1,6 @@
 # 12. TypeScript on Node.js, in strict mode
 
-**Status:** proposed
+**Status:** in use, awaiting approval
 
 **Options considered:** TypeScript, Python 3.11 or later
 
@@ -10,10 +10,10 @@
 
 - Python: also suitable, but gives no advantage here
 
-**Cost:** Free.
+**Cost:** Free. No extra effort, because the choice only replaces another language.
 
 **Risk and mitigation:** External data is not checked by TypeScript at run time. Every input is validated against a schema.
 
-**Verified on:** Not a tool check. Based on: Brief, Section 7.5
+**Verified on:** 24 December 2026, in use on Node.js 24. Basis: Brief, Section 7.5
 
 **Open question:** None

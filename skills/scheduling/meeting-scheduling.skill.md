@@ -1,6 +1,6 @@
 ---
 id: meeting-scheduling
-version: 1.1.0
+version: 1.2.0
 status: draft
 built: yes
 owner: Communication
@@ -26,11 +26,13 @@ A proposed time, the answers and, after full agreement, one calendar event.
 ## 4. Execution instructions
 
 1. If two people need at most ten minutes, ask them to settle it by message.
-2. If an open proposal already has the same people, add the topic to it.
+2. If a proposed or booked meeting has the same subject and at least two of the same people, add the topic to it. If it is not agreed yet, propose a new time for everyone. If it is booked, ask the organiser to include the missing people.
 3. Find the first time that is free for everyone after the response window.
 4. Ask each person.
 5. Book only when everyone accepts.
 6. After a refusal, propose the time that the person suggested, or the next free one.
+7. At the deadline, remind each missing person once, and tell somebody who has answered.
+8. If people or a time are missing, ask for them. The answer continues the planning.
 
 ## 5. Required context
 
@@ -62,3 +64,4 @@ Every required participant accepts (level 3).
 
 - Scenario A books the expected slot.
 - `tests/integration/meetings.test.ts`: refusal, silence and a changed calendar.
+- `tests/integration/third-check.test.ts`: shared subject, missing people, reminder at the deadline.

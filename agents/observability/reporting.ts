@@ -56,7 +56,7 @@ export async function agentCost(ctx: Context) {
     messagesSent: await n('communication_event'),
     peopleAsked: await n(`communication_event WHERE type IN ('approval','meeting_proposal','delegation','clarification')`),
     approvalsRequested: await n('approval'), approvalsRejected: await n(`approval WHERE decision = 'rejected'`), approvalsWaiting: await n('approval WHERE decision IS NULL'),
-    ownersCorrectedByAPerson: await n(`task t JOIN action_item a ON a.id = t.action_item_id WHERE t.status <> 'draft' AND a.owner_id IS DISTINCT FROM t.details->>'owner'`),
+    ownersCorrectedByAPerson: await n(`task t JOIN action_item a ON a.id = t.action_item_id WHERE t.status <> 'draft' AND t.details ? 'owner' AND a.owner_id IS DISTINCT FROM t.details->>'owner'`),
     stepsThatNeededAPerson: await n(`job WHERE status = 'dead_letter'`), refusedMergeRequests: await n(`approval WHERE action = 'merge_pull_request'`),
     draftsLeftOpen: await n(`task WHERE status = 'draft'`), remindersSent: await n(`audit_log WHERE action = 'send_reminder' AND outcome = 'done'`),
     actionsWithoutAPerson: await n(`audit_log WHERE outcome = 'done' AND autonomy_level = 1`), refused: await n(`audit_log WHERE outcome = 'refused'`),

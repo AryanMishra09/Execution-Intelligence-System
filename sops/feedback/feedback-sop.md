@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-FDB-001, 0.1.0 |
+| ID and version | SOP-FDB-001, 0.3.0 |
 | Status | Draft, awaiting approval |
 | Owner | Product Manager |
 
@@ -33,6 +33,8 @@
 - After a rejected handoff or proposal
 - After the same correction has been made twice
 
+All three are built. The reply to a rejected handoff contains one short question. When the lead rejects a decision or names another owner than the report, the lead is asked for one sentence. The same kind of correction after two meetings becomes an entry in the improvement backlog. A rejected meeting proposal leads to another time and not to a question. Feedback can be given at any time.
+
 Ask in the place where the work happens. Do not send a questionnaire.
 
 ## Quality of a record
@@ -48,7 +50,7 @@ Ask in the place where the work happens. Do not send a questionnaire.
 | Effect | What did someone have to do because of it? |
 | Actionable | Can someone say what to change? |
 
-The code checks three of these automatically: the problem, the evidence and the effect. A person judges the others.
+The code answers each question from the record with yes or no and stores the eight answers. "Reproducible" means that the complaint was confirmed against the stored report. "Severity" only says whether an effect or extra work was named. How bad it is, a person decides. A record is actionable with a problem, evidence and an effect.
 
 | Feedback | Result |
 |---|---|

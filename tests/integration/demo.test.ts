@@ -73,13 +73,13 @@ test('one click is one step, a no stops the run, and the proofs work', async () 
   await click({ do: 'new' });
   await start('a', { auto: true });
   await until(ended);
-  for (const kind of ['merge', 'unknown', 'again', 'mcp']) expect((await click({ do: 'extra', kind })).status, kind).toBe(200);
+  for (const kind of ['merge', 'unknown', 'again', 'consent', 'mcp']) expect((await click({ do: 'extra', kind })).status, kind).toBe(200);
   html = await view();
   expect(html).toContain('merge_pull_request, level 4, queued');
   expect(html).toContain('delete_repository, level 4, refused');
   expect(html).toContain('Tasks: 6 before, 6 after');
   expect(html).toContain('The server offers 18 tools');
-  expect(html.match(/<h3><span class="state good"/g)).toHaveLength(4);
+  expect(html.match(/<h3><span class="state good"/g)).toHaveLength(5);
 }, 20_000);
 test('every click shows something new', async () => {
   await click({ do: 'new' });
@@ -94,7 +94,7 @@ test('every click shows something new', async () => {
     before = now; clicks++;
   }
   expect(clicks).toBeGreaterThan(10);
-  expect(clicks).toBeLessThan(25);
+  expect(clicks).toBeLessThan(32);
 }, 20_000);
 test('a stop ends the run at once', async () => {
   await click({ do: 'new' });
@@ -131,4 +131,16 @@ test('a person sees what the model found before they confirm it, and can read th
   expect(html).toContain('Fix postcode validation on the address screen');
   expect(html).toContain('Ah, yes, that&#39;s mine.');
   await click({ do: 'stop' });
+}, 20_000);
+test('a run that the cleanup deleted does not block the page', async () => {
+  for (const finished of [false, true]) {
+    await click({ do: 'stop' }); await click({ do: 'new' });
+    await start('e', { auto: finished });
+    const html = await until(finished ? ended : ready);
+    const schema = html.match(/\/runs\/(run_\w+)\//)![1]!;
+    const db = new Db(testConfig().databaseUrl, schema); await db.drop(); await db.close(); made.delete(schema);
+    expect(await until((h) => h.includes('id="start"'))).not.toContain(schema);
+  }
+  expect((await start('e')).status).toBe(200);
+  await until(ready);
 }, 20_000);

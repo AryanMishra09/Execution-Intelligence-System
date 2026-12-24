@@ -80,7 +80,7 @@ export async function proposeChange(ctx: Context, meetingId: string, documentId:
   const { proposal: p, section } = saved!;
 
   const outcome = await act(ctx, 'documentation', 'open_pull_request', `${documentId} for ${meetingId}`, () => once(ctx, { meetingId, itemId: documentId, target: 'github' },
-    (key) => ctx.ports.github.findPullRequest(key),
+    (key) => ctx.ports.github.findPullRequest(key, ['agent-proposal', meetingId]),
     (key) => ctx.ports.github.openPullRequest(key, {
       title: `[${meetingId}] Update ${documentId}`, path: doc.path, content: p.content, labels: ['agent-proposal', meetingId],
       body: [

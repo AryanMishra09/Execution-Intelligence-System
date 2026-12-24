@@ -1,6 +1,6 @@
 # 19. Docker Compose for running the system
 
-**Status:** proposed. Added to the 18 layers in the brief.
+**Status:** in use, awaiting approval. Added to the 18 layers in the brief.
 
 **Options considered:** Docker Compose, running directly on the computer
 
@@ -14,6 +14,6 @@
 
 **Risk and mitigation:** A first build on the day could be slow or fail offline. The images are built before the freeze and tested from a clean copy. Secrets are passed when the container starts and are never part of the image.
 
-**Verified on:** Not a tool check. Based on: Brief, Sections 7.5 and 11.3
+**Verified on:** 24 December 2026, in use. The service comes back by itself after the database restarts. Basis: Brief, Sections 7.5 and 11.3
 
 **Open question:** None

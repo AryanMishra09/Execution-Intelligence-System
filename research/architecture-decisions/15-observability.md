@@ -1,6 +1,6 @@
 # 15. Structured logs and an execution events table
 
-**Status:** proposed
+**Status:** in use, awaiting approval
 
 **Options considered:** Logs and events table, OpenTelemetry
 
@@ -14,6 +14,6 @@
 
 **Risk and mitigation:** Missing events hide problems. Tests check that each scenario step emits its event.
 
-**Verified on:** Not a tool check. Based on: Brief, Section 7.2
+**Verified on:** 24 December 2026, in use. The running service writes JSON lines. Basis: Brief, Section 7.2
 
 **Open question:** Q12, Q13

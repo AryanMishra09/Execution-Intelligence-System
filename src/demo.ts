@@ -102,6 +102,13 @@ export class Demo {
   async stop(): Promise<void> { if (!this.active) return; this.cancelled = true; this.answer?.(false); this.answer = undefined; await this.running; }
   /** Back to the list of scenarios. The run stays in the database. */
   async clear(): Promise<void> { if (this.active) throw new InputRefused('Stop the run first'); await this.running; const old = this.session?.ctx; this.session = undefined; await this.retire(old); }
+  /** `npm run clean:demo` can delete the run that the page still shows. Then the page goes back to the list of scenarios. */
+  async forgetDeleted(): Promise<void> {
+    const db = this.session?.ctx?.db;
+    if (!db || (await db.q('SELECT 1 FROM pg_namespace WHERE nspname = $1', [db.schema])).length) return;
+    await this.stop();
+    if (this.session?.ctx?.db === db) await this.clear();
+  }
   async close(): Promise<void> { await this.stop(); await this.running; await this.session?.ctx?.db.close(); }
 
   /** Extra proofs on a finished run. Each one uses the normal way into the system, so the rules are those of the service. */
@@ -111,7 +118,7 @@ export class Demo {
     if (s.status !== 'finished' || !ctx) throw new InputRefused('This needs a finished run');
     if (s.busy) throw new InputRefused('The last request is still running');
     s.busy = true;
-    try { s.extras.unshift(await (kind === 'merge' ? tryToMerge : kind === 'unknown' ? tryUnknown : kind === 'again' ? deliverAgain : askThroughMcp)(ctx, s.taskId)); } finally { s.busy = false; }
+    try { s.extras.unshift(await (kind === 'merge' ? tryToMerge : kind === 'unknown' ? tryUnknown : kind === 'again' ? deliverAgain : kind === 'consent' ? deliverWithoutConsent : askThroughMcp)(ctx, s.taskId)); } finally { s.busy = false; }
   }
 
   /** The same command as `npm run check:connections`: one read-only call to each service. */
@@ -149,6 +156,17 @@ async function deliverAgain(ctx: Context): Promise<Extra> {
   while (await work(ctx));
   const after = await count();
   return { title: `The transcript of ${t.meeting_id} was delivered once more`, good: before.tasks === after.tasks && before.reports === after.reports, lines: [`Tasks: ${before.tasks} before, ${after.tasks} after`, `Reports: ${before.reports} before, ${after.reports} after`, 'The content was recognised, so the stored result was used.'] };
+}
+async function deliverWithoutConsent(ctx: Context): Promise<Extra> {
+  const [t] = await ctx.db.q('SELECT content FROM transcript WHERE content LIKE $1 ORDER BY id DESC LIMIT 1', ['%Recording consent:%']);
+  if (!t) throw new InputRefused('This run has no transcript');
+  const [{ n }] = (await ctx.db.q(`SELECT count(*)::int + 901 AS n FROM meeting WHERE id LIKE 'MTG-9%'`)) as [{ n: number }];
+  const meeting = `MTG-${n}`;
+  const content = t.content.replace(/^Meeting ID: .+$/m, `Meeting ID: ${meeting}`).replace(/^Recording consent: .+$/m, 'Recording consent: one person did not agree');
+  await handleInput(ctx, { kind: 'transcript_delivered', content, source_ref: 'sent from the demonstration page' });
+  const stored = (await ctx.db.q('SELECT count(*)::int AS n FROM transcript WHERE meeting_id = $1', [meeting]))[0]!.n;
+  const [event] = await ctx.db.q(`SELECT error FROM execution_event WHERE meeting_id = $1 AND new_state = 'no_consent'`, [meeting]);
+  return { title: 'A transcript arrived, and one person had not agreed to the recording', good: stored === 0 && Boolean(event), lines: [`Stored transcripts of ${meeting}: ${stored}`, `Event: ${event?.error ?? 'none'}`, 'The model never saw the text. Only the fact that it arrived is recorded.'] };
 }
 async function askThroughMcp(ctx: Context, taskId?: string): Promise<Extra> {
   const [here, there] = InMemoryTransport.createLinkedPair();

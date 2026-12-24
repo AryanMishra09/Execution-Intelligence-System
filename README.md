@@ -61,7 +61,7 @@ The same stories run in the terminal with `docker compose run --rm app node src/
 
 | | Question | What happens |
 |---|---|---|
-| A | Does a decision in a meeting turn into finished work? | Stand-up, follow-up meeting, decision, document change, task, review, closure |
+| A | Does a decision in a meeting turn into finished work? | Stand-up, follow-up meeting, decision, document change, task, handoff, review, closure |
 | B | What happens when somebody does not answer? | One reminder, a reported blocker, the right people told, the delay measured |
 | C | How does an outdated document get corrected? | Contradiction found, change proposed, owner approves and merges |
 | D | Does the system get better from complaints? | Feedback, pattern, proposal, test, approved release |
@@ -90,10 +90,19 @@ Live Google Chat is a P0 item of the brief, so this gap matters. All gaps are li
 
 ## Development
 
+You need Node.js 24 or newer and Docker. Copy `.env.example` to `.env`, set a database password, and set `DATABASE_URL` to the database on `localhost` with the same password. Then:
+
+```bash
+docker compose up -d db
+npm ci
+npm test
+```
+
 | Command | Purpose |
 |---|---|
 | `docker compose up -d db` | Only the database |
-| `npm ci`, then `npm test` | All tests |
+| `npm test` | All tests, without outside services |
+| `npm run test:live` | Write one test record to each connected service, read it and delete it |
 | `npm run scenario a` | One scenario |
 | `npm run evaluate` | Scores of the report prompt |
 | `npm run evaluate:moderation`, `npm run evaluate:hindi` | The live meeting assistant, and a meeting in Hindi |
@@ -142,6 +151,7 @@ A signed request has the headers `x-timestamp` (milliseconds) and `x-signature`,
 | `prompts/` | Prompt library (transcript-report, intelligence-extraction, evaluation) |
 | `integrations/` | Google Workspace, GitHub, project-management and MCP integration code |
 | `observability/` | Event schemas, execution traces, metrics, dashboards |
+| `.github/` | Automatic tests on each push, and the pull request form |
 | `tests/` | Unit, integration and end-to-end tests, and the synthetic [test data](tests/fixtures/README.md) |
 | `evaluation/` | Baseline, performance and the improvement roadmap |
 
@@ -150,7 +160,7 @@ A signed request has the headers `x-timestamp` (milliseconds) and `x-signature`,
 - [`execution-journal.md`](execution-journal.md) — daily record of how the work was done.
 - [`question-log.md`](question-log.md) — clarifying questions, assumptions, answers, resulting changes.
 - [`limitations.md`](limitations.md) — every incomplete item and every simulated step.
-- [`.env.example`](.env.example) — environment variable **names only**, never values.
+- [`.env.example`](.env.example) — all environment variables, with safe defaults and without any secret.
 
 ## Secrets
 

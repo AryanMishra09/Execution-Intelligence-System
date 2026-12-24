@@ -212,6 +212,95 @@ Two AI agents only reviewed. One tried to break the rules from Phase 17, the oth
 
 I repaired these points and tested them again. No further review followed. The tests cover the repaired rules. The keyboard and the layout were checked in a browser and have no automatic test.
 
+## Review 8: every section of the brief
+
+Four AI agents only reviewed. Each got a part of the brief and the whole repository.
+
+| Part of the brief | Findings |
+|---|---:|
+| Sections 1 to 8, Module 1 | 14 |
+| Modules 2 and 3 | 15 |
+| Modules 4 to 6 | 14 |
+| Modules 7 to 10, Sections 10 to 12 | 15 |
+| **Total** | **58** |
+
+The most important ones:
+
+| Finding | Repair |
+|---|---|
+| The service stopped when the database closed an idle connection | The error is handled. The service was tested with a restart of the database |
+| Headings in the Drive report could read "[object Object]" | Each item has a named heading, with a test |
+| Private matters were escalated like all others | An approval is needed first |
+| The transcript of a one-to-one was processed like any other | It is not stored, and the model does not see it |
+| The Technical Lead decided about scope | The Product Manager does |
+| A task could close while one of its dependencies was open | It waits, and closes when the dependency is settled |
+| An action without an owner could only be read, not assigned or dropped | The lead can do both |
+| Two meetings of the same people were joined although the subject was different | The subject has to match |
+| Scenario A had no handoff, and the check of the chain made an exception for it | The handoff is in the story, and the exception is gone |
+| A merge informed only the tasks from the same decision | Other open tasks that name the document are included |
+| The sources of the brief had not been checked again | All 16 opened. Three could not be read |
+| Several documents claimed more or less than the code does | Corrected |
+
+What needs an account, a person or real use was not repaired. It is in the [limitations](../../limitations.md), with six new entries (L39 to L44).
+
+## Review 9: the repairs of review 8
+
+One more AI agent checked the repairs, because review 4 had shown that repairs bring new errors. It was the same again: 17 points, while all 283 tests passed. All are repaired. The most important ones:
+
+| Finding | Repair |
+|---|---|
+| The hourly check told the Product Manager about a private matter when the lead did not answer. The approval was meant to prevent exactly this | Only the person who was asked is reminded, and only that person can answer |
+| "1-on-1", "one_to_one" and four other spellings were not recognised as a one-to-one | All of them are. In a title it counts only for two people, because "one-to-one mapping" is also a technical term |
+| An accepted task could stay open for ever when a document step failed | It closes, and the lead knows about the failure |
+| Nobody watched the open dependency of an accepted task | It gets a new time limit, a reminder and the usual escalation |
+| A decision could be rejected although a pull request with it was open | The rejection is refused until the pull request is closed. Tasks no longer name a rejected decision |
+| A direct change on GitHub was not noticed while a pull request was open | The owners are asked. Only our own merge is left out |
+| A longer topic could end a proposal that two people had already accepted | The proposal stays, and the people are told |
+
+I added a test for each repair in the code. No further review followed.
+
+## Review 10: every section, a second time
+
+Four AI agents only reviewed, each with its own sections of the brief. The most important points:
+
+| Finding | Repair |
+|---|---|
+| The question of an owner counted as silence, so the owner was reminded to accept | It goes to the lead, and the timer waits |
+| A draft that nobody needs stayed open for ever | The lead can dismiss it with a reason. After one day, the lead is asked |
+| Some requests got one reminder and nothing after it | The lead is told, then the Product Manager |
+| Somebody could accept work by changing the status in Fibery | Such a change is set back, and people are told why |
+| A new owner in Fibery was not asked to accept | The new owner is asked, with the usual time limit |
+| A second request for the same meeting was joined only if all people were the same | Two shared people and the same subject are enough |
+| If a request for a follow-up needed names, nobody could give them | A written answer continues the planning |
+| Confidential meetings were only a plan in the governance model | Built for a marked meeting |
+| Only one of three moments to ask for feedback was built | All three are built |
+| The demonstration page was blank after the cleanup | It starts fresh |
+| One failed message stopped all findings of that hour | Each finding is saved for itself |
+| The start with Docker read comments in `.env.example` as values | Each comment has its own line |
+| Two SOPs were called "short version", although all parts are there. One KPI promised more than it measures | Text corrected |
+
+## Review 11: the repairs of review 10
+
+One more AI agent checked the repairs of review 10. It found 13 points and reproduced 12 of them, while all tests passed. All are repaired, each with a test except the one about labels on GitHub, which has only the older test of the connection.
+
+| Finding | Repair |
+|---|---|
+| After one failed chat message, a handoff could never be accepted. The service took its own half-finished write for a change by a person | Its own writes have a number, so it recognises them |
+| A refused message repeated the news about a new owner | Changes from the platform are saved first, for themselves |
+| If both people answered "we need a meeting", there was no meeting | The second answer points to the meeting that is already planned |
+| Words of a confidential meeting still reached the calendar title, some pages, MCP and the backlog | One filter for everything that is shown, and a neutral title |
+| A failed message could lose the first of two joined topics | Each follow-up is planned completely or not at all |
+| A meeting with only open questions asked for an answer and then refused it | It has an open confirmation |
+| A date for a blocker closed the question of the owner | Only a written answer closes a question |
+| The Product Manager was told about an owner who was waiting for the lead | The next level waits too |
+| A dismissed task could still be announced to its owner | It is not |
+| A question in the same reply as the acceptance was lost | It is passed on |
+| One follow-up was counted twice and hid a forgotten one | The count is corrected |
+| A new owner during a review heard nothing | Everybody is told, and the new owner accepts the rework |
+| Three small ones: a dismissed draft that was opened again, an answer to a feedback question in the wrong form, missing labels on GitHub | Repaired |
+
+This is the third time that repairs brought new errors. No further review followed, so I expect that some small ones are left. The most likely place is a failure in the middle of a rare order of events.
+
 ## Check of every section of the brief (24 December 2026)
 
 | Section | Asked for | State | What is missing |
@@ -223,9 +312,9 @@ I repaired these points and tested them again. No further review followed. The t
 | 6 | Accounts and secrets | Done, without a Workspace | Workspace account |
 | 7 | Stack, defaults, decision records | Done | An OpenAI model runs instead of Claude, because I have no Claude key |
 | 8.3 to 8.6 | Definitions, lifecycle, authority, entity chain | Done | |
-| 8.7, 8.8 | Autonomy levels, governance | Done. 24 actions with a level | Protection of `main` is off by my decision (D-27) |
-| 8.9 | Nine agents | Combined into six, with reasons | |
-| 9.1 | Technology research | Done from documentation | Hands-on checks of Chat, Meet, Gemini and Grok |
+| 8.7, 8.8 | Autonomy levels, governance | Done. 25 actions with a level | Protection of `main` is off by my decision (D-27) |
+| 8.9 | Nine agents | Combined into six, with a reason for each | |
+| 9.1 | Technology research | Done from documentation, with the sources of the brief checked again | Hands-on checks of Chat, Meet, Gemini and Grok. Zulip and Rocket.Chat are not scored |
 | 9.2 | Communication SOP and behaviour | Done | Escalation levels 2 and 3 were built afterwards, in Phase 17 |
 | 9.3 | Transcripts, reports, extraction, languages | Done | Live Meet. Scores by a person. The meaning in Hindi was not checked |
 | 9.4 | Project Management SOP and tasks | Done, live in Fibery | Milestones and test evidence were built afterwards, in Phase 17 |
@@ -236,7 +325,7 @@ I repaired these points and tested them again. No further review followed. The t
 | 9.9 | Scenarios A to E | A, B, D and E done. C done with a simulated merge | One real merge by a person in Scenario C |
 | 9.10 | KPIs, baselines, ten answers | Done from synthetic runs | Real users |
 | 10.2, 10.3 | 18 items, folder structure | Done, see the [submission map](../submission-map.md) | |
-| 10.4 | Tests | Done against fake servers. Live use was checked by hand | Automatic tests against a test tenant. The CI run, after the push |
+| 10.4 | Tests | Done against fake servers. `npm run test:live` tests the connected services and is started by hand | A test against a Workspace tenant |
 | 11 | Demonstration | Prepared, with a page | Practice with a clock |
 | 12 | 15 clarifications | In the question log with defaults | Answers |
 

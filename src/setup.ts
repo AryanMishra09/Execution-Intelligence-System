@@ -4,7 +4,7 @@ import type { Config } from './config.ts';
 import type { Context } from './context.ts';
 import { Db } from './db.ts';
 import { organisation, userById } from './organisation.ts';
-import { SKILLS, sops } from './skills.ts';
+import { SKILLS, sops, SOP_SKILLS } from './skills.ts';
 import { Clock } from './time.ts';
 import { openAi } from '../integrations/ai/openai.ts';
 import { recordedAi, recording, savedFirst } from '../integrations/ai/recorded.ts';
@@ -31,7 +31,7 @@ export function createAi(config: Config): Ai {
 
 export type Simulation = { failures?: string[]; meet?: Meet; busy?: Record<string, [string, string][]>; date?: string; githubBase?: string };
 
-export async function createContext(config: Config, schema: string, scenario: string | null, startAt: Date | undefined, log: (line: string) => void, simulation: Simulation = {}): Promise<Context> {
+export async function createContext(config: Config, schema: string, scenario: string | null, startAt: Date | undefined, log: Context['log'], simulation: Simulation = {}): Promise<Context> {
   refuseUnbuilt(config);
   const env = process.env;
   const db = new Db(config.databaseUrl, schema);
@@ -70,7 +70,11 @@ async function seed(db: Db): Promise<void> {
   await db.q('INSERT INTO organisation (id, name) VALUES ($1,$2) ON CONFLICT DO NOTHING', [org.id, org.name]);
   await db.q('INSERT INTO team (id, organisation_id, name) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING', [team.id, org.id, team.name]);
   for (const u of users) await db.q('INSERT INTO app_user (id, team_id, name, role, email) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING', [u.id, team.id, u.name, u.role, u.email]);
+  for (const [id, a] of Object.entries(AGENTS)) await db.q('INSERT INTO agent (id, name, write_scope) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING', [id, a.name, a.writes]);
   const rows = (r: { id: string; version: string; path: string }[], pathOf = (p: string) => p) => [r.map((x) => x.id), r.map((x) => x.version), r.map((x) => pathOf(x.path))];
   for (const [entity, values] of [['skill', rows([...SKILLS.values()], (p) => `skills/${p}`)], ['sop', rows(sops())]] as const) await db.q(`INSERT INTO ${entity} (id, version, path, status) SELECT i, v, p, 'draft' FROM unnest($1::text[], $2::text[], $3::text[]) AS x(i, v, p) ON CONFLICT DO NOTHING`, values as unknown[]);
-  for (const [id, a] of Object.entries(AGENTS)) await db.q('INSERT INTO agent (id, name, write_scope) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING', [id, a.name, a.writes]);
+  const skills = [...SKILLS.values()];
+  await db.q(`UPDATE skill s SET agent_id = a.id FROM unnest($1::text[], $2::text[]) AS x(skill, owner) JOIN agent a ON a.name = x.owner WHERE s.id = x.skill AND s.agent_id IS NULL`, [skills.map((s) => s.id), skills.map((s) => s.owner)]);
+  const links = sops().flatMap((sop) => (SOP_SKILLS[sop.id] ?? []).map((id) => [sop.id, sop.version, id, SKILLS.get(id)!.version]));
+  await db.q('INSERT INTO sop_skill SELECT * FROM unnest($1::text[], $2::text[], $3::text[], $4::text[]) ON CONFLICT DO NOTHING', [0, 1, 2, 3].map((i) => links.map((l) => l[i])));
 }

@@ -1,10 +1,10 @@
 # System Evaluation Report
 
-**Status:** version 0.4.0, 24 December 2026. All results come from synthetic runs with scripted people. They show how the system behaves, not how it affects a real team.
+**Status:** version 0.6.0, 24 December 2026. All results come from synthetic runs with scripted people. They show how the system behaves, not how it affects a real team.
 
 ## Summary
 
-- All six scenarios run from start to end, and all 63 checks pass. Scenarios A to E are from the brief. I added F for functions that they do not show.
+- All six scenarios run from start to end, and all 64 checks pass. Scenarios A to E are from the brief. I added F for functions that they do not show.
 - The report prompt finds 12 of 13 decisions and 26 of 27 actions in eight prepared transcripts.
 - The system noticed a missing acknowledgement in the minute it became late, and recovered a missing transcript after one retry without creating a duplicate.
 - The largest weakness is evidence. No real person has used the system yet, and Chat and Meet have not run live.
@@ -13,12 +13,12 @@
 
 | Suite | Tests | Passed | What it covers |
 |---|---:|---:|---|
-| Unit | 29 | 29 | Working time, permissions, citations, mandatory fields, progress updates, feedback, redaction, rules of the live assistant, skill files |
-| Integration | 218 | 218 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, escalation levels, milestones, cancelled meetings, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
+| Unit | 36 | 36 | Working time, permissions, citations, mandatory fields, progress updates, feedback, redaction, rules of the live assistant, skill files |
+| Integration | 297 | 297 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, escalation levels, milestones, cancelled meetings, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
 | End to end | 6 | 6 | All six scenarios from recorded model answers |
-| Scenario checks | 63 | 63 | Expected outcomes written in the scenario files |
+| Scenario checks | 64 | 64 | Expected outcomes written in the scenario files |
 
-**What the passing tests do not show.** Fake servers prove that the code handles limits, lost replies and wrong tokens. They do not prove that a real service accepts the calls. The language model, GitHub, Fibery, Calendar and Drive have run live. The steps after a real merge on GitHub have not. The first live Fibery setup failed on a wrong field setting, which no test had covered.
+**What the passing tests do not show.** Fake servers prove that the code handles limits, lost replies and wrong tokens. They do not prove that a real service accepts the calls. The language model, GitHub, Fibery, Calendar and Drive have run live. `npm run test:live` writes one test record to each connected service and deletes it. I start it by hand. I did not repeat it after the last changes. The steps after a real merge on GitHub have not. The first live Fibery setup failed on a wrong field setting, which no test had covered.
 
 ### Failures on the way
 
@@ -39,6 +39,9 @@
 | The live assistant missed two signals | A quiet disagreement in MTG-007, and a knowledge gap in the knowledge-sharing meeting | Not repaired. The prompt has only one version, and I did not want to fit it to these meetings |
 | The first demonstration page needed a click for each silent check | The system asks GitHub every hour, and most answers are "not yet" | One click now goes on until something happens |
 | Approvals from the script were stored as answers of a real person | With a person at the page, the setting counted for the whole run, also for steps that nobody was asked about | Each approval now stores who really answered. Found by the review of the demonstration page |
+| A lost connection to the database stopped the whole service | Nobody handled the error of an idle connection | The service now survives it and starts again by itself. Tested by restarting the database |
+| 58 gaps in the last check against the brief, while all 254 tests passed | Mostly rules that were written in an SOP and only partly built | Repaired, with new tests. The next review found 17 points in these repairs, which are repaired too. Together that made 46 new tests. What stays open is in the [limitations](../../limitations.md) |
+| More gaps in one more check of every section, while all 300 tests passed | Mostly answers that had no way back into the system: a question of an owner, a draft that nobody needs, a change made in Fibery | Repaired. The next review found 13 points in these repairs, which are repaired too. Together that made 39 new tests. See [Reviews 10 and 11](../../docs/day2/03-review.md) |
 | Saved model answers were replaced by accident | A live evaluation wrote over them | Restored. A saved answer can no longer be replaced |
 
 ## Prompt results
@@ -63,7 +66,7 @@ The [baseline](../baseline/baseline.md) is generated from the runs. Three values
 | Extraction accuracy | F1 of 92% for decisions and 91% for actions | Eight short transcripts. A second run gave 96% and 90%, so a difference of a few points means little |
 | Time to detect a missing transcript | 0 min after it was due, 15 min after the meeting | The waiting time is a setting |
 
-"Tasks accepted by their due date" is 0% in Scenario A. Karan submitted on time, and Ananya accepted the work the next morning. The definition counts the review as part of delivery. This may be too strict, and the owner of the KPI should decide.
+"Tasks accepted by their due date" is 0% in Scenario A. Nikhil submitted on time, and Ananya accepted the work the next morning. The definition counts the review as part of delivery. This may be too strict, and the owner of the KPI should decide.
 
 ## Impact questions
 
@@ -71,9 +74,9 @@ The [baseline](../baseline/baseline.md) is generated from the runs. Three values
 |---|---|---|---|
 | 1 | Fewer manual follow-ups? | Likely for reminders. In B, one reminder and the messages about the blocker needed no person to send them | 11 messages sent by the system in B. No comparison with a real team |
 | 2 | Fewer lost decisions? | Yes, in the test set. 12 of 13 decisions were found, each with a quote | Evaluation. The missing one was reported as a dependency |
-| 3 | Faster handoffs? | Not known. In F, the handoff was accepted after 8 minutes, and the script sets this time. The system refuses a handoff without its eight parts, so the receiver has to ask less | Scenario F, handoff tests |
+| 3 | Faster handoffs? | Not known. The handoffs were accepted after 15 minutes in A and 8 minutes in F, and the script sets these times. The system refuses a handoff without its eight parts, so the receiver has to ask less | Scenarios A and F, handoff tests |
 | 4 | Less time on reports? | Likely. The report exists before anyone asks for it. A person still has to check it | Two reports in A. The checking time was not measured |
-| 5 | Clearer tasks? | Yes, by rule. A task cannot be assigned without an owner, a reviewer, a date and criteria | A database rule. But KPI 8 is low: in A, five of the five open tasks are drafts without all details |
+| 5 | Clearer tasks? | Yes, by rule. A task cannot be assigned without an owner, a reviewer, a date and criteria | A database rule. But KPI 8 is low: in A, the only open task at the end is a draft without all details |
 | 6 | Fewer recurring mistakes? | Not known. The path from a complaint to a tested version works in Scenario D. One report after the release proves nothing | IMP-001, Scenario D |
 | 7 | More accurate documentation? | Likely. The outdated statement was found in both places. In Scenario C, the merge also updates the task and the decision | Scenarios A and C |
 | 8 | Better collaboration? | Not known. This needs real people. What exists is the condition for it: each request has one person, a reason and a time limit | "Who has to answer" on the demonstration page. No evidence of an effect |
@@ -82,9 +85,9 @@ The [baseline](../baseline/baseline.md) is generated from the runs. Three values
 
 ### Do the agents create more work?
 
-In Scenario A, the system took 27 actions without a person and sent 9 messages that needed an answer. So a person was asked about once for every three actions. Two things worry me:
+In Scenario A, the system took 44 actions without a person. It sent 14 messages, and 10 of them needed an answer. So a person was asked about once for every four actions. Two things worry me:
 
-- **Drafts stay open.** Scenarios A and B each leave five draft tasks, because the script confirms only one. In a real team, somebody must review all of them. If most drafts are not useful, the system moves work to the lead instead of removing it.
+- **Drafts need a decision.** The lead has to assign each draft or say that it is not needed. In Scenarios A, B, C and F one draft stays open, in E three and in D eleven, because nobody in that story decides about them. After one working day, the lead is asked about them. If most drafts are not useful, the system moves work to the lead instead of removing it.
 - **Checking takes time.** The model gave wrong retry times in good English. A reader who trusts the text would miss it.
 
 My answer: the system saves work where the rule is clear, such as reminders, duplicates and links between records. It has not yet shown that it saves work where judgement is needed. The first number I would measure with a real team is the share of drafts that the lead confirms without a change.

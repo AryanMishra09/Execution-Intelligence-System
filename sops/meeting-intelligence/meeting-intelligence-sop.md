@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-MTG-001, 0.2.0 |
+| ID and version | SOP-MTG-001, 0.4.0 |
 | Status | Draft, awaiting approval |
 | Owner | Technical Lead |
 
@@ -44,14 +44,16 @@ flowchart TD
   B -- No --> R[Record the failure and retry] --> B
   B -- Yes --> C{Consent recorded?}
   C -- No --> X[Do not store it, and record why]
-  C -- Yes --> D{Received before?}
+  C -- Yes --> P{One-to-one?}
+  P -- Yes --> Y[Do not read or keep it. Tell the two people]
+  P -- No --> D{Received before?}
   D -- Same content --> S[Use the stored report]
   D -- Other content --> H[Ask the Technical Lead]
   D -- No --> E[Remove credentials, create the report and check the quotes]
   E --> F[Save a working document in Drive]
   E --> G[Draft tasks for firm actions]
   E --> M[Propose follow-up meetings]
-  G --> K[Technical Lead confirms]
+  G --> K[Technical Lead confirms] --> V[Save a second version with what was confirmed]
 ```
 
 ## Where knowledge goes
@@ -59,11 +61,19 @@ flowchart TD
 | Found in the meeting | Destination |
 |---|---|
 | Product requirement | PRD proposal |
-| Technical decision | Specification. The lead is told, and no change is drafted yet |
+| Technical decision | Proposed change of the specification, unless a task already has the job to write it |
 | Recurring execution problem, new process or communication problem | Improvement proposal for an SOP, after the lead confirmed the report |
 | New technical ability | Improvement proposal for a skill |
 | Dependency | Link between tasks |
-| Tentative commitment | Stays in the report. No task is created |
+| Tentative commitment | Stays in the report. The lead can name an owner, or say that it is not needed |
+
+## Confidential meetings
+
+The line `Confidential: yes` at the top of a transcript marks the whole meeting. The report is made and checked as usual, and the lead confirms the tasks. The words of the meeting are not copied to Drive, a pull request or a calendar entry. The dashboard and the MCP server do not show them. Its topics are not joined to a meeting of other people. The titles of tasks are normal records, so they need neutral wording. The people of the meeting still get messages with its content. Somebody has to set the line, because the system does not recognise a confidential subject by itself.
+
+## What the lead is asked after a meeting
+
+One message lists the decisions, the drafts, the questions that stayed open and the dependencies that could not be linked to a task. The lead can assign a draft, say that it is not needed, reject a decision, or name the person who decides an open question.
 
 ## Languages
 

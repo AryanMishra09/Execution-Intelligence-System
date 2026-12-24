@@ -3,16 +3,17 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import { handleInput, type Input } from '../agents/orchestration/orchestrator.ts';
 import { createMcpServer } from '../integrations/mcp/server.ts';
-import { dashboardPage, isView, runsPage, type RunInfo } from '../observability/dashboards/dashboard.ts';
+import { dashboardPage, isView, olderRunPage, runsPage, type RunInfo } from '../observability/dashboards/dashboard.ts';
 import { demoShell, demoView } from '../observability/dashboards/demo-page.ts';
 import { assignmentPage, homePage, limitsPage, measuresPage, meetingPage } from '../observability/dashboards/pages.ts';
 import { readProjectFile } from '../integrations/simulated.ts';
 import { Demo, isScenario } from './demo.ts';
 import type { Context } from './context.ts';
-import { Db } from './db.ts';
+import { Db, MIGRATIONS } from './db.ts';
 import { Clock } from './time.ts';
 import { InputRefused, validator } from './validate.ts';
 import { HANDOFF_PARTS } from '../agents/project-management/handoff.ts';
+import { FEEDBACK_EXTRAS } from '../agents/observability/feedback.ts';
 
 const MAX_BODY = 1_000_000;
 const MAX_AGE_MS = 5 * 60_000;
@@ -24,16 +25,19 @@ const INPUTS = validator({ oneOf: [
   message('meeting_started', { user: id, meeting_id: id }), message('meeting_completed', { meeting_id: id }), message('transcript_delivered', { content: { type: 'string', minLength: 1 }, source_ref: id }),
   message('proposal_response', { user: id, response: { enum: ['accept', 'reject'] }, text }, { proposal: id, suggested: id }),
   message('change_requested', { user: id, task_id: id, text, change: { oneOf: ['due', 'scope', 'owner'].map((f) => ({ type: 'object', additionalProperties: false, required: [f], properties: { [f]: text, ...(f === 'due' ? { milestones: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'due'], properties: { title: text, due: text } } } } : {}) } })) } }), message('change_answered', { user: id, task_id: id, accepted: { type: 'boolean' }, text }),
-  message('extraction_confirmed', { user: id, text, meeting_id: id, tasks: { type: 'array', items: { type: 'object', required: ['action_id', 'details'], properties: { action_id: id, details: { type: 'object' } } } } }),
+  message('extraction_confirmed', { user: id, text, meeting_id: id, tasks: { type: 'array', items: { type: 'object', required: ['action_id', 'details'], properties: { action_id: id, details: { type: 'object' } } } } }, { rejected_decisions: { type: 'array', items: id }, dismissed_actions: { type: 'array', items: id }, questions: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['question', 'to'], properties: { question: text, to: id } } } }),
+  message('message_answered', { user: id, request: id, text }, { people: { type: 'array', items: id }, time: id, meeting: { type: 'boolean' } }),
+  message('meeting_requested', { user: id, meeting_id: id, text, people: { type: 'array', minItems: 1, items: id } }, { minutes: { type: 'integer', minimum: 5, maximum: 240 }, date: { type: 'string', pattern: '^\\d{4}-\\d\\d-\\d\\d$' } }),
   message('task_acknowledged', { user: id, task_id: id, text }), message('chat_reply', { user: id, task_id: id, text }),
   message('deliverable_submitted', { user: id, task_id: id, document: id, text }, { test_evidence: text }), message('validation_result', { user: id, task_id: id, result: { enum: ['accepted', 'failed'] }, text }),
   message('handoff_started', { user: id, task_id: id, to: id, package: { type: 'object', additionalProperties: false, properties: Object.fromEntries(HANDOFF_PARTS.map((p) => [p, { type: 'string', maxLength: 5_000 }])) } }), message('handoff_answered', { user: id, task_id: id, accepted: { type: 'boolean' }, text }),
   message('document_reviewed', { user: id, change_id: id, result: { enum: ['approved', 'changes_requested'] }, text }),
-  message('feedback_given', { user: id, meeting_id: id, expected: text, happened: text }), message('feedback_answered', { user: id, feedback_id: id, timestamp: { type: 'string', pattern: '^\\d\\d:\\d\\d:\\d\\d$' }, missing: { enum: ['decision', 'reason'] }, text, impact: text }),
+  message('feedback_given', { user: id, meeting_id: id, expected: text, happened: text }, Object.fromEntries(FEEDBACK_EXTRAS.map((f) => [f, text]))), message('feedback_answered', { user: id, feedback_id: id, timestamp: { type: 'string', pattern: '^\\d\\d:\\d\\d:\\d\\d$' }, missing: { enum: ['decision', 'reason'] }, text, impact: text }, { frequency: text }),
   message('revision_ready', { user: id, proposal_id: id, version: { type: 'string', pattern: '^\\d+\\.\\d+\\.\\d+$' } }), message('improvement_decided', { user: id, proposal_id: id, version: id, accepted: { type: 'boolean' }, text }, { accept_failed_checks: { type: 'boolean' } }),
   message('milestone_reached', { user: id, task_id: id, milestone: text, text }), message('meeting_cancelled', { user: id, proposal: id, text }, { reschedule: { type: 'boolean' }, suggested: id }),
   message('request_answered', { user: id, request: id, result: { enum: ['done', 'problem'] }, text }),
   message('release_reversed', { user: id, proposal_id: id, text }),
+  message('dependency_scheduled', { user: id, task_id: id, date: id, text }), message('escalation_answered', { user: id, approval_id: id, accepted: { type: 'boolean' } }),
   message('deletion_answered', { user: id, approval_id: id, accepted: { type: 'boolean' } }),
 ] });
 
@@ -86,7 +90,7 @@ export function createService(ctx: Context, secrets: Secrets): Server {
   async function runs(only?: string): Promise<RunInfo[]> {
     const names = await ctx.db.q(`SELECT nspname AS name FROM pg_namespace n WHERE (nspname LIKE 'run\\_%' OR nspname = $1) AND EXISTS (SELECT 1 FROM pg_class c WHERE c.relnamespace = n.oid AND c.relname = 'execution_event') AND ($2::text IS NULL OR nspname = $2)`, [ctx.db.schema, only ?? null]);
     // A run can be created or deleted at this moment. Then it is left out of the list.
-    const found = await Promise.allSettled(names.map(async ({ name }) => (await ctx.db.q(`SELECT $1::text AS schema, (SELECT scenario FROM ${name}.execution_instance LIMIT 1) AS scenario, (SELECT status FROM ${name}.execution_instance LIMIT 1) AS status, count(*)::int AS events, max(occurred_at) AS last FROM ${name}.execution_event`, [name]))[0] as RunInfo));
+    const found = await Promise.allSettled(names.map(async ({ name }) => (await ctx.db.q(`SELECT $1::text AS schema, (SELECT scenario FROM ${name}.execution_instance LIMIT 1) AS scenario, (SELECT status FROM ${name}.execution_instance LIMIT 1) AS status, (SELECT count(*)::int FROM ${name}.schema_migration) AS version, count(*)::int AS events, max(occurred_at) AS last FROM ${name}.execution_event`, [name]))[0] as RunInfo));
     const all = found.flatMap((f) => (f.status === 'fulfilled' ? [f.value] : []));
     const stamp = (r: RunInfo) => (r.schema.match(/\d+$/)?.[0] ?? '9');
     return all.sort((a, b) => stamp(b).localeCompare(stamp(a)));
@@ -104,13 +108,14 @@ export function createService(ctx: Context, secrets: Secrets): Server {
     const run = schema && view && isView(view) ? (await runs(schema))[0] : undefined;
     if (!run) throw new Refusal(404, 'Not found');
     if (schema === ctx.db.schema) return dashboardPage(ctx, view as any, url.searchParams);
+    if (run.version < MIGRATIONS) return olderRunPage(run);
     const db = new Db(ctx.config.databaseUrl, schema!);
     try { return await dashboardPage({ ...ctx, db, clock: new Clock(run.last ?? undefined) }, view as any, url.searchParams); } finally { await db.close(); }
   }
 
   async function measures(): Promise<string> {
     const newest = new Map<string, RunInfo>();
-    for (const r of await runs()) if (r.status === 'completed' && r.scenario && !newest.has(r.scenario)) newest.set(r.scenario, r);
+    for (const r of await runs()) if (r.status === 'completed' && r.version >= MIGRATIONS && r.scenario && !newest.has(r.scenario)) newest.set(r.scenario, r);
     const open = [...newest].sort().map(([scenario, r]) => ({ scenario, schema: r.schema, ctx: { ...ctx, db: new Db(ctx.config.databaseUrl, r.schema), clock: new Clock(r.last ?? undefined) } }));
     try { return await measuresPage(open); } finally { await Promise.all(open.map((r) => r.ctx.db.close())); }
   }
@@ -170,7 +175,7 @@ export function createService(ctx: Context, secrets: Secrets): Server {
       if (url.pathname === '/demo/do') { await click(request); return json(200, { status: 'ok' }); }
       if (request.method !== 'GET') throw new Refusal(405, 'Use GET');
       if (url.pathname === '/demo.js') return void response.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'x-content-type-options': 'nosniff' }).end(readProjectFile('observability/dashboards/demo.js'));
-      if (url.pathname === '/demo/view') return void response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'x-content-type-options': 'nosniff' }).end(await demoView(demo));
+      if (url.pathname === '/demo/view') { await demo.forgetDeleted(); return void response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'x-content-type-options': 'nosniff' }).end(await demoView(demo)); }
       const html = await dashboard(url);
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; connect-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-osjxnKEPL/pQJbFk1dKsF7PYFmTyMWGmVSiL9inhxJY='; form-action 'self'", 'x-content-type-options': 'nosniff' }).end(html);
     } catch (error) {

@@ -12,7 +12,7 @@ const ACTOR = 'Meeting Intelligence';
 
 export const reportPrompt = (t: Transcript, version?: string) => loadPrompt('transcript-report', { document_list: documentList(), team_list: teamList(), transcript: t.forModel }, version);
 
-type Received = { status: 'new' | 'repeat' | 'changed' | 'no_consent'; meetingId: string; transcriptId: string };
+type Received = { status: 'new' | 'repeat' | 'changed' | 'no_consent' | 'private'; meetingId: string; transcriptId: string; people?: string[] };
 
 /**
  * Stores a delivered transcript. "repeat" means the same content arrived before, so nothing is processed again.
@@ -25,19 +25,34 @@ export async function receiveTranscript(ctx: Context, delivered: string, sourceR
   return ctx.db.tx(() => storeTranscript(ctx, content, t, sourceRef), `transcript:${t.meetingId}`, true);
 }
 
+/** People write it in many ways: one-to-one, one_to_one, 1:1, 1-on-1, 1on1, 1 to 1, 1-1. In a title it counts only for a meeting of two, because "one-to-one mapping" is also a technical term. */
+export function isOneToOne(type: string, title: string, participants: number): boolean {
+  const says = (s: string) => /(^|-)((one|1)-?(to|on|:)-?(one|1)|1-1)(-|$)/i.test(s.trim().replace(/[\s_\u2010-\u2015]+/g, '-'));
+  return says(type) || (participants === 2 && says(title));
+}
+
 async function storeTranscript(ctx: Context, content: string, t: Transcript, sourceRef: string): Promise<Received> {
   const transcriptId = `TRN-${t.meetingId}-${t.hash.slice(0, 8)}`;
-  const result = (status: 'new' | 'repeat' | 'changed' | 'no_consent') => ({ status, meetingId: t.meetingId, transcriptId });
+  const result = (status: Received['status']) => ({ status, meetingId: t.meetingId, transcriptId });
+
+  // A one-to-one is private. Its words, its title and its topic are not kept, and the model never sees them.
+  const [known] = await ctx.db.q('SELECT classified_type FROM meeting WHERE id = $1', [t.meetingId]);
+  if (isOneToOne(t.type, t.title, t.participants.length) || known?.classified_type === 'one_to_one') {
+    const [first] = await ctx.db.q(`INSERT INTO meeting (id, team_id, execution_id, title, meeting_type, classified_type, starts_at, consent_recorded) VALUES ($1,$2,$3,'One-to-one','One-to-one','one_to_one',$4,$5)
+      ON CONFLICT (id) DO UPDATE SET title = 'One-to-one', meeting_type = 'One-to-one', classified_type = 'one_to_one' WHERE NOT EXISTS (SELECT 1 FROM execution_event WHERE meeting_id = $1 AND type = 'transcript_not_kept') RETURNING id`, [t.meetingId, organisation.team.id, ctx.executionId, t.startsAt, t.consent]);
+    if (first) await emit(ctx, { type: 'transcript_not_kept', actor: ACTOR, source: 'meet', meetingId: t.meetingId, to: 'not_kept', evidence: 'A one-to-one is private. Nothing was read, stored or sent to the model' });
+    return { ...result('private'), people: t.participants.map((p) => userByName(p)?.id).filter((id) => id !== undefined) };
+  }
 
   // A meeting that the system booked is recognised by its start time and people, never by its number.
   const people = t.participants.map((p) => userByName(p)?.id).filter((id) => id !== undefined);
   const [booking] = await ctx.db.q(`SELECT payload FROM approval WHERE action = 'create_calendar_event' AND decision = 'approved' AND (payload->>'from')::timestamptz = $1 AND payload->'people' <@ $2::jsonb`, [t.startsAt, JSON.stringify(people)]);
   await ctx.db.q(
-    `INSERT INTO meeting (id, team_id, execution_id, title, meeting_type, starts_at, consent_recorded, requested_by_meeting_id, calendar_ref) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
-     ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, meeting_type = EXCLUDED.meeting_type, consent_recorded = EXCLUDED.consent_recorded, starts_at = EXCLUDED.starts_at`,
-    [t.meetingId, organisation.team.id, ctx.executionId, t.title, t.type, t.startsAt, t.consent, booking?.payload.source_meeting ?? null, booking?.payload.event_ref ?? null]);
+    `INSERT INTO meeting (id, team_id, execution_id, title, meeting_type, starts_at, consent_recorded, requested_by_meeting_id, calendar_ref, project, confidential) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+     ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, meeting_type = EXCLUDED.meeting_type, consent_recorded = EXCLUDED.consent_recorded, starts_at = EXCLUDED.starts_at, project = coalesce(EXCLUDED.project, meeting.project), confidential = EXCLUDED.confidential OR meeting.confidential`,
+    [t.meetingId, organisation.team.id, ctx.executionId, t.title, t.type, t.startsAt, t.consent, booking?.payload.source_meeting ?? null, booking?.payload.event_ref ?? null, t.project, t.confidential]);
   if (!t.consent) {
-    await emit(ctx, { type: 'step_failed', actor: ACTOR, source: 'meet', meetingId: t.meetingId, error: 'Recording consent is not recorded for everyone. The transcript was not stored.' });
+    await emit(ctx, { type: 'step_failed', actor: ACTOR, source: 'meet', meetingId: t.meetingId, to: 'no_consent', error: 'Recording consent is not recorded for everyone. The transcript was not stored.' });
     return result('no_consent');
   }
   const stored = await ctx.db.q('SELECT id FROM transcript WHERE meeting_id = $1', [t.meetingId]);

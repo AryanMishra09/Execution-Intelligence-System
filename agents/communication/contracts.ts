@@ -28,9 +28,8 @@ export async function ask(ctx: Context, type: ContractType, r: { key: string; to
   const missing = contract.needs.filter((n) => !r.parts[n]?.trim());
   if (missing.length) throw new Error(`A ${type.replace('_', ' ')} needs: ${missing.join(', ').replaceAll('_', ' ')}`);
   const { task } = r;
-  await send(ctx, { key: r.key, type, action: 'send_request', to: r.to, taskId: task.id, meetingId: task.meeting_id, expected: contract.expected, responseDue: dueAt(contract.limit, task.priority as Priority, ctx.clock.now(), { context: task.details.context }),
+  await send(ctx, { key: r.key, type, action: 'send_request', to: r.to, taskId: task.id, meetingId: task.meeting_id, askedBy: r.askedBy, expected: contract.expected, responseDue: dueAt(contract.limit, task.priority as Priority, ctx.clock.now(), { context: task.details.context }),
     text: `"${task.title}": ${contract.opening}\n${contract.needs.map((n) => `- ${n.replaceAll('_', ' ')}: ${r.parts[n]}`).join('\n')}\n${contract.expected}.` });
-  await ctx.db.q('UPDATE communication_event SET asked_by = $2 WHERE id = $1', [`COM-${r.key}`, r.askedBy]);
 }
 
 /** Work that was accepted is tried by somebody who neither made it nor reviewed it. */

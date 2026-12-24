@@ -1,6 +1,6 @@
 # 16. A small web page served by the service (P1)
 
-**Status:** proposed
+**Status:** in use, awaiting approval
 
 **Options considered:** Served page, External dashboard tool
 
@@ -12,8 +12,8 @@
 
 **Cost:** Free. About 6 hours, after P0.
 
-**Risk and mitigation:** It may be cut. The chronology report still covers the P0 need.
+**Risk and mitigation:** The pages have no user accounts, so they answer only on this computer (limitation L15).
 
-**Verified on:** Not a tool check. Based on: Brief, Section 7.2
+**Verified on:** 24 December 2026, in use with eight views. Basis: Brief, Section 7.2
 
 **Open question:** None

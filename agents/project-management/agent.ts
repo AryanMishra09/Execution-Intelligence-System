@@ -29,7 +29,7 @@ const WITH_OFFSET = /^\d{4}-\d\d-\d\dT.*(Z|[+-]\d\d:\d\d)$/;
 const isMoment = (v: unknown) => typeof v === 'string' && WITH_OFFSET.test(v) && !Number.isNaN(Date.parse(v));
 
 /** Takes a number for a write to the task platform. See migration 004. */
-const startWrite = async (ctx: Context, taskId: string): Promise<string> =>
+export const startWrite = async (ctx: Context, taskId: string): Promise<string> =>
   (await ctx.db.outside(`INSERT INTO platform_write (task_id, number) VALUES ($1, nextval('platform_write_number')) ON CONFLICT (task_id) DO UPDATE SET number = EXCLUDED.number RETURNING number`, [taskId]))[0]!.number;
 
 export function missingFields(details: Partial<TaskDetails>, now?: Date): string[] {
@@ -58,16 +58,33 @@ export function wrongFields(details: Partial<TaskDetails>, now?: Date): string[]
 
 /** Everything a person needs on the page of the task: its description, what was submitted, what the reviewer said and which documents changed. */
 export async function platformFields(ctx: Context, task: any): Promise<Record<string, unknown>> {
-  const { decision_ids: decisions, document_changes, updates: _, spoken_due: _due, owner: _owner, due: _date, milestones, ...details } = task.details;
+  const { decision_ids: decisions, document_changes, updates: _, spoken_due: _due, owner: _owner, due: _date, dismissed: _dismissed, milestones, ...details } = task.details;
   const work = await ctx.db.q('SELECT d.url, d.test_evidence, d.submitted_at, v.result, v.evidence, v.completed_at, u.name FROM deliverable d LEFT JOIN validation v ON v.deliverable_id = d.id LEFT JOIN app_user u ON u.id = v.reviewer_id WHERE d.task_id = $1 ORDER BY d.submitted_at, d.id', [task.id]);
-  const [meeting] = await ctx.db.q('SELECT id, requested_by_meeting_id AS origin, calendar_ref FROM meeting WHERE id = $1', [task.meeting_id]);
   return {
     ...details, decisions,
-    meetings: meeting && [`${meeting.id}${meeting.origin ? `, requested by ${meeting.origin}` : ''}${meeting.calendar_ref ? `, calendar event ${meeting.calendar_ref}` : ''}`],
+    meetings: await meetingLinks(ctx, task.meeting_id),
     ...(milestones ? { milestones: milestones.map((m: Milestone) => `${m.title}, due ${m.due.slice(0, 16)}${m.reached_at ? `, reached ${m.reached_at.slice(0, 16)}` : ''}`) } : {}),
     ...(work.length ? { work_products: work.map((w) => `${iso(w.submitted_at).slice(0, 16)}: ${w.url}${w.test_evidence ? `. Tests: ${w.test_evidence}` : ''}`), validation_results: work.filter((w) => w.result).map((w) => `${iso(w.completed_at).slice(0, 16)}: ${w.result} by ${w.name}. ${w.evidence}`) } : {}),
     ...(document_changes ? { document_changes: document_changes.map((c: any) => `${c.document}, sections ${c.sections}: ${c.pull_request}`) } : {}),
   };
+}
+
+/** Open tasks that list a document as a reference, name it in their scope or have to produce it. */
+export const NAMING_TASKS = `SELECT id, title, owner_id, meeting_id FROM task WHERE status NOT IN ('draft','accepted','closed') AND (EXISTS (SELECT 1 FROM jsonb_array_elements_text(coalesce(details->'reference_documents', '[]')) r WHERE starts_with(r, $1)) OR position($1 in coalesce(details->>'scope', '') || ' ' || coalesce(details->>'expected_work_product', '')) > 0) ORDER BY id`;
+
+/** The meeting of a task, its report and the follow-ups that were booked. */
+async function meetingLinks(ctx: Context, meetingId: string): Promise<string[] | undefined> {
+  const [meeting] = await ctx.db.q('SELECT id, requested_by_meeting_id AS origin, calendar_ref, confidential FROM meeting WHERE id = $1', [meetingId]);
+  if (!meeting) return undefined;
+  const [report] = await ctx.db.q(`SELECT result_ref AS ref FROM idempotency_key WHERE meeting_id = $1 AND extracted_item_id = 'report' AND target_system = 'drive' AND result_ref IS NOT NULL`, [meetingId]);
+  const booked = await ctx.db.q(`SELECT payload->>'target' AS target, payload->>'title' AS title, payload->>'from' AS at, payload->>'event_ref' AS ref FROM approval WHERE action = 'create_calendar_event' AND payload->>'source_meeting' = $1 AND payload ? 'event_ref' AND NOT payload ? 'cancel' ORDER BY requested_at`, [meetingId]);
+  return [`${meeting.id}${meeting.origin ? `, requested by ${meeting.origin}` : ''}${meeting.calendar_ref ? `, calendar event ${meeting.calendar_ref}` : ''}`, ...(report ? [`Meeting report: ${report.ref}`] : []), ...booked.map((b) => `Follow-up booked: ${meeting.confidential ? b.target : b.title}, ${b.at.slice(0, 16)}, calendar event ${b.ref}`)];
+}
+
+/** Brings the meeting links on the task pages up to date, after a report was saved or a follow-up was booked or cancelled. */
+export async function refreshMeetingLinks(ctx: Context, meetingId: string): Promise<void> {
+  const meetings = await meetingLinks(ctx, meetingId);
+  for (const t of await ctx.db.q('SELECT id, external_ref FROM task WHERE meeting_id = $1 ORDER BY id', [meetingId])) await act(ctx, 'project-management', 'update_task_status', t.id, () => ctx.ports.tasks.update(t.external_ref, { meetings }));
 }
 
 export const taskIdFor = (actionId: string) => `TSK-${actionId}`;
@@ -95,6 +112,7 @@ export async function assignTask(ctx: Context, taskId: string, details: TaskDeta
   if (details.owner === details.reviewer) throw new Error('The owner cannot review their own task');
   const [task] = await ctx.db.q('SELECT status, external_ref, meeting_id FROM task WHERE id = $1', [taskId]);
   if (!task) throw new Error(`Unknown task ${taskId}`);
+  if (task.status === 'closed') return false; // Dismissed, or finished long ago. Nobody is asked to accept it.
   if (task.status !== 'draft') return true;
   const outcome = await act(ctx, 'project-management', 'create_and_assign_task', taskId, async () => {
     const write = await startWrite(ctx, taskId);
@@ -128,9 +146,10 @@ type ReportDependency = { description: string; affected: string[]; needed_from: 
 
 /**
  * Links a task to the task it waits for, when the meeting makes the pair clear. The waiting task must quote
- * the same line as the dependency, and only one task of the other person may qualify. Otherwise nothing is guessed.
+ * the same line as the dependency, and only one task of the other person may qualify. Otherwise nothing is guessed, and the dependency is returned, so that the lead sees it.
  */
-export async function linkDependencies(ctx: Context, dependencies: ReportDependency[], actions: { id: string; owner_id: string | null; citations: { timestamp: string }[] }[]): Promise<void> {
+export async function linkDependencies(ctx: Context, dependencies: ReportDependency[], actions: { id: string; owner_id: string | null; citations: { timestamp: string }[] }[]): Promise<ReportDependency[]> {
+  const unlinked: ReportDependency[] = [];
   const quotes = (a: { citations: { timestamp: string }[] }, d: ReportDependency) => a.citations.some((c) => d.citations.some((x) => x.timestamp === c.timestamp));
   const ownedBy = (names: string[]) => { const ids = names.map((n) => userByName(n)?.id); return actions.filter((a) => a.owner_id && ids.includes(a.owner_id)); };
   for (const [i, d] of dependencies.entries()) {
@@ -138,7 +157,7 @@ export async function linkDependencies(ctx: Context, dependencies: ReportDepende
     const owned = ownedBy(d.needed_from).filter((a) => !waiting.includes(a));
     const quoted = owned.filter((a) => quotes(a, d));
     const needed = quoted.length ? quoted : owned;
-    if (waiting.length !== 1 || needed.length !== 1) continue;
+    if (waiting.length !== 1 || needed.length !== 1) { unlinked.push(d); continue; }
     const [task, other] = [taskIdFor(waiting[0]!.id), taskIdFor(needed[0]!.id)];
     await act(ctx, 'project-management', 'update_task_status', task, async () => {
       const [a] = await ctx.db.q('SELECT external_ref FROM task WHERE id = $1', [task]);
@@ -147,4 +166,5 @@ export async function linkDependencies(ctx: Context, dependencies: ReportDepende
       await ctx.db.q('INSERT INTO dependency (id, task_id, needs_task_id, description, owner_id, raised_at) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING', [`DEP-${task}-plan-${i + 1}`, task, other, d.description, needed[0]!.owner_id, ctx.clock.now()]);
     });
   }
+  return unlinked;
 }

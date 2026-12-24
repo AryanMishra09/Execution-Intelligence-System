@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-IMP-001, 0.1.0 |
+| ID and version | SOP-IMP-001, 0.2.0 |
 | Status | Draft, awaiting approval |
 | Owner | Product Manager |
 
@@ -21,7 +21,7 @@
 | 9 | Human responsibilities | Judge the evidence, approve, and stop a change that does not help |
 | 10 | Agent responsibilities | Collect evidence, propose the level and run the tests |
 | 11 | Tools | GitHub, GitHub Actions, evaluation script |
-| 12 | Validation | The new version is at least as good on the full test set |
+| 12 | Validation | The new version is at least as good on the full test set. The Product Manager can accept a failed check, openly and with a reason (D-29) |
 | 13 | Metrics | Improvement effectiveness after release |
 | 14 | Failure conditions | A change without evidence, or a version that fixes one case and breaks another |
 | 15 | Escalation | An improvement that makes results worse is reversed at once |
@@ -48,6 +48,19 @@ flowchart LR
 | Architecture | Several skills fail for the same structural reason | A step does not receive the information it needs |
 
 Use the lowest level that solves the problem. The [backlog](../../evaluation/improvement-roadmap/README.md) gives the level and the reason for each entry.
+
+## From research to an improvement
+
+| Question | Rule |
+|---|---|
+| Who looks? | The owner of the skill or SOP, or an AI agent that this person asked |
+| How often? | Before a change of a tool or model, and once a month for the tools in use |
+| What is recorded? | The source, the date, what it says and what it means for one file in this repository |
+| What happens then? | A finding without an effect on a file ends there. The others become an entry in the backlog with a level |
+
+**One real example:** on 23 December I read that the Meet Media API is turned down on 15 January 2027. The effect was on the architecture level: no live media, and transcripts after the meeting instead ([decision record 3](../../research/architecture-decisions/03-real-time-media.md)).
+
+After a release is measured as better, the Technical Lead is asked to make the version the default in the repository with a pull request. The release alone only changes the running service.
 
 ## Continuous integration and delivery
 

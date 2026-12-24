@@ -4,10 +4,11 @@ import { searchDocuments } from '../../agents/documentation/search.ts';
 import { parseTranscript } from '../../agents/meeting-intelligence/transcript.ts';
 import { proposeForReview } from '../../agents/documentation/review.ts';
 import { processTranscript } from '../../agents/meeting-intelligence/agent.ts';
+import { isConfidential, withoutSecrets } from '../../src/confidential.ts';
 import { chronology, latencies } from '../../agents/observability/agent.ts';
 import { findAnomalies } from '../../agents/observability/anomalies.ts';
 import { followUpQuestions, proposeImprovement, type Feedback } from '../../agents/observability/feedback.ts';
-import { draftTask, missingFields } from '../../agents/project-management/agent.ts';
+import { draftTask, missingFields, wrongFields } from '../../agents/project-management/agent.ts';
 import { HANDOFF_PARTS, missingParts } from '../../agents/project-management/handoff.ts';
 import { evaluateProgress } from '../../agents/project-management/progress.ts';
 import { SKILLS } from '../../src/skills.ts';
@@ -33,9 +34,9 @@ export const TOOLS: Tool[] = [
     run: (ctx) => ctx.db.q('SELECT t.id, t.title, t.status, u.name AS owner, t.meeting_id, t.external_ref FROM task t LEFT JOIN app_user u ON u.id = t.owner_id ORDER BY t.id'),
   },
   {
-    name: 'get_task_chain', description: 'Trace one task back to its meeting, transcript and decision, and forward to its deliverable and validation.', owner: 'project-management', access: 'read',
+    name: 'get_task_chain', description: 'Trace one task back to its meeting, transcript and decision, and forward to all of its handoffs, deliverables and validations.', owner: 'project-management', access: 'read',
     input: { task_id: text('For example TSK-MTG-002-A2') },
-    run: async (ctx, a) => { const rows = await ctx.db.q('SELECT * FROM task_chain WHERE task_id = $1', [a.task_id]); if (!rows.length) throw new Error(`Unknown task ${a.task_id}`); return rows; },
+    run: async (ctx, a) => { const rows = await ctx.db.q('SELECT * FROM task_chain WHERE task_id = $1', [a.task_id]); if (!rows.length) throw new Error(`Unknown task ${a.task_id}`); return withoutSecrets(ctx, rows, ['decision']); },
   },
   {
     name: 'get_transcript_report', description: 'Create the English report of a received transcript, or return it if it exists. Every item quotes the transcript.', owner: 'meeting-intelligence', access: 'write', action: 'store_report',
@@ -43,6 +44,7 @@ export const TOOLS: Tool[] = [
     run: async (ctx, a) => {
       const [t] = await ctx.db.q('SELECT id FROM transcript WHERE meeting_id = $1', [a.meeting_id]);
       if (!t) throw new Error(`No transcript was received for ${a.meeting_id}`);
+      if (await isConfidential(ctx, a.meeting_id)) throw new Error(`${a.meeting_id} is confidential, so its words are not given to a client`);
       return (await processTranscript(ctx, t.id)).report;
     },
   },
@@ -52,6 +54,7 @@ export const TOOLS: Tool[] = [
     run: async (ctx, a) => {
       const [t] = await ctx.db.q('SELECT content FROM transcript WHERE meeting_id = $1', [a.meeting_id]);
       if (!t) throw new Error(`No transcript was received for ${a.meeting_id}`);
+      if (await isConfidential(ctx, a.meeting_id)) throw new Error(`${a.meeting_id} is confidential, so its words are not given to a client`);
       const { participants, lines } = parseTranscript(t.content);
       return replay(ctx.ports.ai, participants, lines);
     },
@@ -75,7 +78,7 @@ export const TOOLS: Tool[] = [
     }, `meeting:${a.meeting_id}`, true),
   },
   {
-    name: 'search_documents', description: 'Search the approved project documents, the SOPs and the skills. Returns the best sections with their text.', owner: 'documentation', access: 'read',
+    name: 'search_documents', description: 'Search the project documents, the SOPs, the skills and the working documents in Drive. Returns the best sections with their text, and says which of them come from a working document that nobody has approved.', owner: 'documentation', access: 'read',
     input: { query: text('What you want to know') }, run: (ctx, a) => searchDocuments(ctx, a.query),
   },
   {
@@ -104,8 +107,8 @@ export const TOOLS: Tool[] = [
     },
   },
   {
-    name: 'check_task_details', description: 'List the mandatory fields that a task still needs for its category. An empty list means it can be assigned.', owner: 'project-management', access: 'read',
-    input: { details: { type: 'object', description: 'Task fields, with category "engineering" or "documentation"' } }, run: async (_, a) => ({ missing: missingFields(a.details) }),
+    name: 'check_task_details', description: 'List the mandatory fields that a task still needs for its category, and the fields with a value that cannot be used. Two empty lists mean it can be assigned.', owner: 'project-management', access: 'read',
+    input: { details: { type: 'object', description: 'Task fields, with category "engineering" or "documentation"' } }, run: async (ctx, a) => ({ missing: missingFields(a.details, ctx.clock.now()), wrong: wrongFields(a.details, ctx.clock.now()) }),
   },
   {
     name: 'check_progress_update', description: 'Decide whether a progress update says something new and specific, and list what to ask if it does not.', owner: 'project-management', access: 'read',
@@ -116,7 +119,7 @@ export const TOOLS: Tool[] = [
     input: { package: { type: 'object', description: 'The handoff parts as text' } }, run: async (_, a) => ({ missing: missingParts(a.package) }),
   },
   {
-    name: 'find_anomalies', description: 'List what needs attention in this run, and separate problems from expected delays.', owner: 'observability', access: 'read', input: {}, run: (ctx) => findAnomalies(ctx),
+    name: 'find_anomalies', description: 'List what needs attention in this run, and separate problems from expected delays.', owner: 'observability', access: 'read', input: {}, run: async (ctx) => withoutSecrets(ctx, await findAnomalies(ctx), ['detail']),
   },
   {
     name: 'check_feedback', description: 'List the follow-up questions a feedback record still needs before somebody can act on it.', owner: 'observability', access: 'read',

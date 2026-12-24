@@ -104,7 +104,8 @@ export function simulatedCalendar(db: Db, busy: Record<string, [string, string][
 
 export function simulatedDrive(db: Db): Drive {
   const documents = store(db, 'drive');
-  return { saveDocument: (key, title, markdown) => documents.add(key, 'sim-document-', { title, markdown }), findDocument: documents.find };
+  return { saveDocument: (key, title, markdown) => documents.add(key, 'sim-document-', { title, markdown }), findDocument: documents.find,
+    search: async (words) => (await db.outside(`SELECT ref, body->>'title' AS title, body->>'markdown' AS text FROM simulated_record WHERE system = 'drive' AND body->>'markdown' ILIKE ANY($1) ORDER BY ref`, [words.map((w) => `%${w}%`)])) as { ref: string; title: string; text: string }[] };
 }
 
 export function simulatedTasks(db: Db): Tasks {

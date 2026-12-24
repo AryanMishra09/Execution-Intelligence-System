@@ -21,7 +21,7 @@
 
 ---
 
-## Preparation: 23 December 2026
+## Day 1: 23 December 2026, preparation
 
 1. **What I understood from the assignment:** the system must carry a conversation through to a decision, a task, a document change and a validated result, and notice when that path slows down. The scope is larger than five days, so Scenarios A, B and E come first.
 2. **What I researched:** the access and cost conditions of Google Workspace, Meet, Fibery, GitHub, Zoho Projects and the Claude API.
@@ -37,7 +37,7 @@
 
 ---
 
-## Day 2 work: 23 December 2026
+## Day 1: 23 December 2026, implementation
 
 All records of 23 and 24 December are in the folder `docs/day2`, because I moved work of Days 3 and 4 forward.
 
@@ -55,7 +55,7 @@ All records of 23 and 24 December are in the folder `docs/day2`, because I moved
 
 ---
 
-## Day 2 work, continued: 24 December 2026
+## Day 2: 24 December 2026, first part
 
 1. **What I understood from the assignment:** P1 and P2 are about closing the loop. A proposal is worth something only when a person has approved it and the records follow, and feedback only when it leads to a tested change.
 2. **What I researched:** the formats of Google Meet records and Google Chat events, how GitHub names the person who merged, and which fields each service offers to mark a record as mine.
@@ -71,7 +71,7 @@ All records of 23 and 24 December are in the folder `docs/day2`, because I moved
 
 ---
 
-## Day 2 work, second part of 24 December 2026
+## Day 2: 24 December 2026, second part
 
 1. **What I understood from the assignment:** having every module is not the same as having every point in it. A check of each section showed gaps that my list of modules had hidden, mostly in Modules 2 and 4.
 2. **What I researched:** the brief again, line by line, and what a page on this computer needs so that another website cannot use it.
@@ -85,7 +85,7 @@ All records of 23 and 24 December are in the folder `docs/day2`, because I moved
 
 **AI assistance:** Claude Code wrote the code, tests and documents under my direction. An OpenAI model produced the model answers.
 
-## Day 2 work, third part of 24 December 2026
+## Day 2: 24 December 2026, third part
 
 1. **What I understood from the assignment:** the demonstration is also a test of how clearly I can explain. My first page showed everything and explained little.
 2. **What I researched:** which parts of the brief were still only written in an SOP and need neither an account nor an answer.
@@ -98,3 +98,31 @@ All records of 23 and 24 December are in the folder `docs/day2`, because I moved
 9. **What I would improve next:** the same as before: live Google Chat, a merge by hand and scores by a person.
 
 **AI assistance:** Claude Code wrote the code, tests and documents under my direction. An OpenAI model produced the model answers.
+
+## Day 2: 24 December 2026, fourth part
+
+1. **What I understood from the assignment:** a rule in an SOP is a promise. If the code does not keep it, the SOP is wrong. Most of the 58 gaps were of this kind.
+2. **What I researched:** the 16 sources in Appendix A of the brief, and two official pages for the conflicts between them.
+3. **What assumptions I made:** scope belongs to the Product Manager. A one-to-one should leave no record. Both can change with the answers to my questions.
+4. **What decisions I took:** D-47 to D-53 in the [Day 2 decisions](docs/day2/01-decisions.md).
+5. **Why I took those decisions:** where information about people is involved, asking first costs little and a mistake cannot be taken back.
+6. **What I implemented:** the repairs in [Phase 20](docs/day2/00-phase-log.md), a handoff in Scenario A, and the source check.
+7. **What did not work:** the service stopped when it lost its database connection, and I noticed it only in the Docker log. Three of the 16 sources could not be opened. A review of my repairs found 17 new points, one of them serious: a reminder went around the approval for private matters.
+8. **What I changed:** the exception for the missing handoff is gone from the scenario check. An exception in a test had hidden a gap.
+9. **What I would improve next:** live Google Chat, a merge by hand and scores by a person. These need an account or a person, not more code.
+
+**AI assistance:** Claude Code wrote the code, tests and documents under my direction. Five AI agents did the reviews. An OpenAI model produced the model answers.
+
+## Day 2: 24 December 2026, fifth part
+
+1. **What I understood from the assignment:** communication has two directions. My system was good at asking. Several of its questions had no place for the answer.
+2. **What I researched:** the brief once more, section by section, and official pages about events of Google Meet, notes of Gemini, limits of Claude and Zoho, and the MCP servers of Drive and GitHub.
+3. **What assumptions I made:** the lead decides whether a draft is needed. A task that somebody closes in Fibery without any work is a mistake and not a decision.
+4. **What decisions I took:** D-54 to D-58 in the [Day 2 decisions](docs/day2/01-decisions.md).
+5. **Why I took those decisions:** a person should be able to answer in the way that is natural at that moment, and the record should still be true afterwards.
+6. **What I implemented:** the repairs in [Phase 21](docs/day2/00-phase-log.md).
+7. **What did not work:** the demonstration page was blank after a cleanup, which is exactly the order I had planned for the demonstration. No test had tried these two steps together. The review of my repairs found 13 new points. The worst one: after a single failed message, a handoff could never be accepted.
+8. **What I changed:** the page forgets a deleted run. The scenarios now also show how the lead dismisses drafts.
+9. **What I would improve next:** live Google Chat and Meet, a merge by hand and scores by a person.
+
+**AI assistance:** Claude Code wrote the code, tests and documents under my direction. Five AI agents did the reviews. An OpenAI model produced the model answers.

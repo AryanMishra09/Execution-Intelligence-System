@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.4.0 |
+| Version | 0.6.0 |
 | Status | Draft, awaiting approval |
 | Approver | To be confirmed (Q2) |
 
@@ -26,7 +26,8 @@
 | Merge a pull request | 4 | Only a person can change approved knowledge |
 | Change a task's scope or deadline | 3 | It changes a commitment. The Product Manager approves scope |
 | Close a task | 3 | The reviewer must first accept the work |
-| Escalate to a decision-maker | 1 | It follows a fixed matrix. Sensitive cases use level 3 |
+| Escalate to a decision-maker | 1 | It follows a fixed matrix. Incidents and payment risks also go out at once, because waiting costs more |
+| Escalate a matter with private data to more people | 3 | It spreads something sensitive. The Technical Lead or the Product Manager agrees first |
 | Retry a failed transcript-processing job | 1 | Safe to repeat, with a limit of three retries |
 | Delete or redact stored data | 3 | It cannot be undone |
 | Move knowledge from proposed to approved (added) | 4 | It creates an official decision |
@@ -47,10 +48,10 @@ If an action is not in this table, it is refused and logged.
 | Topic | Position | How it is enforced today | State |
 |---|---|---|---|
 | Recording consent | A meeting without recorded consent is not processed | Check before a transcript is stored | Built |
-| Confidential discussions | Access is limited to participants and the document owner | The dashboard opens only on the computer that runs the service. It has no user accounts, so it cannot separate readers | Planned |
-| Private conversations | Content is never posted to a shared space | All messages go to one person. The service does not read private conversations. The private flag in the database is not used yet | Partly built |
+| Confidential discussions | Access is limited to participants and the document owner | A meeting with the line `Confidential: yes` leaves no copy of its words: not in Drive, not in a pull request or a calendar entry, and neither the dashboard nor MCP shows them. The titles of its tasks are normal records, and the database and the log keep its words. The dashboard opens only on the computer that runs the service and has no user accounts | Built. Separate access for each reader needs accounts (Q17) |
+| Private conversations | Content is never posted to a shared space | All messages go to one person. The transcript of a one-to-one is not read, stored or sent to the model. In a live one-to-one, the content is not noted. The private flag for chats in the database is not used yet | Built for meetings |
 | Data retention | Transcripts 90 days, events one year, decisions for the life of the project (Q17) | A daily job proposes the deletion of old transcripts and old events, and the Product Manager approves. Short quotes stay in reports and decisions. Events of open tasks and of the meetings they came from stay. The audit log is never changed | Built |
-| Role-based access | Each role approves only what it may | Fixed checks: the lead confirms, the owner accepts, the reviewer validates. An approval can be decided only for the action it was asked for | Built for these steps |
+| Role-based access | Each role approves only what it may | Fixed checks: the lead confirms, the owner accepts, the reviewer validates, the Product Manager decides about scope. An approval can be decided only for the action it was asked for | Built for these steps |
 | Auditability | Every action in the table above is recorded with its level and result, including refused ones. Reading is not recorded | Audit log that the database does not allow anyone to edit | Built |
 | Sensitive information | Credentials are removed before storage, logs and model calls | Known formats of keys, passwords and card numbers are removed from transcripts and all messages. Names and other personal data are not recognised | Partly built |
 | Agent access to documents | Each agent can use only the tools it needs | Action table in the code, token permissions and tool registry | Built |
@@ -90,11 +91,13 @@ flowchart TD
   E -- Worse --> RB[Return to the previous version]
 ```
 
+**Exception to the test:** the Product Manager can release a version that failed a check. This needs a clear "I accept this" and a reason, and both are stored (D-29).
+
 ## Version rules
 
 - Versions use `major.minor.patch`. Major changes a rule or output format, minor adds something and patch corrects wording.
-- Each file states its version, status and owner. The pull request states the author, reason and test evidence.
-- Git is the change log: it keeps the author, date and reason of every change. The [change log](changelog.md) lists the versions in one place.
+- Each file states its version, status and owner. The pull request states the author, reason and test evidence, in the [form](../.github/pull_request_template.md).
+- The [change log](changelog.md) gives the reason for each version. Git keeps the author, date and text from the first commit on. Older versions of SOPs and skills were replaced before that and exist only as an entry in the list. Every version of a prompt has its own file.
 - Git tags identify approved versions, for example `skill/transcript-report/1.0.0`.
 - Each event records the skill and prompt version it used. The rule for later is that agents load only approved versions. No version is approved yet, so the demonstration runs drafts, and the files say so.
 

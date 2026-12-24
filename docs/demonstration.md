@@ -29,7 +29,7 @@ docker compose up -d --build
 | Steps of the assignment | The steps of Section 9.9, ticked when the event behind each one is stored |
 | Speaker notes | What to say in this story. Keep it closed on a shared screen |
 | Tabs | Task board, meeting report, who did what, document change, messages, approvals, connections, event log |
-| "Now try to break it" | Up to four proofs after a run: merge, forbidden action, second delivery, MCP |
+| "Now try to break it" | Up to five proofs after a run: merge, forbidden action, second delivery, transcript without consent, MCP |
 
 ## Before the demonstration
 
@@ -56,18 +56,33 @@ The table [Lifecycle](../architecture/system-architecture/README.md#lifecycle) n
 | # | Min | On the page | What to point at | Item in Section 11.2 |
 |---|---|---|---|---|
 | 1 | 2 | "Check all connections" | Which services answer. State clearly that Google Chat and Meet are simulated | 1 |
-| 2 | 8 | Tick Fibery, GitHub, Calendar and Drive, and "Ask me at the main approvals". Start A. A live step takes about three seconds | You are asked before anything is assigned. Open the pull request, the Drive report, the task in Fibery and the meeting at 15:00 | 1, 5, 6 |
-| 3 | 2 | Tab "Task board", then "Trace one task from the meeting to the result" | From the stand-up to the review. Then tab "Event log", and open "Versions" at one event: model, prompt and skill | 2, 7 |
+| 2 | 8 | Tick Fibery, GitHub, Calendar and Drive, and "Ask me at the main approvals". Start A. A live step takes about three seconds. If time runs short, use "Play" after the second meeting | You are asked before anything is assigned. Open the pull request, the Drive report, the task in Fibery and the meeting at 15:00 | 1, 5, 6 |
+| 3 | 2 | Tab "Task board", then "Trace one task from the meeting to the result" | From the stand-up to the review, with the handoff from Karan to Nikhil. Then tab "Event log", and open "Versions" at one event: model, prompt and skill | 2, 7 |
 | 4 | 2 | "Let an agent try to merge" | Level 4: the request is queued, not executed. The code for GitHub has no merge function | 5, 6 |
 | 5 | 1 | "Ask through MCP" | An MCP client inside the service asks for the latency of this task. The connection check used the HTTP address | 1 |
 | 6 | 3 | Start B, simulated, "Play" | Late at 16:13, one reminder in the same minute, 41 minutes against a limit of 30 | 3 |
 | 7 | 2 | Start E, simulated, then "Deliver the transcript again" | Failure, retry, recovery. The second delivery creates nothing | 4 |
-| 8 | 3 | Start D or F, simulated, "Play" | D: a complaint becomes a tested change. F: the assistant in a meeting, a handoff and a failed review | 8 |
+| 8 | 3 | Start D or F, simulated, "Play" | D: a complaint becomes a tested change. F: the assistant in a meeting, a new date and a failed review | 8 |
 | 9 | 2 | "Limits", then "Measures" | What did not work, where automation is not appropriate and where a person is needed | 8 |
 
 Scenario C with live GitHub shows a real merge by a person. The page waits up to 15 minutes for it. I show it if there is time or if somebody asks. It needs about four minutes.
 
 Any step can be run again. A new run does not change an earlier one.
+
+## Governance in eight places
+
+If somebody asks "where is this enforced?", this table answers it.
+
+| Topic | Code | Test | Where to click |
+|---|---|---|---|
+| Consent | [agent.ts](../agents/meeting-intelligence/agent.ts) | [safety.test.ts](../tests/integration/safety.test.ts) | "Send a transcript without consent" |
+| Private and confidential talks | [confidential.ts](../src/confidential.ts) | [fourth-check.test.ts](../tests/integration/fourth-check.test.ts) | No scenario. Show the test |
+| Permission levels | [governance.ts](../src/governance.ts) | [rules.test.ts](../tests/unit/rules.test.ts) | "Let an agent try to merge", and the forbidden action |
+| Approval by a person | [governance.ts](../src/governance.ts) | [safety.test.ts](../tests/integration/safety.test.ts) | Scenario A with "Ask me at the main approvals" |
+| Duplicates | [idempotency.ts](../src/idempotency.ts) | [safety.test.ts](../tests/integration/safety.test.ts) | "Deliver the transcript again" |
+| Versions | [skills.ts](../src/skills.ts) | [skills.test.ts](../tests/unit/skills.test.ts) | Tab "Event log", then "Versions" |
+| Audit | [governance.ts](../src/governance.ts) | [safety.test.ts](../tests/integration/safety.test.ts) | Tab "Approvals" |
+| Secrets and personal data | [redact.ts](../src/redact.ts) | [rules.test.ts](../tests/unit/rules.test.ts) | Nothing to click. `.env` is not in Git, and replies and transcripts are cleaned before they are stored |
 
 ## Questions, 10 minutes
 

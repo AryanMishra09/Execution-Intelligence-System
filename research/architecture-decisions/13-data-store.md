@@ -1,6 +1,6 @@
 # 13. PostgreSQL for the data and event store
 
-**Status:** proposed. Replaces the brief's development default, SQLite.
+**Status:** in use, awaiting approval. Replaces the brief's development default, SQLite.
 
 **Options considered:** PostgreSQL, PostgreSQL with pgvector, SQLite in WAL mode
 
@@ -17,6 +17,6 @@
 
 **When to add pgvector:** if text search misses the right document section in tests, or the document set grows. It can be added as a PostgreSQL extension without changing the other tables.
 
-**Verified on:** 23 December 2026. The draft schema was run in an embedded PostgreSQL. Brief, Sections 7.2 and 7.5
+**Verified on:** 24 December 2026, in use with PostgreSQL 18 in Docker. Brief, Sections 7.2 and 7.5
 
 **Open question:** Q17

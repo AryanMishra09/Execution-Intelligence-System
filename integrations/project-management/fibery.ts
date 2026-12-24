@@ -7,7 +7,7 @@ export const TASK = `${SPACE}/Execution Task`;
 export const STATUS_ENUM = `${SPACE}/Status_${TASK}`;
 export const field = (name: string) => `${SPACE}/${name}`;
 const DOCUMENT_SECRET = 'Collaboration~Documents/secret';
-/** Fibery allows three requests a second for each token. */
+/** The documentation I read names no limit. Three requests a second is a careful choice. */
 const MIN_GAP_MS = 350;
 
 export type Fibery = { command<T = any>(command: string, args?: object): Promise<T>; writeDocument(secret: string, markdown: string): Promise<void> };

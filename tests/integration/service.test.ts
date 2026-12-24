@@ -116,3 +116,10 @@ test('the dashboard does not answer to a public address', async () => {
   const status = await new Promise((resolve) => httpRequest(url, { headers: { host: 'my-tunnel.example' } }, (r) => { r.resume(); resolve(r.statusCode); }).end());
   expect(status).toBe(403);
 });
+test('a run from an older version gets a friendly page and is not changed', async () => {
+  const [last] = await run.db.q('DELETE FROM schema_migration WHERE name = (SELECT max(name) FROM schema_migration) RETURNING *');
+  const page = await fetch(`${url}/runs/${run.db.schema}/chronology`);
+  expect(page.status).toBe(200);
+  expect(await page.text()).toContain('This run is from an older version');
+  await run.db.q('INSERT INTO schema_migration (name, applied_at) VALUES ($1, $2)', [last!.name, last!.applied_at]);
+});

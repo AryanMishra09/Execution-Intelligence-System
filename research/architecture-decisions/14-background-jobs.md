@@ -1,6 +1,6 @@
 # 14. A job table in the database
 
-**Status:** proposed
+**Status:** in use, awaiting approval
 
 **Options considered:** Job table, Message queue
 
@@ -14,6 +14,6 @@
 
 **Risk and mitigation:** A job can run twice if its lease expires. Handlers are safe to repeat, and a job stops after three retries.
 
-**Verified on:** Not a tool check. Based on: Brief, Section 7.2
+**Verified on:** 24 December 2026, in use. Tests cover a lost lease, retries and a stopped worker. Basis: Brief, Section 7.2
 
 **Open question:** None

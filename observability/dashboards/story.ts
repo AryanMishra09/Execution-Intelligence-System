@@ -17,7 +17,7 @@ export const STORY: Record<string, { title: string; proves: string; steps: [stri
     ['The system finds who can resolve it', on('dependency_raised')], ['The people concerned are told', on('dependency_owner_notified')], ['The blocker is resolved', on('dependency_resolved')], ['The work continues', on('work_resumed')], ['The delay is measured and reported', on('work_resumed')]] },
   c: { title: 'A decision corrects a document', proves: 'Approved knowledge changes only when a person approves and merges the exact text.', steps: [
     ['A technical discussion takes place', on('meeting_completed')], ['The report contains a new decision', on('report_generated')], ['The documents are searched', on('document_change_proposed')], ['An outdated requirements document is found', on('document_change_proposed')], ['The exact sections are named', on('document_change_proposed')],
-    ['A new version is proposed', on('document_change_proposed')], ['The document owner reviews it', on('document_change_reviewed')], ['A person merges it', on('document_change_merged')], ['Task and meeting records are updated', on('task_record_updated')]] },
+    ['A new version is proposed', on('document_change_proposed')], ['The document owner reviews it', on('document_change_reviewed')], ['A person merges it', on('document_change_merged')], ['Task and meeting records are updated', on('task_record_updated', undefined, (e) => e.actor === 'Project Management')]] },
   d: { title: 'Feedback becomes a tested change', proves: 'A complaint is checked, a pattern leads to a proposal, and nothing is released without a test and a person.', steps: [
     ['A user says that a report misses something', on('feedback_received')], ['The system asks what exactly', on('feedback_received')], ['The user gives an example', on('feedback_checked')], ['The prompt and skill version of that report are found', on('feedback_checked')],
     ['A second case makes it a pattern', on('improvement_logged', undefined, (e) => (e.evidence ?? '').includes('Recurring'))], ['An improvement is proposed', on('improvement_logged', undefined, (e) => (e.evidence ?? '').includes('Recurring'))], ['The prompt is revised by a person', on('revision_received')], ['Old and new version run on the same test set', on('improvement_tested')],
@@ -72,12 +72,16 @@ export const EXPLAIN: Record<string, [Stage, string, string]> = {
   escalation_sent: ['Act', 'The next person is told', 'The reminder brought no answer, so the lead can help.'],
   dependency_raised: ['Contextualise', 'Something blocks the work', 'From now on the delay belongs to the blocker, not to the owner of the task.'],
   dependency_owner_notified: ['Act', 'The person who can help is told', 'The lead hears about it as well.'],
+  dependency_scheduled: ['Decide', 'There is a date for the blocker', 'Until that date, waiting is expected. After it, the person is asked again.'],
+  question_asked: ['Orchestrate', 'The owner asked a question', 'The lead gets it with the name of the owner. Until there is an answer, the owner is not reminded.'],
+  question_answered: ['Observe', 'A question was answered', 'The answer goes to the person who asked and stays in the record.'],
+  transcript_not_kept: ['Evaluate', 'A private transcript was not kept', 'A one-to-one belongs to two people. Nothing was read or stored.'],
   dependency_resolved: ['Observe', 'The blocker is gone', 'The waiting time is now known and measured.'],
   work_resumed: ['Orchestrate', 'The work continues', 'The task goes back to the state it had before.'],
   handoff_initiated: ['Orchestrate', 'The task is offered to another person', 'All eight parts of the handoff are there. Without them, it would not have been sent.'],
   handoff_accepted: ['Decide', 'The receiver took over', 'Until this moment, the sender was still the owner.'],
   handoff_rejected: ['Decide', 'The receiver said what is missing', 'The sender stays the owner.'],
-  task_change_requested: ['Decide', 'Somebody asks for a change of the task', 'Nothing changes until the Technical Lead agrees.'],
+  task_change_requested: ['Decide', 'Somebody asks for a change of the task', 'A date or an owner needs the Technical Lead, a scope needs the Product Manager.'],
   task_changed: ['Act', 'The task was changed', 'People who rely on the old commitment are told.'],
   status_synchronised: ['Orchestrate', 'A change from the task platform was taken over', 'The platform owns this information. The system only keeps a copy.'],
   anomaly_found: ['Evaluate', 'The regular check found a problem', 'It is reported once, and again only if it went away and came back.'],
@@ -94,10 +98,15 @@ export const EXPLAIN: Record<string, [Stage, string, string]> = {
   improvement_decided: ['Decide', 'The Product Manager decided about the version', 'A failed check can be accepted, but only openly and with a reason.'],
   release_measured: ['Learn', 'The effect of the release is measured', 'With fewer than five reports, the system says that it does not know yet.'],
 };
+/** The explanation of one event. The answer of a person to a request also changes the task record, and needs its own words. */
+export const explain = (e: StoredEvent): [Stage, string, string] =>
+  e.type === 'status_synchronised' && e.evidence?.startsWith('Not taken over') ? ['Verify', 'A change in the task platform was set back', 'Work counts as submitted or accepted only with the work itself and the answer of the reviewer.'] :
+  e.type === 'task_record_updated' && e.actor !== 'Project Management' ? ['Act', 'An answer is now part of the task', 'The next person finds it where the work is.'] : EXPLAIN[e.type]!;
 
 /** What the next step is, before it happens. */
 export const JOBS: Record<string, string> = {
-  fetch_transcript: 'Look whether the transcript is there', process_transcript: 'Read the transcript, write the report and draft the tasks', save_working_document: 'Save the report in Drive', read_reply: 'Read what the person wrote',
+  fetch_transcript: 'Look whether the transcript is there', process_transcript: 'Read the transcript, write the report and draft the tasks', save_working_document: 'Save the report in Drive', save_revision: 'Save the checked version of the report', read_reply: 'Read what the person wrote',
+  close_if_complete: 'Look whether an accepted task can close now',
   propose_document: 'Compare the document with the decision and propose a change', assign_task: 'Check the fields of the task and assign it', book_meeting: 'Everyone accepted. Check the calendars again and book', proposal_deadline: 'The time to answer the proposal is over',
   check_acknowledgement: 'The time to accept the task is over. Did the owner answer?', check_due_date: 'The due date is reached. Is the work there?', check_dependency: 'The time to resolve the blocker is over', check_handoff: 'The time to accept the handoff is over', check_validation: 'The time for the review is over',
   check_merge: 'Ask GitHub whether a person merged the change', save_change_record: 'Save a record of the change', update_task_document: 'Tell the task about the new document', test_revision: 'Test the new version on all prepared meetings', measure_release: 'Look whether the new version helped',
@@ -106,7 +115,7 @@ export const JOBS: Record<string, string> = {
 };
 const INPUTS: Record<string, string> = {
   meeting_started: 'switches the assistant on', extraction_confirmed: 'confirms the extracted items', task_acknowledged: 'accepts the task', deliverable_submitted: 'submits the work', validation_result: 'gives the result of the review', handoff_started: 'offers a handoff', handoff_answered: 'answers the handoff',
-  change_requested: 'asks for a change of the task', change_answered: 'decides about the change', document_reviewed: 'reviews the document change', pull_request_merged: 'merges the pull request on GitHub', feedback_given: 'gives feedback', feedback_answered: 'gives an example', revision_ready: 'hands in a new prompt version', improvement_decided: 'decides about the new version', proposal_response: 'answers the meeting proposal', chat_reply: 'writes a message', meeting_cancelled: 'cancels or moves a meeting', milestone_reached: 'reports a milestone', request_answered: 'answers a request',
+  change_requested: 'asks for a change of the task', change_answered: 'decides about the change', document_reviewed: 'reviews the document change', pull_request_merged: 'merges the pull request on GitHub', feedback_given: 'gives feedback', feedback_answered: 'gives an example', revision_ready: 'hands in a new prompt version', improvement_decided: 'decides about the new version', proposal_response: 'answers the meeting proposal', chat_reply: 'writes a message', meeting_cancelled: 'cancels or moves a meeting', milestone_reached: 'reports a milestone', request_answered: 'answers a request', message_answered: 'answers a message', meeting_requested: 'asks for a meeting', dependency_scheduled: 'gives a date for the blocker', escalation_answered: 'decides whether others may be told', deletion_answered: 'decides about old data', release_reversed: 'takes a prompt version back',
 };
 export const jobWords = (type: string) => JOBS[type] ?? type.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
 export const inputWords = (kind: string, name?: string) => (name ? `${name} ${INPUTS[kind] ?? kind.replaceAll('_', ' ')}` : { meeting_completed: 'A meeting ends', transcript_available: 'A meeting has ended, and its transcript is ready', transcript_delivered: 'The transcript is delivered once more' }[kind] ?? kind.replaceAll('_', ' '));

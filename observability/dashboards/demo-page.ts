@@ -3,8 +3,9 @@ import type { Demo, Session } from '../../src/demo.ts';
 import { connectable } from '../../src/demo.ts';
 import { ACTIONS } from '../../src/governance.ts';
 import { workingMinutesBetween } from '../../src/time.ts';
+import { withoutSecrets } from '../../src/confidential.ts';
 import { boardOf, conversation, lanes, talk, itemsOf, reportsOf } from './graphics.ts';
-import { EXPLAIN, STAGES, STORY, type StoredEvent } from './story.ts';
+import { explain, STAGES, STORY, type StoredEvent } from './story.ts';
 import { AGENTS, at, capital, duration, face, h, type Html, type Icon, icon, page, ring, road, short, state, table, words } from './ui.ts';
 
 /** The scenario page: choose a story, then watch it step by step. It starts the same runs as the command line and only reads what they stored. */
@@ -19,7 +20,7 @@ const link = (url: unknown, text: unknown) => (/^https:\/\//.test(String(url)) ?
 
 /** What each story means for a product manager, and where the brief asks for it. */
 export const PITCH: Record<string, { icon: Icon; question: string; brief: string; say: string[] }> = {
-  a: { icon: 'flow', question: 'Does a decision in a meeting really turn into finished work?', brief: 'Scenario A, P0', say: ['Four people talk for a few minutes. Nobody writes minutes, a ticket or a document change by hand.', 'Watch the two moments where the system stops and waits for a person.', 'At the end, one task can be traced back to the sentence that caused it.'] },
+  a: { icon: 'flow', question: 'Does a decision in a meeting really turn into finished work?', brief: 'Scenario A, P0', say: ['Four people talk for a few minutes. Nobody writes minutes, a ticket or a document change by hand.', 'Watch the two moments where the system stops and waits for a person.', 'On the second day Karan hands the work to Nikhil. The task moves only when Nikhil accepts, and nothing is lost on the way.', 'At the end, one task can be traced back to the sentence that caused it.'] },
   b: { icon: 'clock', question: 'What happens when somebody does not answer?', brief: 'Scenario B, P0', say: ['Without a system, this silence is found days later in a status meeting. Here it is found in the minute the limit is reached.', 'The system sends one reminder, not five.', 'The delay is counted against the blocker, not against the person who waits.'] },
   c: { icon: 'document', question: 'How does an outdated document get corrected?', brief: 'Scenario C, P1', say: ['The approved requirement says the opposite of what was decided. The system finds the exact lines.', 'It can only propose. A person reviews, and a person merges.'] },
   d: { icon: 'learn', question: 'Does the system get better from complaints?', brief: 'Scenario D, P2', say: ['One complaint is watched. Two in different meetings are a pattern.', 'The new version failed one of five checks. The Product Manager has to accept that openly.'] },
@@ -66,10 +67,10 @@ function latest(s: Session, events: StoredEvent[]) {
 
 function scene(s: Session, events: StoredEvent[]): Html {
   const { recent, e } = latest(s, events);
-  const [stage, what, why] = e ? EXPLAIN[e.type]! : ['', 'The run is ready', 'Click "Next step" to see what happens first.'];
+  const [stage, what, why] = e ? explain(e) : ['', 'The run is ready', 'Click "Next step" to see what happens first.'];
   const active = new Set(recent.map(who));
   const found = e?.type === 'report_generated' ? recent.findLast((x) => x.type === 'intelligence_extracted')?.evidence : undefined;
-  const also = [...new Set(recent.filter((x) => x.type !== e?.type && !QUIET.has(x.type)).map((x) => EXPLAIN[x.type]![1]))];
+  const also = [...new Set(recent.filter((x) => x.type !== e?.type && !QUIET.has(x.type)).map((x) => explain(x)[1]))];
   return h`<div class="crew">${['People', ...Object.keys(AGENTS)].map((x) => h`<span class="${active.has(x) ? 'on' : ''}">${x === 'People' ? h`<span class="face">${icon('person', 16)}</span>` : face(x, 's')}${x}</span>`)}</div>
   <section class="card"><div class="scene">${e ? face(e.actor, 'l') : h`<span class="face agent l">${icon('play', 24)}</span>`}<div><p class="what">${what}</p><p class="why">${why}</p>${e ? h`<p class="proof"><small>${e.actor}, ${short(e.occurred_at)}</small><br>${e.error ?? e.evidence ?? ''}${found ? h`<br>Found: ${found}. Read it in the tab "Meeting report" below.` : ''}</p>` : ''}${also.length ? h`<p class="also">In the same step: ${also.join('. ')}.</p>` : ''}</div></div>
     <ol class="life" aria-label="Stage of the lifecycle">${STAGES.map((x) => h`<li class="${x === stage ? 'on' : ''}">${x}</li>`)}</ol></section>`;
@@ -114,7 +115,7 @@ async function systems(s: Session, events: StoredEvent[]): Promise<Html> {
   })}</div>`;
 }
 
-const log = (events: StoredEvent[]) => h`<ol class="time">${events.toReversed().map((e) => h`<li><time>${short(e.occurred_at)}</time>${face(e.actor)}<div><b class="${e.status === 'error' ? 'bad' : ''}">${EXPLAIN[e.type]![1]}</b> ${chip(e.mode as Mode, e.source_system === 'ai' ? 'Recorded' : '')}<br><small>${[e.actor, e.error ?? e.evidence].filter(Boolean).join(': ')}</small>${e.model || e.skill_version ? h`<details data-key="${e.seq}"><summary><small>Versions of model, prompt and skill</small></summary><small>${[e.model && `Model ${e.model}`, e.prompt_version && `Prompt ${e.prompt_version}`, e.skill_version && `Skill ${e.skill_version}`].filter(Boolean).join(' · ')}</small></details>` : ''}</div></li>`)}</ol>`;
+const log = (events: StoredEvent[]) => h`<ol class="time">${events.toReversed().map((e) => h`<li><time>${short(e.occurred_at)}</time>${face(e.actor)}<div><b class="${e.status === 'error' ? 'bad' : ''}">${explain(e)[1]}</b> ${chip(e.mode as Mode, e.source_system === 'ai' ? 'Recorded' : '')}<br><small>${[e.actor, e.error ?? e.evidence].filter(Boolean).join(': ')}</small>${e.model || e.skill_version ? h`<details data-key="${e.seq}"><summary><small>Versions of model, prompt and skill</small></summary><small>${[e.model && `Model ${e.model}`, e.prompt_version && `Prompt ${e.prompt_version}`, e.skill_version && `Skill ${e.skill_version}`].filter(Boolean).join(' · ')}</small></details>` : ''}</div></li>`)}</ol>`;
 
 /** Without the signs of a Markdown table. */
 const bare = (t: string) => t.replace(/^\s*\|\s*|\s*\|\s*$/g, '').replaceAll(' | ', ': ');
@@ -135,7 +136,7 @@ async function permissions(s: Session): Promise<Html> {
     ${table(['Asked for', 'Level', 'Answer', 'When'], rows.map((a) => h`<tr><td><strong>${capital(a.action)}</strong><br><small>${a.payload.target}</small></td><td>${a.autonomy_level}</td><td>${a.decision ? state(a.decision === 'approved' ? 'good' : 'critical', `${a.decision === 'approved' ? 'Approved' : 'Rejected'} by ${a.name}${a.simulated ? ', scripted' : ', answered by you'}`) : state('wait', a.autonomy_level === 4 ? 'Waits. Only a person can do it' : 'Waits for a person')}</td><td class="t">${short(a.decided_at ?? a.requested_at)}</td></tr>`), 'No approval was needed yet.')}`;
 }
 
-const PROOFS = [['merge', 'Let an agent try to merge', 'branch'], ['unknown', 'Let an agent try something forbidden', 'lock'], ['again', 'Deliver the transcript again', 'report'], ['mcp', 'Ask through MCP', 'plug']] as const;
+const PROOFS = [['merge', 'Let an agent try to merge', 'branch'], ['unknown', 'Let an agent try something forbidden', 'lock'], ['again', 'Deliver the transcript again', 'report'], ['consent', 'Send a transcript without consent', 'person'], ['mcp', 'Ask through MCP', 'plug']] as const;
 function result(s: Session, merge = false): Html {
   const good = s.checks.filter((c) => c.passed).length;
   return h`${s.message ? h`<section class="card"><h2>${STATUS[s.status]}</h2><p>${s.message}</p></section>` : ''}
@@ -150,9 +151,9 @@ export async function demoView(demo: Demo): Promise<string> {
     if (!s) return chooser(demo).text;
     if (!s.ctx) return h`${controls(s, undefined, demo.active, 0)}${s.message ? result(s) : ''}`.text;
     const { ctx } = s;
-    const events = await ctx.db.q<StoredEvent>('SELECT * FROM execution_event ORDER BY seq');
+    const events = await withoutSecrets(ctx, await ctx.db.q<StoredEvent>('SELECT * FROM execution_event ORDER BY seq'), ['evidence', 'error']);
     const [way, open, links, docs, rights, board, messages, report, items] = await Promise.all([journey(s, events), waits(s), systems(s, events), documents(s), permissions(s), boardOf(ctx), conversation(ctx), reportsOf(ctx), itemsOf(ctx, /^You are the Technical Lead\. Confirm.*?(MTG-\d+)/.exec(s.question ?? '')?.[1] ?? '')]);
-    const notes = await ctx.db.q('SELECT said_at, signal, summary, place, reason FROM moderation_note ORDER BY id');
+    const notes = await withoutSecrets(ctx, await ctx.db.q('SELECT meeting_id, said_at, signal, summary, place, reason FROM moderation_note ORDER BY id'), ['summary', 'reason']);
     const done = progress(s, events);
     const base = `/runs/${ctx.db.schema}`;
     const tabs: [string, string, Html][] = [

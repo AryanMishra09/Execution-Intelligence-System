@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-OBS-001, 0.2.0 |
+| ID and version | SOP-OBS-001, 0.4.0 |
 | Status | Draft, awaiting approval |
 | Owner | Technical Lead |
 
@@ -39,6 +39,10 @@
 8. A problem is reported once. It is reported again only if it went away and came back.
 9. The limits are data, in [thresholds.json](../../observability/metrics/thresholds.json). Changing one needs no change of code.
 10. A summary of bottlenecks names causes and roles, not people.
+11. A date that somebody promised for a blocker replaces the general limit.
+12. The running service writes one line of JSON for each event, message and error, so a log tool can read it.
+13. If one message of the hourly check fails, the other findings are still sent. The failed one is tried again.
+14. An unanswered request goes from a reminder to the Technical Lead and then to the Product Manager, never to the person who is late. A question about private data stops at the lead.
 
 The events are in the [event description](../../observability/event-schemas/README.md). The thresholds, findings and actions are in [latency and interventions](../../observability/metrics/latency-and-interventions.md).
 

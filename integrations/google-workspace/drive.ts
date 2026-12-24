@@ -19,5 +19,12 @@ export function googleDrive(token: GoogleToken, folderId: string | undefined, ru
       const body = [`--${boundary}`, 'Content-Type: application/json; charset=UTF-8', '', JSON.stringify(metadata), `--${boundary}`, 'Content-Type: text/markdown; charset=UTF-8', '', markdown, `--${boundary}--`, ''].join('\r\n');
       return link((await call('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', body, `multipart/related; boundary=${boundary}`, 1)).id); // One attempt. The job tries again and looks for the document first.
     },
+    async search(words) {
+      if (!words.length) return [];
+      const any = words.slice(0, 8).map((w) => `fullText contains '${w.replace(/[\\']/g, '')}'`).join(' or ');
+      const reply = await call('GET', `https://www.googleapis.com/drive/v3/files?${new URLSearchParams({ q: `(${any}) and mimeType = 'application/vnd.google-apps.document' and trashed = false`, fields: 'files(id,name,appProperties)', pageSize: '100' })}`);
+      const own = (reply.files as { id: string; name: string; appProperties?: { key?: string } }[]).filter((f) => f.appProperties?.key?.startsWith(`${run}:`)).slice(0, 10);
+      return Promise.all(own.map(async (f) => ({ ref: link(f.id), title: f.name, text: String(await call('GET', `https://www.googleapis.com/drive/v3/files/${f.id}/export?mimeType=text/markdown`)) })));
+    },
   };
 }

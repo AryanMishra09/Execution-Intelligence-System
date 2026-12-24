@@ -12,8 +12,8 @@
 
 **Cost:** None.
 
-**Risk and mitigation:** The system cannot moderate a live call. Moderation rules are documented, not automated.
+**Risk and mitigation:** The system cannot hear a live call. The moderation rules are built and tested with simulated captions. A live source is open (limitation L22).
 
-**Verified on:** 23 December 2026, documentation only. [Source](https://developers.google.com/workspace/meet/release-notes)
+**Verified on:** 23 and 24 December 2026, documentation only. The release note is dated 28 October 2026. [Source](https://developers.google.com/workspace/meet/release-notes)
 
 **Open question:** None

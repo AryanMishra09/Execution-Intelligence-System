@@ -9,7 +9,7 @@ tool: get_transcript_report
 
 # Multilingual transcript normalisation
 
-**State:** Runs as part of the transcript report. There is no fully Hindi transcript in the test set (limitation L8).
+**State:** Runs as part of the transcript report. One Hindi-English and one fully Hindi transcript were tested (limitation L12).
 
 ## 1. Purpose
 
@@ -57,3 +57,4 @@ The report is only a proposal until the Technical Lead confirms it.
 ## 11. Test cases
 
 - MTG-004: mixed Hindi and English with technical terms.
+- `tests/fixtures/languages/`: one meeting entirely in Hindi.

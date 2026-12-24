@@ -1,3 +1,4 @@
+import { isConfidential } from '../../src/confidential.ts';
 import type { Context } from '../../src/context.ts';
 import { emit } from '../../src/events.ts';
 import { act } from '../../src/governance.ts';
@@ -8,7 +9,7 @@ import { addWorkingMinutes, iso, istDate } from '../../src/time.ts';
 import { InputRefused } from '../../src/validate.ts';
 import type { ProposalState } from '../../integrations/ports.ts';
 import { send } from '../communication/agent.ts';
-import { platformFields } from '../project-management/agent.ts';
+import { NAMING_TASKS, platformFields } from '../project-management/agent.ts';
 import { proposeChange, type Decision } from './agent.ts';
 
 /** What happens after a document change was proposed: a person reviews it, a person merges it, and the records follow. */
@@ -32,6 +33,7 @@ const nextLook = (ctx: Context) => addWorkingMinutes(ctx.clock.now(), CHECK_EVER
 
 /** Every proposal goes through here, whoever asked for it. The owner is asked, and GitHub is watched from now on, so a merge without a review is noticed too. */
 export async function proposeForReview(ctx: Context, meetingId: string, documentId: string, change: string, decisions: Decision[]): Promise<{ ref: string; created: boolean }> {
+  if (await isConfidential(ctx, meetingId)) throw new InputRefused(`${meetingId} is confidential, so I cannot quote it in a pull request. Please change ${documentId} yourself`);
   const proposed = await proposeChange(ctx, meetingId, documentId, change, decisions);
   const id = `DOC-${meetingId}-${documentId}`;
   const { head } = await ctx.ports.github.proposalState(keyOf(await changeRow(ctx, id)));
@@ -125,13 +127,17 @@ async function followMerge(ctx: Context, id: string): Promise<void> {
   if (change.document_id.startsWith('PRD-')) for (const [i, e] of (change.proposal.edits as Edit[]).entries()) await ctx.db.q('INSERT INTO requirement (id, decision_id, document_id, section, statement) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING', [`REQ-${id}-${i + 1}`, e.decision_ids[0], change.document_id, e.section, e.replace]);
   await emit(ctx, { type: 'knowledge_approved', actor: userById(change.reviewed_by).name, source: 'github', meetingId: change.meeting_id, from: 'reviewed', to: 'approved', evidence: `${decisions.join(', ')}, with the merged text of ${change.document_id}` });
   await enqueue(ctx, `change-record:${id}`, 'save_change_record', { changeId: id, meetingId: change.meeting_id });
-  for (const { id: taskId } of await ctx.db.q(`SELECT id FROM task WHERE status <> 'draft' AND details->'decision_ids' ?| $1 ORDER BY id`, [decisions])) await enqueue(ctx, `task-document:${taskId}:${id}`, 'update_task_document', { changeId: id, taskId, meetingId: change.meeting_id });
+  const linked = await ctx.db.q(`SELECT id FROM task WHERE status <> 'draft' AND details->'decision_ids' ?| $1 ORDER BY id`, [decisions]);
+  // Other open tasks that work with this document are affected as well.
+  const naming = await ctx.db.q(NAMING_TASKS, [change.document_id]);
+  for (const taskId of new Set([...linked, ...naming].map((t) => t.id as string))) await enqueue(ctx, `task-document:${taskId}:${id}`, 'update_task_document', { changeId: id, taskId, meetingId: change.meeting_id });
 }
 
 /** The task shows that its document changed. The status and the scope stay as they are, because only a person changes those. */
 export async function updateTaskDocument(ctx: Context, taskId: string, changeId: string): Promise<void> {
   const change = await changeRow(ctx, changeId);
   const [task] = await ctx.db.q('SELECT * FROM task WHERE id = $1', [taskId]);
+  const decisions = (change.proposal.edits as Edit[]).flatMap((e) => e.decision_ids);
   const entry = { document: change.document_id, sections: change.section, pull_request: change.pull_request_url, merged_at: iso(change.merged_at) };
   const earlier = (task!.details.document_changes ?? []) as (typeof entry)[];
   if (earlier.some((e) => e.pull_request === entry.pull_request)) return; // The job ran before.
@@ -141,7 +147,7 @@ export async function updateTaskDocument(ctx: Context, taskId: string, changeId:
     await ctx.db.q(`UPDATE task SET details = jsonb_set(details, '{document_changes}', $2) WHERE id = $1`, [taskId, JSON.stringify(changes)]);
   });
   await emit(ctx, { type: 'task_record_updated', actor: 'Project Management', source: 'fibery', taskId, meetingId: task!.meeting_id, stakeholder: task!.owner_id, evidence: `${change.document_id} changed: ${change.pull_request_url}` });
-  if (!['accepted', 'closed'].includes(task!.status)) await send(ctx, { key: `${taskId}:document:${changeId}`, type: 'reporting', action: 'send_request', to: task!.owner_id, taskId, meetingId: task!.meeting_id, expected: 'None', text: `${change.document_id} was updated: ${change.pull_request_url}. Your task "${task!.title}" comes from the same decisions. Please use the new text.` });
+  if (!['accepted', 'closed'].includes(task!.status)) await send(ctx, { key: `${taskId}:document:${changeId}`, type: 'clarification', action: 'send_request', to: task!.owner_id, taskId, meetingId: task!.meeting_id, expected: 'Say whether your task needs a change', text: `${change.document_id} was updated: ${change.pull_request_url}. Your task "${task!.title}" ${task!.details.decision_ids?.some((d: string) => decisions.includes(d)) ? 'comes from the same decisions' : 'uses this document'}. Please use the new text. Does your task need a change?` });
 }
 
 /** One page for the meeting record: what changed, why, who checked it and who merged it. */

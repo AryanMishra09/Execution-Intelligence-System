@@ -94,7 +94,7 @@ test('a task detail with a wrong value stops before the task platform is changed
 });
 test('a confirmation cannot touch the actions of another meeting', async () => {
   await drafts();
-  await expect(confirm({}, 'MTG-001-A1')).rejects.toThrow('no draft task for MTG-001-A1');
+  await expect(confirm({}, 'MTG-001-A1')).rejects.toThrow('no open action MTG-001-A1');
   expect(await count(ctx, 'approval WHERE decision IS NOT NULL')).toBe(0);
 });
 test('a transcript whose job was lost is processed when it arrives again', async () => {
@@ -167,6 +167,7 @@ test('a late review is a finding about the reviewer, and a closed task has no fi
   expect(await kinds(id)).toEqual(['Review overdue']);
   expect((await agentCost(ctx)).remindersSent).toBe(1);
   await say('validation_result', REVIEWER, { result: 'accepted' });
+  await reply('USR-02', { resolves_dependency: true }); // An open dependency would keep the task open.
   await until('2027-01-06T12:00');
   expect(await kinds(id)).toEqual([]);
   expect(await count(ctx, `communication_event WHERE task_id = '${id}' AND id LIKE '%:overdue%'`)).toBe(0);

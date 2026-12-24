@@ -1,6 +1,6 @@
 # Architecture Decisions
 
-One record for each of the 18 layers in Section 7.2 of the brief, and one for containers. All are drafts for the Day 1 checkpoint. Effort figures are estimates.
+One record for each of the 18 layers in Section 7.2 of the brief, one for containers and one for the model that runs for now. No checkpoint has taken place, so none is approved yet. Effort figures are estimates.
 
 | # | Decision | Open question |
 |---|---|---|
@@ -23,3 +23,4 @@ One record for each of the 18 layers in Section 7.2 of the brief, and one for co
 | 17 | [Vitest with simulated services](17-testing.md) | None |
 | 18 | [GitHub repository with GitHub Actions](18-source-control-ci.md) | Q2 |
 | 19 | [Docker Compose for running the system](19-containers.md) | None |
+| 20 | [An OpenAI model until a Claude key is available](20-interim-model.md) | Q19 |

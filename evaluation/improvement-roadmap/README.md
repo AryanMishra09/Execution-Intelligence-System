@@ -12,7 +12,7 @@ Each entry has one of the four levels in the [Continuous Improvement SOP](../../
 | IMP-004 | Skill | Report the conditions and the reasons of decisions | MTG-004: a condition was reported only as a dependency. MTG-005: the reason for the disabled button was missing | One prompt | Tested. 1.3.0 passes four of five checks and waits for a decision. Scenario D shows this case |
 | IMP-005 | Architecture | Ask the person who spoke to confirm a tentative commitment | MTG-006. Tentative actions stay in the report today | It needs a new message, a new answer and a new state | Proposed |
 | IMP-006 | SOP | Add a due time to every request that waits for a person | Two requests in Scenario B had no due time, so they could never be late | The rule was missing in the Communication SOP | Built, awaiting approval. The default is one working day |
-| IMP-007 | Architecture | Update tasks when an approved document changes | Module 4.6 of the brief | It needs to know about the merge | Built for tasks from the same decisions (Scenario C). Awaiting approval |
+| IMP-007 | Architecture | Update tasks when an approved document changes | Module 4.6 of the brief | It needs to know about the merge | Built. Tasks from the same decisions are updated (Scenario C). Owners of other open tasks that name the document are asked whether their task needs a change. Awaiting approval |
 | IMP-008 | Skill | Refuse text that the model copies from its instructions | MTG-003 in the [review of 1.1.0](../../prompts/evaluation/review-1.1.0.md). It happened in both runs | One check in one skill | Built and tested, awaiting approval |
 
 ## IMP-001 through the eleven steps

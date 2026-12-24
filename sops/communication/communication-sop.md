@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-COM-001, 0.4.0 |
+| ID and version | SOP-COM-001, 0.6.0 |
 | Status | Draft, awaiting approval |
 | Owner | Product Manager |
 
@@ -34,7 +34,8 @@ These rules apply to every type:
 - The initiator states why the interaction is happening and gives the needed information.
 - The work is asynchronous unless a meeting is needed for a decision or an unresolved disagreement.
 - Response times come from the [threshold table](../../observability/metrics/latency-and-interventions.md).
-- A request without a limit in that table is due after one working day.
+- The time to answer follows the priority and the context of the task. Without a task, the normal limit applies. The message names the time.
+- The person behind a request is stored with it, also when the system writes the message.
 - If no response arrives, the system sends one reminder and then follows the escalation matrix.
 
 | Type | Purpose | Initiator → responder | Information needed | Successful when | Creates | Next action |
@@ -53,6 +54,7 @@ These rules apply to every type:
 | Knowledge transfer | Give somebody else what they need to know | Person who knows → person who needs it | Topic, documents and known problems | The receiver can explain it or do it alone, and it is written down | Document change | Receiver |
 | Approval | Get formal permission | Agent or person → named approver | Change, reason, evidence and risk | Approved or rejected in writing. This is a formal decision | Approval record | Approver |
 | Review | Look critically at work or a document | Author → reviewer | The change, its reason and what to look at | Findings are written, or the reviewer states that there are none | Findings and corrections | Author |
+| Meeting proposal (added) | Find a time that suits everyone | System → each participant | Subject, time, length and until when to answer | Everyone accepts, or names another time | Calendar event | Each participant |
 | Commitment confirmation (added) | Make an unclear promise clear | System → person who spoke | The quoted words, and the missing owner or date | The commitment becomes firm or is dropped | Task, if firm | Person who spoke |
 
 Validation asks "does it meet the criteria?". Verification asks "does it work?". Review looks for problems that nobody put into a criterion.
@@ -102,8 +104,8 @@ The receiver accepts or says what is missing. Until then, the sender remains the
 | Retrospective | Improve how the team works. 45 minutes | Findings and delays of the period | Problems that come back, their causes and ideas. Disagreement is welcome here | One to three improvements with owners |
 | Knowledge sharing | Make knowledge available to more people. 30 to 60 minutes | Topic and material | Questions, gaps in understanding and knowledge that is not written down | Answered questions, and a list of documents to change |
 | Webinar | Inform a larger audience. 45 to 60 minutes | Slides and a moderator | Audience questions, grouped by subject and kept apart from what presenters discuss | Grouped questions, each answered or with an owner |
-| One-to-one | Support one person. 30 minutes | Nothing shared with others | Only actions that both people agree on. Nothing else is written down | Follow-up actions, sent only to these two people |
-| Incident | Stop the damage. As long as needed | Severity and known facts | Severity, owner, immediate actions, dependencies and who has to be told | An owner for each action, and the time of the next update |
+| One-to-one | Support one person. 30 minutes | Nothing shared with others | Whether a point needs a next step. The content is not written down | The two people write down their own actions. A transcript that arrives is not read and not kept, and only they are told |
+| Incident | Stop the damage. As long as needed | Severity and known facts | Severity, owner, immediate actions, dependencies and who has to be told. If nobody named the severity by the second minute, the assistant asks for it once. It never judges the severity itself | An owner for each action, and the time of the next update |
 
 A topic moves to another meeting when it needs somebody who is absent or different people, or when it takes over three minutes in a stand-up.
 
@@ -151,7 +153,7 @@ Three rules come before the table:
 2. At least two minutes pass between two interruptions. An urgent risk and an incident are the exceptions.
 3. If a private note has no named person, it waits for the end. A private matter then goes to the organiser.
 
-After the meeting, the organiser gets one message with the points that are still open.
+After the meeting, the organiser gets one message with the points that are still open. Problems that came back, disagreements and gaps in knowledge that were kept for the end are listed separately, because the people may have settled them. After a webinar, the questions are grouped by subject, the most asked first.
 
 **The four reference behaviours of the brief**
 
@@ -169,16 +171,24 @@ After the meeting, the organiser gets one message with the points that are still
 | 0 | Threshold reached | Task owner or responder | Reply, accept or name a blocker |
 | 1 | Half the threshold later, at least 15 minutes | Technical Lead | Remove the blocker or change the owner |
 | 2 | One full threshold after level 1 | Product Manager | Decide on scope, priority or date |
-| 3 | Incident, payment or privacy risk | Product Manager and Architect at once | Decide whether to stop the work |
+| 3 | Incident or payment risk. For a privacy risk only after an approval | Product Manager and Architect at once | Decide whether to stop the work |
 
 A pending decision goes to its decision-maker first. Limits count working time only, also in an incident. The message at level 3 is sent in the moment the problem is known.
 
 - The levels, their roles and their waiting times are in [thresholds.json](../../observability/metrics/thresholds.json).
 - Before each level, the system looks again. If the matter is settled, nobody else is told.
 - Level 3 applies to tasks with the context incident, payment risk or privacy risk. It is used when somebody reports a blocker, and when the limit for an acceptance, a handoff, a blocker, a review or the due date passes. Level 1 still follows, and level 2 is left out.
+- **Private data:** more people hear about a privacy risk only after somebody agreed. The Technical Lead is asked at once, or the Product Manager if the lead is the person concerned. The question does not name the content. Only the person who was asked can decide, only that person is reminded, and a no is respected. Incidents and payment risks do not wait, because a delay costs more than one message too many.
 - For late work, the lead is told together with the owner. The Product Manager follows one response limit later.
 - Nobody is told about their own delay as if it were somebody else's. If the Technical Lead is late, the next message goes to the Product Manager.
-- The review of a document change has no timer of its own. The hourly check sends one reminder when it is late.
+- A question, a request for advice, a verification, a knowledge transfer and the review of a document change have no job of their own. The hourly check sends one reminder when the answer is late. Then it tells the Technical Lead, and later the Product Manager. A question about private data stops at the Technical Lead.
+
+## Answers to questions
+
+- An owner who asks something about a task gets an answer from the lead. The answer is a note on the task.
+- The lead sees the questions that a meeting left open, and can name who decides each one.
+- If a follow-up has no people or no time, the person who was asked can name them, and the planning continues. "Not needed" ends it.
+- Anybody in the team can ask for a meeting after a meeting that has a report.
 
 ## Scheduling a follow-up meeting
 
@@ -187,18 +197,18 @@ A pending decision goes to its decision-maker first. Limits count working time o
 3. Check whether a message could settle it. If yes, no meeting is proposed.
 4. Set the objective and expected outcome.
 5. Check calendars.
-6. Propose the first time that suits everyone and falls after the response window.
+6. Propose the first time that suits everyone and falls after the response window. If the meeting named a date, the search starts on that day.
 7. Give participants two working hours to accept or suggest another time.
 8. Create the event only when every required participant accepts.
 9. Add the task, context and documents to the invitation.
-10. Add the meeting reference to the project record.
+10. Add the meeting reference to the project record. The task page shows the booked meeting and loses it when the meeting is cancelled.
 
 **Rules**
 
-- No reply means no booking. At the deadline, the organiser is told who has not answered.
+- No reply means no booking. At the deadline, each missing person gets one reminder. The organiser is told who has not answered, or somebody else if the organiser is one of them.
 - If the only common slot falls inside the response window, it can be booked as soon as everyone accepts.
-- Times are stored with an offset and shown in each person's time zone. The default is IST.
-- If two people ask for the same discussion, the system proposes one meeting.
+- Times are stored with an offset and shown in IST. All eight people work in IST, so other time zones are not built.
+- If two or more of the same people are asked twice about the same subject, it stays one meeting. People who were not in the first request are added: with a new time if nothing is agreed yet, or through the organiser if the meeting is booked. The subject counts as the same when the two descriptions share a third of their telling words. Another subject gets its own meeting. If the added topic needs more time and nobody has agreed yet, a new time is proposed. If the meeting is already booked, the people get a message with the added topic. The calendar entry does not change.
 - The organiser can cancel. A required participant can ask to reschedule, which starts a new proposal. The organiser is the first person named for the meeting.
 - The request of the entitled person is the approval. Everybody is told who cancelled and why, and the time in the calendars is free again.
 - A meeting that has started cannot be cancelled.
@@ -214,6 +224,7 @@ A pending decision goes to its decision-maker first. Limits count working time o
 | Live moderation in all eight kinds of meeting | Built with simulated captions, and tested on 14 prepared meetings. Scenario F shows a stand-up. Not tested in Google Meet |
 | Follow-up meetings: steps 1 to 10 | Built. For step 3, two people who need ten minutes or less are asked to use a message |
 | One meeting for the same discussion, and a time suggested by a participant | Built |
+| Written answers to questions, and meetings that a person asks for | Built and tested. No scenario shows them |
 | Escalation levels 0 to 3 | Built for late answers, handoffs, blockers, reviews and late work |
 | Commitment confirmation | Written only. The lead sees tentative actions in the summary |
 | Cancelling and moving a booked meeting | Built. Tested with the simulated calendar. The live call has only been tested against prepared answers |
@@ -226,4 +237,4 @@ A pending decision goes to its decision-maker first. Limits count working time o
 | Consultation | A review failed for the second time | The Architect, or the lead if the Architect had a part in the task | A note on the task. The owner gets the advice and still decides |
 | Knowledge transfer | A handoff was accepted | The new owner | A note on the task. If something is unclear, the earlier owner is asked to explain it |
 
-An unanswered request is found by the hourly check. If the new owner submits the work, the knowledge transfer counts as answered.
+An unanswered request is found by the hourly check, which reminds once and then tells the next level. If the new owner submits the work, the knowledge transfer counts as answered.

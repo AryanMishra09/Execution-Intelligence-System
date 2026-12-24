@@ -9,7 +9,7 @@ import { loadPrompt } from '../../src/prompts.ts';
 import { redactAll } from '../../src/redact.ts';
 import { addMinutes } from '../../src/time.ts';
 import { InputRefused } from '../../src/validate.ts';
-import { send } from './agent.ts';
+import { sameSubject, send } from './agent.ts';
 
 export const MEETING_TYPES = ['stand_up', 'technical_discussion', 'product_planning', 'retrospective', 'knowledge_sharing', 'webinar', 'one_to_one', 'incident', 'other'] as const;
 export type MeetingType = (typeof MEETING_TYPES)[number];
@@ -19,7 +19,7 @@ export type Signal = { timestamp: string; kind: SignalKind; summary: string; for
 /** Speak in the meeting, write to one person, keep it for the end, or only note it. */
 export type Place = 'meeting' | 'private' | 'later' | 'none';
 export type Classification = { type: MeetingType; confidence: 'high' | 'low'; purpose: string; reason: string };
-export type LiveState = { classification?: Classification; topic?: string; open_points?: string[]; spoke_at?: string; reported?: string[] };
+export type LiveState = { classification?: Classification; topic?: string; open_points?: string[]; spoke_at?: string; reported?: string[]; asked_severity?: boolean };
 
 /**
  * The intervention rules of the Communication SOP. The model reports what it hears, and this table decides what happens.
@@ -119,6 +119,7 @@ export async function listen(ctx: Context, meetingId: string, round: number): Pr
     if (unsure(state)) { classified = await classify(ctx.ports.ai, people, lines); state.classification = classified.output as Classification; }
     found = await listenTo(ctx.ports.ai, state.classification!.type, people, state, earlier, fresh);
   }
+  const severity: string[] = [];
   await ctx.db.tx(async () => {
     const { type, confidence, purpose, reason } = state.classification ?? { type: 'other' as const, confidence: 'low', purpose: '', reason: '' };
     if (classified) {
@@ -140,16 +141,45 @@ export async function listen(ctx: Context, meetingId: string, round: number): Pr
       await emit(ctx, { type: 'moderation_decided', actor: 'Communication', source: 'ai', meetingId, stakeholder: person, to: place, model: found!.model, prompt: found!.prompt, evidence: `[${s.timestamp}] ${s.kind.replaceAll('_', ' ')}: ${summary} → ${{ meeting: 'said in the meeting', private: 'written to one person', later: 'kept for the end', none: 'stayed silent' }[place]}. ${why}` });
       (state.reported ??= []).push(`[${s.timestamp}] ${s.kind}: ${summary}`);
     }
+    // In an incident the assistant asks once how severe it is, if nobody has said it by the second minute.
+    if (type === 'incident' && round > 1 && !ended && !state.asked_severity && !severityOf(lines)) {
+      state.asked_severity = true;
+      await act(ctx, 'communication', 'speak_in_meeting', `NOTE-${meetingId}-severity`, () => ctx.ports.meet.post(`NOTE-${meetingId}-severity`, meetingId, 'How severe is this? Please name the severity, so that everybody works with the same picture.'));
+    }
     // A one-to-one is read without a memory, because even its topic is private.
     if (type === 'one_to_one') Object.assign(state, { topic: undefined, open_points: undefined, classification: { type, confidence, purpose: '', reason: '' } });
     else if (found) Object.assign(state, { topic: found.output.topic, open_points: found.output.open_points });
     await ctx.db.q('UPDATE live_meeting SET state = $2, heard = $3, ended_at = $4 WHERE meeting_id = $1', [meetingId, state, lines.length, ended ? ctx.clock.now() : null]);
     if (!ended) return enqueue(ctx, `listen:${meetingId}:${round + 1}`, 'listen', { meetingId, round: round + 1 }, addMinutes(ctx.clock.now(), 1));
+    // In an incident everybody has to know how bad it is. The assistant passes on what was said, and asks if nobody said it.
+    if (type === 'incident') { const said = severityOf(lines); severity.push(said ? `Severity, as said at ${said.timestamp} by ${said.speaker}: ${said.level}` : 'Nobody said how severe this is. Please name the severity'); }
     // The picture at the end counts. A question that was answered later in the meeting is no longer in it.
     const loose = await ctx.db.q(`SELECT said_at, text FROM moderation_note WHERE meeting_id = $1 AND place = 'later' AND text IS NOT NULL AND signal IN ('action_without_owner','scope_change') ORDER BY said_at, id`, [meetingId]);
-    const open = type === 'one_to_one' ? [] : [...loose.map((k) => `[${k.said_at}] ${k.text}`), ...(state.open_points ?? [])];
-    if (open.length) await send(ctx, { key: `${meetingId}:closing`, type: 'reporting', action: 'send_request', to: live.organiser_id, meetingId, expected: 'None', text: `${meetingId} has ended. These points are still open:\n${open.map((o) => `- ${o}`).join('\n')}` });
+    const noted = await ctx.db.q(`SELECT said_at, text FROM moderation_note WHERE meeting_id = $1 AND place = 'later' AND text IS NOT NULL AND signal IN ('recurring_problem','disagreement','knowledge_gap') ORDER BY said_at, id`, [meetingId]);
+    const open = type === 'one_to_one' ? [] : [...loose.map((k) => `[${k.said_at}] ${k.text}`), ...(state.open_points ?? []), ...severity];
+    const asked = type !== 'webinar' ? [] : groupQuestions((await ctx.db.q(`SELECT summary FROM moderation_note WHERE meeting_id = $1 AND signal IN ('open_question','repeated_question') ORDER BY said_at, id`, [meetingId])).map((q) => q.summary));
+    const also = type === 'one_to_one' ? [] : noted.map((k) => `[${k.said_at}] ${k.text}`);
+    if (open.length || also.length || asked.length) await send(ctx, { key: `${meetingId}:closing`, type: 'reporting', action: 'send_request', to: live.organiser_id, meetingId, expected: 'None', text: `${meetingId} has ended.${open.length ? ` These points are still open:\n${open.map((o) => `- ${o}`).join('\n')}` : ''}${also.length ? `\nI also kept these for the end. You may have settled them since:\n${also.map((o) => `- ${o}`).join('\n')}` : ''}${asked.length ? `\nQuestions from the audience, the most asked first:\n${asked.map((q) => `- ${q.question}${q.times > 1 ? ` (${q.times} times)` : ''}`).join('\n')}` : ''}` });
   }, `live:${meetingId}`, true);
+}
+
+/** Questions about the same subject count as one. The subject that was asked most often comes first. */
+export function groupQuestions(questions: string[]): { question: string; times: number }[] {
+  const groups: { question: string; times: number }[] = [];
+  for (const q of questions) {
+    const known = groups.find((g) => sameSubject(g.question, q));
+    if (known) known.times++; else groups.push({ question: q, times: 1 });
+  }
+  return groups.sort((a, b) => b.times - a.times);
+}
+
+/** Only a severity that somebody names counts. The assistant does not judge it. */
+export function severityOf(lines: Caption[]): { level: string; timestamp: string; speaker: string } | undefined {
+  for (const l of [...lines].reverse()) {
+    const level = l.text.match(/\b(sev(?:erity)?[ -]?(?:is )?(?:[0-5]|critical|high|medium|low)|p[0-4]\b|(?:critical|high|medium|low)[ -]severity)/i)?.[0];
+    if (level) return { level, timestamp: l.timestamp, speaker: l.speaker };
+  }
+  return undefined;
 }
 
 /** The same steps for a finished transcript, minute by minute. Used by the tools and by the tests of the skills. */

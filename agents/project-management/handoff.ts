@@ -3,6 +3,7 @@ import { InputRefused } from '../../src/validate.ts';
 import { emit } from '../../src/events.ts';
 import { act, decide, requestApproval } from '../../src/governance.ts';
 import { userById } from '../../src/organisation.ts';
+import { startWrite } from './agent.ts';
 
 /** The eight parts of a handoff, from the Communication SOP. */
 export const HANDOFF_PARTS = ['done', 'requirements_met', 'not_complete', 'links', 'known_issues', 'test_evidence', 'receiver_should', 'acceptance_criteria'] as const;
@@ -47,9 +48,10 @@ export async function answerHandoff(ctx: Context, taskId: string, user: string, 
   const approvalId = await requestApproval(ctx, 'project-management', 'transfer_ownership', taskId);
   await decide(ctx, approvalId, { id: user, name: nameOf(user) }, 'approved', 'transfer_ownership');
   const outcome = await act(ctx, 'project-management', 'transfer_ownership', taskId, async () => {
+    const write = await startWrite(ctx, taskId); // If a later step fails, the new owner in the platform is known to be our own write.
     await ctx.ports.tasks.update(h.external_ref, { owner: user });
     await ctx.db.q('UPDATE handoff SET accepted_at = $2 WHERE id = $1', [h.id, ctx.clock.now()]);
-    await ctx.db.q('UPDATE task SET owner_id = $2 WHERE id = $1', [taskId, user]);
+    await ctx.db.q('UPDATE task SET owner_id = $2, platform_write = $3 WHERE id = $1', [taskId, user, write]);
   }, approvalId);
   if (!outcome.done) throw new Error('The handoff was accepted but not approved');
   await emit(ctx, { type: 'handoff_accepted', actor: nameOf(user), source: 'chat', taskId, meetingId: h.meeting_id, stakeholder: h.from_user_id, evidence: `Owner changed from ${nameOf(h.from_user_id)} to ${nameOf(user)}` });

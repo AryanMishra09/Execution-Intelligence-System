@@ -15,6 +15,6 @@
 
 **Risk and mitigation:** Without access the comparison is from public information and is marked as not tested.
 
-**Verified on:** Not a tool check. Based on: Brief, Appendix A
+**Verified on:** 24 December 2026, documentation only. [Notes](https://support.google.com/meet/answer/14754931), [Claude Meetings](https://support.claude.com/en/articles/18325154-use-claude-meetings), and Appendix A of the brief
 
 **Open question:** Q20

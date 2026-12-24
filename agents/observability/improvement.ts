@@ -10,7 +10,7 @@ import { addWorkingMinutes } from '../../src/time.ts';
 import { InputRefused } from '../../src/validate.ts';
 import { savedFirst } from '../../integrations/ai/recorded.ts';
 import { send } from '../communication/agent.ts';
-import { proposeImprovement, recordFeedback } from './feedback.ts';
+import { assessFeedback, FEEDBACK_EXTRAS, proposeImprovement, recordFeedback, type FeedbackExtras } from './feedback.ts';
 
 /** From a complaint about a report to a tested, approved and watched prompt version (Scenario D). */
 const ACTOR = 'Observability';
@@ -26,19 +26,19 @@ export async function activeVersion(ctx: Context): Promise<string> {
 }
 
 /** Steps 1, 2 and 4: store the complaint, find the versions behind the report, and ask for what is missing. */
-export async function receiveFeedback(ctx: Context, user: string, meetingId: string, expected: string, happened: string): Promise<void> {
+export async function receiveFeedback(ctx: Context, user: string, meetingId: string, expected: string, happened: string, extras: FeedbackExtras = {}): Promise<void> {
   const [made] = await ctx.db.q(`SELECT prompt_version, skill_version FROM execution_event WHERE type = 'report_generated' AND meeting_id = $1 ORDER BY seq DESC LIMIT 1`, [meetingId]);
   if (!made) throw new InputRefused(`${meetingId} has no report`);
   const [{ n }] = (await ctx.db.q('SELECT count(*)::int + 1 AS n FROM feedback WHERE meeting_id = $1', [meetingId])) as [{ n: number }];
   const id = `FB-${meetingId}-${n}`;
-  const { questions } = await recordFeedback(ctx, id, { provided_by: userById(user).name, capability: `${made.skill_version}, with ${made.prompt_version}`, goal: `Use the report of ${meetingId}`, expected, happened, worked_well: null, did_not_work: null, difficult: null, manual_intervention: null, missing: null, frequency: null, impact: null, suggestion: null, evidence: null });
+  const { questions } = await recordFeedback(ctx, id, { provided_by: userById(user).name, capability: `${made.skill_version}, with ${made.prompt_version}`, expected, happened, evidence: null, ...(Object.fromEntries(FEEDBACK_EXTRAS.map((f) => [f, extras[f] ?? null])) as Record<(typeof FEEDBACK_EXTRAS)[number], string | null>), goal: extras.goal ?? `Use the report of ${meetingId}` });
   await ctx.db.q('UPDATE feedback SET provided_by = $2, meeting_id = $3, prompt_version = $4, skill_version = $5 WHERE id = $1', [id, user, meetingId, made.prompt_version, made.skill_version]);
   await emit(ctx, { type: 'feedback_received', actor: userById(user).name, source: 'chat', meetingId, evidence: `${id}: "${happened}"`, prompt: made.prompt_version, skill: made.skill_version });
-  await send(ctx, { key: `${id}:questions`, type: 'clarification', action: 'send_request', to: user, meetingId, expected: 'Give one example from the meeting', text: `Thank you. The report of ${meetingId} was made with ${made.prompt_version}. To find the cause I need an example:\n${questions.map((q) => `- ${q}`).join('\n')}\nPlease give the time of the line in the transcript, and say whether a decision or the reason for a decision is missing.` });
+  await send(ctx, { key: `${id}:questions`, type: 'clarification', action: 'send_request', to: user, meetingId, expected: 'Give one example from the meeting', text: `Thank you. The report of ${meetingId} was made with ${made.prompt_version}. To find the cause I need an example:\n${questions.map((q) => `- ${q}`).join('\n')}\nPlease give the time of the line in the transcript, and say whether a decision or the reason for a decision is missing.${extras.frequency ? '' : ' If you know it, also say how often this happens.'}` });
 }
 
 /** Steps 3, 5 and 6: check the example against the stored report, and decide between one case and a pattern. */
-export async function answerFeedback(ctx: Context, user: string, id: string, a: { timestamp: string; missing: Example['missing']; text: string; impact: string }): Promise<void> {
+export async function answerFeedback(ctx: Context, user: string, id: string, a: { timestamp: string; missing: Example['missing']; text: string; impact: string; frequency?: string }): Promise<void> {
   const [f] = await ctx.db.q('SELECT * FROM feedback WHERE id = $1', [id]);
   if (!f || f.provided_by !== user) throw new InputRefused(`${id} does not wait for an answer from ${userById(user).name}`);
   if (f.example) return; // Already answered.
@@ -46,7 +46,8 @@ export async function answerFeedback(ctx: Context, user: string, id: string, a: 
   if (!row!.content.includes(`[${a.timestamp}]`)) throw new InputRefused(`${f.meeting_id} has no line at ${a.timestamp}`);
   const example: Example = { meeting_id: f.meeting_id, timestamp: a.timestamp, missing: a.missing };
   const present = row!.body.decisions.some((d: any) => (a.missing === 'decision' || d.rationale) && d.citations.some((c: any) => c.timestamp === a.timestamp));
-  await ctx.db.q(`UPDATE feedback SET example = $2, confirmed = $3, details = details || $4 WHERE id = $1`, [id, example, !present, { missing: a.text, impact: a.impact, evidence: `${f.meeting_id}, ${a.timestamp}`, actionable: true }]);
+  const answer = { missing: a.text, impact: a.impact, evidence: `${f.meeting_id}, ${a.timestamp}`, ...(a.frequency ? { frequency: a.frequency } : {}) };
+  await ctx.db.q(`UPDATE feedback SET example = $2, confirmed = $3, details = details || $4 WHERE id = $1`, [id, example, !present, { ...answer, actionable: true, quality: assessFeedback({ ...f.details, ...answer }, !present) }]);
   await emit(ctx, { type: 'feedback_checked', actor: ACTOR, meetingId: f.meeting_id, prompt: f.prompt_version, skill: f.skill_version, evidence: `${id}: the ${a.missing} at ${a.timestamp} is ${present ? 'cited under Decisions' : 'not cited under Decisions'}` });
   if (present) return send(ctx, { key: `${id}:present`, type: 'clarification', action: 'send_request', to: user, meetingId: f.meeting_id, expected: 'None', text: `The report of ${f.meeting_id} contains the ${a.missing} at ${a.timestamp}, under Decisions. I have kept your note and changed nothing.` });
 
@@ -179,6 +180,8 @@ export async function measureRelease(ctx: Context, id: string, round: number): P
     if (enough) await ctx.db.q(`UPDATE improvement_proposal SET status = 'measured', effect = $2 WHERE id = $1`, [id, better ? 'better' : 'not_better']);
     await emit(ctx, { type: 'release_measured', actor: ACTOR, prompt: `${PROMPT}@${p.to_version}`, evidence: `${p.from_version}: ${before.complaints} confirmed complaints in ${before.reports} reports. ${p.to_version}: ${after.complaints} in ${after.reports}. ${enough ? (better ? 'The new version is better' : 'No improvement. Consider taking it back') : `Too few reports to judge, at least ${ENOUGH_REPORTS} are needed`}` });
     if (!enough) return enqueue(ctx, `measure:${id}:${p.to_version}:${round + 1}`, 'measure_release', { proposalId: id, round: round + 1 }, addWorkingMinutes(ctx.clock.now(), MEASURE_AFTER));
+    // The release lives in the database. A person makes it the standard in Git, so that a new installation starts with it.
+    if (better) await send(ctx, { key: `${id}:${p.to_version}:standard`, type: 'delegation', action: 'send_request', to: userByRole('Technical Lead').id, expected: 'Raise the default version with a pull request', text: `${PROMPT} ${p.to_version} is better than ${p.from_version}: ${after.complaints} confirmed complaints in ${after.reports} reports, before ${before.complaints} in ${before.reports}. Please make it the default version in the repository with a pull request, and add the reason to the changelog.` });
     if (!better) await send(ctx, { key: `${id}:${p.to_version}:measured`, type: 'reporting', action: 'send_request', to: approver().id, expected: 'Decide whether to take the version back', text: `${PROMPT} ${p.to_version} did not reduce the complaints: ${after.complaints} in ${after.reports} reports, before ${before.complaints} in ${before.reports}.` });
   }, 'improvement');
 }

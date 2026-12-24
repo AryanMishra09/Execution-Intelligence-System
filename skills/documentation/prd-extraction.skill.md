@@ -9,7 +9,7 @@ tool: propose_document_change
 
 # PRD intelligence extraction
 
-**State:** Runs in Scenarios A and B.
+**State:** Runs in Scenarios A, B and C.
 
 ## 1. Purpose
 

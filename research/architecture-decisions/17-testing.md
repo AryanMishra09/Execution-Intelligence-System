@@ -1,6 +1,6 @@
 # 17. Vitest with simulated services
 
-**Status:** proposed
+**Status:** in use, awaiting approval
 
 **Options considered:** Vitest, Jest
 
@@ -12,8 +12,8 @@
 
 **Cost:** Free. About 8 hours across the window.
 
-**Risk and mitigation:** Simulated services can differ from real ones. The same contract tests run against both modes.
+**Risk and mitigation:** Simulated services can differ from real ones. The live code is tested against a fake Google, GitHub and Fibery. `npm run test:live` checks the real test accounts and is started by hand.
 
-**Verified on:** Not a tool check. Based on: Brief, Section 10.4
+**Verified on:** 24 December 2026, in use. Basis: Brief, Section 10.4
 
 **Open question:** None

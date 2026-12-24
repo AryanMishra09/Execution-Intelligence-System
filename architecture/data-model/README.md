@@ -1,6 +1,6 @@
 # Data Model
 
-**Status:** version 0.3.0, in use. The tables are in the [migrations](../../migrations/).
+**Status:** version 0.5.0, in use. The tables are in the [migrations](../../migrations/).
 
 ## Required chain
 
@@ -20,7 +20,7 @@ erDiagram
   EXECUTION_INSTANCE ||--o{ EXECUTION_EVENT : records
 ```
 
-The view `task_chain` returns this chain for one task, back to the meeting and forward to the validation.
+The view `task_chain` returns this chain for one task, back to the meeting and forward to the validation. It lists every handoff and every submission, the oldest first.
 
 ## The 22 entities
 
@@ -33,7 +33,17 @@ The view `task_chain` returns this chain for one task, back to the meeting and f
 | System | SOP, Skill, Agent, Execution instance, Execution event |
 | Learning | Feedback, Improvement proposal |
 
-Eight supporting tables hold action items, document changes, idempotency keys, approvals, the audit log, jobs, the signatures of received messages and the number of the last write to the task platform.
+Supporting tables hold what the entities do not cover:
+
+| Purpose | Tables |
+|---|---|
+| Extracted work and documents | `action_item`, `document_change`, `document_seen` |
+| Safe repetition | `idempotency_key`, `job`, `received_message`, `platform_write` |
+| Authority | `approval`, `audit_log`, `prompt_release` |
+| Live meetings | `live_meeting`, `moderation_note` |
+| Monitoring | `finding` |
+| Links between SOPs, skills and agents | `sop_skill` |
+| Simulated services | `simulated_record` |
 
 ## Rules enforced by the database
 
@@ -48,14 +58,17 @@ The user table is named `app_user`, because `user` is a reserved word in Postgre
 
 ## Where records live
 
-| In Fibery | In the service only |
-|---|---|
-| Project, task, person, dependency, handoff, deliverable, validation | Transcripts, reports, events, audit log, jobs, keys, approvals and versions |
+| In Fibery | In GitHub | In Drive | In the service |
+|---|---|---|---|
+| Tasks, with owner, status, dates, links, submissions and reviews | Approved documents, SOPs, skills and prompts | Working documents, such as meeting reports | Everything else: transcripts, reports, events, approvals, jobs, keys and the audit log |
 
-Seven Fibery databases fit within the free limit of 10. The service keeps a reference to each Fibery record.
+Fibery owns the status of a task. The service keeps a copy and a reference. One Fibery database is used, for tasks. Projects, people, handoffs and validations could get their own databases later and would still fit in the free limit of 10.
 
-## Tables that are not used yet
+## Tables with a special role
 
-`conversation`, `requirement`, `sop` and `skill` exist because the brief lists these entities. The service writes nothing to them today. Skill versions come from the skill files, and each event stores the version it used. Conversations will be used with live Chat.
-
-In Fibery, the setup script creates one database for tasks. The other databases in the table above are the design for later.
+- `sop` and `skill` are filled at the start of each run from the files in this repository. Each skill is linked to its agent and to the SOPs that use it.
+- `requirement` gets an entry when a person merges a change of the PRD.
+- `communication_event.about` keeps what a request is about, so that an answer can continue the work. `finding.stage` keeps which level was told. `meeting.confidential` marks a meeting whose words are not copied.
+- A draft that needs no task is closed without a reviewer and a date. The reason is in its details.
+- A stored run is never converted. If a later version added columns, the dashboard says that the run is from an older version.
+- `conversation` groups the messages about one task or meeting. It has a flag for private conversations. This flag gets a use only with live Chat.

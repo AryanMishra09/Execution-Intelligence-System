@@ -14,12 +14,12 @@ Times are in working minutes, except 14 and 15, which are in normal minutes. The
 | 1. Transcripts processed successfully | 100% (2) | 100% (2) | 100% (1) | 100% (3) | 100% (1) | 100% (1) |
 | 4. Approved document changes incorporated | no data | no data | 100% (1) | no data | no data | no data |
 | 5. Acknowledgement latency | 11 min (1) | 41 min (1) | 11 min (1) | no data | no data | 10.5 min (2, longest 14) |
-| 6. Response latency | 51.4 min (7, longest 210) | 25.2 min (9, longest 89) | 79 min (4, longest 269) | 159.4 min (8, longest 1035) | no data | 29.6 min (14, longest 185) |
-| 7. Requests past their due time without an answer | 13% (8) | 0% (10) | 0% (5) | 27% (11) | 0% (1) | 0% (16) |
-| 8. Tasks with owner, reviewer and due date | 0% (5) | 17% (6) | 33% (3) | 0% (11) | 0% (3) | 50% (2) |
+| 6. Response latency | 43.9 min (9, longest 210) | 25.2 min (9, longest 89) | 79 min (4, longest 269) | 159.4 min (8, longest 1035) | no data | 29.6 min (14, longest 185) |
+| 7. Requests past their due time without an answer | 9% (11) | 0% (10) | 17% (6) | 27% (11) | 0% (1) | 0% (16) |
+| 8. Tasks with owner, reviewer and due date | 0% (1) | 50% (2) | 50% (2) | 0% (11) | 0% (3) | 50% (2) |
 | 9. Tasks accepted by their due date | 0% (1) | no data | no data | no data | no data | 100% (1) |
 | 10. Status updates without new information | 0% (1) | no data | no data | no data | no data | 50% (2) |
-| 11. Handoff acceptance latency | no data | no data | no data | no data | no data | 8 min (1) |
+| 11. Handoff acceptance latency | 15 min (1) | no data | no data | no data | no data | 8 min (1) |
 | 12. Blocker resolution time | no data | 28 min (1) | no data | no data | no data | no data |
 | 13. Work accepted at the first review | 100% (1) | no data | no data | no data | no data | 0% (1) |
 | 14. Time to detect a missing transcript | no data | no data | no data | no data | 0 min (1) | no data |
@@ -53,22 +53,22 @@ Prompt transcript-report@1.1.0, eight transcripts, F1 score.
 
 | Count | Scenario A | Scenario B | Scenario C | Scenario D | Scenario E | Scenario F |
 |---|---:|---:|---:|---:|---:|---:|
-| Messages sent | 9 | 11 | 7 | 19 | 1 | 21 |
-| People asked | 9 | 9 | 6 | 9 | 1 | 11 |
-| Approvals requested | 5 | 3 | 1 | 6 | 1 | 5 |
+| Messages sent | 14 | 11 | 11 | 20 | 1 | 22 |
+| People asked | 10 | 9 | 9 | 10 | 1 | 11 |
+| Approvals requested | 10 | 7 | 2 | 6 | 1 | 5 |
 | Approvals rejected | 0 | 0 | 0 | 2 | 0 | 0 |
 | Approvals waiting | 1 | 0 | 0 | 3 | 1 | 0 |
 | Owners corrected by a person | 0 | 0 | 0 | 0 | 0 | 0 |
 | Steps that needed a person | 0 | 0 | 0 | 0 | 0 | 0 |
 | Refused merge requests | 1 | 0 | 0 | 0 | 0 | 0 |
-| Drafts left open | 5 | 5 | 2 | 11 | 3 | 1 |
-| Reminders sent | 1 | 1 | 1 | 0 | 0 | 1 |
-| Actions without a person | 27 | 27 | 19 | 42 | 10 | 36 |
+| Drafts left open | 1 | 1 | 1 | 11 | 3 | 1 |
+| Reminders sent | 2 | 1 | 3 | 1 | 0 | 1 |
+| Actions without a person | 44 | 38 | 27 | 54 | 13 | 44 |
 | Refused | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Scenario checks
 
-- Scenario A: 11 of 11 passed
+- Scenario A: 12 of 12 passed
 - Scenario B: 10 of 10 passed
 - Scenario C: 11 of 11 passed
 - Scenario D: 10 of 10 passed

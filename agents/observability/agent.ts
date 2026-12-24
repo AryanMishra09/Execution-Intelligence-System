@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { Context } from '../../src/context.ts';
+import { withoutSecrets } from '../../src/confidential.ts';
 import { addWorkingMinutes, istDate, istTime, workingMinutesBetween } from '../../src/time.ts';
 
 export type Priority = 'critical' | 'normal' | 'low';
@@ -49,7 +50,8 @@ const RECORDS: [Metric | 'execution', string][] = [
   ['response', `SELECT sent_at AS a, responded_at AS b, type FROM communication_event WHERE task_id = $1 AND responded_at IS NOT NULL AND type IN ('clarification','escalation','reporting','verification','consultation','knowledge_transfer') AND expected_outcome <> 'None' ORDER BY a`],
   // From the meeting that left the question open to the end of the meeting that answered it.
   ['decision', `SELECT min(o.occurred_at) AS a, (SELECT min(c.occurred_at) FROM execution_event c WHERE c.meeting_id = m.id AND c.type = 'meeting_completed') AS b FROM task t JOIN meeting m ON m.id = t.meeting_id JOIN execution_event o ON o.meeting_id = m.requested_by_meeting_id AND o.type = 'follow_up_identified' WHERE t.id = $1 AND t.decision_id IS NOT NULL GROUP BY m.id`],
-  ['execution', `SELECT min(e.occurred_at) AS a, (SELECT min(submitted_at) FROM deliverable WHERE task_id = $1) AS b FROM execution_event e WHERE e.task_id = $1 AND e.type IN ('task_acknowledged','work_started')`],
+  // Work can start without a message. Then the acceptance is the best known start.
+  ['execution', `SELECT coalesce(min(e.occurred_at) FILTER (WHERE e.type = 'work_started'), min(e.occurred_at)) AS a, (SELECT min(submitted_at) FROM deliverable WHERE task_id = $1) AS b FROM execution_event e WHERE e.task_id = $1 AND e.type IN ('task_acknowledged','work_started')`],
   ['validation', 'SELECT d.submitted_at AS a, v.completed_at AS b FROM validation v JOIN deliverable d ON d.id = v.deliverable_id WHERE d.task_id = $1 AND v.completed_at IS NOT NULL ORDER BY a'],
   ['resolution', 'SELECT raised_at AS a, resolved_at AS b FROM dependency WHERE task_id = $1 AND needs_task_id IS NULL AND resolved_at IS NOT NULL ORDER BY a'],
   ['handoff', 'SELECT initiated_at AS a, accepted_at AS b FROM handoff WHERE task_id = $1 AND accepted_at IS NOT NULL ORDER BY a'],
@@ -75,7 +77,8 @@ export async function latencies(ctx: Context, taskId: string): Promise<Latency[]
 
 /** The story of one task, built only from stored events. */
 export async function chronology(ctx: Context, taskId: string): Promise<string> {
-  const { task, events } = await eventsFor(ctx, taskId);
+  const { task, events: stored } = await eventsFor(ctx, taskId);
+  const events = await withoutSecrets(ctx, stored, ['evidence', 'error']);
   const cell = (s: unknown) => String(s ?? '').replaceAll('|', '\\|').replaceAll('\n', ' ');
   return [
     `# Chronology: ${task.title}`, '', `Task ${taskId}, execution ${ctx.executionId}. Generated from execution events. All data is synthetic.`, '',

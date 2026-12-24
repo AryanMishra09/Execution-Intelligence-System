@@ -7,7 +7,8 @@ import type { Ports } from '../integrations/ports.ts';
 export type Context = {
   config: Config; db: Db; clock: Clock; ports: Ports;
   executionId: string; correlationId: string;
-  log: (line: string) => void;
+  /** The line is for people. The running service writes the record instead, as one line of JSON. */
+  log: (line: string, record?: object) => void;
   /** Set by a scenario: true while a script answers, false while a real person does. */
   scripted?: boolean;
 };

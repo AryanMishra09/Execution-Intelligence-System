@@ -18,7 +18,8 @@ export function evaluateProgress(update: string, earlier: string[]): Progress {
     return now.size > 0 && shared / now.size >= 0.8 && shared / before.size >= 0.8 && [...numbers(update)].every((n) => numbers(old).has(n));
   });
   const facts = [PRODUCT, REMAINING, DATE].filter((p) => p.test(update)).length;
-  const useful = !repeated && !(VAGUE.test(update) && facts < 2);
+  // Without a work product, a next step or a time, nobody can check the update, whatever words it uses.
+  const useful = !repeated && facts > (VAGUE.test(update) ? 1 : 0);
   const ask = useful ? [] : [
     ...(PRODUCT.test(update) && !repeated ? [] : ['What is finished, and where can it be seen?']),
     ...(REMAINING.test(update) && !repeated ? [] : ['What remains, and what is the next step?']),

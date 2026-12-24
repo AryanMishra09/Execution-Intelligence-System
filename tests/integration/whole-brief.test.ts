@@ -61,9 +61,10 @@ describe('a change of a commitment', () => {
   test('a refused change changes nothing, and the past or a stranger is refused', async () => {
     await assigned();
     await expect(input('change_requested', { user: OWNER, change: { due: '2027-01-04T10:00:00+05:30' } })).rejects.toThrow('future');
-    await expect(input('change_requested', { user: DEV, change: { scope: 'more' } })).rejects.toThrow('owner of the task or the Technical Lead');
+    await expect(input('change_requested', { user: DEV, change: { scope: 'more' } })).rejects.toThrow('Only the owner of the task');
     await input('change_requested', { user: OWNER, change: { scope: 'Only the table' } });
-    await input('change_answered', { user: LEAD, accepted: false, text: 'We need all of it' });
+    await expect(input('change_answered', { user: LEAD, accepted: false })).rejects.toThrow('Only'); // Scope belongs to the Product Manager.
+    await input('change_answered', { user: PM, accepted: false, text: 'We need all of it' });
     expect((await task()).details.scope).toBe(scenarioTask().scope);
     expect(await count(ctx, `execution_event WHERE type = 'task_changed'`)).toBe(0);
   });
@@ -132,7 +133,7 @@ describe('what the regular check finds', () => {
   });
   test('late work after a change of scope is counted separately', async () => {
     await assigned();
-    await input('change_requested', { user: LEAD, change: { scope: 'Also the refunds' } });
+    await input('change_requested', { user: PM, change: { scope: 'Also the refunds' } });
     at('05T19:30');
     expect(await kinds()).toEqual(expect.arrayContaining(['Late after a change of scope']));
     expect(await kinds()).not.toContain('Missing deliverable');

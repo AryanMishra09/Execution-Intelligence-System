@@ -360,7 +360,7 @@ describe('after the review', () => {
   test('an answer to a request is written under the lock of its task', async () => {
     await accepted();
     await ask(ctx, 'consultation', { key: 'c', to: ARCHITECT, askedBy: OWNER, task: await task(), parts: { question: 'q', options: 'o', deadline: 'd' } });
-    await Promise.all([input('request_answered', { user: ARCHITECT, request: 'COM-c', result: 'done', text: 'Start with the table' }), input('change_requested', { user: LEAD, change: { scope: 'The table and the times' } })]);
+    await Promise.all([input('request_answered', { user: ARCHITECT, request: 'COM-c', result: 'done', text: 'Start with the table' }), input('change_requested', { user: PM, change: { scope: 'The table and the times' } })]);
     const { details } = await task();
     expect(details.scope).toBe('The table and the times');
     expect(JSON.stringify(details.notes)).toContain('Start with the table');

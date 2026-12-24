@@ -13,11 +13,11 @@ A skill is a reusable instruction with fixed inputs, outputs and rules. An agent
 | 7 | [Action-item extraction](prompt-engineering/action-item-extraction.skill.md) | 1.1.0 | Meeting Intelligence | `get_transcript_report` | Yes |
 | 8 | [PRD intelligence extraction](documentation/prd-extraction.skill.md) | 1.4.0 | Documentation | `propose_document_change` | Yes |
 | 9 | [SOP intelligence extraction](documentation/sop-extraction.skill.md) | 1.0.0 | Documentation | `propose_improvement` | Yes |
-| 10 | [Task creation and delegation](delegation/task-delegation.skill.md) | 1.1.0 | Project Management | `check_task_details` | Yes |
-| 11 | [Task progress evaluation](delegation/progress-evaluation.skill.md) | 1.1.0 | Project Management | `check_progress_update` | Yes |
+| 10 | [Task creation and delegation](delegation/task-delegation.skill.md) | 1.2.0 | Project Management | `check_task_details` | Yes |
+| 11 | [Task progress evaluation](delegation/progress-evaluation.skill.md) | 1.1.1 | Project Management | `check_progress_update` | Yes |
 | 12 | [Handoff validation](handoffs/handoff-validation.skill.md) | 1.1.0 | Project Management | `check_handoff` | Yes |
 | 13 | [Communication latency detection](latency-detection/latency-detection.skill.md) | 1.1.0 | Observability | `measure_latency` | Yes |
-| 14 | [Meeting scheduling](scheduling/meeting-scheduling.skill.md) | 1.1.0 | Communication | `find_meeting_slot` | Yes |
+| 14 | [Meeting scheduling](scheduling/meeting-scheduling.skill.md) | 1.2.0 | Communication | `find_meeting_slot` | Yes |
 | 15 | [User feedback analysis](feedback-analysis/feedback-analysis.skill.md) | 1.0.0 | Observability | `check_feedback` | Yes |
 | 16 | [Research to improvement](continuous-improvement/research-to-improvement.skill.md) | 1.0.0 | Observability | `propose_improvement` | Yes |
 | 17 | [Execution trace analysis](latency-detection/trace-analysis.skill.md) | 1.1.0 | Observability | `find_anomalies` | Yes |

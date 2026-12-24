@@ -1,6 +1,6 @@
 # Technology Assessment
 
-**Status:** version 0.2.0. **Facts checked:** 23 December 2026, from documentation. **Tested by me on 24 December 2026:** Fibery, GitHub, Google Calendar and Google Drive.
+**Status:** version 0.4.0. **Facts checked:** 23 December 2026, from documentation. The sources of the brief were checked again on 24 December 2026. **Tested by me on 24 December 2026:** Fibery, GitHub, Google Calendar and Google Drive.
 
 ## Recommendation
 
@@ -9,6 +9,8 @@
 | Team conversation | Google Chat | Shares accounts, calendar and meetings with Workspace | Needs a Workspace account (Q1) |
 | Task platform | Fibery | Custom fields and a remote MCP server on the free plan | The API works on the free plan (tested). Webhooks were not tested. The team may already use Zoho Projects (Q6) |
 | AI model | Claude | Structured output and tool use fit the pipeline | Prepaid credit. No free tier |
+
+The choice for each of the 18 layers in Section 7.2 of the brief has its own [decision record](../architecture-decisions/README.md).
 
 ## How to read the scores
 
@@ -39,7 +41,7 @@ Google Chat and Slack are close. Without the meetings and calendar criterion, Sl
 | Mattermost | Free self-hosted editions exist. MCP tools that change data need an Enterprise licence. [Editions](https://docs.mattermost.com/product-overview/editions-and-offerings), [MCP](https://docs.mattermost.com/agents/docs/mcp_integrations) |
 | Huly | Free plan with unlimited users, and self-hosting from 2 vCPU and 8 GB of memory. The pages read mention no MCP server. [Pricing](https://huly.io/pricing), [self-hosting](https://github.com/hcengineering/huly-selfhost) |
 
-Zulip and Rocket.Chat are not scored, because the brief asks for a shortlist. Zulip is a reference for topic-based threads. Rocket.Chat overlaps with Mattermost as a self-hosted option.
+**Not scored: Zulip, Rocket.Chat and Fibery as a chat tool.** This is my decision, to keep the comparison short. The brief names all three. Zulip is a reference for topic-based threads. Rocket.Chat overlaps with Mattermost as a self-hosted option. Fibery is scored below as a task platform. I did not check the facts of Zulip and Rocket.Chat, so I make no claim about them.
 
 **The "B" Slack alternative:** I do not assume it is Berty, because the brief describes Berty as mainly a decentralised messaging project (Q18).
 
@@ -52,6 +54,15 @@ Zulip and Rocket.Chat are not scored, because the brief asks for a shortlist. Zu
 | Accept or reject with a button | Yes, with cards | Yes | Yes | Not found in the pages read |
 | Check calendars and book | Yes, with Calendar | Needs Calendar as well | Needs Calendar as well | To be tested |
 | Agent writes through MCP | Yes, with a configured Chat app | Yes, for approved apps | Enterprise licence | Would need a custom server |
+
+What limits each platform, and what I would have to build. The hours are estimates and not measured.
+
+| Platform | Limiting plan | Missing piece | Effort to build it |
+|---|---|---|---|
+| Google Chat | A Workspace account is needed to build an app | The connection of the bot. The messages and formats exist in simulated form | About 8 hours |
+| Slack | Free plan: 90 days of history, 10 apps | The bot, and Google Calendar as a second service | About 10 hours |
+| Mattermost | MCP tools that change data need an Enterprise licence | The bot, a calendar connection, and a server to run | About 14 hours |
+| Huly | None found for the free plan | Events and MCP. Both would need a custom server | More than 20 hours, with a high risk |
 
 ## Project management platforms
 
@@ -83,25 +94,26 @@ Because Fibery's MCP server needs browser sign-in, the service will use the Fibe
 
 ## AI platforms
 
-This table scores the developer platform, not the intelligence of the model. Model quality needs the same test set for all three, which is a P2 item.
+This table scores the developer platform, not the intelligence of the model. Model quality needs the same test set for all of them, which is a P2 item. OpenAI is not in the brief. I added it because the system runs on it today.
 
-| Criterion | Weight | Claude | Gemini | Grok |
-|---|---:|---:|---:|---:|
-| Structured output | 25 | 5 | 4 | 3 |
-| Tools and MCP | 25 | 5 | 3 | 3 |
-| Workspace and meeting fit | 15 | 2 | 5 | 1 |
-| Cost of use | 15 | 4 | 4 | 4 |
-| Free testing | 10 | 1 | 5 | 1 |
-| Coding support | 10 | 5 | 4 | 4 |
-| **Weighted total (out of 5)** | **100** | **4.00** | **4.00** | **2.75** |
+| Criterion | Weight | Claude | Gemini | Grok | OpenAI (added) |
+|---|---:|---:|---:|---:|---:|
+| Structured output | 25 | 5 | 4 | 3 | 5 |
+| Tools and MCP | 25 | 5 | 3 | 3 | 4 |
+| Workspace and meeting fit | 15 | 2 | 5 | 1 | 1 |
+| Cost of use | 15 | 4 | 4 | 4 | 4 |
+| Free testing | 10 | 1 | 5 | 1 | 1 |
+| Coding support | 10 | 5 | 4 | 4 | 4 |
+| **Weighted total (out of 5)** | **100** | **4.00** | **4.00** | **2.75** | **3.50** |
 
 Claude and Gemini tie. I recommend Claude because structured output and tool use matter most to the main workflow, and the brief sets it as the default. Gemini has two clear advantages: a free tier and closer Workspace links.
 
 | Platform | Checked facts |
 |---|---|
-| Claude | `claude-opus-5-6` costs $4 for input and $20 for output per million tokens. `claude-sonnet-5-6` costs $2 and $10. Structured output is stable. There is no free tier. [Models](https://platform.claude.com/docs/en/about-claude/models/overview), [pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
+| Claude | `claude-opus-5-6` costs $4 for input and $20 for output per million tokens. `claude-sonnet-5-6` costs $2 and $10. Structured output is stable. There is no free tier. Request and token limits depend on the usage tier (Start, Build, Scale, Custom) and the class of the model. [Limits](https://platform.claude.com/docs/en/api/rate-limits), [models](https://platform.claude.com/docs/en/about-claude/models/overview), [pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
 | Gemini | Several models have a free tier. `gemini-3.8-flash` costs $0.75 and $3.75 until 31 December 2026, then $1.50 and $7.50. [Pricing](https://aistudio.google.com/docs/pricing) |
-| Grok | `grok-4.7` costs $2 and $6 per million tokens for prompts below 200,000 tokens. [Models](https://docs.grok.com/docs/models) |
+| Grok | `grok-4.7` costs $2 and $6 per million tokens for prompts below 200,000 tokens. The API supports function calling and remote MCP servers. [Models](https://docs.grok.com/docs/models), [functions](https://docs.grok.com/docs/guides/function-calling), [MCP](https://docs.grok.com/docs/guides/tools/remote-mcp-tools) |
+| OpenAI | `gpt-5.4` costs $2.50 and $15 per million tokens for prompts below 272,000 tokens. Output can be forced into a strict JSON schema. The pages read name no free tier. In use since 24 December 2026. [Structured output](https://developers.openai.com/api/docs/guides/structured-outputs), [pricing](https://developers.openai.com/api/docs/pricing) |
 
 **Possible bias:** I used Claude Code to prepare this assessment. The brief already sets Claude as the default, and the test in P2 would be a fairer comparison.
 
@@ -109,14 +121,64 @@ Claude and Gemini tie. I recommend Claude because structured output and tool use
 
 | Product | What it does | What it does not replace |
 |---|---|---|
-| Claude Meetings | Joins a Google Meet call, takes notes and answers questions | Task records, approval rules and latency events. Programmatic access to its output is not confirmed |
+| Claude Meetings | Joins a Google Meet call, takes notes and answers questions | Task records, approval rules and latency events. The help article does not mention an API for its output |
 | Claude Duet | Prepares work and asks before acting | Latency detection. It is reported to check accounts every few hours, and our shortest threshold is 30 minutes |
 | Gemini meeting notes | Summarises a Meet call | Links from a decision to a task and document change |
 | Grok Build | Coding agent in the terminal | Execution records and governance |
 
 **Test of the three models.** The brief asks for Claude, Gemini and Grok on the same transcripts. I have no key for any of them, so this comparison is open. The test set, the scoring script and the interface for the model exist. Another provider needs a key and one new file next to [openai.ts](../../integrations/ai/openai.ts).
 
-These entries use the sources listed in the brief's Appendix A. I have not tested the products.
+I have not tested these products. The entries use the sources in the next section.
+
+### Points that were open and are checked now
+
+Read in the official documentation on 24 December 2026, not tested.
+
+| Point | Result |
+|---|---|
+| Can a program learn that a Meet call has ended? | Yes. The Workspace Events API sends events for the end of a call and for a finished recording, transcript or note, through Pub/Sub. Asking regularly is also possible. [Events](https://developers.google.com/workspace/events/guides/events-meet) |
+| Can a program read the notes of Gemini? | Yes, with a suitable Workspace edition. The notes are a Google Doc in the Drive of the organiser, and the Meet API lists them. An administrator can switch the function off or ask for consent. [Notes](https://support.google.com/meet/answer/14754931), [artifacts](https://developers.google.com/workspace/meet/api/guides/artifacts) |
+| How many requests does Zoho Projects allow? | 200 in two minutes for each address of the API, according to a summary of the page. [API](https://projects.zoho.com/api-docs) |
+| How many requests does Fibery allow? | Not found. The service sends at most three a second, which caused no refusal in my live runs |
+
+## The sources of the brief, checked again
+
+Appendix A of the brief asks for a second check of its 16 sources. I opened each one on 24 December 2026.
+
+| # | Source | Result |
+|---|---|---|
+| 1 | Google Meet release notes | **Confirmed.** The entry of 28 October 2026 announces the turn-down of the Media API for 15 January 2027. The REST API and the Add-ons SDK are not affected |
+| 2 | The same notes as Markdown | **Confirmed.** The entry of 30 November 2026 is about details in API error messages |
+| 3 | recall.ai on recordings | **Not verified.** The page was not found |
+| 4 | Axios on Claude Meetings | **Not verified.** The site refused the request |
+| 5 | IT Brief on Claude Meetings | **Confirmed.** Google Meet only, for Team and Enterprise |
+| 6 | BetaNews on Claude Meetings | **Not verified.** The site refused the request |
+| 7 | Computerworld on Claude Meetings | **Partly.** The open points of the analysts are there. It also names Microsoft Teams, which the help article of Anthropic does not |
+| 8 | TechCrunch on Claude Meetings | **Confirmed.** The results appear in claude.ai |
+| 9 | Digital Trends on Claude Duet | **Out of date.** It describes the research preview |
+| 10 | 9to5Mac on Claude Duet | **Out of date.** Confirmed for the start in October: Pro and Max in the US, with a waitlist |
+| 11 | ForkLog on Claude Duet | **Confirmed as a report.** It checks accounts every few hours |
+| 12 | Kingy on Claude Duet | **Partly.** The end of the preview, Team from 17 December and the excluded regions are there. The date 10 December is not on this page |
+| 13, 14 | Composio on Grok Build | **Confirmed as claims of a vendor.** An MCP server can be added |
+| 15 | xAI on connectors | **Confirmed.** GitHub is included. In Business and Enterprise, an administrator sets it up first |
+| 16 | Tactiq on Claude Meetings | **Confirmed as claims of a competitor.** A visible participant that posts a notice in the chat |
+
+### The two conflicts between these sources
+
+| Conflict | What the official pages say | Result |
+|---|---|---|
+| Is Claude Duet still a research preview? | [Anthropic announced on 10 December 2026](https://claude.com/resources/articles/claude-duet-waitlist-lifted) that it is out of the preview, without a waitlist. Pro, Max, Ultra and Team include it, except in the EEA, the UK and Switzerland. Enterprise can ask for a private beta | **Settled.** Sources 9 and 10 describe October |
+| Which plans include Claude Meetings? | The [help article](https://support.claude.com/en/articles/18325154-use-claude-meetings) names a beta for Team and Enterprise, and only Google Meet | **Settled.** Pro and Max are not named |
+
+### What is established about the reference products
+
+| Product | Established | Not established |
+|---|---|---|
+| Claude Meetings | Visible in the call and announced in the chat. It keeps a transcript and a summary, and no audio. Team allows calls with guests by default, Enterprise only after an owner allows it | How long transcripts are kept, and whether a program can read them. The article states neither |
+| Claude Duet | Asks before important actions. Plans and regions as above | A programming interface. I found none, so nothing in this system depends on it |
+| Grok Build | A coding agent that can use MCP servers | How well it does. I did not test it |
+
+The rule for guests differs from the brief, which says that calls with guests need the approval of an administrator. The article says this only for Enterprise.
 
 ## Costs
 
@@ -149,4 +211,4 @@ As an estimate, one transcript report with 6,000 input and 4,000 output tokens o
 
 - Google Chat, Google Meet, Slack, Mattermost, Huly, Zoho Projects, Claude, Gemini and Grok were not tested hands-on.
 - "Not found" means the pages I read do not mention it. It does not prove that the feature is missing.
-- Fibery API rate limits, and webhook access on its free plan, are not stated in the pages read.
+- Fibery request limits, and webhook access on its free plan, are not stated in the pages read.

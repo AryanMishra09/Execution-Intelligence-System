@@ -40,8 +40,11 @@ async function scenarios(config: Config, which: string): Promise<boolean> {
   return ok;
 }
 
+/** One line of JSON for each event, message and error, so that a log tool can search and filter them. */
+const logJson = (level: 'info' | 'error', more: object) => console[level === 'error' ? 'error' : 'log'](JSON.stringify({ logged_at: new Date().toISOString(), level, ...more }));
+
 async function serve(config: Config): Promise<void> {
-  const ctx = await createContext(config, 'service', null, undefined, console.log);
+  const ctx = await createContext(config, 'service', null, undefined, (line, record) => logJson('info', record ?? { message: line.trim() }));
   const server = createService(ctx, { webhook: process.env.WEBHOOK_SECRET, mcp: process.env.MCP_TOKEN });
   server.listen(config.port, config.host, () => { showModes(config); console.log(`Service ready. Dashboard: http://localhost:${config.port}`); });
   let running = true;
@@ -52,7 +55,7 @@ async function serve(config: Config): Promise<void> {
       await enqueue(ctx, `retention:${istDate(ctx.clock.now())}`, 'propose_retention', {});
       await enqueue(ctx, `watch:${iso(ctx.clock.now()).slice(0, 13)}`, 'watch', {});
       if (!(await work(ctx))) await sleep(1000);
-    } catch (error) { console.error(error); await sleep(5000); }
+    } catch (error) { logJson('error', { message: error instanceof Error ? error.stack : String(error) }); await sleep(5000); }
   }
   server.closeAllConnections();
   server.close();

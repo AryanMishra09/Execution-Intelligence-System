@@ -128,17 +128,20 @@ export async function runScenario(name: ScenarioName, config: Config, log: (line
   }
 
   async function toInput(i: Timed): Promise<Input> {
+    // The lead says which drafts need no task. The numbers come from the report of this run.
+    const dismissed = await Promise.all(((i.dismissed_items ?? []) as string[]).map((item) => findAction(ctx, item)));
+    const more = dismissed.length ? { dismissed_actions: dismissed } : {};
     if (i.kind === 'extraction_confirmed' && i.tasks) {
       const tasks: { action_id: string; details: TaskDetails }[] = [];
       for (const { source_item, ...details } of i.tasks) tasks.push({ action_id: await findAction(ctx, source_item), details });
       if (tasks[0]) taskId = taskIdFor(tasks[0].action_id);
-      return { kind: 'extraction_confirmed', user: i.user, text: i.text, meeting_id: i.meeting_id, tasks };
+      return { kind: 'extraction_confirmed', user: i.user, text: i.text, meeting_id: i.meeting_id, tasks, ...more };
     }
-    if (i.kind !== 'extraction_confirmed') { const { source_item, ...rest } = i; return { ...rest, task_id: source_item ? taskIdFor(await findAction(ctx, source_item)) : taskId } as unknown as Input; }
+    if (i.kind !== 'extraction_confirmed') { const { source_item, ...rest } = i; if (rest.request) rest.request = rest.request.replace('{task}', taskId); return { ...rest, task_id: source_item ? taskIdFor(await findAction(ctx, source_item)) : taskId } as unknown as Input; }
     const { source_item, ...details } = base.task as TaskDetails & { source_item: string };
     const actionId = await findAction(ctx, source_item);
     taskId = taskIdFor(actionId);
-    return { kind: 'extraction_confirmed', user: i.user, text: i.text, meeting_id: source_item.slice(0, 7), tasks: [{ action_id: actionId, details }] };
+    return { kind: 'extraction_confirmed', user: i.user, text: i.text, meeting_id: source_item.slice(0, 7), tasks: [{ action_id: actionId, details }], ...more };
   }
 
   // The service looks for problems every hour, and so does each scenario.
@@ -240,7 +243,8 @@ async function check(ctx: Context, name: string, expected: any, taskId: string |
     is('The review task waits for the draft task', await count('dependency WHERE needs_task_id = $1', [taskId]), 1);
     is('Merge is queued, not done', [merge?.decision ?? null, await count(`document_change WHERE state = 'merged'`)], [null, 0]);
     is('Final task status', task?.status, expected.final_task_status);
-    is('The chain runs from the first meeting to the validation', Object.entries(chain ?? { missing: null }).filter(([k, v]) => v === null && !k.startsWith('handoff')).map(([k]) => k), []);
+    is('The person who took the task over is its owner', task?.owner_id, expected.final_owner);
+    is('The chain runs from the first meeting to the validation', Object.entries(chain ?? { missing: null }).filter(([, v]) => v === null || (Array.isArray(v) && !v.length)).map(([k]) => k), []);
   }
   if (name === 'b') {
     const times = await latencies(ctx, taskId!);
@@ -328,8 +332,11 @@ export async function saveTrace(name: string, run: ScenarioRun): Promise<string>
   const folder = new URL('../observability/execution-traces/', import.meta.url);
   mkdirSync(folder, { recursive: true });
   const events = await ctx.db.q('SELECT * FROM execution_event ORDER BY occurred_at, seq');
+  const messages = await ctx.db.q('SELECT * FROM communication_event WHERE ($1::text IS NULL OR task_id = $1) ORDER BY sent_at, id', [taskId ?? null]);
+  const cell = (s: unknown) => String(s ?? '').replaceAll('|', '\\|').replaceAll('\n', '<br>');
   const text = [
-    taskId ? await chronology(ctx, taskId) : ['# Chronology', '', `Execution ${ctx.executionId}. All data is synthetic.`, '', '| Time (IST) | Mode | Event | Result |', '|---|---|---|---|', ...events.map((e) => `| ${istDate(e.occurred_at)} ${istTime(e.occurred_at)} | ${e.mode} | ${e.type} | ${e.error ? `Error: ${e.error}` : e.evidence ?? ''} |`), ''].join('\n'),
+    taskId ? await chronology(ctx, taskId) : ['# Chronology', '', `Execution ${ctx.executionId}. All data is synthetic.`, '', '| Time (IST) | Mode | Event | Actor | Result | Versions |', '|---|---|---|---|---|---|', ...events.map((e) => `| ${istDate(e.occurred_at)} ${istTime(e.occurred_at)} | ${e.mode} | ${e.type} | ${e.actor} | ${cell(e.error ? `Error: ${e.error}` : e.evidence)} | ${[e.model, e.prompt_version, e.skill_version].filter(Boolean).join(', ')} |`), ''].join('\n'),
+    '## Messages', '', 'Chat is simulated. These are the texts that people would receive.', '', '| Time (IST) | To | Kind | Text | Answered |', '|---|---|---|---|---|', ...messages.map((m) => `| ${istDate(m.sent_at)} ${istTime(m.sent_at)} | ${userById(m.responder_id).name} | ${m.type.replace('_', ' ')} | ${cell(m.body)} | ${m.expected_outcome === 'None' ? 'Not needed' : m.responded_at ? `${istDate(m.responded_at)} ${istTime(m.responded_at)}` : 'Not yet'} |`), '',
     '## Checks against the expected outcome', '', '| Check | Result |', '|---|---|', ...checks.map((c) => `| ${c.name} | ${c.passed ? 'Passed' : `Failed, found ${JSON.stringify(c.found)}`} |`), '',
   ].join('\n');
   writeFileSync(new URL(`scenario-${name}.md`, folder), text);
