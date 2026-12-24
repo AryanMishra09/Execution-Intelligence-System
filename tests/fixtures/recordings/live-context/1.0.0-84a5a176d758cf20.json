@@ -1,0 +1,14 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:42.802Z",
+  "output": {
+    "topic": "owners and dates for rollout switch, test plan, and sales update",
+    "open_points": [
+      "Whether the payment changes will reach QA on the thirteenth as assumed.",
+      "Whether the retry logic will be stable enough for release.",
+      "When to expand from ten percent of new customers to everyone."
+    ],
+    "signals": []
+  }
+}

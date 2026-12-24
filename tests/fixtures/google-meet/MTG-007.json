@@ -1,0 +1,252 @@
+{
+  "details": [
+    [
+      "Meeting ID",
+      "MTG-007"
+    ],
+    [
+      "Title",
+      "Saved onboarding progress"
+    ],
+    [
+      "Meeting type",
+      "Product discussion"
+    ],
+    [
+      "Transcript type",
+      "7. Decision discussed but never finalised"
+    ],
+    [
+      "Date",
+      "2027-01-08"
+    ],
+    [
+      "Start time",
+      "11:30 IST"
+    ],
+    [
+      "Project",
+      "Customer Onboarding"
+    ],
+    [
+      "Participants",
+      "Meera Kulkarni (Product Manager), Ananya Iyer (Architect), Priya Nair (Frontend Developer), Nikhil Rao (Developer)"
+    ],
+    [
+      "Recording consent",
+      "recorded for all participants"
+    ],
+    [
+      "Source",
+      "synthetic, scripted"
+    ],
+    [
+      "Language",
+      "English"
+    ]
+  ],
+  "conferenceRecord": {
+    "name": "conferenceRecords/synthetic-mtg-007",
+    "startTime": "2027-01-08T11:30:00+05:30",
+    "endTime": "2027-01-08T11:32:08+05:30",
+    "space": "spaces/synthetic-mtg-007"
+  },
+  "participants": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/participants/1",
+      "signedinUser": {
+        "user": "users/synthetic-meera-kulkarni",
+        "displayName": "Meera Kulkarni"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/participants/2",
+      "signedinUser": {
+        "user": "users/synthetic-ananya-iyer",
+        "displayName": "Ananya Iyer"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/participants/3",
+      "signedinUser": {
+        "user": "users/synthetic-priya-nair",
+        "displayName": "Priya Nair"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/participants/4",
+      "signedinUser": {
+        "user": "users/synthetic-nikhil-rao",
+        "displayName": "Nikhil Rao"
+      }
+    }
+  ],
+  "transcript": {
+    "name": "conferenceRecords/synthetic-mtg-007/transcripts/1",
+    "state": "FILE_GENERATED",
+    "startTime": "2027-01-08T11:30:00+05:30",
+    "endTime": "2027-01-08T11:32:08+05:30"
+  },
+  "entries": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/1",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/1",
+      "text": "If a customer leaves halfway through onboarding, how long do we keep what they've filled in?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:05+05:30",
+      "endTime": "2027-01-08T11:30:14+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/2",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/3",
+      "text": "Right now we don't keep anything. They start again from the first screen.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:14+05:30",
+      "endTime": "2027-01-08T11:30:20+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/3",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/1",
+      "text": "That's a big drop-off point. I'd like thirty days.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:20+05:30",
+      "endTime": "2027-01-08T11:30:26+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/4",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/2",
+      "text": "Thirty days is long. We'd be holding identity documents for people who may never become customers.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:26+05:30",
+      "endTime": "2027-01-08T11:30:35+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/5",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/1",
+      "text": "What would you suggest?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:35+05:30",
+      "endTime": "2027-01-08T11:30:37+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/6",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/2",
+      "text": "Seven days. Most people who come back will do it within a week.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:37+05:30",
+      "endTime": "2027-01-08T11:30:44+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/7",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/1",
+      "text": "Do we know that, or are we guessing?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:44+05:30",
+      "endTime": "2027-01-08T11:30:47+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/8",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/2",
+      "text": "Guessing, honestly.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:47+05:30",
+      "endTime": "2027-01-08T11:30:50+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/9",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/4",
+      "text": "I can check the test survey, but that's a small sample.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:50+05:30",
+      "endTime": "2027-01-08T11:30:56+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/10",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/3",
+      "text": "What if we keep the form for thirty days and the documents for seven? The customer would only upload the files again.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:30:56+05:30",
+      "endTime": "2027-01-08T11:31:06+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/11",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/1",
+      "text": "That's interesting. I like it more than seven for everything.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:06+05:30",
+      "endTime": "2027-01-08T11:31:12+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/12",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/2",
+      "text": "It could work. But then we have two clean-up rules, and I'd want to check the privacy side before saying yes.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:12+05:30",
+      "endTime": "2027-01-08T11:31:22+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/13",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/1",
+      "text": "Who checks that?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:22+05:30",
+      "endTime": "2027-01-08T11:31:24+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/14",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/2",
+      "text": "Probably legal. I'm not sure who the right person is.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:24+05:30",
+      "endTime": "2027-01-08T11:31:30+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/15",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/4",
+      "text": "So should I build for seven or thirty?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:30+05:30",
+      "endTime": "2027-01-08T11:31:34+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/16",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/1",
+      "text": "I'm leaning towards the split. But let me think about it, I don't want to commit today.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:34+05:30",
+      "endTime": "2027-01-08T11:31:42+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/17",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/3",
+      "text": "Either way it doesn't change my screens this week.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:42+05:30",
+      "endTime": "2027-01-08T11:31:47+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/18",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/4",
+      "text": "I'll pull the return numbers from the survey by Tuesday. That might help.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:47+05:30",
+      "endTime": "2027-01-08T11:31:53+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/19",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/1",
+      "text": "Yes, please. Let's pick this up again next week.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:53+05:30",
+      "endTime": "2027-01-08T11:31:58+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-007/transcripts/1/entries/20",
+      "participant": "conferenceRecords/synthetic-mtg-007/participants/2",
+      "text": "Fine with me.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-08T11:31:58+05:30",
+      "endTime": "2027-01-08T11:32:08+05:30"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:30.311Z",
+  "output": {
+    "topic": "Webinar demo of the customer account-opening process",
+    "open_points": [
+      "Whether customers can upload the document later or skip it and come back to it during account opening."
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:34",
+        "kind": "open_question",
+        "summary": "An attendee asked if customers can upload the document later, and it was not answered in the new lines.",
+        "for_person": "Priya Nair",
+        "handled": false
+      }
+    ]
+  }
+}

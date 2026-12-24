@@ -1,0 +1,488 @@
+{
+  "prompt": "transcript-report@1.2.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-23T17:53:14.245Z",
+  "output": {
+    "metadata": {
+      "meeting_id": "MTG-004",
+      "date": "2027-01-06",
+      "meeting_type": "Problem-solving discussion",
+      "participants": [
+        "Priya Nair",
+        "Karan Malhotra",
+        "Dev Bhatt",
+        "Nikhil Rao"
+      ],
+      "project": "Customer Onboarding"
+    },
+    "objective": "Investigate document upload failures in the test build and agree on a fix.",
+    "executive_summary": "The team identified that most upload failures happen when phone-camera images exceed the backend's 5 MB limit, causing 413 errors while users only see a generic failure message. They agreed to keep the backend limit at 5 MB and implement client-side image compression to 2 MB before upload. Priya Nair committed to building the compression change by Friday, and Karan Malhotra committed to return a specific FILE_TOO_LARGE error code by the next evening so the frontend can show a clear message. The team did not decide how to handle PDFs; Dev Bhatt will first provide usage data. Release of the compression change is blocked until Nikhil Rao confirms the KYC vendor's minimum resolution requirement, which was unclear in the meeting.",
+    "discussion_topics": [
+      {
+        "topic": "Cause of upload failures",
+        "summary": "The team traced most failures in the test build to large image files from phone cameras. Files around 8 to 9 MB exceed the backend's 5 MB limit and are rejected with a 413 error, while the user currently sees only a generic error message.",
+        "citations": [
+          {
+            "timestamp": "00:00:14",
+            "speaker": "Dev Bhatt",
+            "quote": "Maine logs check kiye. Zyada tar failures badi files ke hain. Phone camera se jo photo aati hai, woh 8 ya 9 MB ki hoti hai."
+          },
+          {
+            "timestamp": "00:00:27",
+            "speaker": "Karan Malhotra",
+            "quote": "Aur backend ki limit 5 MB hai. Usse upar ki file reject ho jaati hai, 413 error ke saath."
+          },
+          {
+            "timestamp": "00:00:37",
+            "speaker": "Priya Nair",
+            "quote": "लेकिन user को तो बस \"Something went wrong\" दिखता है। उसे पता ही नहीं चलता कि file बड़ी है।"
+          }
+        ]
+      },
+      {
+        "topic": "Approach to image uploads",
+        "summary": "An initial suggestion to raise the upload limit to 10 MB was rejected after concerns that slow networks would make uploads take too long and lead to timeouts. The final position was to drop the higher-limit idea, compress images in the app before upload to 2 MB, and keep the backend limit unchanged at 5 MB.",
+        "citations": [
+          {
+            "timestamp": "00:00:47",
+            "speaker": "Nikhil Rao",
+            "quote": "Limit badha dete hain na, 10 MB kar do. Simple."
+          },
+          {
+            "timestamp": "00:00:53",
+            "speaker": "Karan Malhotra",
+            "quote": "Kar sakte hain, but slow network pe 10 MB upload hone mein bahut time lagega. Timeout aayega phir."
+          },
+          {
+            "timestamp": "00:01:03",
+            "speaker": "Dev Bhatt",
+            "quote": "Main bhi yahi bolunga. Limit badhane se problem solve nahi hogi, sirf shift hogi."
+          },
+          {
+            "timestamp": "00:01:11",
+            "speaker": "Priya Nair",
+            "quote": "Toh app mein hi compress kar lete hain, upload se pehle. 2 MB ke andar aa jayega, aur text phir bhi readable rahega."
+          },
+          {
+            "timestamp": "00:01:23",
+            "speaker": "Nikhil Rao",
+            "quote": "Theek hai, yeh better hai. Mera limit wala idea chhod do."
+          },
+          {
+            "timestamp": "00:01:29",
+            "speaker": "Karan Malhotra",
+            "quote": "Done, toh final yeh hai: app compress karegi 2 MB tak, aur backend ki 5 MB limit waisi hi rahegi."
+          }
+        ]
+      },
+      {
+        "topic": "PDF handling remains undecided",
+        "summary": "The team noted that PDFs may not compress the same way as images. They decided not to choose a PDF approach yet and instead first check how many users upload PDFs.",
+        "citations": [
+          {
+            "timestamp": "00:01:46",
+            "speaker": "Dev Bhatt",
+            "quote": "PDF ka kya? PDF toh aise compress nahi hogi."
+          },
+          {
+            "timestamp": "00:01:52",
+            "speaker": "Priya Nair",
+            "quote": "अच्छा point है। PDF के लिए अभी kuch decide nahi karte, pehle dekhte hain ki kitne log PDF upload karte hain।"
+          },
+          {
+            "timestamp": "00:02:03",
+            "speaker": "Dev Bhatt",
+            "quote": "Woh number main nikaal deta hoon, kal tak."
+          }
+        ]
+      },
+      {
+        "topic": "Release dependency on vendor resolution requirement",
+        "summary": "A concern was raised that compression could reduce image quality below the KYC vendor's minimum resolution requirement, but the exact number was unclear. The team agreed to confirm the vendor requirement first and not release the compression change until that confirmation is received.",
+        "citations": [
+          {
+            "timestamp": "00:02:24",
+            "speaker": "Nikhil Rao",
+            "quote": "Ek aur cheez, KYC vendor ne bola tha ki unko minimum [unclear] resolution chahiye. Compress karne se woh kam toh nahi ho jayega?"
+          },
+          {
+            "timestamp": "00:02:36",
+            "speaker": "Priya Nair",
+            "quote": "Number clear nahi tha mujhe bhi. Nikhil, tum vendor se confirm kar loge?"
+          },
+          {
+            "timestamp": "00:02:43",
+            "speaker": "Nikhil Rao",
+            "quote": "Haan, main aaj hi unko mail karta hoon."
+          },
+          {
+            "timestamp": "00:02:48",
+            "speaker": "Karan Malhotra",
+            "quote": "Jab tak woh confirm nahi hota, compression ko release mat karna."
+          },
+          {
+            "timestamp": "00:02:54",
+            "speaker": "Priya Nair",
+            "quote": "Haan bilkul. Build kar lungi, but release vendor ke answer ke baad hi."
+          }
+        ]
+      }
+    ],
+    "key_observations": [
+      {
+        "description": "Most failing uploads are large phone-camera images of about 8 to 9 MB.",
+        "citations": [
+          {
+            "timestamp": "00:00:14",
+            "speaker": "Dev Bhatt",
+            "quote": "Maine logs check kiye. Zyada tar failures badi files ke hain. Phone camera se jo photo aati hai, woh 8 ya 9 MB ki hoti hai."
+          }
+        ]
+      },
+      {
+        "description": "The backend rejects files over 5 MB with HTTP 413.",
+        "citations": [
+          {
+            "timestamp": "00:00:27",
+            "speaker": "Karan Malhotra",
+            "quote": "Aur backend ki limit 5 MB hai. Usse upar ki file reject ho jaati hai, 413 error ke saath."
+          }
+        ]
+      },
+      {
+        "description": "Users currently receive a generic error instead of being told that the file is too large.",
+        "citations": [
+          {
+            "timestamp": "00:00:37",
+            "speaker": "Priya Nair",
+            "quote": "लेकिन user को तो बस \"Something went wrong\" दिखता है। उसे पता ही नहीं चलता कि file बड़ी है।"
+          }
+        ]
+      },
+      {
+        "description": "The KYC vendor's minimum resolution requirement is unclear.",
+        "citations": [
+          {
+            "timestamp": "00:02:24",
+            "speaker": "Nikhil Rao",
+            "quote": "Ek aur cheez, KYC vendor ne bola tha ki unko minimum [unclear] resolution chahiye. Compress karne se woh kam toh nahi ho jayega?"
+          },
+          {
+            "timestamp": "00:02:36",
+            "speaker": "Priya Nair",
+            "quote": "Number clear nahi tha mujhe bhi. Nikhil, tum vendor se confirm kar loge?"
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "statement": "For image uploads, the app will compress files to 2 MB before upload, and the backend upload limit will remain 5 MB.",
+        "rationale": "Raising the limit to 10 MB was considered but not adopted because on slow networks it could increase upload time and lead to timeouts.",
+        "decision_makers": [
+          "Priya Nair",
+          "Karan Malhotra",
+          "Nikhil Rao",
+          "Dev Bhatt"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:01:11",
+            "speaker": "Priya Nair",
+            "quote": "Toh app mein hi compress kar lete hain, upload se pehle. 2 MB ke andar aa jayega, aur text phir bhi readable rahega."
+          },
+          {
+            "timestamp": "00:01:23",
+            "speaker": "Nikhil Rao",
+            "quote": "Theek hai, yeh better hai. Mera limit wala idea chhod do."
+          },
+          {
+            "timestamp": "00:01:29",
+            "speaker": "Karan Malhotra",
+            "quote": "Done, toh final yeh hai: app compress karegi 2 MB tak, aur backend ki 5 MB limit waisi hi rahegi."
+          },
+          {
+            "timestamp": "00:01:40",
+            "speaker": "Priya Nair",
+            "quote": "Haan, final."
+          }
+        ]
+      },
+      {
+        "statement": "The compression change must not be released until the KYC vendor's minimum resolution requirement is confirmed.",
+        "rationale": "The minimum required resolution from the vendor was unclear, and compression could reduce image quality below that requirement.",
+        "decision_makers": [
+          "Karan Malhotra",
+          "Priya Nair"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:02:24",
+            "speaker": "Nikhil Rao",
+            "quote": "Ek aur cheez, KYC vendor ne bola tha ki unko minimum [unclear] resolution chahiye. Compress karne se woh kam toh nahi ho jayega?"
+          },
+          {
+            "timestamp": "00:02:48",
+            "speaker": "Karan Malhotra",
+            "quote": "Jab tak woh confirm nahi hota, compression ko release mat karna."
+          },
+          {
+            "timestamp": "00:02:54",
+            "speaker": "Priya Nair",
+            "quote": "Haan bilkul. Build kar lungi, but release vendor ke answer ke baad hi."
+          }
+        ]
+      }
+    ],
+    "action_items": [
+      {
+        "action": "Implement image compression in the app so uploads are reduced to 2 MB before upload.",
+        "owner": "Priya Nair",
+        "due": "2027-01-08",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:01:11",
+            "speaker": "Priya Nair",
+            "quote": "Toh app mein hi compress kar lete hain, upload se pehle. 2 MB ke andar aa jayega, aur text phir bhi readable rahega."
+          },
+          {
+            "timestamp": "00:01:40",
+            "speaker": "Priya Nair",
+            "quote": "Haan, final. Compression main kar lungi, Friday tak."
+          }
+        ]
+      },
+      {
+        "action": "Provide a clear backend error code FILE_TOO_LARGE with 413 responses.",
+        "owner": "Karan Malhotra",
+        "due": "2027-01-07, evening",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:02:08",
+            "speaker": "Karan Malhotra",
+            "quote": "Aur error message bhi theek karna hai. Main 413 ke saath ek clear code bhejunga, FILE_TOO_LARGE, kal shaam tak."
+          }
+        ]
+      },
+      {
+        "action": "Extract and share the number of users who upload PDFs.",
+        "owner": "Dev Bhatt",
+        "due": "2027-01-07",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:01:52",
+            "speaker": "Priya Nair",
+            "quote": "अच्छा point है। PDF के लिए अभी kuch decide nahi karte, pehle dekhte hain ki kitne log PDF upload karte hain।"
+          },
+          {
+            "timestamp": "00:02:03",
+            "speaker": "Dev Bhatt",
+            "quote": "Woh number main nikaal deta hoon, kal tak."
+          }
+        ]
+      },
+      {
+        "action": "Confirm the KYC vendor's minimum resolution requirement by email.",
+        "owner": "Nikhil Rao",
+        "due": "2027-01-06",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:02:36",
+            "speaker": "Priya Nair",
+            "quote": "Number clear nahi tha mujhe bhi. Nikhil, tum vendor se confirm kar loge?"
+          },
+          {
+            "timestamp": "00:02:43",
+            "speaker": "Nikhil Rao",
+            "quote": "Haan, main aaj hi unko mail karta hoon."
+          }
+        ]
+      },
+      {
+        "action": "Show a specific frontend message for files that are too large after the backend returns the clear error code.",
+        "owner": "Priya Nair",
+        "due": null,
+        "commitment": "firm",
+        "needs": "A clear due date was not stated. This work depends on Karan Malhotra sending the FILE_TOO_LARGE code behavior.",
+        "citations": [
+          {
+            "timestamp": "00:02:08",
+            "speaker": "Karan Malhotra",
+            "quote": "Aur error message bhi theek karna hai. Main 413 ke saath ek clear code bhejunga, FILE_TOO_LARGE, kal shaam tak."
+          },
+          {
+            "timestamp": "00:02:19",
+            "speaker": "Priya Nair",
+            "quote": "Perfect. Uske baad main sahi message dikha dungi."
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "description": "Priya Nair's frontend work to show the correct file-too-large message depends on Karan Malhotra first sending a clear FILE_TOO_LARGE code with 413 responses.",
+        "affected": [
+          "Priya Nair"
+        ],
+        "needed_from": [
+          "Karan Malhotra"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:02:08",
+            "speaker": "Karan Malhotra",
+            "quote": "Aur error message bhi theek karna hai. Main 413 ke saath ek clear code bhejunga, FILE_TOO_LARGE, kal shaam tak."
+          },
+          {
+            "timestamp": "00:02:19",
+            "speaker": "Priya Nair",
+            "quote": "Perfect. Uske baad main sahi message dikha dungi."
+          }
+        ]
+      },
+      {
+        "description": "Release of Priya Nair's compression change depends on Nikhil Rao confirming the KYC vendor's minimum resolution requirement.",
+        "affected": [
+          "Priya Nair"
+        ],
+        "needed_from": [
+          "Nikhil Rao"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:02:36",
+            "speaker": "Priya Nair",
+            "quote": "Number clear nahi tha mujhe bhi. Nikhil, tum vendor se confirm kar loge?"
+          },
+          {
+            "timestamp": "00:02:43",
+            "speaker": "Nikhil Rao",
+            "quote": "Haan, main aaj hi unko mail karta hoon."
+          },
+          {
+            "timestamp": "00:02:48",
+            "speaker": "Karan Malhotra",
+            "quote": "Jab tak woh confirm nahi hota, compression ko release mat karna."
+          },
+          {
+            "timestamp": "00:02:54",
+            "speaker": "Priya Nair",
+            "quote": "Haan bilkul. Build kar lungi, but release vendor ke answer ke baad hi."
+          }
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      {
+        "description": "How should PDFs be handled, given that they may not compress the same way as images? The team postponed the choice until PDF upload usage data is available.",
+        "citations": [
+          {
+            "timestamp": "00:01:46",
+            "speaker": "Dev Bhatt",
+            "quote": "PDF ka kya? PDF toh aise compress nahi hogi."
+          },
+          {
+            "timestamp": "00:01:52",
+            "speaker": "Priya Nair",
+            "quote": "अच्छा point है। PDF के लिए अभी kuch decide nahi karte, pehle dekhte hain ki kitne log PDF upload karte hain।"
+          }
+        ]
+      },
+      {
+        "description": "What is the KYC vendor's minimum required resolution for uploaded documents? The exact number was unclear in the meeting.",
+        "citations": [
+          {
+            "timestamp": "00:02:24",
+            "speaker": "Nikhil Rao",
+            "quote": "Ek aur cheez, KYC vendor ne bola tha ki unko minimum [unclear] resolution chahiye. Compress karne se woh kam toh nahi ho jayega?"
+          },
+          {
+            "timestamp": "00:02:36",
+            "speaker": "Priya Nair",
+            "quote": "Number clear nahi tha mujhe bhi. Nikhil, tum vendor se confirm kar loge?"
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "description": "If the upload limit were raised to 10 MB instead of compressing files, slow-network users could face long upload times and timeouts.",
+        "mitigation": "Use app-side compression to 2 MB and keep the backend limit at 5 MB.",
+        "citations": [
+          {
+            "timestamp": "00:00:53",
+            "speaker": "Karan Malhotra",
+            "quote": "Kar sakte hain, but slow network pe 10 MB upload hone mein bahut time lagega. Timeout aayega phir."
+          },
+          {
+            "timestamp": "00:01:03",
+            "speaker": "Dev Bhatt",
+            "quote": "Main bhi yahi bolunga. Limit badhane se problem solve nahi hogi, sirf shift hogi."
+          },
+          {
+            "timestamp": "00:01:29",
+            "speaker": "Karan Malhotra",
+            "quote": "Done, toh final yeh hai: app compress karegi 2 MB tak, aur backend ki 5 MB limit waisi hi rahegi."
+          }
+        ]
+      },
+      {
+        "description": "Compression could reduce image quality below the KYC vendor's minimum required resolution, which is currently unclear.",
+        "mitigation": "Do not release the compression change until the vendor requirement is confirmed.",
+        "citations": [
+          {
+            "timestamp": "00:02:24",
+            "speaker": "Nikhil Rao",
+            "quote": "Ek aur cheez, KYC vendor ne bola tha ki unko minimum [unclear] resolution chahiye. Compress karne se woh kam toh nahi ho jayega?"
+          },
+          {
+            "timestamp": "00:02:48",
+            "speaker": "Karan Malhotra",
+            "quote": "Jab tak woh confirm nahi hota, compression ko release mat karna."
+          },
+          {
+            "timestamp": "00:02:54",
+            "speaker": "Priya Nair",
+            "quote": "Haan bilkul. Build kar lungi, but release vendor ke answer ke baad hi."
+          }
+        ]
+      }
+    ],
+    "follow_up_meetings": [],
+    "documentation_impact": [
+      {
+        "destination": "product_requirement",
+        "document": "PRD-ONB-001",
+        "section": "document upload",
+        "change": "Update the onboarding product requirements to state that image documents are compressed in the app to 2 MB before upload, that the backend limit remains 5 MB, and that users should see a clear file-too-large message instead of a generic error.",
+        "citations": [
+          {
+            "timestamp": "00:01:29",
+            "speaker": "Karan Malhotra",
+            "quote": "Done, toh final yeh hai: app compress karegi 2 MB tak, aur backend ki 5 MB limit waisi hi rahegi."
+          },
+          {
+            "timestamp": "00:02:08",
+            "speaker": "Karan Malhotra",
+            "quote": "Aur error message bhi theek karna hai. Main 413 ke saath ek clear code bhejunga, FILE_TOO_LARGE, kal shaam tak."
+          },
+          {
+            "timestamp": "00:02:19",
+            "speaker": "Priya Nair",
+            "quote": "Perfect. Uske baad main sahi message dikha dungi."
+          }
+        ]
+      }
+    ]
+  }
+}

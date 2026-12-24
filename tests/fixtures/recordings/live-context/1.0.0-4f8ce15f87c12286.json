@@ -1,0 +1,18 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:33.405Z",
+  "output": {
+    "topic": "payment status during retries, leaving the screen, and disabling pay button",
+    "open_points": [],
+    "signals": [
+      {
+        "timestamp": "00:00:56",
+        "kind": "repeated_question",
+        "summary": "Dev asked again whether the payment shows failed during retries after that had already been answered.",
+        "for_person": "Dev Bhatt",
+        "handled": true
+      }
+    ]
+  }
+}

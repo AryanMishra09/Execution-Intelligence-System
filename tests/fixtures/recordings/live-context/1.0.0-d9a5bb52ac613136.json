@@ -1,0 +1,43 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:39.324Z",
+  "output": {
+    "topic": "separate discussion for payment retry ownership and failure behavior",
+    "open_points": [
+      "What message or state to show customers when a payment fails on the payment screen.",
+      "Decision needed on who owns failed payment retries for SamplePay: our system or the provider.",
+      "Need documented rules for which payment failures should be retried so QA can test."
+    ],
+    "signals": [
+      {
+        "timestamp": "00:01:58",
+        "kind": "needs_own_meeting",
+        "summary": "The retry ownership question is moved out of stand-up because it affects the payment spec.",
+        "for_person": "Rohan Desai",
+        "handled": true
+      },
+      {
+        "timestamp": "00:01:58",
+        "kind": "absent_person_needed",
+        "summary": "Ananya Iyer needs to join before the team can decide payment retry ownership.",
+        "for_person": "Ananya Iyer",
+        "handled": true
+      },
+      {
+        "timestamp": "00:02:17",
+        "kind": "urgent_risk",
+        "summary": "Payment work is blocked until a decision is made, and Rohan wants the follow-up discussion today.",
+        "for_person": "Rohan Desai",
+        "handled": true
+      },
+      {
+        "timestamp": "00:02:33",
+        "kind": "action_without_owner",
+        "summary": "The team needs written retry rules for payment failures so QA can test, but nobody explicitly took ownership of documenting them.",
+        "for_person": null,
+        "handled": false
+      }
+    ]
+  }
+}

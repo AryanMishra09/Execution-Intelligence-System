@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.416Z",
+  "output": {
+    "type": "product_planning",
+    "confidence": "high",
+    "purpose": "Decide the customer-facing payment status behavior and flow during retry attempts and after final failure.",
+    "reason": "The participants are deciding product behavior and user experience scope for a payment flow, including what users should see and when."
+  }
+}

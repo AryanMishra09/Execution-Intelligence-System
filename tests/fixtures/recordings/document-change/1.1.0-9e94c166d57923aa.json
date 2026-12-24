@@ -1,0 +1,26 @@
+{
+  "prompt": "document-change@1.1.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-23T17:51:24.637Z",
+  "output": {
+    "summary": "Update onboarding payment retry requirements and the matching assumption to reflect backend-owned retries, retry conditions, and schedule decided in the meeting.",
+    "edits": [
+      {
+        "find": "| ONB-06 | The payment provider automatically retries a failed payment up to three times. The application does not need its own retry logic. |",
+        "replace": "| ONB-06 | The backend automatically retries a failed payment up to three times after the first failure, at one minute, five minutes, and fifteen minutes. Retries apply only to timeouts and provider errors. The application does not perform its own retry logic. |",
+        "decision_ids": [
+          "MTG-002-D1",
+          "MTG-002-D2",
+          "MTG-002-D3"
+        ]
+      },
+      {
+        "find": "- The payment provider handles retries, as described in ONB-06.",
+        "replace": "- The backend handles retries, as described in ONB-06.",
+        "decision_ids": [
+          "MTG-002-D1"
+        ]
+      }
+    ]
+  }
+}

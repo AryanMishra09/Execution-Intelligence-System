@@ -1,0 +1,8 @@
+type: product_planning
+people: Meera Kulkarni, Rohan Desai, Priya Nair
+
+[00:00:05] Meera Kulkarni: Let's decide what goes into the February release. Address, upload and first payment are already agreed.
+[00:00:16] Meera Kulkarni: I'd also like customers to be able to invite a friend. Two partners asked for it.
+[00:00:26] Priya Nair: That is a new screen, and it needs the notification work first.
+[00:00:34] Rohan Desai: Then we can't keep the date, or something else has to go.
+[00:00:41] Meera Kulkarni: It should be fine. Next, the wording of the emails.

@@ -1,0 +1,35 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:32.090Z",
+  "output": {
+    "topic": "remaining work before release",
+    "open_points": [
+      "When Karan will finish the duplicate check for retry work",
+      "Who will set up alerts on payment failures before release"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:11",
+        "kind": "vague_update",
+        "summary": "Karan said the retry work is almost complete without stating what is actually finished.",
+        "for_person": "Karan Malhotra",
+        "handled": true
+      },
+      {
+        "timestamp": "00:00:33",
+        "kind": "missing_date",
+        "summary": "Karan did not commit to a completion date for the duplicate check in the retry work.",
+        "for_person": "Karan Malhotra",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:40",
+        "kind": "action_without_owner",
+        "summary": "Payment failure alerts need to be set up before release, but nobody has taken ownership.",
+        "for_person": null,
+        "handled": false
+      }
+    ]
+  }
+}

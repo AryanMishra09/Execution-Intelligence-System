@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.403Z",
+  "output": {
+    "type": "one_to_one",
+    "confidence": "high",
+    "purpose": "To check in on the team member’s wellbeing, support needs, and professional development.",
+    "reason": "The conversation is a private exchange between a lead and a team member focused on personal circumstances, workload support, and growth goals rather than project coordination or decision-making."
+  }
+}

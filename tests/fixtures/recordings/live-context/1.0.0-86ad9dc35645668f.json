@@ -1,0 +1,23 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:35.431Z",
+  "output": {
+    "topic": "who will inform Meera about the payment incident",
+    "open_points": [
+      "What is causing payment calls to fail since the last deployment?",
+      "Should the payment page be switched off immediately?",
+      "Which customers were charged but still see 'failed', and how will that impact be handled?",
+      "Who will inform Meera about the payment incident?"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:58",
+        "kind": "action_without_owner",
+        "summary": "Meera needs to be informed about the incident, but nobody is named to do it in the new line.",
+        "for_person": null,
+        "handled": false
+      }
+    ]
+  }
+}

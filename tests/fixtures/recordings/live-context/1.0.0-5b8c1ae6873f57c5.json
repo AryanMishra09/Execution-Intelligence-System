@@ -1,0 +1,21 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:34.184Z",
+  "output": {
+    "topic": "Choosing app-side compression and handling PDF uploads for document upload failures",
+    "open_points": [
+      "How to improve user-facing error feedback when uploads fail due to file size",
+      "What to do for PDF uploads, since they may not compress the same way as images"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:01:46",
+        "kind": "open_question",
+        "summary": "A new unresolved question was raised about how PDF uploads will be handled if app-side compression does not work for them.",
+        "for_person": null,
+        "handled": false
+      }
+    ]
+  }
+}

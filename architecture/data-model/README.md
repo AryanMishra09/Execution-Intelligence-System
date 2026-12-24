@@ -1,6 +1,6 @@
 # Data Model
 
-**Status:** design draft, version 0.1.0. The tables are in [schema.sql](schema.sql).
+**Status:** version 0.3.0, in use. The tables are in the [migrations](../../migrations/).
 
 ## Required chain
 
@@ -33,7 +33,7 @@ The view `task_chain` returns this chain for one task, back to the meeting and f
 | System | SOP, Skill, Agent, Execution instance, Execution event |
 | Learning | Feedback, Improvement proposal |
 
-Six supporting tables hold action items, document changes, idempotency keys, approvals, the audit log and jobs.
+Eight supporting tables hold action items, document changes, idempotency keys, approvals, the audit log, jobs, the signatures of received messages and the number of the last write to the task platform.
 
 ## Rules enforced by the database
 
@@ -53,3 +53,9 @@ The user table is named `app_user`, because `user` is a reserved word in Postgre
 | Project, task, person, dependency, handoff, deliverable, validation | Transcripts, reports, events, audit log, jobs, keys, approvals and versions |
 
 Seven Fibery databases fit within the free limit of 10. The service keeps a reference to each Fibery record.
+
+## Tables that are not used yet
+
+`conversation`, `requirement`, `sop` and `skill` exist because the brief lists these entities. The service writes nothing to them today. Skill versions come from the skill files, and each event stores the version it used. Conversations will be used with live Chat.
+
+In Fibery, the setup script creates one database for tasks. The other databases in the table above are the design for later.

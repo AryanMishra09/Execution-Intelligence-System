@@ -1,0 +1,39 @@
+{
+  "name": "execution-intelligence-system",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.ts serve",
+    "scenario": "node --env-file-if-exists=.env src/main.ts scenario",
+    "mcp": "node --env-file-if-exists=.env src/main.ts mcp",
+    "evaluate": "node --env-file-if-exists=.env src/evaluate.ts",
+    "evaluate:moderation": "node --env-file-if-exists=.env src/evaluate-moderation.ts",
+    "evaluate:hindi": "node --env-file-if-exists=.env src/evaluate-hindi.ts",
+    "check:connections": "node --env-file-if-exists=.env src/check-connections.ts",
+    "setup:fibery": "node --env-file-if-exists=.env src/setup-fibery.ts",
+    "setup:google": "node --env-file-if-exists=.env src/setup-google.ts",
+    "synthetic": "node src/synthetic.ts",
+    "clean:demo": "node --env-file-if-exists=.env src/clean.ts",
+    "report": "node --env-file-if-exists=.env src/report.ts",
+    "test:live": "node --env-file-if-exists=.env src/test-live.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

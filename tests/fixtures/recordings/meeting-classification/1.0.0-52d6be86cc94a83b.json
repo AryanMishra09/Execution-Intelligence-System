@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.407Z",
+  "output": {
+    "type": "product_planning",
+    "confidence": "high",
+    "purpose": "Decide the release date and scope readiness for rolling the new changes out to new customers.",
+    "reason": "The participants are negotiating a release date based on delivery timing, QA effort, and technical risk, which is characteristic of deciding what to release and when."
+  }
+}

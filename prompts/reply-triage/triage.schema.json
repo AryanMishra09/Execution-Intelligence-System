@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reply triage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["acknowledges", "blocker", "resolves_dependency", "resumes_work"],
+  "properties": {
+    "acknowledges": { "type": "boolean" },
+    "blocker": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["description", "needed_from"],
+          "properties": { "description": { "type": "string" }, "needed_from": { "type": ["string", "null"] } }
+        }
+      ]
+    },
+    "resolves_dependency": { "type": "boolean" },
+    "resumes_work": { "type": "boolean" }
+  }
+}

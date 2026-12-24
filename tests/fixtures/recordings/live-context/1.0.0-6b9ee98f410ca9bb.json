@@ -1,0 +1,24 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:48.475Z",
+  "output": {
+    "topic": "customer pending status wording and confirmed retry design summary",
+    "open_points": [
+      "Whether the PRD must be updated because it wrongly says the provider retries automatically.",
+      "How long SamplePay remembers an idempotency key.",
+      "Meera Kulkarni's approval process for correcting the PRD.",
+      "Payment spec retry section draft and review completion.",
+      "Customer-facing wording during the twenty-minute retry window, to be decided by Meera Kulkarni and Priya Nair."
+    ],
+    "signals": [
+      {
+        "timestamp": "00:05:04",
+        "kind": "needs_own_meeting",
+        "summary": "The team explicitly left customer-facing retry wording for Meera Kulkarni and Priya Nair instead of deciding it in this meeting.",
+        "for_person": "Meera Kulkarni",
+        "handled": true
+      }
+    ]
+  }
+}

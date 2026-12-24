@@ -1,0 +1,9 @@
+type: knowledge_sharing
+people: Ananya Iyer, Dev Bhatt, Nikhil Rao
+
+[00:00:05] Ananya Iyer: Today I want to explain idempotency keys, because all of you will use them in the payment code.
+[00:00:14] Ananya Iyer: The idea is simple. You send the same key with every attempt of one payment, and the provider charges only once.
+[00:00:27] Nikhil Rao: So I create a new key for each retry, right?
+[00:00:33] Ananya Iyer: Then let's look at the example on the screen. Here is the first request with its key.
+[00:00:44] Dev Bhatt: How long does the provider remember the key?
+[00:00:49] Ananya Iyer: Good question, I'd have to look that up.

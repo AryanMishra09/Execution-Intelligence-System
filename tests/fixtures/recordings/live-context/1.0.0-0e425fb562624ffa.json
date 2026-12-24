@@ -1,0 +1,21 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:31.744Z",
+  "output": {
+    "topic": "partial onboarding save retention period",
+    "open_points": [
+      "How long incomplete onboarding applications should be retained",
+      "Whether there is evidence to support a 7-day versus 30-day retention period"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:44",
+        "kind": "open_question",
+        "summary": "The team does not know whether the proposed retention period is backed by data or just a guess.",
+        "for_person": "Nikhil Rao",
+        "handled": false
+      }
+    ]
+  }
+}

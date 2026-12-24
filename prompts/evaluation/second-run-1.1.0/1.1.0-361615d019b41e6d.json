@@ -1,0 +1,382 @@
+{
+  "prompt": "transcript-report@1.1.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-23T18:16:27.186Z",
+  "output": {
+    "metadata": {
+      "meeting_id": "MTG-006",
+      "date": "2027-01-07",
+      "meeting_type": "Progress review",
+      "participants": [
+        "Rohan Desai",
+        "Karan Malhotra",
+        "Dev Bhatt",
+        "Nikhil Rao"
+      ],
+      "project": "Customer Onboarding"
+    },
+    "objective": "Review remaining work before release and identify owners or likely owners for outstanding release preparation tasks.",
+    "executive_summary": "The team reviewed remaining release preparation work. Karan reported that payment retry logic is almost complete, but the duplicate check is still missing and he hopes to finish early next week without committing to a date. Test data clean-up has a firm owner and due date: Nikhil will finish it by 2027-01-08 at noon. The team agreed that payment failure alerts and a short guide for the support team are needed before release, but neither item has a firm owner or date yet. A load check was mentioned as needed, but no owner or timing was assigned. The group plans to meet again next week.",
+    "discussion_topics": [
+      {
+        "topic": "Status of retry work",
+        "summary": "Karan said the retry flow itself is working, but the duplicate check has not been written yet. He earlier suggested completion early next week, but then declined to commit to Monday or Tuesday and said he wanted to see how the next day goes before giving a date.",
+        "citations": [
+          {
+            "timestamp": "00:00:19",
+            "speaker": "Karan Malhotra",
+            "quote": "The retry itself runs. The duplicate check isn't written yet. I should be able to finish it early next week, hopefully."
+          },
+          {
+            "timestamp": "00:00:33",
+            "speaker": "Karan Malhotra",
+            "quote": "Let me see how tomorrow goes. I don't want to give you a date and miss it."
+          }
+        ]
+      },
+      {
+        "topic": "Release readiness tasks still needing ownership or dates",
+        "summary": "The team said payment failure alerts are required before release. Nikhil said he might be able to handle them depending on upload testing, so ownership is not firm. The support team also needs a short guide; Dev said he could probably write it, but the due date was left for later. A load check was also identified as something the team should do, but no owner or timing was set.",
+        "citations": [
+          {
+            "timestamp": "00:00:40",
+            "speaker": "Rohan Desai",
+            "quote": "Alright. We also need alerts on payment failures before the release. Someone should set that up."
+          },
+          {
+            "timestamp": "00:00:52",
+            "speaker": "Nikhil Rao",
+            "quote": "I might be able to look at it, depends on how the upload testing goes."
+          },
+          {
+            "timestamp": "00:01:05",
+            "speaker": "Dev Bhatt",
+            "quote": "I can probably write something. When is it needed?"
+          },
+          {
+            "timestamp": "00:01:10",
+            "speaker": "Rohan Desai",
+            "quote": "Before the release. Let's figure out the date later."
+          },
+          {
+            "timestamp": "00:01:27",
+            "speaker": "Rohan Desai",
+            "quote": "Great. We should also check the load at some point. Ten percent of customers isn't much, but still."
+          }
+        ]
+      },
+      {
+        "topic": "Test data clean-up",
+        "summary": "Nikhil explicitly accepted ownership of test data clean-up and committed to finishing it by noon the next day.",
+        "citations": [
+          {
+            "timestamp": "00:01:21",
+            "speaker": "Nikhil Rao",
+            "quote": "That one is mine. I'll finish it tomorrow by noon."
+          }
+        ]
+      },
+      {
+        "topic": "Next check-in",
+        "summary": "Rohan proposed another discussion next week.",
+        "citations": [
+          {
+            "timestamp": "00:01:39",
+            "speaker": "Rohan Desai",
+            "quote": "Okay. I think we're in decent shape. Let's talk again next week."
+          }
+        ]
+      }
+    ],
+    "key_observations": [
+      {
+        "description": "The retry feature is not fully complete because duplicate checking is still missing.",
+        "citations": [
+          {
+            "timestamp": "00:00:19",
+            "speaker": "Karan Malhotra",
+            "quote": "The retry itself runs. The duplicate check isn't written yet. I should be able to finish it early next week, hopefully."
+          }
+        ]
+      },
+      {
+        "description": "Payment failure alerts are considered necessary before release.",
+        "citations": [
+          {
+            "timestamp": "00:00:40",
+            "speaker": "Rohan Desai",
+            "quote": "Alright. We also need alerts on payment failures before the release. Someone should set that up."
+          },
+          {
+            "timestamp": "00:00:49",
+            "speaker": "Dev Bhatt",
+            "quote": "Yeah, we definitely need that."
+          }
+        ]
+      },
+      {
+        "description": "The support team needs a short guide before release, but the date is still unspecified.",
+        "citations": [
+          {
+            "timestamp": "00:00:59",
+            "speaker": "Rohan Desai",
+            "quote": "Okay, good. And the support team needs a short guide."
+          },
+          {
+            "timestamp": "00:01:10",
+            "speaker": "Rohan Desai",
+            "quote": "Before the release. Let's figure out the date later."
+          }
+        ]
+      },
+      {
+        "description": "The team noted a need to check load despite an expected release scope of ten percent of customers.",
+        "citations": [
+          {
+            "timestamp": "00:01:27",
+            "speaker": "Rohan Desai",
+            "quote": "Great. We should also check the load at some point. Ten percent of customers isn't much, but still."
+          }
+        ]
+      }
+    ],
+    "decisions": [],
+    "action_items": [
+      {
+        "action": "Complete test data clean-up.",
+        "owner": "Nikhil Rao",
+        "due": "2027-01-08, noon",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:01:21",
+            "speaker": "Nikhil Rao",
+            "quote": "That one is mine. I'll finish it tomorrow by noon."
+          }
+        ]
+      },
+      {
+        "action": "Finish the duplicate check for the retry work.",
+        "owner": "Karan Malhotra",
+        "due": null,
+        "commitment": "tentative",
+        "needs": "Karan said he hoped to finish early next week but did not commit to a specific date.",
+        "citations": [
+          {
+            "timestamp": "00:00:19",
+            "speaker": "Karan Malhotra",
+            "quote": "The retry itself runs. The duplicate check isn't written yet. I should be able to finish it early next week, hopefully."
+          },
+          {
+            "timestamp": "00:00:33",
+            "speaker": "Karan Malhotra",
+            "quote": "Let me see how tomorrow goes. I don't want to give you a date and miss it."
+          }
+        ]
+      },
+      {
+        "action": "Set up alerts on payment failures before the release.",
+        "owner": null,
+        "due": null,
+        "commitment": "unassigned",
+        "needs": "An owner is not confirmed. Nikhil said he might be able to do it depending on how upload testing goes. No release date was stated in the meeting.",
+        "citations": [
+          {
+            "timestamp": "00:00:40",
+            "speaker": "Rohan Desai",
+            "quote": "Alright. We also need alerts on payment failures before the release. Someone should set that up."
+          },
+          {
+            "timestamp": "00:00:52",
+            "speaker": "Nikhil Rao",
+            "quote": "I might be able to look at it, depends on how the upload testing goes."
+          }
+        ]
+      },
+      {
+        "action": "Prepare a short guide for the support team before the release.",
+        "owner": "Dev Bhatt",
+        "due": null,
+        "commitment": "tentative",
+        "needs": "Dev said he could probably write it, but the date was not set and depends on the release timing.",
+        "citations": [
+          {
+            "timestamp": "00:01:05",
+            "speaker": "Dev Bhatt",
+            "quote": "I can probably write something. When is it needed?"
+          },
+          {
+            "timestamp": "00:01:10",
+            "speaker": "Rohan Desai",
+            "quote": "Before the release. Let's figure out the date later."
+          }
+        ]
+      },
+      {
+        "action": "Check system load before release.",
+        "owner": null,
+        "due": null,
+        "commitment": "unassigned",
+        "needs": "No owner or date was assigned.",
+        "citations": [
+          {
+            "timestamp": "00:01:27",
+            "speaker": "Rohan Desai",
+            "quote": "Great. We should also check the load at some point. Ten percent of customers isn't much, but still."
+          },
+          {
+            "timestamp": "00:01:36",
+            "speaker": "Karan Malhotra",
+            "quote": "Yeah, we should."
+          }
+        ]
+      }
+    ],
+    "dependencies": [],
+    "unresolved_questions": [
+      {
+        "description": "Will Karan finish the duplicate check on Monday or Tuesday, or later? He did not commit to a date.",
+        "citations": [
+          {
+            "timestamp": "00:00:30",
+            "speaker": "Rohan Desai",
+            "quote": "Okay. Monday or Tuesday?"
+          },
+          {
+            "timestamp": "00:00:33",
+            "speaker": "Karan Malhotra",
+            "quote": "Let me see how tomorrow goes. I don't want to give you a date and miss it."
+          }
+        ]
+      },
+      {
+        "description": "Who will set up payment failure alerts before release? Nikhil only said he might be able to do it, depending on upload testing.",
+        "citations": [
+          {
+            "timestamp": "00:00:40",
+            "speaker": "Rohan Desai",
+            "quote": "Alright. We also need alerts on payment failures before the release. Someone should set that up."
+          },
+          {
+            "timestamp": "00:00:52",
+            "speaker": "Nikhil Rao",
+            "quote": "I might be able to look at it, depends on how the upload testing goes."
+          }
+        ]
+      },
+      {
+        "description": "When is the support team guide needed exactly? The team only said it must be before release and would determine the date later.",
+        "citations": [
+          {
+            "timestamp": "00:01:05",
+            "speaker": "Dev Bhatt",
+            "quote": "I can probably write something. When is it needed?"
+          },
+          {
+            "timestamp": "00:01:10",
+            "speaker": "Rohan Desai",
+            "quote": "Before the release. Let's figure out the date later."
+          }
+        ]
+      },
+      {
+        "description": "Who will perform the load check, and when will it happen?",
+        "citations": [
+          {
+            "timestamp": "00:01:27",
+            "speaker": "Rohan Desai",
+            "quote": "Great. We should also check the load at some point. Ten percent of customers isn't much, but still."
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "description": "The retry work is incomplete because the duplicate check has not been written yet, and Karan did not commit to a date.",
+        "mitigation": null,
+        "citations": [
+          {
+            "timestamp": "00:00:19",
+            "speaker": "Karan Malhotra",
+            "quote": "The retry itself runs. The duplicate check isn't written yet. I should be able to finish it early next week, hopefully."
+          },
+          {
+            "timestamp": "00:00:33",
+            "speaker": "Karan Malhotra",
+            "quote": "Let me see how tomorrow goes. I don't want to give you a date and miss it."
+          }
+        ]
+      },
+      {
+        "description": "Payment failure alerts are needed before release, but no owner is confirmed yet.",
+        "mitigation": null,
+        "citations": [
+          {
+            "timestamp": "00:00:40",
+            "speaker": "Rohan Desai",
+            "quote": "Alright. We also need alerts on payment failures before the release. Someone should set that up."
+          },
+          {
+            "timestamp": "00:00:52",
+            "speaker": "Nikhil Rao",
+            "quote": "I might be able to look at it, depends on how the upload testing goes."
+          }
+        ]
+      },
+      {
+        "description": "The support team guide is required before release, but it has no firm date and only a tentative owner.",
+        "mitigation": null,
+        "citations": [
+          {
+            "timestamp": "00:00:59",
+            "speaker": "Rohan Desai",
+            "quote": "Okay, good. And the support team needs a short guide."
+          },
+          {
+            "timestamp": "00:01:05",
+            "speaker": "Dev Bhatt",
+            "quote": "I can probably write something. When is it needed?"
+          },
+          {
+            "timestamp": "00:01:10",
+            "speaker": "Rohan Desai",
+            "quote": "Before the release. Let's figure out the date later."
+          }
+        ]
+      },
+      {
+        "description": "A load check is still outstanding with no owner or schedule.",
+        "mitigation": null,
+        "citations": [
+          {
+            "timestamp": "00:01:27",
+            "speaker": "Rohan Desai",
+            "quote": "Great. We should also check the load at some point. Ten percent of customers isn't much, but still."
+          }
+        ]
+      }
+    ],
+    "follow_up_meetings": [
+      {
+        "description": "Next release preparation check-in next week.",
+        "required_participants": [
+          "Rohan Desai",
+          "Karan Malhotra",
+          "Dev Bhatt",
+          "Nikhil Rao"
+        ],
+        "duration_minutes": null,
+        "preferred_date": null,
+        "citations": [
+          {
+            "timestamp": "00:01:39",
+            "speaker": "Rohan Desai",
+            "quote": "Okay. I think we're in decent shape. Let's talk again next week."
+          }
+        ]
+      }
+    ],
+    "documentation_impact": []
+  }
+}

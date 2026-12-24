@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-COM-001, 0.1.0 |
+| ID and version | SOP-COM-001, 0.3.0 |
 | Status | Draft, awaiting approval |
 | Owner | Product Manager |
 
@@ -34,18 +34,28 @@ These rules apply to every type:
 - The initiator states why the interaction is happening and gives the needed information.
 - The work is asynchronous unless a meeting is needed for a decision or an unresolved disagreement.
 - Response times come from the [threshold table](../../observability/metrics/latency-and-interventions.md).
+- A request without a limit in that table is due after one working day.
 - If no response arrives, the system sends one reminder and then follows the escalation matrix.
 
-| Type | Initiator → responder | Information needed | Successful when | Creates | Next action |
-|---|---|---|---|---|---|
-| Delegation | Lead → task owner | Outcome, scope, due date, criteria | The owner accepts | Task | Task owner |
-| Handoff | Current → new owner | The eight handoff items below | The receiver accepts or lists what is missing | Handoff record | Receiver |
-| Clarification | Anyone → person who knows | The question and what it blocks | The answer is explicit | Dependency, if work is blocked | Responder |
-| Escalation | System or person → next level | Problem, impact, delay and steps taken | The problem has an owner and a date | Escalation record | Person at that level |
-| Reporting | Task owner → lead | The eight-point update | Evidence supports the progress | Task update | Task owner |
-| Approval | Agent or person → named approver | Change, reason, evidence and risk | Approved or rejected in writing. This is a formal decision | Approval record | Approver |
-| Decision-making | Decision owner → participants | Options, effects and deadline | One option is chosen, with a reason. This is a formal decision | Decision record | Decision owner |
-| Commitment confirmation (added) | System → person who spoke | The quoted words, and the missing owner or date | The commitment becomes firm or is dropped | Task, if firm | Person who spoke |
+| Type | Purpose | Initiator → responder | Information needed | Successful when | Creates | Next action |
+|---|---|---|---|---|---|---|
+| Delegation | Give somebody responsibility for work | Lead → task owner | Outcome, scope, due date, criteria | The owner accepts | Task | Task owner |
+| Handoff | Move work to another person | Current → new owner | The eight handoff items below | The receiver accepts or lists what is missing | Handoff record | Receiver |
+| Clarification | Remove an ambiguity | Anyone → person who knows | The question and what it blocks | The answer is explicit | Dependency, if work is blocked | Responder |
+| Validation | Check work against its requirements | Task owner → reviewer | Work product, criteria and evidence | Each criterion has a result | Validation record | Reviewer |
+| Verification | Check that the result is correct in use | Reviewer → QA or the person who asked | Expected behaviour and how to test it | The behaviour was observed and recorded | Test evidence, or a defect | Person who verifies |
+| Consultation | Get advice from an expert | Task owner → expert | The question, options and deadline | A recommendation with a reason. The task owner still decides | Note on the task | Task owner |
+| Collaboration | Reach a result together | Any participant → the others | The shared outcome and who does which part | The next steps have owners | Tasks or a follow-up meeting | Each named owner |
+| Decision-making | Choose one course of action | Decision owner → participants | Options, effects and deadline | One option is chosen, with a reason. This is a formal decision | Decision record | Decision owner |
+| Escalation | Remove a blocker or a risk | System or person → next level | Problem, impact, delay and steps taken | The problem has an owner and a date | Escalation record | Person at that level |
+| Reporting | Show the progress of work | Task owner → lead | The eight-point update | Evidence supports the progress | Task update | Task owner |
+| Feedback | Improve the system or a process | Any user → owner of the thing | What happened, what was expected, an example | The report has a category and an owner | Feedback record, maybe a proposal | Product Manager |
+| Knowledge transfer | Give somebody else what they need to know | Person who knows → person who needs it | Topic, documents and known problems | The receiver can explain it or do it alone, and it is written down | Document change | Receiver |
+| Approval | Get formal permission | Agent or person → named approver | Change, reason, evidence and risk | Approved or rejected in writing. This is a formal decision | Approval record | Approver |
+| Review | Look critically at work or a document | Author → reviewer | The change, its reason and what to look at | Findings are written, or the reviewer states that there are none | Findings and corrections | Author |
+| Commitment confirmation (added) | Make an unclear promise clear | System → person who spoke | The quoted words, and the missing owner or date | The commitment becomes firm or is dropped | Task, if firm | Person who spoke |
+
+Validation asks "does it meet the criteria?". Verification asks "does it work?". Review looks for problems that nobody put into a criterion.
 
 **Why I added commitment confirmation:** people say "I might look at it" in meetings. This is neither a delegation nor a clarification. If the system creates a task from it, it invents a promise. If it ignores it, the work is lost.
 
@@ -80,20 +90,77 @@ A handoff contains:
 7. What the receiver should do
 8. Acceptance criteria
 
-The receiver accepts or says what is missing. Until then, the sender remains the owner. A handoff that is not accepted in time is a latency event.
+The receiver accepts or says what is missing. Until then, the sender remains the owner and can choose another receiver. The first receiver is then told. A handoff that is not accepted in time is a latency event.
 
 ## Meeting protocols
 
-| | Daily stand-up | Technical discussion |
-|---|---|---|
-| Purpose | Find blockers and dependencies | Reach a technical decision |
-| Length | 10 to 15 minutes | 30 to 60 minutes |
-| Needed before | Current task list | Question, options and relevant documents |
-| The assistant looks for | Blockers, repeated updates, missing dates and topics that need another meeting | Unclear terms, competing options, open questions and decisions |
-| Move to another meeting when | A topic needs someone who is absent, or takes over three minutes | A new topic needs different people |
-| Ends with | An owner for each blocker | A decision with a reason, or an open question with an owner |
+| Meeting | Purpose and length | Needed before | The assistant looks for | Ends with |
+|---|---|---|---|---|
+| Daily stand-up | Find blockers and dependencies. 10 to 15 minutes | Current task list | Blockers, repeated updates, dependencies, missing dates and topics that need another meeting | An owner for each blocker |
+| Technical discussion | Reach a technical decision. 30 to 60 minutes | Question, options and documents | Unclear terms, open questions, competing options and needed decisions | A decision with a reason, or a question with an owner |
+| Product planning | Agree on what comes next. 60 minutes | Requirements and priorities | User requirements, dependencies between features, priority conflicts and changes of scope | An ordered list, and an owner for each open requirement |
+| Retrospective | Improve how the team works. 45 minutes | Findings and delays of the period | Problems that come back, their causes and ideas. Disagreement is welcome here | One to three improvements with owners |
+| Knowledge sharing | Make knowledge available to more people. 30 to 60 minutes | Topic and material | Questions, gaps in understanding and knowledge that is not written down | Answered questions, and a list of documents to change |
+| Webinar | Inform a larger audience. 45 to 60 minutes | Slides and a moderator | Audience questions, grouped by subject and kept apart from what presenters discuss | Grouped questions, each answered or with an owner |
+| One-to-one | Support one person. 30 minutes | Nothing shared with others | Only actions that both people agree on. Nothing else is written down | Follow-up actions, sent only to these two people |
+| Incident | Stop the damage. As long as needed | Severity and known facts | Severity, owner, immediate actions, dependencies and who has to be told | An owner for each action, and the time of the next update |
 
-**Intervention rules.** The assistant works from the transcript after the meeting. If live support is added later, it may speak only when an action has no owner, a needed decision is about to be skipped, or a safety issue is raised. Other points wait for a pause or go to a private message.
+A topic moves to another meeting when it needs somebody who is absent or different people, or when it takes over three minutes in a stand-up.
+
+## Live moderation
+
+The organiser switches the assistant on for each meeting. It listens only if everyone agreed to the recording. The model reads the new lines once a minute and reports signals. The rules below decide what to do with each one. They are code, in [moderation.ts](../../agents/communication/moderation.ts), so the same signal always gets the same treatment.
+
+| Ability in the brief | How it works |
+|---|---|
+| Identify the meeting type and purpose | One of nine types with a reason. With low confidence, it is checked again in the next minute |
+| Recognise the participants and their roles | Names from the meeting, roles from the team list |
+| Understand what is discussed | The current topic and the open points are updated each minute |
+| Notice that a participant wants to ask something | Signal "open question". It is recognised from words, not from a raised hand |
+| Judge if the question fits the topic | A question outside the purpose is reported as "off topic" |
+| Notice a question that was already answered | Signal "repeated question", answered privately |
+| Raise a question now or later | The table below |
+| Recognise what is better asked privately | Private matters, vague updates and missing dates go to one person |
+| Recognise who should get a question | The signal names the person |
+| Notice that the talk left its subject | Signal "off topic" |
+| Notice that a decision is needed | Signal "decision needed" |
+| Recognise an open disagreement | Signal "disagreement" |
+| Notice that a topic needs its own meeting | Signal "needs its own meeting" |
+
+**Rule for each signal**
+
+| Signal | In every meeting | Different in |
+|---|---|---|
+| Urgent risk | Say it at once | Nowhere |
+| Private matter | Private, without its content | Nowhere |
+| Repeated question, knowledge gap | Private | Webinar: for the end. Knowledge sharing: gaps for the end. One-to-one: gaps are ignored |
+| Vague update, missing date | Private | Incident: a vague update is questioned aloud, and a missing date waits. One-to-one: vague updates are ignored |
+| Open question | For the end | One-to-one: ignored |
+| Action without an owner, blocker | For the end | Incident: aloud. One-to-one: private |
+| Decision needed | For the end | Technical discussion, planning, incident: aloud. Webinar, one-to-one: ignored |
+| Off topic | For the end | Stand-up, technical discussion, incident: aloud. Webinar, one-to-one: ignored |
+| Needs its own meeting | For the end | Stand-up: aloud. One-to-one: ignored |
+| Absent person needed | For the end | Stand-up, incident: aloud. One-to-one: ignored |
+| Disagreement | For the end | Retrospective, webinar, one-to-one: ignored |
+| Change of scope | For the end | Planning: aloud. One-to-one: ignored |
+| Problem that comes back | Only noted | Retrospective: for the end |
+
+Three rules come before the table:
+
+1. If the people already dealt with it, the assistant stays silent.
+2. At least two minutes pass between two interruptions. An urgent risk and an incident are the exceptions.
+3. If a private note has no named person, it waits for the end. A private matter then goes to the organiser.
+
+After the meeting, the organiser gets one message with the points that are still open.
+
+**The four reference behaviours of the brief**
+
+| Situation | What the assistant does |
+|---|---|
+| Unrelated technical discussion in a stand-up | It offers a separate session |
+| Relevant architecture question in a design meeting | It is kept, and raised at the end if nobody answered it. If a decision depends on it, the assistant asks at once |
+| Question in a webinar | It joins the list for the end. The speaker is not interrupted |
+| Safety or operational risk in an incident | It is said at once, before everything else |
 
 ## Escalation matrix
 
@@ -126,3 +193,19 @@ A pending decision goes to its decision-maker first. Reminders are paused outsid
 - Times are stored with an offset and shown in each person's time zone. The default is IST.
 - If two people ask for the same discussion, the system proposes one meeting.
 - The organiser can cancel. A required participant can ask to reschedule, which starts a new proposal.
+
+## What the system does today
+
+| Rule | State |
+|---|---|
+| Delegation, handoff, clarification, escalation, reporting, approval, validation and feedback | Built. Chat itself is simulated |
+| Decision-making, review, collaboration | Partly built. Decisions and follow-ups are taken from meetings, and document reviews are requested and watched |
+| Verification, consultation, knowledge transfer | Contracts only. The system does not track them as their own type |
+| Handoff with eight parts, acceptance, rejection, reminder and escalation | Built. Part of Scenario F |
+| Live moderation in all eight kinds of meeting | Built with simulated captions, and tested on 14 prepared meetings. Scenario F shows a stand-up. Not tested in Google Meet |
+| Follow-up meetings: steps 1 to 10 | Built. For step 3, two people who need ten minutes or less are asked to use a message |
+| One meeting for the same discussion, and a time suggested by a participant | Built |
+| Escalation levels 0 and 1 | Built |
+| Escalation levels 2 and 3 | Written only |
+| Commitment confirmation | Written only. The lead sees tentative actions in the summary |
+| Cancelling a booked meeting | Written only |

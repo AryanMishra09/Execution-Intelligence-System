@@ -1,0 +1,28 @@
+{
+  "prompt": "document-change@1.4.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:37:33.525Z",
+  "output": {
+    "summary": "Update the payment retry requirement and assumption to reflect backend-owned retries instead of SamplePay-owned retries. Clarify which failures are retried and preserve the existing three-retry count without adding open product wording that the meeting left undecided.",
+    "edits": [
+      {
+        "find": "| ONB-06 | The payment provider automatically retries a failed payment up to three times. The application does not need its own retry logic. |",
+        "replace": "| ONB-06 | The backend automatically retries an onboarding payment up to three times after the first failure, at 1 minute before the second attempt, 5 minutes before the third attempt, and 15 minutes before the fourth attempt, but only for timeouts and provider errors. The payment provider and the application do not own retry logic. |",
+        "decision_ids": [
+          "MTG-002-D1",
+          "MTG-002-D2",
+          "MTG-002-D3"
+        ],
+        "finding": "contradiction"
+      },
+      {
+        "find": "- The payment provider handles retries, as described in ONB-06.",
+        "replace": "- The backend handles retries, as described in ONB-06.",
+        "decision_ids": [
+          "MTG-002-D1"
+        ],
+        "finding": "contradiction"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+type: incident
+people: Rohan Desai, Karan Malhotra, Dev Bhatt, Farah Sheikh
+
+[00:00:05] Rohan Desai: Payments have been failing on the test build for ten minutes. What do we know?
+[00:00:14] Karan Malhotra: Every payment call returns an error since the last deployment. Some test customers were charged and still see "failed".
+[00:00:27] Farah Sheikh: So a customer could pay twice right now if they try again.
+[00:00:35] Rohan Desai: Then we should switch the payment page off.
+[00:00:41] Dev Bhatt: Yes, that would stop it.
+[00:00:47] Karan Malhotra: I'm reading the logs at the moment. By the way, the new log viewer is really nice.
+[00:00:58] Farah Sheikh: Who is telling Meera?

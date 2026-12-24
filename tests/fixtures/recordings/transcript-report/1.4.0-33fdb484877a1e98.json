@@ -1,0 +1,222 @@
+{
+  "prompt": "transcript-report@1.4.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T02:46:49.397Z",
+  "output": {
+    "metadata": {
+      "meeting_id": "MTG-008",
+      "date": "2027-01-11",
+      "meeting_type": "Daily stand-up",
+      "participants": [
+        "Rohan Desai",
+        "Karan Malhotra",
+        "Farah Sheikh",
+        "Dev Bhatt"
+      ],
+      "project": "Customer Onboarding"
+    },
+    "objective": "Daily stand-up to review progress on the duplicate check work and coordinate QA prerequisites.",
+    "executive_summary": "Karan reported that the duplicate check is implemented and unit-tested, and Farah can receive it the same day. Farah said QA needs failed-payment test cards to test it properly. The team agreed to keep those test cards in a shared list in the project folder rather than in chat. Dev took the action to create that shared list on 2027-01-11 and send Farah the link. Farah plans to start duplicate-charge testing on 2027-01-12 in the morning, dependent on receiving the list.",
+    "discussion_topics": [
+      {
+        "topic": "Duplicate check readiness and QA handoff",
+        "summary": "Karan said the duplicate check is written and unit tests are passing, and that Farah can receive it that day for QA. Farah said proper testing requires failed-payment test cards and, once the shared list is available, she will begin duplicate-charge tests the next morning.",
+        "citations": [
+          {
+            "timestamp": "00:00:09",
+            "speaker": "Karan Malhotra",
+            "quote": "It's written, and the unit tests pass. Farah can have it today."
+          },
+          {
+            "timestamp": "00:00:16",
+            "speaker": "Farah Sheikh",
+            "quote": "Good. I'll need the failed-payment test cards to run it properly."
+          },
+          {
+            "timestamp": "00:00:41",
+            "speaker": "Farah Sheikh",
+            "quote": "Perfect. Then I'll start the duplicate-charge tests tomorrow morning."
+          }
+        ]
+      },
+      {
+        "topic": "Storage of failed-payment test cards",
+        "summary": "Rohan proposed keeping failed-payment test cards in one shared list instead of chat because they had been lost twice. Karan agreed, and Dev took the task to create the shared list in the project folder and send Farah the link.",
+        "citations": [
+          {
+            "timestamp": "00:00:22",
+            "speaker": "Rohan Desai",
+            "quote": "Let's keep those in one shared list, not in chat. We've lost them twice already."
+          },
+          {
+            "timestamp": "00:00:29",
+            "speaker": "Karan Malhotra",
+            "quote": "Agreed. One shared list in the project folder."
+          },
+          {
+            "timestamp": "00:00:34",
+            "speaker": "Dev Bhatt",
+            "quote": "I'll create the shared test card list today and send Farah the link."
+          }
+        ]
+      }
+    ],
+    "key_observations": [
+      {
+        "description": "The duplicate check implementation is complete and has passing unit tests.",
+        "citations": [
+          {
+            "timestamp": "00:00:09",
+            "speaker": "Karan Malhotra",
+            "quote": "It's written, and the unit tests pass. Farah can have it today."
+          }
+        ]
+      },
+      {
+        "description": "QA for duplicate-charge testing requires failed-payment test cards.",
+        "citations": [
+          {
+            "timestamp": "00:00:16",
+            "speaker": "Farah Sheikh",
+            "quote": "Good. I'll need the failed-payment test cards to run it properly."
+          }
+        ]
+      },
+      {
+        "description": "The team has previously lost test card details when they were shared in chat.",
+        "citations": [
+          {
+            "timestamp": "00:00:22",
+            "speaker": "Rohan Desai",
+            "quote": "Let's keep those in one shared list, not in chat. We've lost them twice already."
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "statement": "Failed-payment test cards will be kept in one shared list in the project folder, not in chat.",
+        "rationale": "The team had already lost the test cards twice when they were shared in chat.",
+        "decision_makers": [
+          "Rohan Desai"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:00:22",
+            "speaker": "Rohan Desai",
+            "quote": "Let's keep those in one shared list, not in chat. We've lost them twice already."
+          },
+          {
+            "timestamp": "00:00:29",
+            "speaker": "Karan Malhotra",
+            "quote": "Agreed. One shared list in the project folder."
+          }
+        ]
+      }
+    ],
+    "action_items": [
+      {
+        "action": "Create the shared failed-payment test card list in the project folder and send Farah the link.",
+        "owner": "Dev Bhatt",
+        "due": "2027-01-11",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:00:34",
+            "speaker": "Dev Bhatt",
+            "quote": "I'll create the shared test card list today and send Farah the link."
+          }
+        ]
+      },
+      {
+        "action": "Start duplicate-charge tests.",
+        "owner": "Farah Sheikh",
+        "due": "2027-01-12, morning",
+        "commitment": "firm",
+        "needs": "Requires the failed-payment test cards link from Dev Bhatt.",
+        "citations": [
+          {
+            "timestamp": "00:00:41",
+            "speaker": "Farah Sheikh",
+            "quote": "Perfect. Then I'll start the duplicate-charge tests tomorrow morning."
+          },
+          {
+            "timestamp": "00:00:16",
+            "speaker": "Farah Sheikh",
+            "quote": "Good. I'll need the failed-payment test cards to run it properly."
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "description": "Farah Sheikh's duplicate-charge testing depends on Dev Bhatt creating the shared failed-payment test card list and sending the link.",
+        "affected": [
+          "Farah Sheikh"
+        ],
+        "needed_from": [
+          "Dev Bhatt"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:00:34",
+            "speaker": "Dev Bhatt",
+            "quote": "I'll create the shared test card list today and send Farah the link."
+          },
+          {
+            "timestamp": "00:00:41",
+            "speaker": "Farah Sheikh",
+            "quote": "Perfect. Then I'll start the duplicate-charge tests tomorrow morning."
+          },
+          {
+            "timestamp": "00:00:16",
+            "speaker": "Farah Sheikh",
+            "quote": "Good. I'll need the failed-payment test cards to run it properly."
+          }
+        ]
+      }
+    ],
+    "unresolved_questions": [],
+    "risks": [
+      {
+        "description": "If failed-payment test cards are not maintained in the shared list, they may be lost again, which could delay testing.",
+        "mitigation": "Keep the failed-payment test cards in one shared list in the project folder, not in chat.",
+        "citations": [
+          {
+            "timestamp": "00:00:22",
+            "speaker": "Rohan Desai",
+            "quote": "Let's keep those in one shared list, not in chat. We've lost them twice already."
+          },
+          {
+            "timestamp": "00:00:29",
+            "speaker": "Karan Malhotra",
+            "quote": "Agreed. One shared list in the project folder."
+          }
+        ]
+      }
+    ],
+    "follow_up_meetings": [],
+    "documentation_impact": [
+      {
+        "destination": "technical_specification",
+        "document": "SPEC-PAY-001",
+        "section": null,
+        "change": "Document where failed-payment test cards used for payment-related testing are maintained: one shared list in the project folder rather than chat.",
+        "citations": [
+          {
+            "timestamp": "00:00:22",
+            "speaker": "Rohan Desai",
+            "quote": "Let's keep those in one shared list, not in chat. We've lost them twice already."
+          },
+          {
+            "timestamp": "00:00:29",
+            "speaker": "Karan Malhotra",
+            "quote": "Agreed. One shared list in the project folder."
+          }
+        ]
+      }
+    ]
+  }
+}

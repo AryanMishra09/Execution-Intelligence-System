@@ -70,6 +70,14 @@
       "meeting_id": "MTG-001"
     },
     {
+      "at": "2027-01-04T10:14:00+05:30",
+      "kind": "extraction_confirmed",
+      "user": "USR-02",
+      "meeting_id": "MTG-001",
+      "tasks": [],
+      "text": "Correct. The postcode fix and the rerun are small, Priya and Farah settle them today without a ticket."
+    },
+    {
       "at": "2027-01-04T10:20:00+05:30",
       "kind": "proposal_response",
       "user": "USR-04",
@@ -108,6 +116,12 @@
       "text": "Got it. I'll have the draft ready tomorrow evening."
     },
     {
+      "at": "2027-01-05T11:00:00+05:30",
+      "kind": "chat_reply",
+      "user": "USR-04",
+      "text": "I've started. The failure table is drafted in SPEC-PAY-001. The retry timing is still open, and I'll submit it today at 17:00."
+    },
+    {
       "at": "2027-01-05T16:40:00+05:30",
       "kind": "deliverable_submitted",
       "user": "USR-04",
@@ -130,6 +144,14 @@
     "reviewer": "USR-03",
     "priority": "critical",
     "due": "2027-01-05T19:00:00+05:30",
+    "project": "Customer Onboarding / Payments",
+    "intended_outcome": "Developers and QA can build and test payment retries from the specification.",
+    "scope": "The retry section of SPEC-PAY-001.",
+    "reference_documents": [
+      "SPEC-PAY-001",
+      "PRD-ONB-001"
+    ],
+    "expected_work_product": "Updated retry section in SPEC-PAY-001",
     "acceptance_criteria": [
       "The section says that the backend owns retries.",
       "A table lists the failures that are retried and those that are not.",

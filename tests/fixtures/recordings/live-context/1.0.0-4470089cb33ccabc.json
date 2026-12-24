@@ -1,0 +1,28 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:31.048Z",
+  "output": {
+    "topic": "Idempotency keys in payment code",
+    "open_points": [
+      "Whether a new key should be created for each retry",
+      "How long the payment provider remembers an idempotency key"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:27",
+        "kind": "open_question",
+        "summary": "Nikhil asked whether each retry should use a new idempotency key, and it was not answered in the new lines.",
+        "for_person": "Ananya Iyer",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:44",
+        "kind": "open_question",
+        "summary": "Dev asked how long the provider remembers an idempotency key, and Ananya said she needs to look it up.",
+        "for_person": "Ananya Iyer",
+        "handled": false
+      }
+    ]
+  }
+}

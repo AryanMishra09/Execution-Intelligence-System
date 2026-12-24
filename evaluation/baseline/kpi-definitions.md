@@ -1,8 +1,13 @@
 # KPI Definitions
 
-**Status:** draft, version 0.1.0. No baselines exist yet. They will come from synthetic runs on Days 4 and 5, so they will describe the system's behaviour and not business results.
+**Status:** draft, version 0.2.0. The first [baseline](baseline.md) comes from synthetic runs, so it describes the system's behaviour and not business results.
 
-**Targets:** none are set. After the first runs, the owner sets a target from the baseline and reviews it once real usage data exists.
+**Targets:** none are set, because a target from scripted people would mean nothing. The method for a real team:
+
+1. Measure for two weeks without a target.
+2. Take the median, not the best value, as the baseline.
+3. The owner sets a target for one KPI at a time, together with a KPI that must not get worse. For example: faster acknowledgement, without more reminders.
+4. Look at it again after four weeks. If people work for the number and not for the result, drop it.
 
 | # | KPI | Formula | Source | Frequency | Owner |
 |---|---|---|---|---|---|
@@ -13,7 +18,7 @@
 | 5 | Average acknowledgement latency | Mean of acknowledged − assigned | Events | Daily | Technical Lead |
 | 6 | Average response latency | Mean of meaningful reply − request | Communication events | Daily | Product Manager |
 | 7 | Unresolved communication requests | Requests past due without an outcome ÷ requests | Communication events | Daily | Product Manager |
-| 8 | Tasks with complete ownership and timeline | Tasks with owner, reviewer and due date ÷ active tasks | Fibery | Daily | Technical Lead |
+| 8 | Tasks with complete ownership and timeline | Tasks with owner, reviewer and due date ÷ all open tasks, including drafts. Assigned tasks always have them, so the value shows how many drafts still wait | Service database | Daily | Technical Lead |
 | 9 | On-time delivery rate | Tasks accepted by the original due date ÷ tasks accepted | Events | Weekly | Technical Lead |
 | 10 | Repeated status updates | Updates without new information ÷ updates | Task updates | Weekly | Technical Lead |
 | 11 | Handoff acceptance latency | Mean of accepted − initiated | Events | Weekly | Technical Lead |
@@ -22,7 +27,7 @@
 | 14 | Time to detect failures | Mean of detected − time the event was due | Events | Each failure | Technical Lead |
 | 15 | Time to recover from failures | Mean of recovery verified − failure detected | Events | Each failure | Technical Lead |
 | 16 | Actionable feedback | Items with a behaviour, evidence and impact ÷ feedback items | Feedback records | Weekly | Product Manager |
-| 17 | Improvement effectiveness | Change in the target measure after release, compared with before | Evaluation and events | Each improvement | Product Manager |
+| 17 | Improvement effectiveness | Confirmed complaints for each report after the release, compared with before. It needs at least five reports on each side | Feedback and events | Each improvement | Product Manager |
 
 The F1 score combines precision and recall in one number. Averages are reported with the number of cases and the highest value, because a small set can hide one long delay. KPIs with no cases are reported as "no data", not as zero.
 
@@ -35,4 +40,4 @@ The brief asks whether the agents create more work than they save. Four counts f
 - Reminders that were not needed
 - Failures that needed a person
 
-These are compared with the manual steps the run replaced. The method and its limits will be stated with the answer.
+The answer is in the [evaluation report](../performance/evaluation-report.md).

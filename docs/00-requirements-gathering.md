@@ -111,7 +111,7 @@ A 30-minute threshold cannot pass within a 25-minute live run.
 
 **Q14. Who can turn a proposal into approved knowledge?**
 The brief separates proposed, reviewed and approved knowledge but does not name who moves it between those states.
-*Default:* agents can only propose. The document owner reviews: the Architect for specifications and the Product Manager for PRDs. The named approver from Q3 gives final approval.
+*Default:* agents can only propose. The document owner reviews: the Architect for specifications and the Product Manager for PRDs. The named approver from Q2 gives final approval.
 
 **Q15. Are these escalation and scheduling rules acceptable?**
 

@@ -1,0 +1,29 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:37.333Z",
+  "output": {
+    "topic": "payment retry rules and timing",
+    "open_points": [
+      "Whether the PRD must be updated because it wrongly says the provider retries automatically.",
+      "How many retry attempts to use for payment failures.",
+      "What gap to use between payment retry attempts."
+    ],
+    "signals": [
+      {
+        "timestamp": "00:02:25",
+        "kind": "open_question",
+        "summary": "The team asked how many retry attempts to use, but did not settle it in the new lines.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      },
+      {
+        "timestamp": "00:02:29",
+        "kind": "disagreement",
+        "summary": "Karan wants five attempts while Ananya wants three, and the team did not resolve it.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      }
+    ]
+  }
+}

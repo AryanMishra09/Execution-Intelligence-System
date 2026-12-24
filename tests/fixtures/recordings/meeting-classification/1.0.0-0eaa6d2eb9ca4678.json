@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:29.225Z",
+  "output": {
+    "type": "product_planning",
+    "confidence": "high",
+    "purpose": "Decide the product behavior and policy for saving partial onboarding progress, including how long incomplete applications should be retained.",
+    "reason": "They are discussing what the product should do for customers and debating the scope and retention period of an onboarding feature rather than reporting status or resolving an active issue."
+  }
+}

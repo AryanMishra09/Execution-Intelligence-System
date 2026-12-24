@@ -1,13 +1,16 @@
 # Integration Inventory
 
-**Verified** means tested by me. **Assumed** means taken from the brief, documentation or the sample organisation. On 23 December 2026 nothing has been tested, so every line is assumed. The status changes as access is confirmed.
+**Verified** means tested by me against the real service. **Assumed** means taken from the brief, the documentation or the sample organisation. Last updated on 24 December 2026.
 
-| Area | What I assume | Status | To confirm |
+| Area | What I found or assume | Status | To confirm |
 |---|---|---|---|
 | Google Meet and recordings | The organiser starts transcription. The transcript is saved in the organiser's Drive | Assumed, from documentation | Test meeting (Q1) |
-| Google Drive | One project folder holds working documents and links to approved ones | Assumed | Day 2 |
-| GitHub | One repository follows Section 10.3. Changes go through pull requests | Assumed | Setup (Q2) |
+| Google Calendar | A personal account can read free and busy times and create events in one test calendar | Verified with one calendar | Several real calendars |
+| Google Drive | The service can save working documents in one project folder and find them again. It sees only files it created | Verified | None |
+| GitHub | One repository follows Section 10.3. A token for this repository can create branches and pull requests | Verified | None |
+| GitHub branch protection | Refused on a private repository of the free plan. Now the repository is public and `main` is unprotected by my decision | Verified | None |
 | PRDs, SOPs and specifications | One of each exists for Customer Onboarding, in the sample project | Assumed, synthetic | None |
+| Fibery | API access with a token works on the free plan. Databases can be created through the API, a Space cannot | Verified | Webhooks were not tested |
 | Zoho Projects | Tasks belong to projects and can be grouped in sprints. No export is available | Assumed | Q6 |
 | Communication channels | One project space in Google Chat, plus direct messages | Assumed | Q1 |
 | Delegation and reporting | Tasks are assigned in meetings and followed up by hand | Assumed, from the problem statement | Q5 |

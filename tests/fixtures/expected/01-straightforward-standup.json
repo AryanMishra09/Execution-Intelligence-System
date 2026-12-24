@@ -2,7 +2,7 @@
   "meeting_id": "MTG-001",
   "transcript": "01-straightforward-standup.txt",
   "transcript_type": "straightforward_standup",
-  "label_status": "draft, awaiting human review",
+  "label_status": "checked by AI reviewers on 2026-12-23 and 2026-12-24, awaiting human review",
   "decisions": [],
   "action_items": [
     {
@@ -82,6 +82,23 @@
           "timestamp": "00:02:08",
           "speaker": "Priya Nair",
           "quote": "My failure message depends on the answer too."
+        }
+      ]
+    },
+    {
+      "id": "MTG-001-DEP3",
+      "description": "The rerun of the postcode case depends on Priya's fix",
+      "affected": [
+        "Farah Sheikh"
+      ],
+      "needed_from": [
+        "Priya Nair"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:01:02",
+          "speaker": "Farah Sheikh",
+          "quote": "Once that's in I'll rerun that case this afternoon."
         }
       ]
     }

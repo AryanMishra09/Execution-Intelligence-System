@@ -1,0 +1,419 @@
+{
+  "prompt": "transcript-report@1.4.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T02:47:06.898Z",
+  "output": {
+    "metadata": {
+      "meeting_id": "MTG-001",
+      "date": "2027-01-04",
+      "meeting_type": "Daily stand-up",
+      "participants": [
+        "Rohan Desai",
+        "Karan Malhotra",
+        "Priya Nair",
+        "Farah Sheikh"
+      ],
+      "project": "Customer Onboarding"
+    },
+    "objective": "Daily stand-up to share progress, blockers, and immediate coordination needs for Customer Onboarding work.",
+    "executive_summary": "Priya completed and merged the address screen and started the payment screen, but needs clarity on customer-facing payment failure messaging. Farah found one defect in address-screen postcode validation and will rerun the failed test after Priya's fix. Karan confirmed SamplePay payment creation works, but retry behavior is unclear and is blocking completion of payment failure handling. The team did not decide retry ownership in the stand-up; instead, Rohan said the issue requires a separate discussion with Ananya because it affects the payment specification. Priya's failure-message work and Farah's test design both depend on the outcome.",
+    "discussion_topics": [
+      {
+        "topic": "Address screen completion and postcode validation defect",
+        "summary": "Priya reported that the address screen was finished, merged, and included in the test build. Farah said regression found one failure: the postcode field accepts five digits. Priya accepted the fix and said she would complete it before lunch, after which Farah plans to rerun the failed case in the afternoon.",
+        "citations": [
+          {
+            "timestamp": "00:00:11",
+            "speaker": "Priya Nair",
+            "quote": "Sure. On Thursday I finished the address screen. It's merged and it's on the test build. Today I'm starting the payment screen."
+          },
+          {
+            "timestamp": "00:00:40",
+            "speaker": "Farah Sheikh",
+            "quote": "I ran the regression on the address screen. Eighteen cases, seventeen passed. The one failure is the postcode field, it accepts five digits. I've logged it with the screenshot."
+          },
+          {
+            "timestamp": "00:00:55",
+            "speaker": "Priya Nair",
+            "quote": "Ah, yes, that's mine. I'll fix the postcode validation today, before lunch."
+          },
+          {
+            "timestamp": "00:01:02",
+            "speaker": "Farah Sheikh",
+            "quote": "Thanks. Once that's in I'll rerun that case this afternoon."
+          }
+        ]
+      },
+      {
+        "topic": "Payment failure handling and retry ownership remain unresolved",
+        "summary": "Karan reported that creating a payment and receiving a result from SamplePay works, but retry behavior is unclear. He initially relied on the PRD statement that the provider retries failed payments, but his Thursday test did not show retries and the provider documentation also does not mention them. He said he needs a decision on whether retry ownership belongs to the team or the provider before he can finish failure handling. Priya said her customer-facing failure message also depends on that answer. Rohan concluded this should not be decided in the stand-up and said a separate discussion with Ananya is needed because it affects the payment specification.",
+        "citations": [
+          {
+            "timestamp": "00:01:12",
+            "speaker": "Karan Malhotra",
+            "quote": "So, um, the payment call itself works. I can create a payment and get the result back from SamplePay. Where I'm stuck is retries."
+          },
+          {
+            "timestamp": "00:01:25",
+            "speaker": "Karan Malhotra",
+            "quote": "The PRD says the provider retries failed payments for us. I tested it on Thursday, and I don't see that happening. A failed payment just stays failed."
+          },
+          {
+            "timestamp": "00:01:43",
+            "speaker": "Karan Malhotra",
+            "quote": "Not a hundred percent. But their documentation doesn't mention automatic retries either. So I need a decision on who owns the retry, us or them, before I can finish the failure handling."
+          },
+          {
+            "timestamp": "00:02:08",
+            "speaker": "Priya Nair",
+            "quote": "Agreed, it needs a separate discussion with the architect. My failure message depends on the answer too."
+          },
+          {
+            "timestamp": "00:01:58",
+            "speaker": "Rohan Desai",
+            "quote": "That's not something we should settle in a stand-up. It touches the payment spec, so Ananya has to be in that conversation."
+          }
+        ]
+      }
+    ],
+    "key_observations": [
+      {
+        "description": "The address screen is already merged and available in the test build.",
+        "citations": [
+          {
+            "timestamp": "00:00:11",
+            "speaker": "Priya Nair",
+            "quote": "Sure. On Thursday I finished the address screen. It's merged and it's on the test build."
+          }
+        ]
+      },
+      {
+        "description": "SamplePay payment creation and result retrieval are working; the open technical issue is retry behavior for failed payments.",
+        "citations": [
+          {
+            "timestamp": "00:01:12",
+            "speaker": "Karan Malhotra",
+            "quote": "So, um, the payment call itself works. I can create a payment and get the result back from SamplePay. Where I'm stuck is retries."
+          }
+        ]
+      },
+      {
+        "description": "QA needs written clarification on which payment failures should be retried in order to test the behavior.",
+        "citations": [
+          {
+            "timestamp": "00:02:33",
+            "speaker": "Farah Sheikh",
+            "quote": "One thing from my side. Whatever you decide, please write down which failures get retried. I can't test it otherwise."
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "statement": "The team will not decide payment retry ownership during the stand-up; it will be handled in a separate discussion that includes Ananya Iyer because it affects the payment specification.",
+        "rationale": "The issue touches the payment specification and therefore requires the architect's involvement; it is also blocking payment work.",
+        "decision_makers": [
+          "Rohan Desai"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:01:58",
+            "speaker": "Rohan Desai",
+            "quote": "That's not something we should settle in a stand-up. It touches the payment spec, so Ananya has to be in that conversation."
+          },
+          {
+            "timestamp": "00:02:17",
+            "speaker": "Rohan Desai",
+            "quote": "Right. So Karan, me and Ananya. Half an hour should be enough. Today if she's free, because this blocks the payment work."
+          },
+          {
+            "timestamp": "00:02:08",
+            "speaker": "Priya Nair",
+            "quote": "Agreed, it needs a separate discussion with the architect. My failure message depends on the answer too."
+          }
+        ]
+      }
+    ],
+    "action_items": [
+      {
+        "action": "Fix postcode validation on the address screen.",
+        "owner": "Priya Nair",
+        "due": "2027-01-04, before lunch",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:00:55",
+            "speaker": "Priya Nair",
+            "quote": "Ah, yes, that's mine. I'll fix the postcode validation today, before lunch."
+          }
+        ]
+      },
+      {
+        "action": "Rerun the failed postcode test case after the validation fix is in.",
+        "owner": "Farah Sheikh",
+        "due": "2027-01-04, afternoon",
+        "commitment": "firm",
+        "needs": "Needs Priya Nair's postcode validation fix first.",
+        "citations": [
+          {
+            "timestamp": "00:01:02",
+            "speaker": "Farah Sheikh",
+            "quote": "Thanks. Once that's in I'll rerun that case this afternoon."
+          }
+        ]
+      },
+      {
+        "action": "Bring the Thursday payment retry test results to the separate retry discussion.",
+        "owner": "Karan Malhotra",
+        "due": "2027-01-04",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:02:28",
+            "speaker": "Karan Malhotra",
+            "quote": "Today works for me. I'll bring the Thursday test results."
+          }
+        ]
+      },
+      {
+        "action": "Hold a separate discussion on payment retry ownership and failure handling with Ananya Iyer, Rohan Desai, and Karan Malhotra.",
+        "owner": null,
+        "due": "2027-01-04",
+        "commitment": "unassigned",
+        "needs": "A scheduler or owner was not named. Timing depends on Ananya Iyer being free today.",
+        "citations": [
+          {
+            "timestamp": "00:02:17",
+            "speaker": "Rohan Desai",
+            "quote": "Right. So Karan, me and Ananya. Half an hour should be enough. Today if she's free, because this blocks the payment work."
+          }
+        ]
+      },
+      {
+        "action": "Document which payment failures are retried after the retry decision is made.",
+        "owner": null,
+        "due": null,
+        "commitment": "unassigned",
+        "needs": "Needs the retry decision first; no owner or due date was assigned. Farah Sheikh said this documentation is required for testing.",
+        "citations": [
+          {
+            "timestamp": "00:02:33",
+            "speaker": "Farah Sheikh",
+            "quote": "One thing from my side. Whatever you decide, please write down which failures get retried. I can't test it otherwise."
+          },
+          {
+            "timestamp": "00:02:42",
+            "speaker": "Rohan Desai",
+            "quote": "Fair point. We'll cover that."
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "description": "Farah Sheikh's rerun of the failed postcode test case depends on Priya Nair completing the postcode validation fix.",
+        "affected": [
+          "Farah Sheikh"
+        ],
+        "needed_from": [
+          "Priya Nair"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:00:55",
+            "speaker": "Priya Nair",
+            "quote": "Ah, yes, that's mine. I'll fix the postcode validation today, before lunch."
+          },
+          {
+            "timestamp": "00:01:02",
+            "speaker": "Farah Sheikh",
+            "quote": "Thanks. Once that's in I'll rerun that case this afternoon."
+          }
+        ]
+      },
+      {
+        "description": "Karan Malhotra cannot finish payment failure handling until the team decides whether retry ownership belongs to the team or SamplePay.",
+        "affected": [
+          "Karan Malhotra"
+        ],
+        "needed_from": [
+          "Rohan Desai",
+          "Ananya Iyer"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:01:43",
+            "speaker": "Karan Malhotra",
+            "quote": "Not a hundred percent. But their documentation doesn't mention automatic retries either. So I need a decision on who owns the retry, us or them, before I can finish the failure handling."
+          },
+          {
+            "timestamp": "00:01:58",
+            "speaker": "Rohan Desai",
+            "quote": "That's not something we should settle in a stand-up. It touches the payment spec, so Ananya has to be in that conversation."
+          }
+        ]
+      },
+      {
+        "description": "Priya Nair's payment failure message design depends on the outcome of the retry-ownership discussion.",
+        "affected": [
+          "Priya Nair"
+        ],
+        "needed_from": [
+          "Rohan Desai",
+          "Ananya Iyer",
+          "Karan Malhotra"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:00:24",
+            "speaker": "Priya Nair",
+            "quote": "No blocker right now, but I'll need to know what to show the customer when a payment fails. I can build the layout without it."
+          },
+          {
+            "timestamp": "00:02:08",
+            "speaker": "Priya Nair",
+            "quote": "Agreed, it needs a separate discussion with the architect. My failure message depends on the answer too."
+          }
+        ]
+      },
+      {
+        "description": "Farah Sheikh's ability to test payment failure behavior depends on the team documenting which failures are retried after the decision is made.",
+        "affected": [
+          "Farah Sheikh"
+        ],
+        "needed_from": [
+          "Rohan Desai",
+          "Ananya Iyer",
+          "Karan Malhotra"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:02:33",
+            "speaker": "Farah Sheikh",
+            "quote": "One thing from my side. Whatever you decide, please write down which failures get retried. I can't test it otherwise."
+          },
+          {
+            "timestamp": "00:02:42",
+            "speaker": "Rohan Desai",
+            "quote": "Fair point. We'll cover that."
+          }
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      {
+        "description": "Who owns retries for failed payments: the team or SamplePay?",
+        "citations": [
+          {
+            "timestamp": "00:01:43",
+            "speaker": "Karan Malhotra",
+            "quote": "Not a hundred percent. But their documentation doesn't mention automatic retries either. So I need a decision on who owns the retry, us or them, before I can finish the failure handling."
+          }
+        ]
+      },
+      {
+        "description": "What should the customer be shown when a payment fails?",
+        "citations": [
+          {
+            "timestamp": "00:00:24",
+            "speaker": "Priya Nair",
+            "quote": "No blocker right now, but I'll need to know what to show the customer when a payment fails. I can build the layout without it."
+          }
+        ]
+      },
+      {
+        "description": "Which specific payment failure cases should be retried?",
+        "citations": [
+          {
+            "timestamp": "00:02:33",
+            "speaker": "Farah Sheikh",
+            "quote": "One thing from my side. Whatever you decide, please write down which failures get retried. I can't test it otherwise."
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "description": "Payment work is blocked until retry ownership is clarified.",
+        "mitigation": "Hold a separate discussion with Ananya Iyer, Rohan Desai, and Karan Malhotra today if she is available.",
+        "citations": [
+          {
+            "timestamp": "00:01:43",
+            "speaker": "Karan Malhotra",
+            "quote": "Not a hundred percent. But their documentation doesn't mention automatic retries either. So I need a decision on who owns the retry, us or them, before I can finish the failure handling."
+          },
+          {
+            "timestamp": "00:02:17",
+            "speaker": "Rohan Desai",
+            "quote": "Right. So Karan, me and Ananya. Half an hour should be enough. Today if she's free, because this blocks the payment work."
+          }
+        ]
+      },
+      {
+        "description": "The address screen currently has a validation defect: the postcode field accepts five digits.",
+        "mitigation": "Priya Nair said she will fix the postcode validation today before lunch, and Farah Sheikh will rerun the failed case this afternoon.",
+        "citations": [
+          {
+            "timestamp": "00:00:40",
+            "speaker": "Farah Sheikh",
+            "quote": "I ran the regression on the address screen. Eighteen cases, seventeen passed. The one failure is the postcode field, it accepts five digits. I've logged it with the screenshot."
+          },
+          {
+            "timestamp": "00:00:55",
+            "speaker": "Priya Nair",
+            "quote": "Ah, yes, that's mine. I'll fix the postcode validation today, before lunch."
+          },
+          {
+            "timestamp": "00:01:02",
+            "speaker": "Farah Sheikh",
+            "quote": "Thanks. Once that's in I'll rerun that case this afternoon."
+          }
+        ]
+      },
+      {
+        "description": "QA cannot fully test payment failure behavior until retry cases are documented.",
+        "mitigation": "Rohan Desai acknowledged the need and said the team will cover it.",
+        "citations": [
+          {
+            "timestamp": "00:02:33",
+            "speaker": "Farah Sheikh",
+            "quote": "One thing from my side. Whatever you decide, please write down which failures get retried. I can't test it otherwise."
+          },
+          {
+            "timestamp": "00:02:42",
+            "speaker": "Rohan Desai",
+            "quote": "Fair point. We'll cover that."
+          }
+        ]
+      }
+    ],
+    "follow_up_meetings": [
+      {
+        "description": "Separate discussion on payment retry ownership and failure handling because it affects the payment specification and is blocking payment work.",
+        "required_participants": [
+          "Rohan Desai",
+          "Karan Malhotra",
+          "Ananya Iyer"
+        ],
+        "duration_minutes": 30,
+        "preferred_date": "2027-01-04",
+        "citations": [
+          {
+            "timestamp": "00:01:58",
+            "speaker": "Rohan Desai",
+            "quote": "That's not something we should settle in a stand-up. It touches the payment spec, so Ananya has to be in that conversation."
+          },
+          {
+            "timestamp": "00:02:17",
+            "speaker": "Rohan Desai",
+            "quote": "Right. So Karan, me and Ananya. Half an hour should be enough. Today if she's free, because this blocks the payment work."
+          }
+        ]
+      }
+    ],
+    "documentation_impact": []
+  }
+}

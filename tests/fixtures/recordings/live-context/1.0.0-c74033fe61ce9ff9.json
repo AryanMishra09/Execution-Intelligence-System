@@ -1,0 +1,21 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:31.174Z",
+  "output": {
+    "topic": "document upload failures from file size limits and unclear error feedback",
+    "open_points": [
+      "Whether to increase the backend file size limit from 5 MB and to what value",
+      "How to improve user-facing error feedback when uploads fail due to file size"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:47",
+        "kind": "decision_needed",
+        "summary": "A proposal was made to raise the upload limit to 10 MB, but no decision was made.",
+        "for_person": "Karan Malhotra",
+        "handled": false
+      }
+    ]
+  }
+}

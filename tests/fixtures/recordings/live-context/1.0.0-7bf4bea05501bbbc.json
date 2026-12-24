@@ -1,0 +1,27 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:31.448Z",
+  "output": {
+    "topic": "Karan’s wellbeing, support this week, and growth goals",
+    "open_points": [
+      "What small piece of work Karan could lead over the next months"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:10",
+        "kind": "private_matter",
+        "summary": "Karan shared a personal family medical situation while discussing his wellbeing and workload.",
+        "for_person": "Rohan Desai",
+        "handled": true
+      },
+      {
+        "timestamp": "00:00:44",
+        "kind": "missing_date",
+        "summary": "Karan said he wants to lead a small piece of work, but no timing or next step was agreed.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      }
+    ]
+  }
+}

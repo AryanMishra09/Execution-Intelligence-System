@@ -1,0 +1,26 @@
+{
+  "prompt": "document-change@1.3.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-23T18:18:26.110Z",
+  "output": {
+    "summary": "Update payment retry ownership from provider-owned to backend-owned, limit retries to timeouts and provider errors, clarify the retry schedule, and remove the outdated assumption that the provider handles retries.",
+    "edits": [
+      {
+        "find": "| ONB-06 | The payment provider automatically retries a failed payment up to three times. The application does not need its own retry logic. |",
+        "replace": "| ONB-06 | The backend automatically retries an onboarding payment up to three times after the first failure, only for timeouts and provider errors. The retries occur 1 minute, 5 minutes and 15 minutes after the failed attempt that they follow. |",
+        "decision_ids": [
+          "MTG-002-D1",
+          "MTG-002-D2",
+          "MTG-002-D3"
+        ]
+      },
+      {
+        "find": "- The payment provider handles retries, as described in ONB-06.",
+        "replace": "- The backend handles retries, as described in ONB-06.",
+        "decision_ids": [
+          "MTG-002-D1"
+        ]
+      }
+    ]
+  }
+}

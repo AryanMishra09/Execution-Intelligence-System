@@ -1,0 +1,37 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:32.535Z",
+  "output": {
+    "topic": "February release scope and priorities",
+    "open_points": [
+      "Whether 'invite a friend' should be added to the February release",
+      "Which item should be removed if 'invite a friend' is included",
+      "Whether the February release date can still be kept if notification work is required",
+      "Decision on the wording of the emails"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:16",
+        "kind": "scope_change",
+        "summary": "Meera proposed adding 'invite a friend' to the already agreed February release scope.",
+        "for_person": "Meera Kulkarni",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:26",
+        "kind": "blocker",
+        "summary": "'Invite a friend' depends on notification work before Priya can build the new screen.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:34",
+        "kind": "decision_needed",
+        "summary": "The team needs to decide whether to slip the date or remove something else if 'invite a friend' is added.",
+        "for_person": "Meera Kulkarni",
+        "handled": false
+      }
+    ]
+  }
+}

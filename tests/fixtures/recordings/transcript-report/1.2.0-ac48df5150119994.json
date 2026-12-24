@@ -1,0 +1,315 @@
+{
+  "prompt": "transcript-report@1.2.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-23T17:52:57.101Z",
+  "output": {
+    "metadata": {
+      "meeting_id": "MTG-007",
+      "date": "2027-01-08",
+      "meeting_type": "Product discussion",
+      "participants": [
+        "Meera Kulkarni",
+        "Ananya Iyer",
+        "Priya Nair",
+        "Nikhil Rao"
+      ],
+      "project": "Customer Onboarding"
+    },
+    "objective": "Discuss how long to retain partially completed onboarding progress when a customer leaves before finishing.",
+    "executive_summary": "The group discussed retention periods for partially completed onboarding data. Current behavior is that no progress is saved. Meera Kulkarni initially preferred keeping progress for thirty days, while Ananya Iyer preferred seven days because of concerns about holding identity documents for non-customers. Priya Nair proposed a split approach: retain form data for thirty days but uploaded documents for seven days. Meera leaned toward that split option, but no decision was made in the meeting. Next steps are to review limited survey return data and revisit the question the following week; privacy/legal review is also needed before agreeing to the split approach.",
+    "discussion_topics": [
+      {
+        "topic": "Current state of saved onboarding progress",
+        "summary": "The team confirmed that partially completed onboarding is not currently saved, so customers who leave midway must restart from the first screen.",
+        "citations": [
+          {
+            "timestamp": "00:00:14",
+            "speaker": "Priya Nair",
+            "quote": "Right now we don't keep anything. They start again from the first screen."
+          }
+        ]
+      },
+      {
+        "topic": "Retention period options for partial onboarding data",
+        "summary": "Meera Kulkarni first proposed keeping saved progress for thirty days to reduce drop-off. Ananya Iyer pushed back, preferring seven days because longer retention would mean holding identity documents for people who may never become customers. Priya Nair then proposed a split model: retain form data for thirty days but uploaded documents for seven days. Meera said she preferred that split over seven days for everything, while Ananya said it could work but did not approve it and wanted privacy review first.",
+        "citations": [
+          {
+            "timestamp": "00:00:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "That's a big drop-off point. I'd like thirty days."
+          },
+          {
+            "timestamp": "00:00:26",
+            "speaker": "Ananya Iyer",
+            "quote": "Thirty days is long. We'd be holding identity documents for people who may never become customers."
+          },
+          {
+            "timestamp": "00:00:37",
+            "speaker": "Ananya Iyer",
+            "quote": "Seven days. Most people who come back will do it within a week."
+          },
+          {
+            "timestamp": "00:00:56",
+            "speaker": "Priya Nair",
+            "quote": "What if we keep the form for thirty days and the documents for seven? The customer would only upload the files again."
+          },
+          {
+            "timestamp": "00:01:06",
+            "speaker": "Meera Kulkarni",
+            "quote": "That's interesting. I like it more than seven for everything."
+          },
+          {
+            "timestamp": "00:01:12",
+            "speaker": "Ananya Iyer",
+            "quote": "It could work. But then we have two clean-up rules, and I'd want to check the privacy side before saying yes."
+          }
+        ]
+      },
+      {
+        "topic": "Evidence and validation for the retention choice",
+        "summary": "The participants acknowledged that the suggested seven-day behavior was not based on confirmed evidence. Nikhil Rao said he could check survey data, but noted the sample is small. The group agreed to revisit the topic next week after that input.",
+        "citations": [
+          {
+            "timestamp": "00:00:44",
+            "speaker": "Meera Kulkarni",
+            "quote": "Do we know that, or are we guessing?"
+          },
+          {
+            "timestamp": "00:00:47",
+            "speaker": "Ananya Iyer",
+            "quote": "Guessing, honestly."
+          },
+          {
+            "timestamp": "00:00:50",
+            "speaker": "Nikhil Rao",
+            "quote": "I can check the test survey, but that's a small sample."
+          },
+          {
+            "timestamp": "00:01:47",
+            "speaker": "Nikhil Rao",
+            "quote": "I'll pull the return numbers from the survey by Tuesday. That might help."
+          },
+          {
+            "timestamp": "00:01:53",
+            "speaker": "Meera Kulkarni",
+            "quote": "Yes, please. Let's pick this up again next week."
+          }
+        ]
+      },
+      {
+        "topic": "Implementation and dependency considerations",
+        "summary": "Nikhil Rao asked what retention period to build for, but Meera did not commit to a choice in this meeting. Priya Nair stated the retention choice would not affect her screens during the current week. Ananya also noted that the split approach would require checking privacy/legal implications and that she was unsure who the right legal contact was.",
+        "citations": [
+          {
+            "timestamp": "00:01:22",
+            "speaker": "Meera Kulkarni",
+            "quote": "Who checks that?"
+          },
+          {
+            "timestamp": "00:01:24",
+            "speaker": "Ananya Iyer",
+            "quote": "Probably legal. I'm not sure who the right person is."
+          },
+          {
+            "timestamp": "00:01:30",
+            "speaker": "Nikhil Rao",
+            "quote": "So should I build for seven or thirty?"
+          },
+          {
+            "timestamp": "00:01:34",
+            "speaker": "Meera Kulkarni",
+            "quote": "I'm leaning towards the split. But let me think about it, I don't want to commit today."
+          },
+          {
+            "timestamp": "00:01:42",
+            "speaker": "Priya Nair",
+            "quote": "Either way it doesn't change my screens this week."
+          }
+        ]
+      }
+    ],
+    "key_observations": [
+      {
+        "description": "Current onboarding does not preserve partial progress; users restart from the beginning if they leave midway.",
+        "citations": [
+          {
+            "timestamp": "00:00:14",
+            "speaker": "Priya Nair",
+            "quote": "Right now we don't keep anything. They start again from the first screen."
+          }
+        ]
+      },
+      {
+        "description": "The main trade-off discussed was reducing drop-off versus minimizing retention of identity documents for people who may never become customers.",
+        "citations": [
+          {
+            "timestamp": "00:00:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "That's a big drop-off point. I'd like thirty days."
+          },
+          {
+            "timestamp": "00:00:26",
+            "speaker": "Ananya Iyer",
+            "quote": "Thirty days is long. We'd be holding identity documents for people who may never become customers."
+          }
+        ]
+      },
+      {
+        "description": "The proposed seven-day return window was acknowledged as a guess rather than evidence-based.",
+        "citations": [
+          {
+            "timestamp": "00:00:44",
+            "speaker": "Meera Kulkarni",
+            "quote": "Do we know that, or are we guessing?"
+          },
+          {
+            "timestamp": "00:00:47",
+            "speaker": "Ananya Iyer",
+            "quote": "Guessing, honestly."
+          }
+        ]
+      },
+      {
+        "description": "A split retention model was discussed: keep form data for thirty days and uploaded documents for seven days.",
+        "citations": [
+          {
+            "timestamp": "00:00:56",
+            "speaker": "Priya Nair",
+            "quote": "What if we keep the form for thirty days and the documents for seven? The customer would only upload the files again."
+          }
+        ]
+      }
+    ],
+    "decisions": [],
+    "action_items": [
+      {
+        "action": "Pull return numbers from the survey to inform the retention-period discussion.",
+        "owner": "Nikhil Rao",
+        "due": "2027-01-12",
+        "commitment": "firm",
+        "needs": "Survey data is only a small sample.",
+        "citations": [
+          {
+            "timestamp": "00:01:47",
+            "speaker": "Nikhil Rao",
+            "quote": "I'll pull the return numbers from the survey by Tuesday. That might help."
+          },
+          {
+            "timestamp": "00:00:50",
+            "speaker": "Nikhil Rao",
+            "quote": "I can check the test survey, but that's a small sample."
+          }
+        ]
+      }
+    ],
+    "dependencies": [],
+    "unresolved_questions": [
+      {
+        "description": "How long should partially completed onboarding form data be retained after a customer leaves midway: seven days, thirty days, or another period?",
+        "citations": [
+          {
+            "timestamp": "00:00:05",
+            "speaker": "Meera Kulkarni",
+            "quote": "If a customer leaves halfway through onboarding, how long do we keep what they've filled in?"
+          },
+          {
+            "timestamp": "00:00:37",
+            "speaker": "Ananya Iyer",
+            "quote": "Seven days. Most people who come back will do it within a week."
+          },
+          {
+            "timestamp": "00:00:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "That's a big drop-off point. I'd like thirty days."
+          }
+        ]
+      },
+      {
+        "description": "Should uploaded identity documents be retained for a different period from form data, such as seven days for documents and thirty days for form data?",
+        "citations": [
+          {
+            "timestamp": "00:00:56",
+            "speaker": "Priya Nair",
+            "quote": "What if we keep the form for thirty days and the documents for seven? The customer would only upload the files again."
+          },
+          {
+            "timestamp": "00:01:34",
+            "speaker": "Meera Kulkarni",
+            "quote": "I'm leaning towards the split. But let me think about it, I don't want to commit today."
+          }
+        ]
+      },
+      {
+        "description": "Who is the correct legal or privacy reviewer to confirm whether the split retention approach is acceptable?",
+        "citations": [
+          {
+            "timestamp": "00:01:22",
+            "speaker": "Meera Kulkarni",
+            "quote": "Who checks that?"
+          },
+          {
+            "timestamp": "00:01:24",
+            "speaker": "Ananya Iyer",
+            "quote": "Probably legal. I'm not sure who the right person is."
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "description": "Retaining identity documents for longer periods may create privacy concerns, especially for people who never become customers.",
+        "mitigation": null,
+        "citations": [
+          {
+            "timestamp": "00:00:26",
+            "speaker": "Ananya Iyer",
+            "quote": "Thirty days is long. We'd be holding identity documents for people who may never become customers."
+          }
+        ]
+      },
+      {
+        "description": "The retention decision may be made using limited evidence because the available survey data is from a small sample.",
+        "mitigation": null,
+        "citations": [
+          {
+            "timestamp": "00:00:50",
+            "speaker": "Nikhil Rao",
+            "quote": "I can check the test survey, but that's a small sample."
+          }
+        ]
+      },
+      {
+        "description": "If the split retention approach is chosen, privacy review is still needed before agreement.",
+        "mitigation": "Check the privacy side before agreeing to the split approach.",
+        "citations": [
+          {
+            "timestamp": "00:01:12",
+            "speaker": "Ananya Iyer",
+            "quote": "It could work. But then we have two clean-up rules, and I'd want to check the privacy side before saying yes."
+          }
+        ]
+      }
+    ],
+    "follow_up_meetings": [
+      {
+        "description": "Revisit and decide the retention period for partially completed onboarding data after reviewing survey return numbers.",
+        "required_participants": [
+          "Meera Kulkarni",
+          "Ananya Iyer",
+          "Priya Nair",
+          "Nikhil Rao"
+        ],
+        "duration_minutes": null,
+        "preferred_date": null,
+        "citations": [
+          {
+            "timestamp": "00:01:53",
+            "speaker": "Meera Kulkarni",
+            "quote": "Yes, please. Let's pick this up again next week."
+          }
+        ]
+      }
+    ],
+    "documentation_impact": []
+  }
+}

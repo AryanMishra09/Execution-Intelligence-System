@@ -1,0 +1,36 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:32.871Z",
+  "output": {
+    "topic": "release date and scope readiness for rollout to new customers",
+    "open_points": [
+      "What release date to commit to for new customers: Friday the twenty-second or Wednesday the twenty-seventh.",
+      "Whether the payment changes will reach QA on the thirteenth as assumed.",
+      "Whether the retry logic will be stable enough for release."
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:15",
+        "kind": "disagreement",
+        "summary": "Farah does not support the twenty-second release date and prefers the twenty-seventh.",
+        "for_person": "Meera Kulkarni",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:35",
+        "kind": "recurring_problem",
+        "summary": "Farah says the last two payment drops were late, making the current schedule risky.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:44",
+        "kind": "vague_update",
+        "summary": "Rohan says the code will be ready but cannot clearly confirm stability of the retry logic.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      }
+    ]
+  }
+}

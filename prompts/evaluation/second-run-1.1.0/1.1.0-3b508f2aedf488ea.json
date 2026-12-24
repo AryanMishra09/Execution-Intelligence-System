@@ -1,0 +1,587 @@
+{
+  "prompt": "transcript-report@1.1.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-23T18:16:57.561Z",
+  "output": {
+    "metadata": {
+      "meeting_id": "MTG-002",
+      "date": "2027-01-04",
+      "meeting_type": "Technical discussion",
+      "participants": [
+        "Ananya Iyer",
+        "Rohan Desai",
+        "Karan Malhotra"
+      ],
+      "project": "Customer Onboarding"
+    },
+    "objective": "Clarify who owns payment retry logic for onboarding payments, define which failures should be retried and how, identify open questions about idempotency with SamplePay, and capture required document updates.",
+    "executive_summary": "The group agreed that payment retries will be owned by the backend, not SamplePay or the app. Retries will apply only to timeouts and provider errors; declined payments such as insufficient balance or blocked cards will not be retried and should fail immediately. The retry schedule was agreed as three retries after the first failure, at 1, 5, and 15 minutes. The group also agreed that all attempts for the same payment must use one idempotency key per payment. An open question remains on how long SamplePay retains idempotency keys, because that could affect duplicate-charge protection on later retries. Karan will ask SamplePay support and will draft the retry section for the payment specification, after which Ananya will review it. The PRD assumption that the provider performs automatic retries was identified as outdated and should be proposed to Meera for correction. Customer-facing pending/failure wording during the retry window was explicitly left unresolved for Meera and Priya.",
+    "discussion_topics": [
+      {
+        "topic": "Current PRD assumption about provider retries is outdated",
+        "summary": "The team noted that the PRD currently says the app needs no retry logic because the provider retries automatically three times, but Karan's sandbox testing and Ananya's comments indicate SamplePay does not retry failed payments. The group treated the existing PRD assumption as out of date.",
+        "citations": [
+          {
+            "timestamp": "00:00:19",
+            "speaker": "Karan Malhotra",
+            "quote": "Yes. I forced twelve failures in the sandbox on Thursday. I waited two hours. None of them were retried by SamplePay."
+          },
+          {
+            "timestamp": "00:00:33",
+            "speaker": "Ananya Iyer",
+            "quote": "And the PRD says they retry three times automatically."
+          },
+          {
+            "timestamp": "00:00:44",
+            "speaker": "Ananya Iyer",
+            "quote": "I think that line came from the provider we looked at before SamplePay. SamplePay reports the result and stops there. So the assumption is out of date."
+          }
+        ]
+      },
+      {
+        "topic": "Ownership of retry logic moved from initial app idea to backend decision",
+        "summary": "Karan initially suggested handling retries in the app because the customer is already present and can press again. Ananya objected that app closure could lose state and quick repeated taps could cause double charges. Karan then changed his mind, and the group agreed that the backend should own retries.",
+        "citations": [
+          {
+            "timestamp": "00:01:05",
+            "speaker": "Karan Malhotra",
+            "quote": "My first thought was the app. The customer is already there, they press the button again, and it's simple."
+          },
+          {
+            "timestamp": "00:01:15",
+            "speaker": "Ananya Iyer",
+            "quote": "I don't like that. If the app closes halfway we lose track of the attempt, and two quick taps can charge someone twice."
+          },
+          {
+            "timestamp": "00:01:27",
+            "speaker": "Karan Malhotra",
+            "quote": "Hmm. Yes, the double charge worries me too. Okay, I change my mind. Backend is safer."
+          },
+          {
+            "timestamp": "00:01:36",
+            "speaker": "Rohan Desai",
+            "quote": "Then let's say it clearly. The backend owns retries, not the provider and not the app. Ananya, are you fine with that?"
+          }
+        ]
+      },
+      {
+        "topic": "Retry eligibility and immediate failure cases",
+        "summary": "The group agreed that only timeouts and provider errors should be retried. Failures such as insufficient balance, blocked card, or declined card should not be retried because retrying would not change the result. Those failures should be shown to the customer immediately so another payment method can be used.",
+        "citations": [
+          {
+            "timestamp": "00:01:53",
+            "speaker": "Ananya Iyer",
+            "quote": "Now, not every failure should be retried. A timeout or a provider error, yes. An insufficient balance or a blocked card, no. Trying again won't change the answer."
+          },
+          {
+            "timestamp": "00:02:09",
+            "speaker": "Karan Malhotra",
+            "quote": "So retry only on timeouts and provider errors. A declined card fails straight away."
+          },
+          {
+            "timestamp": "00:02:17",
+            "speaker": "Ananya Iyer",
+            "quote": "Yes. And the customer should see that immediately, so they can use another method."
+          }
+        ]
+      },
+      {
+        "topic": "Retry count and schedule",
+        "summary": "Karan preferred five attempts to improve recovery if the provider stayed down, while Ananya objected that this would keep a user waiting too long during onboarding and preferred three. The final agreed position was three retries after the first failure, scheduled at 1 minute, 5 minutes, and 15 minutes.",
+        "citations": [
+          {
+            "timestamp": "00:02:25",
+            "speaker": "Rohan Desai",
+            "quote": "How many attempts? The PRD said three."
+          },
+          {
+            "timestamp": "00:02:29",
+            "speaker": "Karan Malhotra",
+            "quote": "I'd go with five. It gives us a better chance if the provider is down for a while."
+          },
+          {
+            "timestamp": "00:02:36",
+            "speaker": "Ananya Iyer",
+            "quote": "Five is a long wait for someone sitting on an onboarding screen. I'd keep three."
+          },
+          {
+            "timestamp": "00:02:47",
+            "speaker": "Ananya Iyer",
+            "quote": "One minute, then five, then fifteen. So three retries after the first failure, and it's done in about twenty minutes."
+          },
+          {
+            "timestamp": "00:02:58",
+            "speaker": "Karan Malhotra",
+            "quote": "Okay. Three retries at one, five and fifteen minutes. I can live with that."
+          }
+        ]
+      },
+      {
+        "topic": "Idempotency requirement and open question about SamplePay retention",
+        "summary": "The group agreed that every attempt for the same payment must use the same idempotency key, with one key per payment rather than one per attempt. Karan confirmed SamplePay accepts an idempotency key, but the retention duration is unknown. The team treated this as important because short retention could allow a later retry to double charge the customer.",
+        "citations": [
+          {
+            "timestamp": "00:03:11",
+            "speaker": "Ananya Iyer",
+            "quote": "Every attempt for the same payment has to carry the same idempotency key. One key per payment, not one per attempt. This is the part I care about most."
+          },
+          {
+            "timestamp": "00:03:24",
+            "speaker": "Karan Malhotra",
+            "quote": "SamplePay accepts a key in the request, I've seen the field. What I don't know is how long they remember it."
+          },
+          {
+            "timestamp": "00:03:33",
+            "speaker": "Ananya Iyer",
+            "quote": "That matters. If they forget it after ten minutes, our third retry could charge twice."
+          }
+        ]
+      },
+      {
+        "topic": "Specification and PRD updates needed",
+        "summary": "The team noted that the payment specification currently lacks retry behavior. Ananya asked Karan to draft the retry section because he knows the detail, and she will review it. They also noted that the PRD needs correction, but because it is Meera's document, any change must be proposed to her for approval rather than edited directly.",
+        "citations": [
+          {
+            "timestamp": "00:03:50",
+            "speaker": "Rohan Desai",
+            "quote": "Thanks. Now the documents. The payment spec has nothing on retries at the moment."
+          },
+          {
+            "timestamp": "00:03:57",
+            "speaker": "Ananya Iyer",
+            "quote": "It's my document, but Karan knows the detail. Karan, could you draft the retry section, and I'll review it?"
+          },
+          {
+            "timestamp": "00:04:30",
+            "speaker": "Ananya Iyer",
+            "quote": "And the PRD needs correcting as well. That's Meera's document, so she has to approve the change."
+          },
+          {
+            "timestamp": "00:04:38",
+            "speaker": "Rohan Desai",
+            "quote": "Yes. The change should be proposed to her, not just edited."
+          }
+        ]
+      },
+      {
+        "topic": "Customer-facing status during retry window remains unresolved",
+        "summary": "Karan raised a risk that during the roughly twenty-minute retry window, a customer may start a new payment if the screen simply shows failure. Ananya suggested the state should show as pending, but the wording was explicitly left for Meera and Priya as a product question and was not decided in this meeting.",
+        "citations": [
+          {
+            "timestamp": "00:04:44",
+            "speaker": "Karan Malhotra",
+            "quote": "One risk. During the twenty minutes, what does the customer see? If the screen just says failed, they'll start a new payment."
+          },
+          {
+            "timestamp": "00:04:55",
+            "speaker": "Ananya Iyer",
+            "quote": "Then it should show as pending. But the wording is a product question, that's for Meera and Priya."
+          },
+          {
+            "timestamp": "00:05:04",
+            "speaker": "Rohan Desai",
+            "quote": "Let's leave the wording open and pass it to them. We're not deciding it here."
+          }
+        ]
+      }
+    ],
+    "key_observations": [
+      {
+        "description": "Sandbox testing found no automatic retries by SamplePay across twelve forced failures over two hours.",
+        "citations": [
+          {
+            "timestamp": "00:00:19",
+            "speaker": "Karan Malhotra",
+            "quote": "Yes. I forced twelve failures in the sandbox on Thursday. I waited two hours. None of them were retried by SamplePay."
+          }
+        ]
+      },
+      {
+        "description": "The team considered duplicate charging a key risk if retry handling is done in the app or if idempotency key retention by SamplePay is shorter than the retry window.",
+        "citations": [
+          {
+            "timestamp": "00:01:15",
+            "speaker": "Ananya Iyer",
+            "quote": "I don't like that. If the app closes halfway we lose track of the attempt, and two quick taps can charge someone twice."
+          },
+          {
+            "timestamp": "00:03:33",
+            "speaker": "Ananya Iyer",
+            "quote": "That matters. If they forget it after ten minutes, our third retry could charge twice."
+          }
+        ]
+      },
+      {
+        "description": "Farah had already asked for explicit documentation of retryable and non-retryable failures, and Karan agreed to add that as a table in the spec draft.",
+        "citations": [
+          {
+            "timestamp": "00:04:18",
+            "speaker": "Rohan Desai",
+            "quote": "Include the list of failures we retry and the ones we don't. Farah asked for that this morning."
+          },
+          {
+            "timestamp": "00:04:26",
+            "speaker": "Karan Malhotra",
+            "quote": "Sure, I'll put it in as a table."
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "statement": "The backend will own payment retries; retries will not be handled by SamplePay or by the app.",
+        "rationale": "The team concluded SamplePay does not retry automatically, and app-owned retries risk lost state and duplicate charges if the app closes or a user taps twice.",
+        "decision_makers": [
+          "Rohan Desai",
+          "Ananya Iyer",
+          "Karan Malhotra"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:01:36",
+            "speaker": "Rohan Desai",
+            "quote": "Then let's say it clearly. The backend owns retries, not the provider and not the app. Ananya, are you fine with that?"
+          },
+          {
+            "timestamp": "00:01:46",
+            "speaker": "Ananya Iyer",
+            "quote": "Yes, agreed. The backend owns it."
+          },
+          {
+            "timestamp": "00:01:50",
+            "speaker": "Karan Malhotra",
+            "quote": "Agreed."
+          }
+        ]
+      },
+      {
+        "statement": "Retries will be attempted only for timeouts and provider errors. Declined or non-transient failures such as insufficient balance or blocked card will not be retried and should fail immediately.",
+        "rationale": "The group agreed that retrying non-transient failures would not change the outcome and the customer should be informed immediately so another payment method can be used.",
+        "decision_makers": [
+          "Ananya Iyer",
+          "Rohan Desai",
+          "Karan Malhotra"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:01:53",
+            "speaker": "Ananya Iyer",
+            "quote": "Now, not every failure should be retried. A timeout or a provider error, yes. An insufficient balance or a blocked card, no. Trying again won't change the answer."
+          },
+          {
+            "timestamp": "00:02:09",
+            "speaker": "Karan Malhotra",
+            "quote": "So retry only on timeouts and provider errors. A declined card fails straight away."
+          },
+          {
+            "timestamp": "00:02:17",
+            "speaker": "Ananya Iyer",
+            "quote": "Yes. And the customer should see that immediately, so they can use another method."
+          }
+        ]
+      },
+      {
+        "statement": "The system will perform three retries after the first failure, scheduled at 1 minute, 5 minutes, and 15 minutes.",
+        "rationale": "Karan initially preferred five attempts, but the final agreed position was three retries to avoid keeping a customer waiting too long during onboarding while still allowing recovery from transient provider issues.",
+        "decision_makers": [
+          "Rohan Desai",
+          "Ananya Iyer",
+          "Karan Malhotra"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:02:47",
+            "speaker": "Ananya Iyer",
+            "quote": "One minute, then five, then fifteen. So three retries after the first failure, and it's done in about twenty minutes."
+          },
+          {
+            "timestamp": "00:02:58",
+            "speaker": "Karan Malhotra",
+            "quote": "Okay. Three retries at one, five and fifteen minutes. I can live with that."
+          },
+          {
+            "timestamp": "00:03:06",
+            "speaker": "Rohan Desai",
+            "quote": "Good, that's decided."
+          }
+        ]
+      },
+      {
+        "statement": "All attempts for the same payment must use the same idempotency key, with one key per payment rather than one key per retry attempt.",
+        "rationale": "The group wanted to reduce the risk of duplicate charging across retries for the same payment.",
+        "decision_makers": [
+          "Ananya Iyer",
+          "Rohan Desai",
+          "Karan Malhotra"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:03:11",
+            "speaker": "Ananya Iyer",
+            "quote": "Every attempt for the same payment has to carry the same idempotency key. One key per payment, not one per attempt. This is the part I care about most."
+          },
+          {
+            "timestamp": "00:05:11",
+            "speaker": "Rohan Desai",
+            "quote": "So, to repeat. Backend owns retries. Only timeouts and provider errors. Three retries at one, five and fifteen minutes. One key per payment. Karan drafts, Ananya reviews."
+          },
+          {
+            "timestamp": "00:05:27",
+            "speaker": "Ananya Iyer",
+            "quote": "Yes, that's right."
+          }
+        ]
+      }
+    ],
+    "action_items": [
+      {
+        "action": "Ask SamplePay support how long they retain idempotency keys and share the answer.",
+        "owner": "Karan Malhotra",
+        "due": "2027-01-04",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:03:41",
+            "speaker": "Rohan Desai",
+            "quote": "So that's an open question for SamplePay. Who's asking?"
+          },
+          {
+            "timestamp": "00:03:45",
+            "speaker": "Karan Malhotra",
+            "quote": "I'll ask their support today and share the answer."
+          }
+        ]
+      },
+      {
+        "action": "Draft the retry section of the payment specification, including a table of retryable and non-retryable failures.",
+        "owner": "Karan Malhotra",
+        "due": "2027-01-05, end of day",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:03:57",
+            "speaker": "Ananya Iyer",
+            "quote": "It's my document, but Karan knows the detail. Karan, could you draft the retry section, and I'll review it?"
+          },
+          {
+            "timestamp": "00:04:06",
+            "speaker": "Karan Malhotra",
+            "quote": "Yes, I'll draft the retry section of the payment spec by end of day tomorrow."
+          },
+          {
+            "timestamp": "00:04:18",
+            "speaker": "Rohan Desai",
+            "quote": "Include the list of failures we retry and the ones we don't. Farah asked for that this morning."
+          },
+          {
+            "timestamp": "00:04:26",
+            "speaker": "Karan Malhotra",
+            "quote": "Sure, I'll put it in as a table."
+          }
+        ]
+      },
+      {
+        "action": "Review Karan's draft of the retry section in the payment specification.",
+        "owner": "Ananya Iyer",
+        "due": "2027-01-06, noon",
+        "commitment": "firm",
+        "needs": "Needs Karan Malhotra's draft first.",
+        "citations": [
+          {
+            "timestamp": "00:03:57",
+            "speaker": "Ananya Iyer",
+            "quote": "It's my document, but Karan knows the detail. Karan, could you draft the retry section, and I'll review it?"
+          },
+          {
+            "timestamp": "00:04:13",
+            "speaker": "Ananya Iyer",
+            "quote": "Then I'll review it by Wednesday noon."
+          }
+        ]
+      },
+      {
+        "action": "Propose a PRD correction to Meera Kulkarni to remove or correct the outdated assumption that the provider automatically retries payments.",
+        "owner": null,
+        "due": null,
+        "commitment": "unassigned",
+        "needs": "No owner accepted this work in the meeting. The proposal must go to Meera Kulkarni for approval.",
+        "citations": [
+          {
+            "timestamp": "00:04:30",
+            "speaker": "Ananya Iyer",
+            "quote": "And the PRD needs correcting as well. That's Meera's document, so she has to approve the change."
+          },
+          {
+            "timestamp": "00:04:38",
+            "speaker": "Rohan Desai",
+            "quote": "Yes. The change should be proposed to her, not just edited."
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "description": "Ananya Iyer's review of the retry section depends on Karan Malhotra first drafting that section.",
+        "affected": [
+          "Ananya Iyer"
+        ],
+        "needed_from": [
+          "Karan Malhotra"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:03:57",
+            "speaker": "Ananya Iyer",
+            "quote": "It's my document, but Karan knows the detail. Karan, could you draft the retry section, and I'll review it?"
+          },
+          {
+            "timestamp": "00:04:13",
+            "speaker": "Ananya Iyer",
+            "quote": "Then I'll review it by Wednesday noon."
+          }
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      {
+        "description": "How long does SamplePay retain idempotency keys for duplicate-charge protection?",
+        "citations": [
+          {
+            "timestamp": "00:03:24",
+            "speaker": "Karan Malhotra",
+            "quote": "SamplePay accepts a key in the request, I've seen the field. What I don't know is how long they remember it."
+          },
+          {
+            "timestamp": "00:03:41",
+            "speaker": "Rohan Desai",
+            "quote": "So that's an open question for SamplePay. Who's asking?"
+          }
+        ]
+      },
+      {
+        "description": "What customer-facing wording should be shown during the retry window while payment is still pending?",
+        "citations": [
+          {
+            "timestamp": "00:04:44",
+            "speaker": "Karan Malhotra",
+            "quote": "One risk. During the twenty minutes, what does the customer see? If the screen just says failed, they'll start a new payment."
+          },
+          {
+            "timestamp": "00:04:55",
+            "speaker": "Ananya Iyer",
+            "quote": "Then it should show as pending. But the wording is a product question, that's for Meera and Priya."
+          },
+          {
+            "timestamp": "00:05:04",
+            "speaker": "Rohan Desai",
+            "quote": "Let's leave the wording open and pass it to them. We're not deciding it here."
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "description": "If SamplePay does not retain idempotency keys long enough, a later retry could charge the customer twice.",
+        "mitigation": "Ask SamplePay support how long they remember idempotency keys.",
+        "citations": [
+          {
+            "timestamp": "00:03:24",
+            "speaker": "Karan Malhotra",
+            "quote": "SamplePay accepts a key in the request, I've seen the field. What I don't know is how long they remember it."
+          },
+          {
+            "timestamp": "00:03:33",
+            "speaker": "Ananya Iyer",
+            "quote": "That matters. If they forget it after ten minutes, our third retry could charge twice."
+          },
+          {
+            "timestamp": "00:03:45",
+            "speaker": "Karan Malhotra",
+            "quote": "I'll ask their support today and share the answer."
+          }
+        ]
+      },
+      {
+        "description": "During the retry window, customers may start a new payment if the UI shows the payment as failed instead of pending.",
+        "mitigation": "Ananya Iyer suggested showing the payment as pending, but final wording was left for Meera Kulkarni and Priya Nair.",
+        "citations": [
+          {
+            "timestamp": "00:04:44",
+            "speaker": "Karan Malhotra",
+            "quote": "One risk. During the twenty minutes, what does the customer see? If the screen just says failed, they'll start a new payment."
+          },
+          {
+            "timestamp": "00:04:55",
+            "speaker": "Ananya Iyer",
+            "quote": "Then it should show as pending. But the wording is a product question, that's for Meera and Priya."
+          }
+        ]
+      }
+    ],
+    "follow_up_meetings": [],
+    "documentation_impact": [
+      {
+        "destination": "technical_specification",
+        "document": "SPEC-PAY-001",
+        "section": "Payment retry behavior",
+        "change": "Add backend-owned retry behavior for onboarding payments: retry only on timeouts and provider errors; do not retry declined or non-transient failures such as insufficient balance or blocked card; schedule three retries after the first failure at 1, 5, and 15 minutes; require one idempotency key per payment across all retry attempts; include a table of retryable and non-retryable failures.",
+        "citations": [
+          {
+            "timestamp": "00:03:50",
+            "speaker": "Rohan Desai",
+            "quote": "Thanks. Now the documents. The payment spec has nothing on retries at the moment."
+          },
+          {
+            "timestamp": "00:02:47",
+            "speaker": "Ananya Iyer",
+            "quote": "One minute, then five, then fifteen. So three retries after the first failure, and it's done in about twenty minutes."
+          },
+          {
+            "timestamp": "00:03:11",
+            "speaker": "Ananya Iyer",
+            "quote": "Every attempt for the same payment has to carry the same idempotency key. One key per payment, not one per attempt. This is the part I care about most."
+          },
+          {
+            "timestamp": "00:04:18",
+            "speaker": "Rohan Desai",
+            "quote": "Include the list of failures we retry and the ones we don't. Farah asked for that this morning."
+          }
+        ]
+      },
+      {
+        "destination": "product_requirement",
+        "document": "PRD-ONB-001",
+        "section": "First payment",
+        "change": "Correct the outdated assumption that the payment provider automatically retries failed payments and that the app therefore needs no retry logic. The agreed behavior is that backend-owned retries apply only to timeouts and provider errors, with three retries after the first failure at 1, 5, and 15 minutes.",
+        "citations": [
+          {
+            "timestamp": "00:00:33",
+            "speaker": "Ananya Iyer",
+            "quote": "And the PRD says they retry three times automatically."
+          },
+          {
+            "timestamp": "00:00:38",
+            "speaker": "Karan Malhotra",
+            "quote": "Right. The PRD says the app needs no retry logic because of that."
+          },
+          {
+            "timestamp": "00:00:44",
+            "speaker": "Ananya Iyer",
+            "quote": "I think that line came from the provider we looked at before SamplePay. SamplePay reports the result and stops there. So the assumption is out of date."
+          },
+          {
+            "timestamp": "00:04:30",
+            "speaker": "Ananya Iyer",
+            "quote": "And the PRD needs correcting as well. That's Meera's document, so she has to approve the change."
+          }
+        ]
+      }
+    ]
+  }
+}

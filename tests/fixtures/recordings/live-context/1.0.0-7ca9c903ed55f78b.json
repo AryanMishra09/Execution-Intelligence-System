@@ -1,0 +1,13 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:34.198Z",
+  "output": {
+    "topic": "retro on process improvements: test cards and earlier acceptance criteria",
+    "open_points": [
+      "Who will own and maintain the shared list and test cards process?",
+      "How to ensure acceptance criteria are written earlier next time."
+    ],
+    "signals": []
+  }
+}

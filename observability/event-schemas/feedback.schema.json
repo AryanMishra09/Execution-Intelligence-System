@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Feedback record",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provided_by",
+    "capability",
+    "goal",
+    "expected",
+    "happened",
+    "worked_well",
+    "did_not_work",
+    "difficult",
+    "manual_intervention",
+    "missing",
+    "frequency",
+    "impact",
+    "suggestion",
+    "evidence"
+  ],
+  "properties": {
+    "provided_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Who gave the feedback"
+    },
+    "capability": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What they were using"
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What they were trying to do"
+    },
+    "expected": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What they expected"
+    },
+    "happened": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What actually happened"
+    },
+    "worked_well": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What worked well"
+    },
+    "did_not_work": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What did not work"
+    },
+    "difficult": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What was difficult"
+    },
+    "manual_intervention": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What had to be done by hand"
+    },
+    "missing": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What was missing"
+    },
+    "frequency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "How often it happens"
+    },
+    "impact": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Effect on the work"
+    },
+    "suggestion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Suggested improvement"
+    },
+    "evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Evidence, such as a report, quote or event"
+    }
+  }
+}

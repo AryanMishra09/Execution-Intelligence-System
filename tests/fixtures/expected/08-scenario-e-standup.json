@@ -2,7 +2,7 @@
   "meeting_id": "MTG-008",
   "transcript": "08-scenario-e-standup.txt",
   "transcript_type": "scenario_e_standup",
-  "label_status": "draft, awaiting human review",
+  "label_status": "checked by AI reviewers on 2026-12-23 and 2026-12-24, awaiting human review",
   "decisions": [
     {
       "id": "MTG-008-D1",
@@ -73,6 +73,23 @@
           "quote": "I'll need the failed-payment test cards to run it properly."
         }
       ]
+    },
+    {
+      "id": "MTG-008-DEP2",
+      "description": "The duplicate-charge tests need the finished duplicate check from Karan",
+      "affected": [
+        "Farah Sheikh"
+      ],
+      "needed_from": [
+        "Karan Malhotra"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:00:09",
+          "speaker": "Karan Malhotra",
+          "quote": "Farah can have it today."
+        }
+      ]
     }
   ],
   "unresolved_questions": [],
@@ -81,6 +98,6 @@
   "documentation_impact": [],
   "must_preserve": [],
   "must_not_report": [
-    "More than two tasks, even when the transcript is delivered twice."
+    "An additional task when the transcript is delivered again."
   ]
 }

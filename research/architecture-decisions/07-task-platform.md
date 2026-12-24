@@ -1,6 +1,6 @@
 # 07. Fibery as the system of record for tasks
 
-**Status:** proposed
+**Status:** in use
 
 **Options considered:** Fibery, Zoho Projects, Huly
 
@@ -13,8 +13,8 @@
 
 **Cost:** Free plan with 10 databases and 10 users. About 8 hours.
 
-**Risk and mitigation:** API access on the free plan is not confirmed. It is tested first on Day 2, with Zoho Projects as the fallback.
+**Risk and mitigation:** The free plan allows 10 databases, so only tasks go to Fibery. API access on the free plan works. Webhooks were not tested, so a change by a person is read when the service next works on the task.
 
-**Verified on:** 23 December 2026, documentation only. [Source](https://fibery.com/pricing)
+**Verified on:** 23 December 2026, documentation. 24 December 2026, tested with all scenarios. [Source](https://fibery.com/pricing)
 
 **Open question:** Q6

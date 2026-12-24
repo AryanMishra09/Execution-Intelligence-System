@@ -1,0 +1,11 @@
+{
+  "prompt": "reply-triage@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-23T17:59:17.853Z",
+  "output": {
+    "acknowledges": false,
+    "blocker": null,
+    "resolves_dependency": false,
+    "resumes_work": true
+  }
+}

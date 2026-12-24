@@ -1,0 +1,107 @@
+{
+  "1.0.0": {
+    "model": "gpt-5.4-2026-03-05",
+    "scored": 8,
+    "rejected": [],
+    "decisions": [
+      13,
+      13,
+      14
+    ],
+    "actions": [
+      26,
+      27,
+      29
+    ],
+    "reasons": [
+      12,
+      13
+    ],
+    "order": "found, expected, reported"
+  },
+  "1.1.0": {
+    "model": "gpt-5.4-2026-03-05",
+    "scored": 8,
+    "rejected": [],
+    "decisions": [
+      12,
+      13,
+      13
+    ],
+    "actions": [
+      26,
+      27,
+      30
+    ],
+    "reasons": [
+      10,
+      13
+    ],
+    "order": "found, expected, reported"
+  },
+  "1.2.0": {
+    "model": "gpt-5.4-2026-03-05",
+    "scored": 6,
+    "rejected": [
+      "MTG-003",
+      "MTG-004"
+    ],
+    "decisions": [
+      8,
+      8,
+      10
+    ],
+    "actions": [
+      18,
+      19,
+      21
+    ],
+    "reasons": [
+      6,
+      8
+    ],
+    "order": "found, expected, reported"
+  },
+  "1.3.0": {
+    "model": "gpt-5.4-2026-03-05",
+    "scored": 8,
+    "rejected": [],
+    "decisions": [
+      13,
+      13,
+      15
+    ],
+    "actions": [
+      25,
+      27,
+      29
+    ],
+    "reasons": [
+      13,
+      13
+    ],
+    "order": "found, expected, reported"
+  },
+  "1.4.0": {
+    "model": "gpt-5.4-2026-03-05",
+    "scored": 7,
+    "rejected": [
+      "MTG-004"
+    ],
+    "decisions": [
+      11,
+      11,
+      13
+    ],
+    "actions": [
+      21,
+      22,
+      25
+    ],
+    "reasons": [
+      10,
+      11
+    ],
+    "order": "found, expected, reported"
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "details": [
+    [
+      "Meeting ID",
+      "MTG-003"
+    ],
+    [
+      "Title",
+      "First release scope and date"
+    ],
+    [
+      "Meeting type",
+      "Planning discussion"
+    ],
+    [
+      "Transcript type",
+      "3. Conflicting opinions"
+    ],
+    [
+      "Date",
+      "2027-01-05"
+    ],
+    [
+      "Start time",
+      "11:00 IST"
+    ],
+    [
+      "Project",
+      "Customer Onboarding"
+    ],
+    [
+      "Participants",
+      "Meera Kulkarni (Product Manager), Rohan Desai (Technical Lead), Farah Sheikh (QA Engineer), Priya Nair (Frontend Developer)"
+    ],
+    [
+      "Recording consent",
+      "recorded for all participants"
+    ],
+    [
+      "Source",
+      "synthetic, scripted"
+    ],
+    [
+      "Language",
+      "English"
+    ]
+  ],
+  "conferenceRecord": {
+    "name": "conferenceRecords/synthetic-mtg-003",
+    "startTime": "2027-01-05T11:00:00+05:30",
+    "endTime": "2027-01-05T11:03:18+05:30",
+    "space": "spaces/synthetic-mtg-003"
+  },
+  "participants": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "signedinUser": {
+        "user": "users/synthetic-meera-kulkarni",
+        "displayName": "Meera Kulkarni"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/participants/2",
+      "signedinUser": {
+        "user": "users/synthetic-rohan-desai",
+        "displayName": "Rohan Desai"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/participants/3",
+      "signedinUser": {
+        "user": "users/synthetic-farah-sheikh",
+        "displayName": "Farah Sheikh"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/participants/4",
+      "signedinUser": {
+        "user": "users/synthetic-priya-nair",
+        "displayName": "Priya Nair"
+      }
+    }
+  ],
+  "transcript": {
+    "name": "conferenceRecords/synthetic-mtg-003/transcripts/1",
+    "state": "FILE_GENERATED",
+    "startTime": "2027-01-05T11:00:00+05:30",
+    "endTime": "2027-01-05T11:03:18+05:30"
+  },
+  "entries": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/1",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "I want to leave this call with a release date. My target is Friday the twenty-second, for all new customers.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:00:05+05:30",
+      "endTime": "2027-01-05T11:00:15+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/2",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/3",
+      "text": "I'll be direct, I don't support the twenty-second. The payment changes only reach me next week. I need five full working days to test them.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:00:15+05:30",
+      "endTime": "2027-01-05T11:00:28+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/3",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "If they reach you on the thirteenth, that is still seven working days.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:00:28+05:30",
+      "endTime": "2027-01-05T11:00:35+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/4",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/3",
+      "text": "If. The last two drops were both late. I'd rather say Wednesday the twenty-seventh and mean it.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:00:35+05:30",
+      "endTime": "2027-01-05T11:00:44+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/5",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/2",
+      "text": "I'm somewhere in between. The code will be ready. What I can't promise is that the retry logic is stable on the first try.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:00:44+05:30",
+      "endTime": "2027-01-05T11:00:55+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/6",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "The sales team has already spoken to customers about January. Moving the date has a cost too.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:00:55+05:30",
+      "endTime": "2027-01-05T11:01:03+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/7",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/3",
+      "text": "A wrong charge has a bigger cost. We're talking about payments, not a button colour.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:01:03+05:30",
+      "endTime": "2027-01-05T11:01:11+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/8",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/4",
+      "text": "Can we drop something? The document upload screen is the least finished part on my side.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:01:11+05:30",
+      "endTime": "2027-01-05T11:01:19+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/9",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "No. Without document upload, support has to collect files by email. That's exactly what we're trying to stop.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:01:19+05:30",
+      "endTime": "2027-01-05T11:01:28+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/10",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/4",
+      "text": "Okay. Then I'll need all of next week for it.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:01:28+05:30",
+      "endTime": "2027-01-05T11:01:33+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/11",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/2",
+      "text": "What about a smaller start? Release on the twenty-second, but only to ten percent of new customers. If payments look fine, we open it to everyone.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:01:33+05:30",
+      "endTime": "2027-01-05T11:01:46+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/12",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "I can work with that. It keeps the date.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:01:46+05:30",
+      "endTime": "2027-01-05T11:01:50+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/13",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/3",
+      "text": "It's better than everyone on day one. But I still think the twenty-seventh is the right date, and I'd like that noted.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:01:50+05:30",
+      "endTime": "2027-01-05T11:02:00+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/14",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "Noted, and I understand why. What would make you comfortable with ten percent?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:02:00+05:30",
+      "endTime": "2027-01-05T11:02:07+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/15",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/3",
+      "text": "A clear stop rule. If there is even one duplicate charge, we switch it off the same hour.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:02:07+05:30",
+      "endTime": "2027-01-05T11:02:15+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/16",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/2",
+      "text": "That's reasonable. We can do it with a switch in the configuration.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:02:15+05:30",
+      "endTime": "2027-01-05T11:02:20+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/17",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "Agreed. So my decision is this. We release on Friday the twenty-second to ten percent of new customers, and one duplicate charge means we switch it off.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:02:20+05:30",
+      "endTime": "2027-01-05T11:02:34+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/18",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/3",
+      "text": "I disagree with the date, but I'll support the plan.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:02:34+05:30",
+      "endTime": "2027-01-05T11:02:39+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/19",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "Thank you. When do we go to everyone?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:02:39+05:30",
+      "endTime": "2027-01-05T11:02:43+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/20",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/2",
+      "text": "Let's not fix that now. We need to see a few days of real numbers first.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:02:43+05:30",
+      "endTime": "2027-01-05T11:02:50+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/21",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "Fine, we'll leave that open. Rohan, can you own the switch?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:02:50+05:30",
+      "endTime": "2027-01-05T11:02:55+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/22",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/2",
+      "text": "Yes. I'll have the release switch ready by Friday the fifteenth.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:02:55+05:30",
+      "endTime": "2027-01-05T11:03:01+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/23",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/3",
+      "text": "And I'll write the test plan for the ten percent release by this Friday, the eighth.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:03:01+05:30",
+      "endTime": "2027-01-05T11:03:08+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-003/transcripts/1/entries/24",
+      "participant": "conferenceRecords/synthetic-mtg-003/participants/1",
+      "text": "Good. I'll tell the sales team about the ten percent plan today.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-05T11:03:08+05:30",
+      "endTime": "2027-01-05T11:03:18+05:30"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.187Z",
+  "output": {
+    "type": "product_planning",
+    "confidence": "high",
+    "purpose": "Decide the scope and priorities for the February release.",
+    "reason": "The speakers discuss what features should go into a named release, mention partner demand, dependencies, and trade-offs in scope versus date."
+  }
+}

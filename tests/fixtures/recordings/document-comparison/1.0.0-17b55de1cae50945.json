@@ -1,0 +1,49 @@
+{
+  "prompt": "document-comparison@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:38:22.748Z",
+  "output": {
+    "findings": [
+      {
+        "kind": "outdated",
+        "quote": "| ONB-06 | The payment provider automatically retries a failed payment up to three times. The application does not need its own retry logic. |",
+        "explanation": "Retry ownership has changed from the payment provider to the backend, and the application now needs its own retry logic.",
+        "decision_ids": [
+          "MTG-002-D1"
+        ]
+      },
+      {
+        "kind": "outdated",
+        "quote": "- The payment provider handles retries, as described in ONB-06.",
+        "explanation": "This assumption is no longer correct because the backend now handles payment retries.",
+        "decision_ids": [
+          "MTG-002-D1"
+        ]
+      },
+      {
+        "kind": "missing",
+        "quote": null,
+        "explanation": "The document does not state that only timeouts and provider errors are retried, while declined payments fail immediately.",
+        "decision_ids": [
+          "MTG-002-D2"
+        ]
+      },
+      {
+        "kind": "missing",
+        "quote": null,
+        "explanation": "The document does not state the retry schedule of 1 minute, 5 minutes, and 15 minutes after the first failure.",
+        "decision_ids": [
+          "MTG-002-D3"
+        ]
+      },
+      {
+        "kind": "missing",
+        "quote": null,
+        "explanation": "The document does not state that all attempts for the same payment must use one shared idempotency key.",
+        "decision_ids": [
+          "MTG-002-D4"
+        ]
+      }
+    ]
+  }
+}

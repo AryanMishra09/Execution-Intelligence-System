@@ -1,0 +1,43 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:32.912Z",
+  "output": {
+    "topic": "payment failures and customer double-charge risk",
+    "open_points": [
+      "What is causing payment calls to fail since the last deployment?",
+      "Should the payment page be switched off immediately?",
+      "Which customers were charged but still see 'failed', and how will that impact be handled?"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:05",
+        "kind": "open_question",
+        "summary": "Rohan asks what is known about the payment failures, and no direct answer to the overall cause is given in the new lines.",
+        "for_person": "Karan Malhotra",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:14",
+        "kind": "urgent_risk",
+        "summary": "Some test customers were charged while the product still shows 'failed', creating an immediate risk of duplicate charges.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:35",
+        "kind": "decision_needed",
+        "summary": "The team says the payment page should be switched off, but no one confirms the decision or takes ownership in the new lines.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:47",
+        "kind": "off_topic",
+        "summary": "A comment about the new log viewer is unrelated to restoring the broken payment flow.",
+        "for_person": null,
+        "handled": false
+      }
+    ]
+  }
+}

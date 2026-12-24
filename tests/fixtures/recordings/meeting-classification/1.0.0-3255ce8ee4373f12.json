@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.432Z",
+  "output": {
+    "type": "stand_up",
+    "confidence": "high",
+    "purpose": "To quickly share what each person completed, what they are doing next, and any blockers or issues.",
+    "reason": "The lead moves through people one by one, and participants report recent work, today's plan, and blockers in a brief time-boxed format."
+  }
+}

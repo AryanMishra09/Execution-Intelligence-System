@@ -1,0 +1,26 @@
+{
+  "prompt": "document-change@1.1.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-23T17:55:51.298Z",
+  "output": {
+    "summary": "Update payment retry requirements and assumption to reflect backend-owned retries, retryable failure types, and the decided retry schedule, while preserving the existing duplicate-charge protection requirement.",
+    "edits": [
+      {
+        "find": "| ONB-06 | The payment provider automatically retries a failed payment up to three times. The application does not need its own retry logic. |",
+        "replace": "| ONB-06 | The backend automatically retries a failed payment only for timeouts and provider errors. It performs three retries after the initial failure, at 1 minute, 5 minutes, and 15 minutes. The application does not own retry logic. |",
+        "decision_ids": [
+          "MTG-002-D1",
+          "MTG-002-D2",
+          "MTG-002-D3"
+        ]
+      },
+      {
+        "find": "- The payment provider handles retries, as described in ONB-06.",
+        "replace": "- The backend handles retries, as described in ONB-06.",
+        "decision_ids": [
+          "MTG-002-D1"
+        ]
+      }
+    ]
+  }
+}

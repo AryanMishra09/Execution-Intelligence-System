@@ -1,0 +1,29 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:40.923Z",
+  "output": {
+    "topic": "finalized retry count/timing; idempotency key handling; docs updates",
+    "open_points": [
+      "Whether the PRD must be updated because it wrongly says the provider retries automatically.",
+      "How long SamplePay remembers an idempotency key.",
+      "What documentation/spec updates are needed for retry behavior."
+    ],
+    "signals": [
+      {
+        "timestamp": "00:03:24",
+        "kind": "open_question",
+        "summary": "The team does not know how long SamplePay retains an idempotency key, which affects double-charge risk on later retries.",
+        "for_person": "Karan Malhotra",
+        "handled": true
+      },
+      {
+        "timestamp": "00:03:45",
+        "kind": "missing_date",
+        "summary": "Karan took the action to ask SamplePay support and share the answer, but did not give a meeting date for the follow-up.",
+        "for_person": "Karan Malhotra",
+        "handled": false
+      }
+    ]
+  }
+}

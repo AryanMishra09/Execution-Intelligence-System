@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Document comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["findings"],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "quote", "explanation", "decision_ids"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["outdated", "contradiction", "missing", "new_information"] },
+          "quote": { "type": ["string", "null"] },
+          "explanation": { "type": "string" },
+          "decision_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

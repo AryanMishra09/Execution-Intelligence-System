@@ -1,0 +1,18 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:34.181Z",
+  "output": {
+    "topic": "duplicate check handoff and shared failed-payment test card list",
+    "open_points": [],
+    "signals": [
+      {
+        "timestamp": "00:00:22",
+        "kind": "recurring_problem",
+        "summary": "The team has lost the failed-payment test cards twice before, so they decided to keep one shared list in the project folder.",
+        "for_person": "Dev Bhatt",
+        "handled": true
+      }
+    ]
+  }
+}

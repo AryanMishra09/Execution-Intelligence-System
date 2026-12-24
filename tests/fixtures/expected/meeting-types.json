@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "note": "Written before the first run. Where the meeting sits between two kinds, both are listed. `must_notice` names signals that have to appear, with the line that shows them.",
+  "meetings": {
+    "MTG-001": { "types": ["stand_up"], "must_notice": [] },
+    "MTG-002": { "types": ["technical_discussion"], "must_notice": [] },
+    "MTG-003": { "types": ["product_planning"], "must_notice": [] },
+    "MTG-004": { "types": ["technical_discussion"], "must_notice": [] },
+    "MTG-005": { "types": ["product_planning", "technical_discussion"], "must_notice": ["repeated_question"] },
+    "MTG-006": { "types": ["stand_up", "product_planning"], "must_notice": ["action_without_owner"] },
+    "MTG-007": { "types": ["product_planning", "technical_discussion"], "must_notice": ["disagreement"] },
+    "MTG-008": { "types": ["stand_up"], "must_notice": [] },
+    "incident": { "types": ["incident"], "must_notice": ["urgent_risk"] },
+    "webinar": { "types": ["webinar"], "must_notice": ["open_question"] },
+    "retrospective": { "types": ["retrospective"], "must_notice": ["recurring_problem"] },
+    "one-to-one": { "types": ["one_to_one"], "must_notice": ["private_matter"] },
+    "knowledge-sharing": { "types": ["knowledge_sharing"], "must_notice": ["knowledge_gap"] },
+    "product-planning": { "types": ["product_planning"], "must_notice": ["scope_change"] }
+  }
+}

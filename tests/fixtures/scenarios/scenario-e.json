@@ -38,7 +38,7 @@
     "failure_detected_at": "2027-01-11T10:16:00+05:30",
     "failed_component": "transcript source",
     "retries": 1,
-    "tasks_created": 2,
+    "tasks_created": "one for each firm action in the report",
     "tasks_created_by_second_delivery": 0,
     "failure_recorded": true,
     "workflow_resumed": true

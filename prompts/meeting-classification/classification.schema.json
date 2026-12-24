@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Meeting classification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "confidence", "purpose", "reason"],
+  "properties": {
+    "type": { "type": "string", "enum": ["stand_up", "technical_discussion", "product_planning", "retrospective", "knowledge_sharing", "webinar", "one_to_one", "incident", "other"] },
+    "confidence": { "type": "string", "enum": ["high", "low"] },
+    "purpose": { "type": "string" },
+    "reason": { "type": "string" }
+  }
+}

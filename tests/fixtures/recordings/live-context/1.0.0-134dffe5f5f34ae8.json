@@ -1,0 +1,30 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:37.899Z",
+  "output": {
+    "topic": "remaining release tasks before release",
+    "open_points": [
+      "When Karan will finish the duplicate check for retry work",
+      "Who will set up alerts on payment failures before release",
+      "Who will write the short support guide and by when",
+      "Who will check load before release and when"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:01:10",
+        "kind": "missing_date",
+        "summary": "A short guide for the support team is needed before release, but no date was set for it.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      },
+      {
+        "timestamp": "00:01:27",
+        "kind": "action_without_owner",
+        "summary": "A load check before release was raised, but nobody took ownership.",
+        "for_person": null,
+        "handled": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.411Z",
+  "output": {
+    "type": "technical_discussion",
+    "confidence": "high",
+    "purpose": "Decide how to address document upload failures caused by file size limits and poor user feedback.",
+    "reason": "The participants analyze logs, identify a backend 5 MB limit causing 413 errors, and propose solution options like increasing the limit and improving error handling."
+  }
+}

@@ -1,6 +1,6 @@
 # Execution Events
 
-**Status:** design draft, version 0.1.0. Schema: [execution-event.schema.json](execution-event.schema.json).
+**Status:** version 0.3.0, in use. Each event is checked against the schema before it is stored. Schema: [execution-event.schema.json](execution-event.schema.json).
 
 Each event has the 13 fields in Section 6.1 of the brief. Five more record the mode, clock scale, model, skill version and prompt version.
 
@@ -26,6 +26,15 @@ Each event has the 13 fields in Section 6.1 of the brief. Five more record the m
 
 ## Additional events
 
-Scenarios A, B and E have steps that the 17 events do not cover, such as a reminder or a retry. These events record them:
+The 17 events do not cover steps such as a reminder, an approval or a retry. 43 more record them:
 
-`follow_up_identified`, `meeting_proposed`, `proposal_answered`, `meeting_scheduled`, `extraction_confirmed`, `document_change_proposed`, `document_change_reviewed`, `threshold_exceeded`, `reminder_sent`, `escalation_sent`, `dependency_owner_notified`, `dependency_resolved`, `work_resumed`, `expected_event_missing`, `retry_started`, `recovery_verified`, `duplicate_ignored`, `action_queued_for_approval`, `approval_recorded`, `improvement_logged`.
+| Subject | Events |
+|---|---|
+| Running meeting | `meeting_started`, `meeting_classified`, `moderation_decided` |
+| Follow-up meeting | `follow_up_identified`, `availability_checked`, `meeting_proposed`, `proposal_answered`, `meeting_scheduled` |
+| Report and approval | `extraction_confirmed`, `working_document_saved`, `action_queued_for_approval`, `approval_recorded` |
+| Task | `progress_reported`, `update_requested`, `work_resumed`, `task_change_requested`, `task_changed`, `task_record_updated`, `status_synchronised`, `handoff_rejected`, `dependency_resolved` |
+| Delay and help | `threshold_exceeded`, `reminder_sent`, `escalation_sent`, `dependency_owner_notified`, `anomaly_found` |
+| Failure and recovery | `expected_event_missing`, `retry_started`, `recovery_verified`, `duplicate_ignored`, `step_failed` |
+| Document | `document_change_proposed`, `document_change_reviewed`, `document_change_merged`, `document_change_rejected`, `knowledge_approved` |
+| Improvement | `improvement_logged`, `feedback_received`, `feedback_checked`, `revision_received`, `improvement_tested`, `improvement_decided`, `release_measured` |

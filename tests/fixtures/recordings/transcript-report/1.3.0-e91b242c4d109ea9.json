@@ -1,0 +1,495 @@
+{
+  "prompt": "transcript-report@1.3.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T02:46:09.195Z",
+  "output": {
+    "metadata": {
+      "meeting_id": "MTG-003",
+      "date": "2027-01-05",
+      "meeting_type": "Planning discussion",
+      "participants": [
+        "Meera Kulkarni",
+        "Rohan Desai",
+        "Farah Sheikh",
+        "Priya Nair"
+      ],
+      "project": "Customer Onboarding"
+    },
+    "objective": "Agree the first release scope and release date for Customer Onboarding.",
+    "executive_summary": "The group debated whether the first release could go out on 2027-01-22. Farah Sheikh opposed that date because payment changes would only reach QA the following week and she needs five full working days to test them; she preferred 2027-01-27. To keep a January date while reducing risk, Rohan Desai proposed releasing on 2027-01-22 to 10% of new customers first. Meera Kulkarni accepted this and formally decided on a 10% rollout on 2027-01-22, with an immediate stop rule: if there is one duplicate charge, the release must be switched off within the same hour. The date for rollout to all new customers was explicitly left open pending a few days of real production results. Priya Nair said document upload is the least finished frontend area and needs all of next week, but Meera rejected removing it from scope because the goal is to stop support collecting files by email. Rohan committed to prepare the release switch by 2027-01-15, Farah committed to write the test plan by 2027-01-08, and Meera committed to inform sales about the 10% rollout plan the same day.",
+    "discussion_topics": [
+      {
+        "topic": "Release date and rollout approach",
+        "summary": "Meera Kulkarni started with a target of 2027-01-22 for all new customers. Farah Sheikh objected because QA would only receive payment changes the following week and she needs five full working days for testing; she preferred 2027-01-27. Rohan Desai said the code would be ready but was uncertain the retry logic would be stable immediately. To balance schedule pressure and payment risk, he proposed releasing on 2027-01-22 to 10% of new customers first, then expanding later based on real results. Meera accepted this approach and made the decision. Farah maintained her disagreement with the date but agreed to support the plan.",
+        "citations": [
+          {
+            "timestamp": "00:00:05",
+            "speaker": "Meera Kulkarni",
+            "quote": "I want to leave this call with a release date. My target is Friday the twenty-second, for all new customers."
+          },
+          {
+            "timestamp": "00:00:15",
+            "speaker": "Farah Sheikh",
+            "quote": "I'll be direct, I don't support the twenty-second. The payment changes only reach me next week. I need five full working days to test them."
+          },
+          {
+            "timestamp": "00:00:35",
+            "speaker": "Farah Sheikh",
+            "quote": "If. The last two drops were both late. I'd rather say Wednesday the twenty-seventh and mean it."
+          },
+          {
+            "timestamp": "00:00:44",
+            "speaker": "Rohan Desai",
+            "quote": "I'm somewhere in between. The code will be ready. What I can't promise is that the retry logic is stable on the first try."
+          },
+          {
+            "timestamp": "00:01:33",
+            "speaker": "Rohan Desai",
+            "quote": "What about a smaller start? Release on the twenty-second, but only to ten percent of new customers. If payments look fine, we open it to everyone."
+          },
+          {
+            "timestamp": "00:02:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "Agreed. So my decision is this. We release on Friday the twenty-second to ten percent of new customers, and one duplicate charge means we switch it off."
+          },
+          {
+            "timestamp": "00:02:34",
+            "speaker": "Farah Sheikh",
+            "quote": "I disagree with the date, but I'll support the plan."
+          }
+        ]
+      },
+      {
+        "topic": "Scope of document upload in the first release",
+        "summary": "Priya Nair suggested dropping something from scope and identified the document upload screen as the least finished part on the frontend. Meera Kulkarni rejected removing it because without document upload, support would still have to collect files by email, which is exactly the process the product is trying to eliminate. Priya then said she would need all of next week for that work.",
+        "citations": [
+          {
+            "timestamp": "00:01:11",
+            "speaker": "Priya Nair",
+            "quote": "Can we drop something? The document upload screen is the least finished part on my side."
+          },
+          {
+            "timestamp": "00:01:19",
+            "speaker": "Meera Kulkarni",
+            "quote": "No. Without document upload, support has to collect files by email. That's exactly what we're trying to stop."
+          },
+          {
+            "timestamp": "00:01:28",
+            "speaker": "Priya Nair",
+            "quote": "Okay. Then I'll need all of next week for it."
+          }
+        ]
+      },
+      {
+        "topic": "Quality guardrail for payments",
+        "summary": "Farah Sheikh said she would only be comfortable with the 10% rollout if there were a clear stop rule. She specified that even one duplicate charge should trigger turning the release off within the same hour. Rohan Desai said that was reasonable and could be implemented with a configuration switch, and Meera included that condition in her decision.",
+        "citations": [
+          {
+            "timestamp": "00:02:00",
+            "speaker": "Meera Kulkarni",
+            "quote": "Noted, and I understand why. What would make you comfortable with ten percent?"
+          },
+          {
+            "timestamp": "00:02:07",
+            "speaker": "Farah Sheikh",
+            "quote": "A clear stop rule. If there is even one duplicate charge, we switch it off the same hour."
+          },
+          {
+            "timestamp": "00:02:15",
+            "speaker": "Rohan Desai",
+            "quote": "That's reasonable. We can do it with a switch in the configuration."
+          },
+          {
+            "timestamp": "00:02:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "Agreed. So my decision is this. We release on Friday the twenty-second to ten percent of new customers, and one duplicate charge means we switch it off."
+          }
+        ]
+      },
+      {
+        "topic": "Full rollout timing remains open",
+        "summary": "After deciding the initial 10% release, the group did not set a date for rollout to all new customers. Rohan Desai said they should wait for a few days of real numbers before deciding, and Meera agreed to leave it open.",
+        "citations": [
+          {
+            "timestamp": "00:02:39",
+            "speaker": "Meera Kulkarni",
+            "quote": "Thank you. When do we go to everyone?"
+          },
+          {
+            "timestamp": "00:02:43",
+            "speaker": "Rohan Desai",
+            "quote": "Let's not fix that now. We need to see a few days of real numbers first."
+          },
+          {
+            "timestamp": "00:02:50",
+            "speaker": "Meera Kulkarni",
+            "quote": "Fine, we'll leave that open."
+          }
+        ]
+      }
+    ],
+    "key_observations": [
+      {
+        "description": "There was explicit schedule pressure from sales, because customers had already been told to expect a January release.",
+        "citations": [
+          {
+            "timestamp": "00:00:55",
+            "speaker": "Meera Kulkarni",
+            "quote": "The sales team has already spoken to customers about January. Moving the date has a cost too."
+          }
+        ]
+      },
+      {
+        "description": "Payment risk was treated as more serious than a normal UI issue because duplicate or wrong charges would directly affect customers.",
+        "citations": [
+          {
+            "timestamp": "00:01:03",
+            "speaker": "Farah Sheikh",
+            "quote": "A wrong charge has a bigger cost. We're talking about payments, not a button colour."
+          }
+        ]
+      },
+      {
+        "description": "The retry logic in payments was specifically called out as uncertain, even though the code was expected to be ready.",
+        "citations": [
+          {
+            "timestamp": "00:00:44",
+            "speaker": "Rohan Desai",
+            "quote": "I'm somewhere in between. The code will be ready. What I can't promise is that the retry logic is stable on the first try."
+          }
+        ]
+      },
+      {
+        "description": "Document upload remained in scope because removing it would force support back to collecting customer files by email.",
+        "citations": [
+          {
+            "timestamp": "00:01:19",
+            "speaker": "Meera Kulkarni",
+            "quote": "No. Without document upload, support has to collect files by email. That's exactly what we're trying to stop."
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "statement": "The first release will go live on 2027-01-22 to 10% of new customers.",
+        "rationale": "This keeps a January date despite schedule pressure from sales while reducing risk compared with releasing to all new customers at once.",
+        "decision_makers": [
+          "Meera Kulkarni"
+        ],
+        "dissent": [
+          {
+            "person": "Farah Sheikh",
+            "position": "She disagreed with the 2027-01-22 date and preferred 2027-01-27, but said she would support the plan."
+          }
+        ],
+        "citations": [
+          {
+            "timestamp": "00:00:55",
+            "speaker": "Meera Kulkarni",
+            "quote": "The sales team has already spoken to customers about January. Moving the date has a cost too."
+          },
+          {
+            "timestamp": "00:01:33",
+            "speaker": "Rohan Desai",
+            "quote": "What about a smaller start? Release on the twenty-second, but only to ten percent of new customers. If payments look fine, we open it to everyone."
+          },
+          {
+            "timestamp": "00:02:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "Agreed. So my decision is this. We release on Friday the twenty-second to ten percent of new customers, and one duplicate charge means we switch it off."
+          },
+          {
+            "timestamp": "00:02:34",
+            "speaker": "Farah Sheikh",
+            "quote": "I disagree with the date, but I'll support the plan."
+          }
+        ]
+      },
+      {
+        "statement": "If there is even one duplicate charge after release, the 10% rollout must be switched off within the same hour.",
+        "rationale": "The stop rule was adopted to make the limited rollout acceptable given payment risk.",
+        "decision_makers": [
+          "Meera Kulkarni"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:02:07",
+            "speaker": "Farah Sheikh",
+            "quote": "A clear stop rule. If there is even one duplicate charge, we switch it off the same hour."
+          },
+          {
+            "timestamp": "00:02:15",
+            "speaker": "Rohan Desai",
+            "quote": "That's reasonable. We can do it with a switch in the configuration."
+          },
+          {
+            "timestamp": "00:02:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "Agreed. So my decision is this. We release on Friday the twenty-second to ten percent of new customers, and one duplicate charge means we switch it off."
+          }
+        ]
+      },
+      {
+        "statement": "Document upload will remain in scope for the first release.",
+        "rationale": "Removing document upload would require support to keep collecting files by email, which the release is intended to stop.",
+        "decision_makers": [
+          "Meera Kulkarni"
+        ],
+        "dissent": [],
+        "citations": [
+          {
+            "timestamp": "00:01:11",
+            "speaker": "Priya Nair",
+            "quote": "Can we drop something? The document upload screen is the least finished part on my side."
+          },
+          {
+            "timestamp": "00:01:19",
+            "speaker": "Meera Kulkarni",
+            "quote": "No. Without document upload, support has to collect files by email. That's exactly what we're trying to stop."
+          }
+        ]
+      }
+    ],
+    "action_items": [
+      {
+        "action": "Prepare the release switch for the controlled rollout.",
+        "owner": "Rohan Desai",
+        "due": "2027-01-15",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:02:50",
+            "speaker": "Meera Kulkarni",
+            "quote": "Fine, we'll leave that open. Rohan, can you own the switch?"
+          },
+          {
+            "timestamp": "00:02:55",
+            "speaker": "Rohan Desai",
+            "quote": "Yes. I'll have the release switch ready by Friday the fifteenth."
+          }
+        ]
+      },
+      {
+        "action": "Write the test plan for the 10% release.",
+        "owner": "Farah Sheikh",
+        "due": "2027-01-08",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:03:01",
+            "speaker": "Farah Sheikh",
+            "quote": "And I'll write the test plan for the ten percent release by this Friday, the eighth."
+          }
+        ]
+      },
+      {
+        "action": "Inform the sales team about the 10% rollout plan.",
+        "owner": "Meera Kulkarni",
+        "due": "2027-01-05",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:03:08",
+            "speaker": "Meera Kulkarni",
+            "quote": "Good. I'll tell the sales team about the ten percent plan today."
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "description": "QA testing of the payment changes depends on the payment changes reaching Farah Sheikh, and she needs five full working days after that to test them.",
+        "affected": [
+          "Farah Sheikh"
+        ],
+        "needed_from": [],
+        "citations": [
+          {
+            "timestamp": "00:00:15",
+            "speaker": "Farah Sheikh",
+            "quote": "I'll be direct, I don't support the twenty-second. The payment changes only reach me next week. I need five full working days to test them."
+          },
+          {
+            "timestamp": "00:00:28",
+            "speaker": "Meera Kulkarni",
+            "quote": "If they reach you on the thirteenth, that is still seven working days."
+          }
+        ]
+      },
+      {
+        "description": "The 10% release plan depends on Rohan Desai preparing the release switch, because the stop rule is to switch the rollout off within the same hour if there is one duplicate charge.",
+        "affected": [
+          "Meera Kulkarni",
+          "Farah Sheikh"
+        ],
+        "needed_from": [
+          "Rohan Desai"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:02:07",
+            "speaker": "Farah Sheikh",
+            "quote": "A clear stop rule. If there is even one duplicate charge, we switch it off the same hour."
+          },
+          {
+            "timestamp": "00:02:15",
+            "speaker": "Rohan Desai",
+            "quote": "That's reasonable. We can do it with a switch in the configuration."
+          },
+          {
+            "timestamp": "00:02:55",
+            "speaker": "Rohan Desai",
+            "quote": "Yes. I'll have the release switch ready by Friday the fifteenth."
+          }
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      {
+        "description": "When to expand the release from 10% to all new customers remains undecided and will be determined after reviewing a few days of real production numbers.",
+        "citations": [
+          {
+            "timestamp": "00:02:39",
+            "speaker": "Meera Kulkarni",
+            "quote": "Thank you. When do we go to everyone?"
+          },
+          {
+            "timestamp": "00:02:43",
+            "speaker": "Rohan Desai",
+            "quote": "Let's not fix that now. We need to see a few days of real numbers first."
+          },
+          {
+            "timestamp": "00:02:50",
+            "speaker": "Meera Kulkarni",
+            "quote": "Fine, we'll leave that open."
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "description": "The payment retry logic may not be stable on the first try.",
+        "mitigation": "Use a 10% rollout first instead of releasing to all new customers immediately.",
+        "citations": [
+          {
+            "timestamp": "00:00:44",
+            "speaker": "Rohan Desai",
+            "quote": "I'm somewhere in between. The code will be ready. What I can't promise is that the retry logic is stable on the first try."
+          },
+          {
+            "timestamp": "00:01:33",
+            "speaker": "Rohan Desai",
+            "quote": "What about a smaller start? Release on the twenty-second, but only to ten percent of new customers. If payments look fine, we open it to everyone."
+          }
+        ]
+      },
+      {
+        "description": "A duplicate or wrong payment charge could harm customers and force the release to be stopped.",
+        "mitigation": "If there is even one duplicate charge, switch the rollout off within the same hour.",
+        "citations": [
+          {
+            "timestamp": "00:01:03",
+            "speaker": "Farah Sheikh",
+            "quote": "A wrong charge has a bigger cost. We're talking about payments, not a button colour."
+          },
+          {
+            "timestamp": "00:02:07",
+            "speaker": "Farah Sheikh",
+            "quote": "A clear stop rule. If there is even one duplicate charge, we switch it off the same hour."
+          },
+          {
+            "timestamp": "00:02:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "Agreed. So my decision is this. We release on Friday the twenty-second to ten percent of new customers, and one duplicate charge means we switch it off."
+          }
+        ]
+      },
+      {
+        "description": "The payment changes may arrive late to QA, as the last two drops were both late, which threatens adequate testing time before release.",
+        "mitigation": null,
+        "citations": [
+          {
+            "timestamp": "00:00:15",
+            "speaker": "Farah Sheikh",
+            "quote": "I'll be direct, I don't support the twenty-second. The payment changes only reach me next week. I need five full working days to test them."
+          },
+          {
+            "timestamp": "00:00:35",
+            "speaker": "Farah Sheikh",
+            "quote": "If. The last two drops were both late. I'd rather say Wednesday the twenty-seventh and mean it."
+          }
+        ]
+      },
+      {
+        "description": "Document upload is the least finished frontend area and needs all of the following week, creating delivery pressure because it remains in scope.",
+        "mitigation": null,
+        "citations": [
+          {
+            "timestamp": "00:01:11",
+            "speaker": "Priya Nair",
+            "quote": "Can we drop something? The document upload screen is the least finished part on my side."
+          },
+          {
+            "timestamp": "00:01:28",
+            "speaker": "Priya Nair",
+            "quote": "Okay. Then I'll need all of next week for it."
+          },
+          {
+            "timestamp": "00:01:19",
+            "speaker": "Meera Kulkarni",
+            "quote": "No. Without document upload, support has to collect files by email. That's exactly what we're trying to stop."
+          }
+        ]
+      }
+    ],
+    "follow_up_meetings": [],
+    "documentation_impact": [
+      {
+        "destination": "product_requirement",
+        "document": "PRD-ONB-001",
+        "section": "Release rollout / availability constraints for onboarding",
+        "change": "Update the product requirements to reflect that the first release will start on 2027-01-22 for 10% of new customers rather than all new customers at once, and that document upload remains included in the first release scope.",
+        "citations": [
+          {
+            "timestamp": "00:01:19",
+            "speaker": "Meera Kulkarni",
+            "quote": "No. Without document upload, support has to collect files by email. That's exactly what we're trying to stop."
+          },
+          {
+            "timestamp": "00:02:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "Agreed. So my decision is this. We release on Friday the twenty-second to ten percent of new customers, and one duplicate charge means we switch it off."
+          }
+        ]
+      },
+      {
+        "destination": "technical_specification",
+        "document": "SPEC-PAY-001",
+        "section": "Release controls / operational safeguards",
+        "change": "Add the rollout control requirement for payments: the release must support a configuration switch so the 10% rollout can be turned off within the same hour if even one duplicate charge is detected.",
+        "citations": [
+          {
+            "timestamp": "00:02:07",
+            "speaker": "Farah Sheikh",
+            "quote": "A clear stop rule. If there is even one duplicate charge, we switch it off the same hour."
+          },
+          {
+            "timestamp": "00:02:15",
+            "speaker": "Rohan Desai",
+            "quote": "That's reasonable. We can do it with a switch in the configuration."
+          },
+          {
+            "timestamp": "00:02:20",
+            "speaker": "Meera Kulkarni",
+            "quote": "Agreed. So my decision is this. We release on Friday the twenty-second to ten percent of new customers, and one duplicate charge means we switch it off."
+          }
+        ]
+      }
+    ]
+  }
+}

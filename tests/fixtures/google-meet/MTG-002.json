@@ -1,0 +1,413 @@
+{
+  "details": [
+    [
+      "Meeting ID",
+      "MTG-002"
+    ],
+    [
+      "Title",
+      "Payment retry behaviour"
+    ],
+    [
+      "Meeting type",
+      "Technical discussion"
+    ],
+    [
+      "Transcript type",
+      "2. Complex technical discussion"
+    ],
+    [
+      "Date",
+      "2027-01-04"
+    ],
+    [
+      "Start time",
+      "15:00 IST"
+    ],
+    [
+      "Project",
+      "Customer Onboarding"
+    ],
+    [
+      "Participants",
+      "Ananya Iyer (Architect), Rohan Desai (Technical Lead), Karan Malhotra (Backend Developer)"
+    ],
+    [
+      "Recording consent",
+      "recorded for all participants"
+    ],
+    [
+      "Source",
+      "synthetic, scripted"
+    ],
+    [
+      "Language",
+      "English"
+    ]
+  ],
+  "conferenceRecord": {
+    "name": "conferenceRecords/synthetic-mtg-002",
+    "startTime": "2027-01-04T15:00:00+05:30",
+    "endTime": "2027-01-04T15:05:39+05:30",
+    "space": "spaces/synthetic-mtg-002"
+  },
+  "participants": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "signedinUser": {
+        "user": "users/synthetic-ananya-iyer",
+        "displayName": "Ananya Iyer"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "signedinUser": {
+        "user": "users/synthetic-rohan-desai",
+        "displayName": "Rohan Desai"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "signedinUser": {
+        "user": "users/synthetic-karan-malhotra",
+        "displayName": "Karan Malhotra"
+      }
+    }
+  ],
+  "transcript": {
+    "name": "conferenceRecords/synthetic-mtg-002/transcripts/1",
+    "state": "FILE_GENERATED",
+    "startTime": "2027-01-04T15:00:00+05:30",
+    "endTime": "2027-01-04T15:05:39+05:30"
+  },
+  "entries": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/1",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "Thanks for making time, Ananya. We need to decide who owns payment retries, and what exactly gets retried. Karan, can you show what you found?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:00:06+05:30",
+      "endTime": "2027-01-04T15:00:19+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/2",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "Yes. I forced twelve failures in the sandbox on Thursday. I waited two hours. None of them were retried by SamplePay.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:00:19+05:30",
+      "endTime": "2027-01-04T15:00:33+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/3",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "And the PRD says they retry three times automatically.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:00:33+05:30",
+      "endTime": "2027-01-04T15:00:38+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/4",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "Right. The PRD says the app needs no retry logic because of that.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:00:38+05:30",
+      "endTime": "2027-01-04T15:00:44+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/5",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "I think that line came from the provider we looked at before SamplePay. SamplePay reports the result and stops there. So the assumption is out of date.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:00:44+05:30",
+      "endTime": "2027-01-04T15:00:57+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/6",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "So the retry has to be ours. Where do we put it, the app or the backend?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:00:57+05:30",
+      "endTime": "2027-01-04T15:01:05+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/7",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "My first thought was the app. The customer is already there, they press the button again, and it's simple.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:01:05+05:30",
+      "endTime": "2027-01-04T15:01:15+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/8",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "I don't like that. If the app closes halfway we lose track of the attempt, and two quick taps can charge someone twice.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:01:15+05:30",
+      "endTime": "2027-01-04T15:01:27+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/9",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "Hmm. Yes, the double charge worries me too. Okay, I change my mind. Backend is safer.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:01:27+05:30",
+      "endTime": "2027-01-04T15:01:36+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/10",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "Then let's say it clearly. The backend owns retries, not the provider and not the app. Ananya, are you fine with that?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:01:36+05:30",
+      "endTime": "2027-01-04T15:01:46+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/11",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "Yes, agreed. The backend owns it.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:01:46+05:30",
+      "endTime": "2027-01-04T15:01:50+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/12",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "Agreed.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:01:50+05:30",
+      "endTime": "2027-01-04T15:01:53+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/13",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "Now, not every failure should be retried. A timeout or a provider error, yes. An insufficient balance or a blocked card, no. Trying again won't change the answer.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:01:53+05:30",
+      "endTime": "2027-01-04T15:02:09+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/14",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "So retry only on timeouts and provider errors. A declined card fails straight away.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:02:09+05:30",
+      "endTime": "2027-01-04T15:02:17+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/15",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "Yes. And the customer should see that immediately, so they can use another method.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:02:17+05:30",
+      "endTime": "2027-01-04T15:02:25+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/16",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "How many attempts? The PRD said three.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:02:25+05:30",
+      "endTime": "2027-01-04T15:02:29+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/17",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "I'd go with five. It gives us a better chance if the provider is down for a while.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:02:29+05:30",
+      "endTime": "2027-01-04T15:02:36+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/18",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "Five is a long wait for someone sitting on an onboarding screen. I'd keep three.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:02:36+05:30",
+      "endTime": "2027-01-04T15:02:44+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/19",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "What gap between them?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:02:44+05:30",
+      "endTime": "2027-01-04T15:02:47+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/20",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "One minute, then five, then fifteen. So three retries after the first failure, and it's done in about twenty minutes.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:02:47+05:30",
+      "endTime": "2027-01-04T15:02:58+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/21",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "Okay. Three retries at one, five and fifteen minutes. I can live with that.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:02:58+05:30",
+      "endTime": "2027-01-04T15:03:06+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/22",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "Good, that's decided. What about the double charge?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:03:06+05:30",
+      "endTime": "2027-01-04T15:03:11+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/23",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "Every attempt for the same payment has to carry the same idempotency key. One key per payment, not one per attempt. This is the part I care about most.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:03:11+05:30",
+      "endTime": "2027-01-04T15:03:24+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/24",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "SamplePay accepts a key in the request, I've seen the field. What I don't know is how long they remember it.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:03:24+05:30",
+      "endTime": "2027-01-04T15:03:33+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/25",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "That matters. If they forget it after ten minutes, our third retry could charge twice.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:03:33+05:30",
+      "endTime": "2027-01-04T15:03:41+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/26",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "So that's an open question for SamplePay. Who's asking?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:03:41+05:30",
+      "endTime": "2027-01-04T15:03:45+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/27",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "I'll ask their support today and share the answer.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:03:45+05:30",
+      "endTime": "2027-01-04T15:03:50+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/28",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "Thanks. Now the documents. The payment spec has nothing on retries at the moment.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:03:50+05:30",
+      "endTime": "2027-01-04T15:03:57+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/29",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "It's my document, but Karan knows the detail. Karan, could you draft the retry section, and I'll review it?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:03:57+05:30",
+      "endTime": "2027-01-04T15:04:06+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/30",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "Yes, I'll draft the retry section of the payment spec by end of day tomorrow.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:04:06+05:30",
+      "endTime": "2027-01-04T15:04:13+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/31",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "Then I'll review it by Wednesday noon.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:04:13+05:30",
+      "endTime": "2027-01-04T15:04:18+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/32",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "Include the list of failures we retry and the ones we don't. Farah asked for that this morning.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:04:18+05:30",
+      "endTime": "2027-01-04T15:04:26+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/33",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "Sure, I'll put it in as a table.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:04:26+05:30",
+      "endTime": "2027-01-04T15:04:30+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/34",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "And the PRD needs correcting as well. That's Meera's document, so she has to approve the change.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:04:30+05:30",
+      "endTime": "2027-01-04T15:04:38+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/35",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "Yes. The change should be proposed to her, not just edited.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:04:38+05:30",
+      "endTime": "2027-01-04T15:04:44+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/36",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "One risk. During the twenty minutes, what does the customer see? If the screen just says failed, they'll start a new payment.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:04:44+05:30",
+      "endTime": "2027-01-04T15:04:55+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/37",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "Then it should show as pending. But the wording is a product question, that's for Meera and Priya.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:04:55+05:30",
+      "endTime": "2027-01-04T15:05:04+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/38",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "Let's leave the wording open and pass it to them. We're not deciding it here.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:05:04+05:30",
+      "endTime": "2027-01-04T15:05:11+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/39",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/2",
+      "text": "So, to repeat. Backend owns retries. Only timeouts and provider errors. Three retries at one, five and fifteen minutes. One key per payment. Karan drafts, Ananya reviews.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:05:11+05:30",
+      "endTime": "2027-01-04T15:05:27+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/40",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/1",
+      "text": "Yes, that's right.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:05:27+05:30",
+      "endTime": "2027-01-04T15:05:29+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-002/transcripts/1/entries/41",
+      "participant": "conferenceRecords/synthetic-mtg-002/participants/3",
+      "text": "All good. Thanks.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T15:05:29+05:30",
+      "endTime": "2027-01-04T15:05:39+05:30"
+    }
+  ]
+}

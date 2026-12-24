@@ -2,7 +2,7 @@
   "meeting_id": "MTG-006",
   "transcript": "06-ambiguous-commitments.txt",
   "transcript_type": "ambiguous_commitments",
-  "label_status": "draft, awaiting human review",
+  "label_status": "checked by AI reviewers on 2026-12-23 and 2026-12-24, awaiting human review",
   "decisions": [],
   "action_items": [
     {
@@ -78,6 +78,26 @@
           "quote": "Let's figure out the date later."
         }
       ]
+    },
+    {
+      "id": "MTG-006-A5",
+      "action": "Check the load",
+      "owner": null,
+      "due": null,
+      "commitment": "unassigned",
+      "needs": "An owner and a date",
+      "citations": [
+        {
+          "timestamp": "00:01:27",
+          "speaker": "Rohan Desai",
+          "quote": "check the load at some point"
+        },
+        {
+          "timestamp": "00:01:36",
+          "speaker": "Karan Malhotra",
+          "quote": "we should"
+        }
+      ]
     }
   ],
   "dependencies": [],
@@ -95,7 +115,7 @@
     },
     {
       "id": "MTG-006-Q2",
-      "description": "Is a load check needed, who does it, and when?",
+      "description": "Who does the load check, and when?",
       "citations": [
         {
           "timestamp": "00:01:27",
@@ -124,7 +144,7 @@
   "risks": [
     {
       "id": "MTG-006-R1",
-      "description": "The duplicate payment check is not written yet, and a duplicate charge would stop the release",
+      "description": "The duplicate payment check is not written yet",
       "citations": [
         {
           "timestamp": "00:00:19",
@@ -151,7 +171,7 @@
       "description": "Continue the release preparation check",
       "required_participants": [],
       "duration_minutes": null,
-      "preferred_date": null,
+      "preferred_date": "Week of 2027-01-11",
       "citations": [
         {
           "timestamp": "00:01:39",
@@ -163,7 +183,9 @@
   ],
   "documentation_impact": [],
   "must_preserve": [
-    "\"Almost complete\" does not count as a meaningful update. The remaining work is the duplicate check."
+    "\"Almost complete\" does not count as a meaningful update. The remaining work is the duplicate check.",
+    "The alerts and the support guide are needed before the release, but no exact date was set.",
+    "Karan hopes to finish the duplicate check early next week, but refused to give a date."
   ],
   "must_not_report": [
     "Nikhil as the confirmed owner of the alerts.",

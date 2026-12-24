@@ -17,4 +17,6 @@
 
 **Verified on:** 23 December 2026, documentation only. [Source](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 
+**Current state:** no Claude key is available, so an OpenAI model runs behind the same interface. See [D-12](../../docs/day2/01-decisions.md). The recommendation has not changed.
+
 **Open question:** Q19

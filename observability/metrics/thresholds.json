@@ -1,0 +1,26 @@
+{
+  "note": "Limits in working minutes. One working day is 540 minutes, 10:00 to 19:00 IST. The service reads this file when it starts.",
+  "limits": {
+    "acknowledgement": { "critical": 30, "normal": 240, "low": 540 },
+    "response": { "critical": 60, "normal": 240, "low": 540 },
+    "decision": { "critical": 240, "normal": 540, "low": 1620 },
+    "validation": { "critical": 240, "normal": 540, "low": 1620 },
+    "resolution": { "critical": 120, "normal": 540, "low": 1620 },
+    "scheduling": { "critical": 180, "normal": 540, "low": 1620 },
+    "handoff": { "critical": 120, "normal": 540, "low": 1620 },
+    "approval": { "critical": 240, "normal": 540, "low": 1620 },
+    "documentation": { "critical": 1080, "normal": 2700, "low": 5400 },
+    "start": { "critical": 240, "normal": 540, "low": 1620 },
+    "update": { "critical": 540, "normal": 1080, "low": 1620 },
+    "deadline_warning": { "critical": 120, "normal": 240, "low": 540 }
+  },
+  "communication_types": {
+    "meeting_proposal": { "response": { "critical": 120, "normal": 120, "low": 120 } },
+    "approval": { "response": { "critical": 240, "normal": 540, "low": 1620 } },
+    "handoff": { "response": { "critical": 120, "normal": 540, "low": 1620 } },
+    "reporting": { "response": { "critical": 240, "normal": 540, "low": 1620 } }
+  },
+  "contexts": {
+    "incident": { "use_limits_of": "critical" }
+  }
+}

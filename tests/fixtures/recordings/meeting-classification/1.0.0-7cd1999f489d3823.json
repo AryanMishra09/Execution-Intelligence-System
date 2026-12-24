@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.978Z",
+  "output": {
+    "type": "stand_up",
+    "confidence": "high",
+    "purpose": "To quickly share status updates, immediate next steps, and small blockers on current work.",
+    "reason": "Each person gives a brief update on what is done, what happens next, and what is needed, with the lead moving quickly through the team in a short status format."
+  }
+}

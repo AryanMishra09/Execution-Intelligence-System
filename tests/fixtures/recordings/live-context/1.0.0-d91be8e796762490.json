@@ -1,0 +1,13 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:33.674Z",
+  "output": {
+    "topic": "deciding backend ownership of payment retries",
+    "open_points": [
+      "What exactly should be retried.",
+      "Whether the PRD must be updated because it wrongly says the provider retries automatically."
+    ],
+    "signals": []
+  }
+}

@@ -1,0 +1,9 @@
+type: retrospective
+people: Rohan Desai, Karan Malhotra, Priya Nair, Farah Sheikh
+
+[00:00:05] Rohan Desai: Two weeks are over. What went well, and what do we want to do differently next time?
+[00:00:14] Priya Nair: The address screen went well. We agreed on the fields before I started.
+[00:00:24] Farah Sheikh: For me the test cards were the problem. They ran out again, for the third time this month, and I lost half a day.
+[00:00:37] Karan Malhotra: Same here. Nobody owns them, so everyone uses the same three cards.
+[00:00:46] Rohan Desai: We should have a shared list that somebody looks after.
+[00:00:53] Farah Sheikh: Yes. And we should write the acceptance criteria earlier.

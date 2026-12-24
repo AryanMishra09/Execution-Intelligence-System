@@ -1,0 +1,21 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:31.229Z",
+  "output": {
+    "topic": "standup updates on address screen, payment screen, and postcode validation bug",
+    "open_points": [
+      "What message or state to show customers when a payment fails on the payment screen.",
+      "Fix needed for postcode field accepting five digits on the address screen."
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:24",
+        "kind": "open_question",
+        "summary": "Priya needs the payment failure behavior defined before finishing that part of the payment screen.",
+        "for_person": "Meera Kulkarni",
+        "handled": false
+      }
+    ]
+  }
+}

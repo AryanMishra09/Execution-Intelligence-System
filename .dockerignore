@@ -1,0 +1,8 @@
+.env
+.env.*
+.git
+node_modules
+notes-private
+docs
+research
+.DS_Store

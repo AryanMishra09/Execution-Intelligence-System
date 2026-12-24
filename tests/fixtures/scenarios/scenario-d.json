@@ -1,0 +1,32 @@
+{
+  "scenario": "D",
+  "title": "Feedback-driven improvement",
+  "synthetic": true,
+  "note": "The two prompt versions, their scores and the order of the tests are real. The people and the approval are scripted.",
+  "transcripts": ["MTG-004", "MTG-005", "MTG-008"],
+  "inputs": [
+    { "at": "2027-01-06T12:10:00+05:30", "kind": "transcript_available", "meeting_id": "MTG-004" },
+    { "at": "2027-01-06T16:10:00+05:30", "kind": "transcript_available", "meeting_id": "MTG-005" },
+    { "at": "2027-01-07T10:20:00+05:30", "kind": "feedback_given", "user": "USR-05", "meeting_id": "MTG-005", "expected": "Each decision comes with the reason we gave", "happened": "The report is missing important technical context about the pay button" },
+    { "at": "2027-01-07T10:35:00+05:30", "kind": "feedback_answered", "user": "USR-05", "feedback_id": "FB-MTG-005-1", "timestamp": "00:01:46", "missing": "reason", "text": "Farah explained why the button has to be disabled. The report has the decision without that reason.", "impact": "I opened the transcript again to find out why" },
+    { "at": "2027-01-07T11:30:00+05:30", "kind": "feedback_given", "user": "USR-04", "meeting_id": "MTG-004", "expected": "Every agreement that limits the release is under Decisions", "happened": "The decisions of the upload meeting are not complete" },
+    { "at": "2027-01-07T11:45:00+05:30", "kind": "feedback_answered", "user": "USR-04", "feedback_id": "FB-MTG-004-1", "timestamp": "00:02:48", "missing": "decision", "text": "We agreed not to release the compression before the vendor confirms the resolution.", "impact": "Somebody could release it too early" },
+    { "at": "2027-01-11T11:00:00+05:30", "kind": "revision_ready", "user": "USR-02", "proposal_id": "IMP-transcript-report-1.1.0", "version": "1.3.0" },
+    { "at": "2027-01-11T11:30:00+05:30", "kind": "improvement_decided", "user": "USR-01", "proposal_id": "IMP-transcript-report-1.1.0", "version": "1.3.0", "accepted": false, "text": "Both examples are solved, but one action got a wrong owner. Can you repair that first?" },
+    { "at": "2027-01-11T13:00:00+05:30", "kind": "revision_ready", "user": "USR-02", "proposal_id": "IMP-transcript-report-1.1.0", "version": "1.4.0" },
+    { "at": "2027-01-11T13:30:00+05:30", "kind": "improvement_decided", "user": "USR-01", "proposal_id": "IMP-transcript-report-1.1.0", "version": "1.4.0", "accepted": false, "text": "The owner is right now, but one report was not accepted at all. The version before was better." },
+    { "at": "2027-01-11T14:00:00+05:30", "kind": "revision_ready", "user": "USR-02", "proposal_id": "IMP-transcript-report-1.1.0", "version": "1.3.0" },
+    { "at": "2027-01-11T14:30:00+05:30", "kind": "improvement_decided", "user": "USR-01", "proposal_id": "IMP-transcript-report-1.1.0", "version": "1.3.0", "accepted": true, "accept_failed_checks": true, "text": "Both examples are solved and every decision has its reason. The one worse item names a possible owner too early, but only firm actions become tasks, so nothing is assigned because of it." },
+    { "at": "2027-01-11T16:00:00+05:30", "kind": "transcript_available", "meeting_id": "MTG-008" }
+  ],
+  "until": "2027-01-18T16:00:00+05:30",
+  "expected": {
+    "first_case_level": "execution",
+    "pattern_level": "skill",
+    "tested": ["1.3.0", "1.4.0", "1.3.0"],
+    "released": "1.3.0",
+    "released_by": "USR-01",
+    "next_report_uses": "transcript-report@1.3.0",
+    "checked_after_release": true
+  }
+}

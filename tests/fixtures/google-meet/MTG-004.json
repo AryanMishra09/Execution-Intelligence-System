@@ -1,0 +1,260 @@
+{
+  "details": [
+    [
+      "Meeting ID",
+      "MTG-004"
+    ],
+    [
+      "Title",
+      "Document upload failures"
+    ],
+    [
+      "Meeting type",
+      "Problem-solving discussion"
+    ],
+    [
+      "Transcript type",
+      "4. Hindi-English code-switching"
+    ],
+    [
+      "Date",
+      "2027-01-06"
+    ],
+    [
+      "Start time",
+      "12:00 IST"
+    ],
+    [
+      "Project",
+      "Customer Onboarding"
+    ],
+    [
+      "Participants",
+      "Priya Nair (Frontend Developer), Karan Malhotra (Backend Developer), Dev Bhatt (Developer), Nikhil Rao (Developer)"
+    ],
+    [
+      "Recording consent",
+      "recorded for all participants"
+    ],
+    [
+      "Source",
+      "synthetic, scripted"
+    ],
+    [
+      "Language",
+      "Hindi and English (Roman and Devanagari script)"
+    ]
+  ],
+  "conferenceRecord": {
+    "name": "conferenceRecords/synthetic-mtg-004",
+    "startTime": "2027-01-06T12:00:00+05:30",
+    "endTime": "2027-01-06T12:03:04+05:30",
+    "space": "spaces/synthetic-mtg-004"
+  },
+  "participants": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/participants/1",
+      "signedinUser": {
+        "user": "users/synthetic-priya-nair",
+        "displayName": "Priya Nair"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/participants/2",
+      "signedinUser": {
+        "user": "users/synthetic-karan-malhotra",
+        "displayName": "Karan Malhotra"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/participants/3",
+      "signedinUser": {
+        "user": "users/synthetic-dev-bhatt",
+        "displayName": "Dev Bhatt"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/participants/4",
+      "signedinUser": {
+        "user": "users/synthetic-nikhil-rao",
+        "displayName": "Nikhil Rao"
+      }
+    }
+  ],
+  "transcript": {
+    "name": "conferenceRecords/synthetic-mtg-004/transcripts/1",
+    "state": "FILE_GENERATED",
+    "startTime": "2027-01-06T12:00:00+05:30",
+    "endTime": "2027-01-06T12:03:04+05:30"
+  },
+  "entries": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/1",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/1",
+      "text": "Haan, toh document upload ka issue dekhte hain. Kal se kaafi uploads fail ho rahe hain test build mein.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:00:04+05:30",
+      "endTime": "2027-01-06T12:00:14+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/2",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/3",
+      "text": "Maine logs check kiye. Zyada tar failures badi files ke hain. Phone camera se jo photo aati hai, woh 8 ya 9 MB ki hoti hai.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:00:14+05:30",
+      "endTime": "2027-01-06T12:00:27+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/3",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/2",
+      "text": "Aur backend ki limit 5 MB hai. Usse upar ki file reject ho jaati hai, 413 error ke saath.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:00:27+05:30",
+      "endTime": "2027-01-06T12:00:37+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/4",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/1",
+      "text": "लेकिन user को तो बस \"Something went wrong\" दिखता है। उसे पता ही नहीं चलता कि file बड़ी है।",
+      "languageCode": "hi-IN",
+      "startTime": "2027-01-06T12:00:37+05:30",
+      "endTime": "2027-01-06T12:00:47+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/5",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/4",
+      "text": "Limit badha dete hain na, 10 MB kar do. Simple.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:00:47+05:30",
+      "endTime": "2027-01-06T12:00:53+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/6",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/2",
+      "text": "Kar sakte hain, but slow network pe 10 MB upload hone mein bahut time lagega. Timeout aayega phir.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:00:53+05:30",
+      "endTime": "2027-01-06T12:01:03+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/7",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/3",
+      "text": "Main bhi yahi bolunga. Limit badhane se problem solve nahi hogi, sirf shift hogi.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:01:03+05:30",
+      "endTime": "2027-01-06T12:01:11+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/8",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/1",
+      "text": "Toh app mein hi compress kar lete hain, upload se pehle. 2 MB ke andar aa jayega, aur text phir bhi readable rahega.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:01:11+05:30",
+      "endTime": "2027-01-06T12:01:23+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/9",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/4",
+      "text": "Theek hai, yeh better hai. Mera limit wala idea chhod do.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:01:23+05:30",
+      "endTime": "2027-01-06T12:01:29+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/10",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/2",
+      "text": "Done, toh final yeh hai: app compress karegi 2 MB tak, aur backend ki 5 MB limit waisi hi rahegi.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:01:29+05:30",
+      "endTime": "2027-01-06T12:01:40+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/11",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/1",
+      "text": "Haan, final. Compression main kar lungi, Friday tak.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:01:40+05:30",
+      "endTime": "2027-01-06T12:01:46+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/12",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/3",
+      "text": "PDF ka kya? PDF toh aise compress nahi hogi.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:01:46+05:30",
+      "endTime": "2027-01-06T12:01:52+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/13",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/1",
+      "text": "अच्छा point है। PDF के लिए अभी कुछ decide नहीं करते, पहले देखते हैं कि कितने लोग PDF upload करते हैं।",
+      "languageCode": "hi-IN",
+      "startTime": "2027-01-06T12:01:52+05:30",
+      "endTime": "2027-01-06T12:02:03+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/14",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/3",
+      "text": "Woh number main nikaal deta hoon, kal tak.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:02:03+05:30",
+      "endTime": "2027-01-06T12:02:08+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/15",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/2",
+      "text": "Aur error message bhi theek karna hai. Main 413 ke saath ek clear code bhejunga, FILE_TOO_LARGE, kal shaam tak.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:02:08+05:30",
+      "endTime": "2027-01-06T12:02:19+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/16",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/1",
+      "text": "Perfect. Uske baad main sahi message dikha dungi.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:02:19+05:30",
+      "endTime": "2027-01-06T12:02:24+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/17",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/4",
+      "text": "Ek aur cheez, KYC vendor ne bola tha ki unko minimum [unclear] resolution chahiye. Compress karne se woh kam toh nahi ho jayega?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:02:24+05:30",
+      "endTime": "2027-01-06T12:02:36+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/18",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/1",
+      "text": "Number clear nahi tha mujhe bhi. Nikhil, tum vendor se confirm kar loge?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:02:36+05:30",
+      "endTime": "2027-01-06T12:02:43+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/19",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/4",
+      "text": "Haan, main aaj hi unko mail karta hoon.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:02:43+05:30",
+      "endTime": "2027-01-06T12:02:48+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/20",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/2",
+      "text": "Jab tak woh confirm nahi hota, compression ko release mat karna.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:02:48+05:30",
+      "endTime": "2027-01-06T12:02:54+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-004/transcripts/1/entries/21",
+      "participant": "conferenceRecords/synthetic-mtg-004/participants/1",
+      "text": "Haan bilkul. Build kar lungi, but release vendor ke answer ke baad hi.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-06T12:02:54+05:30",
+      "endTime": "2027-01-06T12:03:04+05:30"
+    }
+  ]
+}

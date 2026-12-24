@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.037Z",
+  "output": {
+    "type": "knowledge_sharing",
+    "confidence": "high",
+    "purpose": "To explain how idempotency keys work so the team can use them correctly in the payment code.",
+    "reason": "One person is teaching a concept with an example on screen while colleagues ask clarifying questions."
+  }
+}

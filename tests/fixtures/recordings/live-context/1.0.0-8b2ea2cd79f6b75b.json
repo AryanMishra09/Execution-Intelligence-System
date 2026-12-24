@@ -1,0 +1,44 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:37.888Z",
+  "output": {
+    "topic": "release date and scope readiness, possible phased rollout",
+    "open_points": [
+      "What release date to commit to for new customers: Friday the twenty-second or Wednesday the twenty-seventh.",
+      "Whether the payment changes will reach QA on the thirteenth as assumed.",
+      "Whether the retry logic will be stable enough for release.",
+      "Whether to release on the twenty-second to only ten percent of new customers before opening to everyone."
+    ],
+    "signals": [
+      {
+        "timestamp": "00:01:11",
+        "kind": "scope_change",
+        "summary": "Priya suggested dropping document upload from scope, but Meera rejected it in the meeting.",
+        "for_person": "Meera Kulkarni",
+        "handled": true
+      },
+      {
+        "timestamp": "00:01:28",
+        "kind": "missing_date",
+        "summary": "Priya said she needs all of next week for document upload without stating whether that still meets the proposed release timing.",
+        "for_person": "Priya Nair",
+        "handled": false
+      },
+      {
+        "timestamp": "00:01:33",
+        "kind": "decision_needed",
+        "summary": "Rohan proposed a ten percent rollout on the twenty-second before opening to everyone, but the group has not fully decided it.",
+        "for_person": "Meera Kulkarni",
+        "handled": false
+      },
+      {
+        "timestamp": "00:01:50",
+        "kind": "disagreement",
+        "summary": "Farah said she still believes the twenty-seventh is the right release date despite the phased rollout idea.",
+        "for_person": "Meera Kulkarni",
+        "handled": false
+      }
+    ]
+  }
+}

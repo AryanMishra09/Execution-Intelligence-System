@@ -4,14 +4,14 @@ This log records each question, the module it affects, why it matters, the assum
 
 I ask first about scope cuts, real or production-like data, and changes to canonical documents. For details that are cheap to change, I record an assumption and continue.
 
-**Status:** all questions are open as of 23 December 2026.
+**Status:** all questions are open as of 24 December 2026. Work continues with the working assumptions.
 
 ## Questions
 
 | ID | Module | Question | Why it matters | Working assumption | Answer and date | Change made |
 |---|---|---|---|---|---|---|
 | Q1 | 3, 5 | Can you provide a Google Workspace test tenant? | Chat is a P0 integration and needs a Workspace account. SQ-3 assumes the Interviewer provides one. | Both modes are built. Chat and Meet run simulated until a tenant is available. | Open | None |
-| Q2 | 3, 8 | Who reviews and approves, and can the repository be public? | Approval needs a named person. Branch protection depends on visibility. | The Interviewer approves. The repository stays private. | Open | None |
+| Q2 | 3, 8 | Who reviews and approves, and can the repository be public? | Approval needs a named person. Branch protection depends on visibility. | The Interviewer approves. The repository is public since 23 December, with synthetic data only. | Open | Made public (D-14). I later decided to leave `main` unprotected, because this is a test repository (D-27) |
 | Q3 | 3 | Is the Hindi-English transcript P0 or P1? | It appears in both tiers. | One transcript in P0, deeper evaluation in P1. | Open | None |
 | Q4 | 8 | What exists of Company Context OS V4 today? | This system is its initial implementation, so existing structures should be followed. | Treated as the first implementation. Connections shown as design only. | Open | None |
 | Q5 | All | Which problem costs the team most? | It decides where to add depth. | Slow acknowledgements and lost decisions. | Open | None |
@@ -28,16 +28,47 @@ I ask first about scope cuts, real or production-like data, and changes to canon
 | Q16 | 8, 9 | Will approvals be given live in the demonstration? | It changes how the demonstration is prepared. | Live step with a labelled backup. | Open | None |
 | Q17 | 8 | How long should data be kept? | The governance document needs fixed periods. | 90 days, one year, or project life, by data type. | Open | None |
 | Q18 | 1 | Which "B" Slack alternative was meant? | It could change the comparison. | Berty is not assumed. | Open | None |
-| Q19 | 1, 7 | Can you provide a Claude API key, or a budget for one? | The Claude API has no free tier, and the brief rules out paid plans. | A free-tier model is used until a Claude key or budget is provided. The model stays behind one interface. | Open | None |
+| Q19 | 1, 7 | Can you provide a Claude API key, or a budget for one? | The Claude API has no free tier, and the brief rules out paid plans. | An OpenAI model is used until a Claude key or budget is provided (D-12). I already had the key. The model stays behind one interface. | Open | None |
 | Q20 | 1 | Is Gemini or Grok access available? | It decides whether findings can be tested. | Public information, marked as not tested. Same transcript if access is given. | Open | None |
+
+## Scope clarifications in Section 12 of the brief
+
+The brief lists 15 points with a default. I use every default. Where I also asked a question, it is named.
+
+| ID | Subject | Used now | Question |
+|---|---|---|---|
+| SQ-1 | Window, length of the demonstration, checkpoints | Values in Section 4.1 | Q7, Q9 |
+| SQ-2 | System of record for execution | Fibery | Q6 |
+| SQ-3 | Google Workspace test tenant | Not available yet. Chat and Meet are simulated | Q1 |
+| SQ-4 | The "B" alternative to Slack | Berty is not assumed | Q18 |
+| SQ-5 | Real recordings | Synthetic transcripts only | None |
+| SQ-6 | Language, database, runtime | TypeScript on Node.js, PostgreSQL, Docker Compose | None |
+| SQ-7 | Gemini plan and native notes | Not tested, no access | Q20 |
+| SQ-8 | Reviewer and approver | The Interviewer | Q2, Q14 |
+| SQ-9 | Company Context OS V4 | Design only | Q4 |
+| SQ-10 | Protected scenarios | A, B and E came first. C, D and an added F followed | Q9 |
+| SQ-11 | AI coding assistants | Used and disclosed in the journal | None |
+| SQ-12 | "CLCI/CD" | Read as CI/CD | None |
+| SQ-13 | Claude Meetings and Claude Duet | Public information only | None |
+| SQ-14 | Organisation | Section 3.4, with a name for each role | None |
+| SQ-15 | Scenario D and five dashboard views are P2 | Yes. Both are built | None |
 
 ## Assumptions
 
-Assumptions A1 to A23, with their basis and what changes if they are wrong, are in [Section 3 of the requirements document](docs/00-requirements-gathering.md#3-assumptions). All are in use as of 23 December 2026. Assumptions from the integration inventory will be added here on Day 1.
+Assumptions A1 to A23, with their basis and what changes if they are wrong, are in [Section 3 of the requirements document](docs/00-requirements-gathering.md#3-assumptions). All are in use as of 23 December 2026. Assumption A14 says that a free-tier model is used. I now use an OpenAI key that I already had.
+
+Added while building:
+
+| ID | Assumption | If it is wrong |
+|---|---|---|
+| A24 | A transcript is late after 15 minutes | Change one setting |
+| A25 | Everyone accepts a follow-up meeting before it is booked, and the system stops after three proposals | Change the scheduling rule |
+| A26 | The Product Manager approves the deletion of old transcripts | Change one role |
+| A27 | A receiver who accepts a handoff gives the approval that level 2 needs | Add an approval by the lead |
 
 ## Changes to P0 scope
 
 None agreed. Two items would be P0 changes if the defaults stand:
 
 - Running Google Chat in simulated mode only (depends on Q1).
-- Using a free-tier model instead of Claude in the main workflow (depends on Q19). This is a cost decision, not a quality one, and would be recorded as such.
+- Using an OpenAI model instead of Claude in the main workflow (depends on Q19). This is a decision about access and cost, not about quality.

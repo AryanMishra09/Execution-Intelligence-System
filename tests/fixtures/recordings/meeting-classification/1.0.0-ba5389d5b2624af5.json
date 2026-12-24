@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.296Z",
+  "output": {
+    "type": "incident",
+    "confidence": "high",
+    "purpose": "Restore a broken payment flow quickly and reduce customer impact.",
+    "reason": "The conversation is about an active failure happening now, assessing impact, and taking immediate mitigation steps like disabling the payment page while investigating logs."
+  }
+}

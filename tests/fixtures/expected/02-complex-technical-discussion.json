@@ -2,7 +2,7 @@
   "meeting_id": "MTG-002",
   "transcript": "02-complex-technical-discussion.txt",
   "transcript_type": "complex_technical_discussion",
-  "label_status": "draft, awaiting human review",
+  "label_status": "checked by AI reviewers on 2026-12-23 and 2026-12-24, awaiting human review",
   "decisions": [
     {
       "id": "MTG-002-D1",
@@ -35,6 +35,7 @@
       "id": "MTG-002-D2",
       "statement": "Only timeouts and provider errors are retried. Insufficient balance and declined cards fail immediately and the customer is told straight away.",
       "decision_makers": [
+        "Rohan Desai",
         "Ananya Iyer",
         "Karan Malhotra"
       ],
@@ -54,6 +55,11 @@
           "timestamp": "00:02:17",
           "speaker": "Ananya Iyer",
           "quote": "the customer should see that immediately"
+        },
+        {
+          "timestamp": "00:05:11",
+          "speaker": "Rohan Desai",
+          "quote": "Only timeouts and provider errors."
         }
       ]
     },
@@ -162,6 +168,26 @@
           "timestamp": "00:04:13",
           "speaker": "Ananya Iyer",
           "quote": "Then I'll review it by Wednesday noon."
+        }
+      ]
+    },
+    {
+      "id": "MTG-002-A4",
+      "action": "Propose the PRD correction to Meera",
+      "owner": null,
+      "due": null,
+      "commitment": "unassigned",
+      "needs": "An owner and a date",
+      "citations": [
+        {
+          "timestamp": "00:04:30",
+          "speaker": "Ananya Iyer",
+          "quote": "the PRD needs correcting as well"
+        },
+        {
+          "timestamp": "00:04:38",
+          "speaker": "Rohan Desai",
+          "quote": "The change should be proposed to her, not just edited."
         }
       ]
     }

@@ -1,0 +1,64 @@
+# Continuous Improvement SOP
+
+| Field | Value |
+|---|---|
+| ID and version | SOP-IMP-001, 0.1.0 |
+| Status | Draft, awaiting approval |
+| Owner | Product Manager |
+
+## Specification
+
+| # | Item | Content |
+|---|---|---|
+| 1 | Purpose | Improve prompts, skills, SOPs and architecture with evidence |
+| 2 | Scope | Every versioned file in this repository |
+| 3 | Inputs | Feedback, failures, evaluation scores, delays and research |
+| 4 | Outputs | Improvement entries, new versions and measured results |
+| 5 | Triggers | An actionable feedback record, a repeated failure or a useful finding |
+| 6 | Dependencies | Feedback and Observability SOPs, governance model |
+| 7 | Stakeholders | Owners of skills and SOPs, Product Manager |
+| 8 | Decision rights | The owner proposes. A named approver decides |
+| 9 | Human responsibilities | Judge the evidence, approve, and stop a change that does not help |
+| 10 | Agent responsibilities | Collect evidence, propose the level and run the tests |
+| 11 | Tools | GitHub, GitHub Actions, evaluation script |
+| 12 | Validation | The new version is at least as good on the full test set |
+| 13 | Metrics | Improvement effectiveness after release |
+| 14 | Failure conditions | A change without evidence, or a version that fixes one case and breaks another |
+| 15 | Escalation | An improvement that makes results worse is reversed at once |
+| 16 | Improvement | This SOP is reviewed after every five improvements |
+
+## Steps
+
+```mermaid
+flowchart LR
+  A[1. Observe] --> B[2. Collect evidence] --> C[3. Find the pattern] --> D[4. Judge effect and priority] --> E[5. Propose] --> F{6. A person approves?}
+  F -- Yes --> G[7. Change] --> H[8. Test] --> I[9. Release] --> J[10. Measure] --> K{11. Better?}
+  K -- Yes --> A
+  K -- No --> D
+  F -- No --> D
+```
+
+## Levels
+
+| Level | Use it when | Example |
+|---|---|---|
+| Execution | It happened once, or concerns one case | A transcript arrived late and was recovered |
+| Skill | One skill or prompt gives wrong results again | Retry gaps were read as times from the start |
+| SOP | People or agents follow the rule, and the rule is wrong | A threshold leads to unnecessary reminders |
+| Architecture | Several skills fail for the same structural reason | A step does not receive the information it needs |
+
+Use the lowest level that solves the problem. The [backlog](../../evaluation/improvement-roadmap/README.md) gives the level and the reason for each entry.
+
+## Continuous integration and delivery
+
+The brief writes "CLCI/CD". I read it as CI/CD (SQ-12).
+
+| Stage | What happens | Built |
+|---|---|---|
+| Change | A branch with a new version of the file | Yes |
+| Integrate | GitHub Actions checks types and runs all tests | Written. It runs after the next push |
+| Evaluate | The prompt runs on all prepared transcripts, and the scores of both versions are compared | Yes, with one command |
+| Approve | A person reviews the pull request | Yes, by hand |
+| Release | A Git tag marks the approved version | Convention only. No version is approved yet |
+| Watch | Each event names the versions it used, so results can be compared by version | Yes |
+| Reverse | The earlier version is still in the repository | Yes. This was done with transcript-report 1.2.0 |

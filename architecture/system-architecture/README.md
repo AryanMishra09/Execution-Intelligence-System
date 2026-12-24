@@ -1,6 +1,6 @@
 # System Architecture
 
-**Status:** design draft, version 0.1.0. Nothing in this document is built yet.
+**Status:** version 0.4.0, built. Meet and Chat are simulated. The language model, GitHub, Fibery, Calendar and Drive have run live. The diagram shows Claude, the target model. OpenAI is used today ([D-12](../../docs/day2/01-decisions.md)).
 
 ## Overview
 
@@ -44,8 +44,9 @@ flowchart TB
   SOP --> Orch
   Orch --> MI & COM & PM & DOC & OBS
   MI --> Claude
-  MI & COM & PM & DOC & OBS --> MCP
-  MCP --> Fib & GH & Drive & Cal & Chat
+  MI & COM & PM & DOC & OBS --> Conn[Connections with one permission check]
+  Conn --> Fib & GH & Drive & Cal & Chat
+  Client[MCP client] --> MCP --> Orch
   Orch -- approval needed --> Human
   Human -- approve or reject --> Orch
   Orch --> DB
@@ -53,7 +54,11 @@ flowchart TB
   DB --> Dash
 ```
 
-Every external connection has a live and a simulated version. See [demonstration modes](../../docs/01-demo-modes.md).
+The agents call the connections directly in code. The MCP server offers the same functions to outside clients, behind the same permission check. See [D-20](../../docs/day2/01-decisions.md).
+
+The demonstration page runs inside the service and starts the same scenarios as the command line. It cannot do anything that the agents cannot do. See D-39.
+
+Every external connection has a simulated version, and all except Meet and Chat also have a live one. See [demonstration modes](../../docs/01-demo-modes.md).
 
 ## Core terms
 
@@ -94,7 +99,7 @@ If a stored status differs from its owner system, the owner system is correct.
 
 ## Company Context OS V4
 
-This system is an initial implementation of Company Context OS V4. The connections below are design only in this window (Q5).
+This system is an initial implementation of Company Context OS V4. The connections below are design only in this window (Q4).
 
 ```mermaid
 flowchart LR
@@ -109,17 +114,26 @@ flowchart LR
   P -.-> A
 ```
 
-| Connection | What would pass through it |
-|---|---|
-| Session Intelligence | Meeting reports and decisions |
-| Observability | Execution events |
-| Feedback | Feedback records |
-| Dependency Mapping | Task dependencies and their owners |
-| Version and Change Management | Versions of SOPs, skills and prompts |
-| CI/CD | Test results before a version is approved |
-| SOP-to-Agent workflows | The agents and skills that carry out each SOP |
+| Connection | What would pass through it | Exists here today | Direction and form | Key that both sides share |
+|---|---|---|---|---|
+| Session Intelligence | Meeting reports and decisions | `transcript_report`, `decision` | Out, when a lead has confirmed a report | Meeting ID and report ID |
+| Observability | Execution events | `execution_event`, with a published schema | Out, one event at a time, in order | Event ID and correlation ID |
+| Feedback | Feedback records and what became of them | `feedback`, `improvement_proposal` | Both ways | Feedback ID, and prompt or skill version |
+| Dependency Mapping | Task dependencies and their owners | `dependency` | Out, when a dependency starts or ends | Task ID |
+| Version and Change Management | Versions of documents, SOPs, skills and prompts | `document_change`, `prompt_release`, Git history | Both ways. An approved version comes in, a proposal goes out | Document ID and version |
+| CI/CD | Test results before a version is approved | Five checks for a prompt version, GitHub Actions for code | Out, before the approval | Proposal ID and version |
+| SOP-to-Agent workflows | The agents and skills that carry out each SOP | Skill files and the MCP registry | In. A new SOP version names the skills it affects | Skill ID and version |
+
+Rules for all connections, so that they can be built one after the other:
+
+1. **One owner for each fact.** V4 reads a copy of what this system owns, and the other way round. The authority table above decides.
+2. **Only confirmed knowledge leaves.** A proposed decision stays here until a person has confirmed it.
+3. **Every record can arrive twice.** The shared key makes the second one harmless.
+4. **MCP for questions, events for changes.** Another system can already ask through the MCP server. Sending events needs an outbox table, which does not exist yet.
+
+I would connect Observability first. It only sends, it has a schema, and nothing breaks here if the other side is not ready. What V4 expects is still open (Q4), so the names on its side may differ.
 
 ## Known gaps
 
 - Live meeting moderation has rules but no component, because live audio is out of scope.
-- The Learn stage covers recording and proposing in P0. Testing a changed prompt is Scenario D, which is P2.
+- The Learn stage works for the report prompt only. Changes to other prompts, skills and SOPs are tested by hand.

@@ -1,0 +1,18 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:30.444Z",
+  "output": {
+    "topic": "Payment status shown during retries and after final failure",
+    "open_points": [],
+    "signals": [
+      {
+        "timestamp": "00:00:38",
+        "kind": "open_question",
+        "summary": "A question was raised about how long the payment can remain pending.",
+        "for_person": "Priya Nair",
+        "handled": true
+      }
+    ]
+  }
+}

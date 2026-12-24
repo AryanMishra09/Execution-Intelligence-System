@@ -1,0 +1,14 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:41.380Z",
+  "output": {
+    "topic": "stand-up wrap-up after payment retry discussion",
+    "open_points": [
+      "What message or state to show customers when a payment fails on the payment screen.",
+      "Decision needed on who owns failed payment retries for SamplePay: our system or the provider.",
+      "Need documented rules for which payment failures should be retried so QA can test."
+    ],
+    "signals": []
+  }
+}

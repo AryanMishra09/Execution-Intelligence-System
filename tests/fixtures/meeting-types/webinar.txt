@@ -1,0 +1,9 @@
+type: webinar
+people: Priya Nair
+
+[00:00:06] Priya Nair: Good morning and welcome. Around eighty people from our partner companies have joined. Today I show how customers open an account with us.
+[00:00:20] Priya Nair: First the customer enters the address, then they upload a document, and the first payment comes at the end.
+[00:00:34] Audience 1: Can a customer upload the document later?
+[00:00:39] Priya Nair: I'll take questions at the end. Now you see the upload screen.
+[00:00:47] Audience 2: Is it possible to skip the upload and come back to it?
+[00:00:53] Priya Nair: The file can be a photo or a PDF.

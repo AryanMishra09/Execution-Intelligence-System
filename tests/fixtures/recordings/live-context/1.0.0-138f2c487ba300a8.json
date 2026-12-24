@@ -1,0 +1,13 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:39.136Z",
+  "output": {
+    "topic": "Release gating for upload compression pending vendor resolution confirmation",
+    "open_points": [
+      "How to handle PDF uploads after checking actual PDF upload usage",
+      "Whether compression will still meet the KYC vendor’s minimum resolution requirement before release"
+    ],
+    "signals": []
+  }
+}

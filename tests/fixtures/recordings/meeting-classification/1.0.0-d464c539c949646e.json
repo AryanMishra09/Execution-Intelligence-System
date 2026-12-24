@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.288Z",
+  "output": {
+    "type": "retrospective",
+    "confidence": "high",
+    "purpose": "To reflect on the past two weeks and identify what should be improved in the team's process next time.",
+    "reason": "The conversation explicitly looks back on what went well and what should change, and team members discuss recurring process problems and an improvement action."
+  }
+}

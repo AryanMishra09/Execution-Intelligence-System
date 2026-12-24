@@ -1,5 +1,7 @@
 # Requirements Ledger
 
+**How to use this list:** it is the full wording of the brief as a checklist. The boxes are not ticked here. What is built, partly built or open is in the [cross-check](day2/02-module-crosscheck.md), the [submission map](submission-map.md) and [limitations](../limitations.md).
+
 > A checklist of the brief's requirements, with exact lists and counts and section references.
 > I use it to cross-check each module. Tier tag: **[P0]** protected · **[P1]** / **[P2]** per §2.4 · **[ALL]**
 > a cross-cutting rule that always applies. An item is ticked only when it is built and checked.

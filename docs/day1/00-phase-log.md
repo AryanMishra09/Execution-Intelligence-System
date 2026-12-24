@@ -45,7 +45,7 @@
 
 | Phase | Status |
 |---|---|
-| 1. Account and access setup | Not started |
+| 1. Account and access setup | Partly complete. See the [Day 2 log](../day2/00-phase-log.md) |
 | 2. Research and comparison matrices | Drafted, to be reviewed |
 | 3. Decision records | Drafted, to be reviewed |
 | 4. First architecture diagram and entity chain | Drafted, to be reviewed |

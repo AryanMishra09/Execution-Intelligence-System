@@ -1,0 +1,14 @@
+{
+  "prompt": "reply-triage@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-23T17:59:14.341Z",
+  "output": {
+    "acknowledges": true,
+    "blocker": {
+      "description": "Expired access to the SamplePay sandbox for checking timeout cases",
+      "needed_from": "Ananya Iyer"
+    },
+    "resolves_dependency": false,
+    "resumes_work": false
+  }
+}

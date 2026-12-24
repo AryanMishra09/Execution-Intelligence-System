@@ -1,0 +1,331 @@
+{
+  "prompt": "transcript-report@1.1.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:46:14.459Z",
+  "output": {
+    "metadata": {
+      "meeting_id": "MTG-009",
+      "date": "2027-01-07",
+      "meeting_type": "Problem-solving discussion",
+      "participants": [
+        "Priya Nair",
+        "Karan Malhotra",
+        "Farah Sheikh"
+      ],
+      "project": "Customer Onboarding"
+    },
+    "objective": "Discuss delays in delivery of login codes and decide how to handle the impact on users.",
+    "executive_summary": "The team discussed login code delivery delays seen in testing, where some users received codes after two minutes. Karan stated the delay is not in their server but with the messaging provider. The group agreed to extend login code validity from one minute to five minutes; Karan had first suggested ten minutes, but Farah objected on security grounds and Priya agreed with five minutes. Karan committed to making the server-side change by the next evening, and Farah will retest on Monday after that. Priya said she might add a countdown showing remaining time on the screen, but did not commit. The cause of the provider delay remains an open question, and nobody has yet asked the provider for the reason.",
+    "discussion_topics": [
+      {
+        "topic": "Observed login code delivery delays and likely source",
+        "summary": "Farah reported that in testing the previous day, 3 out of 10 users received the login code after two minutes. Karan said the delay is not in their server and is on the messaging provider's side.",
+        "citations": [
+          {
+            "timestamp": "00:00:05",
+            "speaker": "Farah Sheikh",
+            "quote": "नमस्ते, आज लॉगिन कोड की देरी पर बात करनी है। कल जाँच में दस में से तीन लोगों को कोड दो मिनट बाद मिला।"
+          },
+          {
+            "timestamp": "00:00:18",
+            "speaker": "Karan Malhotra",
+            "quote": "मैंने देखा है। देरी हमारे सर्वर में नहीं है, संदेश भेजने वाली कंपनी की तरफ़ से है।"
+          }
+        ]
+      },
+      {
+        "topic": "Code validity duration change from an initial ten-minute proposal to five minutes",
+        "summary": "Because the screen currently makes the code invalid after one minute, Priya said users get stuck when delivery is delayed. Karan proposed increasing validity to ten minutes, but Farah objected that ten minutes is too much from a security perspective and suggested five minutes. Priya agreed, and Karan concluded that the code validity would be five minutes because messages arrive late.",
+        "citations": [
+          {
+            "timestamp": "00:00:29",
+            "speaker": "Priya Nair",
+            "quote": "और हमारी स्क्रीन पर कोड एक मिनट में ही बेकार हो जाता है। इसलिए लोग फँस जाते हैं।"
+          },
+          {
+            "timestamp": "00:00:40",
+            "speaker": "Karan Malhotra",
+            "quote": "तो समय बढ़ा देते हैं। दस मिनट कर दें?"
+          },
+          {
+            "timestamp": "00:00:46",
+            "speaker": "Farah Sheikh",
+            "quote": "दस मिनट सुरक्षा के हिसाब से ज़्यादा है। पाँच मिनट ठीक रहेगा।"
+          },
+          {
+            "timestamp": "00:00:55",
+            "speaker": "Priya Nair",
+            "quote": "हाँ, पाँच मिनट से मैं सहमत हूँ।"
+          },
+          {
+            "timestamp": "00:01:01",
+            "speaker": "Karan Malhotra",
+            "quote": "ठीक है, तय हुआ। लॉगिन कोड पाँच मिनट तक चलेगा, क्योंकि संदेश देर से पहुँचते हैं।"
+          }
+        ]
+      },
+      {
+        "topic": "Next steps and unresolved provider question",
+        "summary": "Karan committed to making the server-side change by the next evening, and Farah said she would retest on Monday after that. Priya said she might show the remaining time on the screen but was not committing yet. The team also noted that nobody has yet asked the messaging company for the cause of the delay, so that remains unresolved.",
+        "citations": [
+          {
+            "timestamp": "00:01:12",
+            "speaker": "Karan Malhotra",
+            "quote": "सर्वर वाला बदलाव मैं कल शाम तक कर दूँगा।"
+          },
+          {
+            "timestamp": "00:01:19",
+            "speaker": "Farah Sheikh",
+            "quote": "उसके बाद मैं सोमवार को दोबारा जाँच करूँगी।"
+          },
+          {
+            "timestamp": "00:01:26",
+            "speaker": "Priya Nair",
+            "quote": "मैं शायद स्क्रीन पर बचा हुआ समय भी दिखा सकती हूँ, पर अभी वादा नहीं कर रही।"
+          },
+          {
+            "timestamp": "00:01:36",
+            "speaker": "Farah Sheikh",
+            "quote": "क्या कंपनी से देरी का कारण किसी ने पूछा है?"
+          },
+          {
+            "timestamp": "00:01:42",
+            "speaker": "Karan Malhotra",
+            "quote": "अभी तक नहीं। यह सवाल खुला है।"
+          }
+        ]
+      }
+    ],
+    "key_observations": [
+      {
+        "description": "In testing, 3 out of 10 users received the login code after two minutes.",
+        "citations": [
+          {
+            "timestamp": "00:00:05",
+            "speaker": "Farah Sheikh",
+            "quote": "नमस्ते, आज लॉगिन कोड की देरी पर बात करनी है। कल जाँच में दस में से तीन लोगों को कोड दो मिनट बाद मिला।"
+          }
+        ]
+      },
+      {
+        "description": "The reported delay was attributed to the messaging provider rather than the team's server.",
+        "citations": [
+          {
+            "timestamp": "00:00:18",
+            "speaker": "Karan Malhotra",
+            "quote": "मैंने देखा है। देरी हमारे सर्वर में नहीं है, संदेश भेजने वाली कंपनी की तरफ़ से है।"
+          }
+        ]
+      },
+      {
+        "description": "The current screen behavior invalidates the login code after one minute, which leaves users blocked when delivery is delayed.",
+        "citations": [
+          {
+            "timestamp": "00:00:29",
+            "speaker": "Priya Nair",
+            "quote": "और हमारी स्क्रीन पर कोड एक मिनट में ही बेकार हो जाता है। इसलिए लोग फँस जाते हैं।"
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "statement": "Login codes will remain valid for five minutes.",
+        "rationale": "Messages are arriving late, and five minutes was accepted as a safer option than the initial ten-minute proposal.",
+        "decision_makers": [
+          "Karan Malhotra",
+          "Priya Nair",
+          "Farah Sheikh"
+        ],
+        "dissent": [
+          {
+            "person": "Farah Sheikh",
+            "position": "Objected to the earlier ten-minute proposal on security grounds and supported five minutes instead."
+          }
+        ],
+        "citations": [
+          {
+            "timestamp": "00:00:46",
+            "speaker": "Farah Sheikh",
+            "quote": "दस मिनट सुरक्षा के हिसाब से ज़्यादा है। पाँच मिनट ठीक रहेगा।"
+          },
+          {
+            "timestamp": "00:00:55",
+            "speaker": "Priya Nair",
+            "quote": "हाँ, पाँच मिनट से मैं सहमत हूँ।"
+          },
+          {
+            "timestamp": "00:01:01",
+            "speaker": "Karan Malhotra",
+            "quote": "ठीक है, तय हुआ। लॉगिन कोड पाँच मिनट तक चलेगा, क्योंकि संदेश देर से पहुँचते हैं।"
+          }
+        ]
+      }
+    ],
+    "action_items": [
+      {
+        "action": "Implement the server-side change so login codes remain valid for five minutes.",
+        "owner": "Karan Malhotra",
+        "due": "2027-01-08, evening",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:01:12",
+            "speaker": "Karan Malhotra",
+            "quote": "सर्वर वाला बदलाव मैं कल शाम तक कर दूँगा。"
+          },
+          {
+            "timestamp": "00:01:01",
+            "speaker": "Karan Malhotra",
+            "quote": "ठीक है, तय हुआ। लॉगिन कोड पाँच मिनट तक चलेगा, क्योंकि संदेश देर से पहुँचते हैं।"
+          }
+        ]
+      },
+      {
+        "action": "Retest the login code flow after the server-side validity change.",
+        "owner": "Farah Sheikh",
+        "due": "2027-01-11",
+        "commitment": "firm",
+        "needs": null,
+        "citations": [
+          {
+            "timestamp": "00:01:19",
+            "speaker": "Farah Sheikh",
+            "quote": "उसके बाद मैं सोमवार को दोबारा जाँच करूँगी।"
+          }
+        ]
+      },
+      {
+        "action": "Possibly add a remaining-time display on the screen for the login code.",
+        "owner": "Priya Nair",
+        "due": null,
+        "commitment": "tentative",
+        "needs": "No date was committed, and Priya did not confirm that she will do it.",
+        "citations": [
+          {
+            "timestamp": "00:01:26",
+            "speaker": "Priya Nair",
+            "quote": "मैं शायद स्क्रीन पर बचा हुआ समय भी दिखा सकती हूँ, पर अभी वादा नहीं कर रही।"
+          }
+        ]
+      },
+      {
+        "action": "Ask the messaging company for the cause of the delay.",
+        "owner": null,
+        "due": null,
+        "commitment": "unassigned",
+        "needs": "An owner was not assigned and no due date was given.",
+        "citations": [
+          {
+            "timestamp": "00:01:36",
+            "speaker": "Farah Sheikh",
+            "quote": "क्या कंपनी से देरी का कारण किसी ने पूछा है?"
+          },
+          {
+            "timestamp": "00:01:42",
+            "speaker": "Karan Malhotra",
+            "quote": "अभी तक नहीं। यह सवाल खुला है।"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "description": "Farah Sheikh's retest depends on Karan Malhotra completing the server-side validity change first.",
+        "affected": [
+          "Farah Sheikh"
+        ],
+        "needed_from": [
+          "Karan Malhotra"
+        ],
+        "citations": [
+          {
+            "timestamp": "00:01:12",
+            "speaker": "Karan Malhotra",
+            "quote": "सर्वर वाला बदलाव मैं कल शाम तक कर दूँगा।"
+          },
+          {
+            "timestamp": "00:01:19",
+            "speaker": "Farah Sheikh",
+            "quote": "उसके बाद मैं सोमवार को दोबारा जाँच करूँगी।"
+          }
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      {
+        "description": "What is causing the messaging company to delay login code delivery?",
+        "citations": [
+          {
+            "timestamp": "00:01:36",
+            "speaker": "Farah Sheikh",
+            "quote": "क्या कंपनी से देरी का कारण किसी ने पूछा है?"
+          },
+          {
+            "timestamp": "00:01:42",
+            "speaker": "Karan Malhotra",
+            "quote": "अभी तक नहीं। यह सवाल खुला है।"
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "description": "Users may get blocked from logging in when login code delivery is delayed.",
+        "mitigation": "Extend login code validity to five minutes.",
+        "citations": [
+          {
+            "timestamp": "00:00:05",
+            "speaker": "Farah Sheikh",
+            "quote": "नमस्ते, आज लॉगिन कोड की देरी पर बात करनी है। कल जाँच में दस में से तीन लोगों को कोड दो मिनट बाद मिला।"
+          },
+          {
+            "timestamp": "00:00:29",
+            "speaker": "Priya Nair",
+            "quote": "और हमारी स्क्रीन पर कोड एक मिनट में ही बेकार हो जाता है। इसलिए लोग फँस जाते हैं।"
+          },
+          {
+            "timestamp": "00:01:01",
+            "speaker": "Karan Malhotra",
+            "quote": "ठीक है, तय हुआ। लॉगिन कोड पाँच मिनट तक चलेगा, क्योंकि संदेश देर से पहुँचते हैं।"
+          }
+        ]
+      }
+    ],
+    "follow_up_meetings": [],
+    "documentation_impact": [
+      {
+        "destination": "product_requirement",
+        "document": "PRD-ONB-001",
+        "section": "confirmation",
+        "change": "Update the onboarding requirements to state that the login code remains valid for five minutes instead of one minute.",
+        "citations": [
+          {
+            "timestamp": "00:00:29",
+            "speaker": "Priya Nair",
+            "quote": "और हमारी स्क्रीन पर कोड एक मिनट में ही बेकार हो जाता है। इसलिए लोग फँस जाते हैं।"
+          },
+          {
+            "timestamp": "00:01:01",
+            "speaker": "Karan Malhotra",
+            "quote": "ठीक है, तय हुआ। लॉगिन कोड पाँच मिनट तक चलेगा, क्योंकि संदेश देर से पहुँचते हैं。"
+          }
+        ]
+      },
+      {
+        "destination": "technical_specification",
+        "document": "SPEC-PAY-001",
+        "section": null,
+        "change": "No change should be made based on this meeting because the decision concerns login code validity and not the first payment through SamplePay.",
+        "citations": [
+          {
+            "timestamp": "00:01:01",
+            "speaker": "Karan Malhotra",
+            "quote": "ठीक है, तय हुआ। लॉगिन कोड पाँच मिनट तक चलेगा, क्योंकि संदेश देर से पहुँचते हैं।"
+          }
+        ]
+      }
+    ]
+  }
+}

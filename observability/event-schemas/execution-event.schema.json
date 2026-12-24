@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Execution event",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -71,7 +71,30 @@
         "duplicate_ignored",
         "action_queued_for_approval",
         "approval_recorded",
-        "improvement_logged"
+        "working_document_saved",
+        "status_synchronised",
+        "handoff_rejected",
+        "update_requested",
+        "improvement_logged",
+        "step_failed",
+        "document_change_merged",
+        "document_change_rejected",
+        "task_record_updated",
+        "feedback_received",
+        "feedback_checked",
+        "improvement_tested",
+        "improvement_decided",
+        "release_measured",
+        "knowledge_approved",
+        "meeting_started",
+        "meeting_classified",
+        "moderation_decided",
+        "availability_checked",
+        "progress_reported",
+        "task_change_requested",
+        "task_changed",
+        "anomaly_found",
+        "revision_received"
       ]
     },
     "timestamp": {
@@ -98,7 +121,7 @@
         "drive",
         "github",
         "fibery",
-        "claude",
+        "ai",
         "service"
       ]
     },

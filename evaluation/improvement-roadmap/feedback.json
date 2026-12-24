@@ -1,0 +1,36 @@
+[
+  {
+    "id": "FB-001",
+    "provided_by": "AI reviewer, Day 2 review",
+    "capability": "prd-extraction, with transcript-report@1.0.0 and document-change@1.0.0",
+    "goal": "Check whether the proposed PRD change says what the meeting decided",
+    "expected": "Retries with gaps of 1, 5 and 15 minutes, so the last one starts about 21 minutes after the first failure",
+    "happened": "The proposal said that the retries are scheduled at 1, 5 and 15 minutes after the first failure",
+    "worked_well": "The proposal found both outdated sections and named the decision behind each edit",
+    "did_not_work": "The gaps between retries were read as times from the start",
+    "difficult": "The error looks right unless the reader opens the transcript at 00:02:44",
+    "manual_intervention": "The reviewer compared the proposal with the transcript by hand",
+    "missing": "The question \"What gap between them?\" was not among the quotes the model received",
+    "frequency": "In every recorded run of prompts 1.0.0 and 1.1.0 for this meeting",
+    "impact": "A developer who follows the PRD would build the wrong retry times",
+    "suggestion": "Show the documentation step the conversation around each decision",
+    "evidence": "MTG-002, 00:02:44 to 00:02:58, and pull request 1"
+  },
+  {
+    "id": "FB-002",
+    "provided_by": "AI reviewer, Day 2 review",
+    "capability": "transcript-to-report, with transcript-report@1.0.0",
+    "goal": "Compare the reports with the transcripts",
+    "expected": "Only mitigations that somebody mentioned",
+    "happened": "Some risks had a mitigation that nobody said",
+    "worked_well": "All quotes and speakers were correct",
+    "did_not_work": "The report added its own mitigations",
+    "difficult": null,
+    "manual_intervention": "The reviewer checked each mitigation against the transcript",
+    "missing": null,
+    "frequency": "In several of the eight transcripts",
+    "impact": "The team could believe that a risk is covered when it is not",
+    "suggestion": "Allow a mitigation only if it was said in the meeting",
+    "evidence": "Review of transcript-report@1.0.0"
+  }
+]

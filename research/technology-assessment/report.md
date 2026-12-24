@@ -1,18 +1,18 @@
 # Technology Assessment
 
-**Status:** draft for the Day 1 checkpoint. **Facts checked:** 23 December 2026.
+**Status:** version 0.2.0. **Facts checked:** 23 December 2026, from documentation. **Tested by me on 24 December 2026:** Fibery, GitHub, Google Calendar and Google Drive.
 
 ## Recommendation
 
 | Need | Choice | Main reason | Main condition |
 |---|---|---|---|
 | Team conversation | Google Chat | Shares accounts, calendar and meetings with Workspace | Needs a Workspace account (Q1) |
-| Task platform | Fibery | Custom fields and a remote MCP server on the free plan | API and webhooks must work on the free plan. The team may already use Zoho Projects (Q6) |
+| Task platform | Fibery | Custom fields and a remote MCP server on the free plan | The API works on the free plan (tested). Webhooks were not tested. The team may already use Zoho Projects (Q6) |
 | AI model | Claude | Structured output and tool use fit the pipeline | Prepaid credit. No free tier |
 
 ## How to read the scores
 
-Scores run from 0 to 5. They are my judgement from public documentation, not from testing. I will revise them after the Day 2 connection tests. The weights favour what Scenarios A, B and E need.
+Scores run from 0 to 5. They are my judgement from public documentation, not from testing. The connection tests of Fibery, GitHub, Calendar and Drive gave no reason to change them. The weights favour what Scenarios A, B and E need.
 
 ## Communication platforms
 
@@ -114,6 +114,8 @@ Claude and Gemini tie. I recommend Claude because structured output and tool use
 | Gemini meeting notes | Summarises a Meet call | Links from a decision to a task and document change |
 | Grok Build | Coding agent in the terminal | Execution records and governance |
 
+**Test of the three models.** The brief asks for Claude, Gemini and Grok on the same transcripts. I have no key for any of them, so this comparison is open. The test set, the scoring script and the interface for the model exist. Another provider needs a key and one new file next to [openai.ts](../../integrations/ai/openai.ts).
+
 These entries use the sources listed in the brief's Appendix A. I have not tested the products.
 
 ## Costs
@@ -125,9 +127,10 @@ These entries use the sources listed in the brief's Appendix A. I have not teste
 | GitHub | $0 | Protected branches on private repositories are listed only for paid plans |
 | Fibery | $0 | 10 databases, 250 automation runs |
 | Zoho Projects | $0 | 5 users |
-| Claude API | Prepaid credit | Credits are non-refundable and expire after one year |
+| Claude API | Prepaid credit, not bought | Credits are non-refundable and expire after one year |
+| OpenAI API | An existing key is used, so nothing new was bought ([D-12](../../docs/day2/01-decisions.md)) | The answers are recorded, so tests and demonstrations cost nothing |
 
-As an estimate, one transcript report with 6,000 input and 4,000 output tokens on `claude-opus-5-6` costs about $0.10. One run of the seven transcripts then costs about $0.73. Actual use will be measured on Day 3.
+As an estimate, one transcript report with 6,000 input and 4,000 output tokens on `claude-opus-5-6` costs about $0.10. One run of the seven transcripts then costs about $0.73. This was not measured, because no Claude key is available.
 
 ## Architecture rationale
 
@@ -139,12 +142,11 @@ As an estimate, one transcript report with 6,000 input and 4,000 output tokens o
 ## Dependencies
 
 1. A Workspace account is needed before live Chat and Meet.
-2. Fibery API access must be confirmed before task creation on Day 3.
-3. A model key is needed before the first evaluation run.
-4. The approver needs GitHub access before the pull request step.
+2. A Claude key is needed to use the model that the brief prefers.
+3. The approver needs GitHub access before the pull request step.
 
 ## Limits of this assessment
 
-- Nothing has been tested hands-on yet.
+- Google Chat, Google Meet, Slack, Mattermost, Huly, Zoho Projects, Claude, Gemini and Grok were not tested hands-on.
 - "Not found" means the pages I read do not mention it. It does not prove that the feature is missing.
-- Fibery API rate limits, and API and webhook access on its free plan, are not stated in the pages read.
+- Fibery API rate limits, and webhook access on its free plan, are not stated in the pages read.

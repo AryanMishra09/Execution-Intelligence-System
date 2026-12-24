@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.101Z",
+  "output": {
+    "type": "webinar",
+    "confidence": "high",
+    "purpose": "To demonstrate to a large external audience how the customer account-opening process works.",
+    "reason": "The speaker addresses about eighty attendees from partner companies, presents a process step by step, and audience members ask questions during the presentation."
+  }
+}

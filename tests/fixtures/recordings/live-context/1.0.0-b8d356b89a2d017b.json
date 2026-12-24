@@ -1,0 +1,21 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:37.336Z",
+  "output": {
+    "topic": "PDF handling, clearer upload errors, compression impact on KYC resolution",
+    "open_points": [
+      "How to handle PDF uploads after checking actual PDF upload usage",
+      "Whether compression will still meet the KYC vendor’s minimum resolution requirement before release"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:02:48",
+        "kind": "blocker",
+        "summary": "Compression should not be released until the KYC vendor confirms the minimum resolution requirement.",
+        "for_person": "Nikhil Rao",
+        "handled": true
+      }
+    ]
+  }
+}

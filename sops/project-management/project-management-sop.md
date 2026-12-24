@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-PM-001, 0.1.0 |
+| ID and version | SOP-PM-001, 0.3.0 |
 | Status | Draft, awaiting approval |
 | Owner | Technical Lead |
 
@@ -124,6 +124,38 @@ The system compares each update with the previous one. Two updates without new i
 | Dependency | Work cannot continue without someone else | Dependency owner |
 | Scope | Requirements changed after assignment | Person who approved the change |
 
+## Changing a task after assignment
+
+| Change | Who may ask | Who agrees | What follows |
+|---|---|---|---|
+| Due date | Owner or Technical Lead | Technical Lead | The timer moves, and people with dependent tasks are told |
+| Scope | Owner or Technical Lead | Technical Lead, after the Product Manager agreed to a change of the requirement | Later delay is counted as a scope delay |
+| Owner | Technical Lead | Technical Lead, then the new owner accepts | The time for acceptance starts again. An owner who wants to pass work on uses a handoff |
+
+Only one change of a task can be open at a time. A date in the past is refused.
+
+## Who does what
+
+R = does the work, A = accountable, C = consulted, I = informed.
+
+| Step | Task owner | Technical Lead | Product Manager | Reviewer | Agent |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Draft the task | C | A | I | | R |
+| Confirm and assign | I | A, R | C | I | |
+| Do the work and report | A, R | I | | | I |
+| Change date, scope or owner | R | A | C | I | R, records it |
+| Validate | C | I | | A, R | |
+| Close | I | I | I | A | R, after acceptance |
+| Find delays and remind | I | I | | I | A, R |
+
+An agent is accountable only for reminders and records, never for a decision.
+
+## Reporting rhythm and milestones
+
+- A critical task gets an update at least every working day, a normal one every two days and a low one every three days. The hourly check asks when an update is missing.
+- A blocker is reported at once, not with the next update.
+- A milestone is a date by which a named group of tasks is accepted. It is met when all of them are closed. The Technical Lead looks at milestones once a week.
+
 ## Closure
 
 A task closes only when:
@@ -138,3 +170,20 @@ A task closes only when:
 ## Links to documents
 
 Each task links to its source meeting, decision, documents, pull request and validation. When an approved document changes, the system finds open tasks that refer to it and asks the owner whether they need an update.
+
+## What the system does today
+
+| Rule | State |
+|---|---|
+| Lifecycle from draft to closed, including blocked work and rework | Built |
+| Mandatory fields for each category | Built. An incomplete task stays a draft, and the lead is told what is missing |
+| Closure only after the reviewer accepts | Built |
+| Empty and repeated updates get a question | Built. Plain rules decide, so a vague update with details can pass |
+| Overdue work, with dependency delays separated | Built |
+| Scope delays | Built. A change of scope is recorded, and later delay is counted separately |
+| Change of date, scope or owner with approval | Built. Part of Scenario F for the date |
+| Reporting rhythm | Built. The hourly check asks for a missing update |
+| Contributors, start date, required inputs and out of scope | Stored and shown on the task page. No rule uses them yet |
+| Milestones | Written only |
+| Finding tasks affected by a changed document | Built for tasks from the same decisions. The owner is told after the merge |
+| Test evidence for engineering tasks | Written only. The system does not check for it |

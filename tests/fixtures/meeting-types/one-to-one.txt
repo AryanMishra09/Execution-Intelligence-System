@@ -1,0 +1,9 @@
+type: one_to_one
+people: Rohan Desai, Karan Malhotra
+
+[00:00:04] Rohan Desai: Thanks for making time. How are you doing at the moment?
+[00:00:10] Karan Malhotra: Honestly, I'm tired. My father is in hospital, and I've been working late to make up for it.
+[00:00:22] Rohan Desai: I'm sorry to hear that. Please don't make up for anything. What would help you?
+[00:00:31] Karan Malhotra: Leaving at five this week would help.
+[00:00:36] Rohan Desai: Of course. And where would you like to grow over the next months?
+[00:00:44] Karan Malhotra: I'd like to lead a small piece of work once.

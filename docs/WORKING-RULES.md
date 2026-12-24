@@ -28,4 +28,4 @@ The [execution journal](../execution-journal.md) has the end-of-day summary.
 5. Integration inventory and fact checks
 6. Checkpoint and journal
 
-Integration code starts only after the Day 1 checkpoint.
+I first planned to start integration code after the Day 1 checkpoint. I started earlier, with defaults for the open questions. The reason is in [D-11](day2/01-decisions.md).

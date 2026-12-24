@@ -1,0 +1,260 @@
+{
+  "details": [
+    [
+      "Meeting ID",
+      "MTG-001"
+    ],
+    [
+      "Title",
+      "Daily stand-up"
+    ],
+    [
+      "Meeting type",
+      "Daily stand-up"
+    ],
+    [
+      "Transcript type",
+      "1. Straightforward stand-up"
+    ],
+    [
+      "Date",
+      "2027-01-04"
+    ],
+    [
+      "Start time",
+      "10:00 IST"
+    ],
+    [
+      "Project",
+      "Customer Onboarding"
+    ],
+    [
+      "Participants",
+      "Rohan Desai (Technical Lead), Karan Malhotra (Backend Developer), Priya Nair (Frontend Developer), Farah Sheikh (QA Engineer)"
+    ],
+    [
+      "Recording consent",
+      "recorded for all participants"
+    ],
+    [
+      "Source",
+      "synthetic, scripted"
+    ],
+    [
+      "Language",
+      "English"
+    ]
+  ],
+  "conferenceRecord": {
+    "name": "conferenceRecords/synthetic-mtg-001",
+    "startTime": "2027-01-04T10:00:00+05:30",
+    "endTime": "2027-01-04T10:03:01+05:30",
+    "space": "spaces/synthetic-mtg-001"
+  },
+  "participants": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/participants/1",
+      "signedinUser": {
+        "user": "users/synthetic-rohan-desai",
+        "displayName": "Rohan Desai"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/participants/2",
+      "signedinUser": {
+        "user": "users/synthetic-karan-malhotra",
+        "displayName": "Karan Malhotra"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/participants/3",
+      "signedinUser": {
+        "user": "users/synthetic-priya-nair",
+        "displayName": "Priya Nair"
+      }
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/participants/4",
+      "signedinUser": {
+        "user": "users/synthetic-farah-sheikh",
+        "displayName": "Farah Sheikh"
+      }
+    }
+  ],
+  "transcript": {
+    "name": "conferenceRecords/synthetic-mtg-001/transcripts/1",
+    "state": "FILE_GENERATED",
+    "startTime": "2027-01-04T10:00:00+05:30",
+    "endTime": "2027-01-04T10:03:01+05:30"
+  },
+  "entries": [
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/1",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/1",
+      "text": "Morning everyone. Let's keep it to ten minutes. Priya, do you want to start?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:00:04+05:30",
+      "endTime": "2027-01-04T10:00:11+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/2",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/3",
+      "text": "Sure. On Thursday I finished the address screen. It's merged and it's on the test build. Today I'm starting the payment screen.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:00:11+05:30",
+      "endTime": "2027-01-04T10:00:24+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/3",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/3",
+      "text": "No blocker right now, but I'll need to know what to show the customer when a payment fails. I can build the layout without it.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:00:24+05:30",
+      "endTime": "2027-01-04T10:00:37+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/4",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/1",
+      "text": "Okay, noted. Farah?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:00:37+05:30",
+      "endTime": "2027-01-04T10:00:40+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/5",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/4",
+      "text": "I ran the regression on the address screen. Eighteen cases, seventeen passed. The one failure is the postcode field, it accepts five digits. I've logged it with the screenshot.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:00:40+05:30",
+      "endTime": "2027-01-04T10:00:55+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/6",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/3",
+      "text": "Ah, yes, that's mine. I'll fix the postcode validation today, before lunch.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:00:55+05:30",
+      "endTime": "2027-01-04T10:01:02+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/7",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/4",
+      "text": "Thanks. Once that's in I'll rerun that case this afternoon.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:01:02+05:30",
+      "endTime": "2027-01-04T10:01:09+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/8",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/1",
+      "text": "Good. Karan?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:01:09+05:30",
+      "endTime": "2027-01-04T10:01:12+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/9",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/2",
+      "text": "So, um, the payment call itself works. I can create a payment and get the result back from SamplePay. Where I'm stuck is retries.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:01:12+05:30",
+      "endTime": "2027-01-04T10:01:25+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/10",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/2",
+      "text": "The PRD says the provider retries failed payments for us. I tested it on Thursday, and I don't see that happening. A failed payment just stays failed.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:01:25+05:30",
+      "endTime": "2027-01-04T10:01:39+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/11",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/1",
+      "text": "You're sure it isn't a sandbox thing?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:01:39+05:30",
+      "endTime": "2027-01-04T10:01:43+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/12",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/2",
+      "text": "Not a hundred percent. But their documentation doesn't mention automatic retries either. So I need a decision on who owns the retry, us or them, before I can finish the failure handling.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:01:43+05:30",
+      "endTime": "2027-01-04T10:01:58+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/13",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/1",
+      "text": "That's not something we should settle in a stand-up. It touches the payment spec, so Ananya has to be in that conversation.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:01:58+05:30",
+      "endTime": "2027-01-04T10:02:08+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/14",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/3",
+      "text": "Agreed, it needs a separate discussion with the architect. My failure message depends on the answer too.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:02:08+05:30",
+      "endTime": "2027-01-04T10:02:17+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/15",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/1",
+      "text": "Right. So Karan, me and Ananya. Half an hour should be enough. Today if she's free, because this blocks the payment work.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:02:17+05:30",
+      "endTime": "2027-01-04T10:02:28+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/16",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/2",
+      "text": "Today works for me. I'll bring the Thursday test results.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:02:28+05:30",
+      "endTime": "2027-01-04T10:02:33+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/17",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/4",
+      "text": "One thing from my side. Whatever you decide, please write down which failures get retried. I can't test it otherwise.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:02:33+05:30",
+      "endTime": "2027-01-04T10:02:42+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/18",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/1",
+      "text": "Fair point. We'll cover that. Anything else?",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:02:42+05:30",
+      "endTime": "2027-01-04T10:02:47+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/19",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/3",
+      "text": "Nothing from me.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:02:47+05:30",
+      "endTime": "2027-01-04T10:02:49+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/20",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/2",
+      "text": "No, that's it.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:02:49+05:30",
+      "endTime": "2027-01-04T10:02:51+05:30"
+    },
+    {
+      "name": "conferenceRecords/synthetic-mtg-001/transcripts/1/entries/21",
+      "participant": "conferenceRecords/synthetic-mtg-001/participants/1",
+      "text": "Okay, thanks everyone.",
+      "languageCode": "en-IN",
+      "startTime": "2027-01-04T10:02:51+05:30",
+      "endTime": "2027-01-04T10:03:01+05:30"
+    }
+  ]
+}

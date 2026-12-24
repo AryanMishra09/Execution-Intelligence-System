@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.1.0 |
+| Version | 0.3.0 |
 | Status | Draft, awaiting approval |
 | Approver | To be confirmed (Q2) |
 
@@ -29,21 +29,30 @@
 | Retry a failed transcript-processing job | 1 | Safe to repeat, with a limit of three retries |
 | Delete or redact stored data | 3 | It cannot be undone |
 | Move knowledge from proposed to approved (added) | 4 | It creates an official decision |
+| Store a transcript report (added) | 1 | Its content stays proposed |
+| Update a task's recorded status (added) | 1 | It records what a person did |
+| Change the owner of a task (added) | 2 | The receiver must accept the handoff first |
+| Save a report as a working document (added) | 1 | It is marked as proposed, and approved documents do not change |
+| Add an entry to the improvement backlog (added) | 1 | A person decides what happens with it |
+| Send a work request to a team member (added) | 1 | It asks for a confirmation, an acceptance or a review, and changes nothing itself |
+| Speak in a running meeting (added) | 1 | It asks a short question and commits nobody. The organiser first switches the assistant on |
+| Save the record of a merged change (added) | 1 | It repeats what GitHub shows |
+| Release a new version of a prompt (added) | 3 | It changes the behaviour of an agent. The Product Manager approves |
 
 If an action is not in this table, it is refused and logged.
 
 ## Positions and enforcement
 
-| Topic | Position | Where it is enforced |
-|---|---|---|
-| Recording consent | A meeting without recorded consent is not processed | Check before a transcript is stored |
-| Confidential discussions | Access is limited to participants and the document owner | Check on each read |
-| Private conversations | Content is never posted to a shared space. Only the person's own follow-ups are created | Private flag on the conversation, checked before sending |
-| Data retention | Transcripts 90 days, events one year, decisions for the life of the project (Q17) | Daily job proposes deletion. A person approves |
-| Role-based access | Each role sees and approves only what it needs | Permission check in the Orchestration Agent |
-| Auditability | Every agent action is recorded, including refused ones | Audit log that cannot be edited |
-| Sensitive information | Credentials and personal data are removed from logs and prompts where they are not needed | Filter before logging and before the model call |
-| Agent access to documents | Each agent can use only the repositories, folders and tools it needs | Token permissions and the tool registry |
+| Topic | Position | How it is enforced today | State |
+|---|---|---|---|
+| Recording consent | A meeting without recorded consent is not processed | Check before a transcript is stored | Built |
+| Confidential discussions | Access is limited to participants and the document owner | The dashboard opens only on the computer that runs the service. It has no user accounts, so it cannot separate readers | Planned |
+| Private conversations | Content is never posted to a shared space | All messages go to one person. The service does not read private conversations. The private flag in the database is not used yet | Partly built |
+| Data retention | Transcripts 90 days, events one year, decisions for the life of the project (Q17) | A daily job proposes the deletion of old transcripts, and the Product Manager approves. Short quotes stay in reports and decisions. Events are not deleted yet | Built for transcripts |
+| Role-based access | Each role approves only what it may | Fixed checks: the lead confirms, the owner accepts, the reviewer validates. An approval can be decided only for the action it was asked for | Built for these steps |
+| Auditability | Every action in the table above is recorded with its level and result, including refused ones. Reading is not recorded | Audit log that the database does not allow anyone to edit | Built |
+| Sensitive information | Credentials are removed before storage, logs and model calls | Known formats of keys, passwords and card numbers are removed from transcripts and all messages. Names and other personal data are not recognised | Partly built |
+| Agent access to documents | Each agent can use only the tools it needs | Action table in the code, token permissions and tool registry | Built |
 
 ## Knowledge states
 
@@ -54,6 +63,14 @@ flowchart LR
   R --> X[Rejected, with a reason]
   A --> M[Merged by a person]
 ```
+
+Knowledge changes its state by these events, and never by an agent alone:
+
+| From | To | What happens |
+|---|---|---|
+| Nothing | Proposed | The report is stored |
+| Proposed | Reviewed | The Technical Lead confirms the extracted items, or the document owner approves the exact text |
+| Reviewed | Approved | A person merges the pull request on GitHub |
 
 ## Changing an SOP, skill or prompt
 
@@ -76,8 +93,9 @@ flowchart TD
 
 - Versions use `major.minor.patch`. Major changes a rule or output format, minor adds something and patch corrects wording.
 - Each file states its version, status and owner. The pull request states the author, reason and test evidence.
+- Git is the change log: it keeps the author, date and reason of every change. The [change log](changelog.md) lists the versions in one place.
 - Git tags identify approved versions, for example `skill/transcript-report/1.0.0`.
-- Agents load only approved versions in demonstration runs, and each event records the version used.
+- Each event records the skill and prompt version it used. The rule for later is that agents load only approved versions. No version is approved yet, so the demonstration runs drafts, and the files say so.
 
 ## SOP set
 
@@ -96,11 +114,11 @@ flowchart TD
 
 | SOP | Agent | Skills |
 |---|---|---|
-| Communication | Communication | Latency detection, meeting scheduling, handoff validation |
+| Communication | Communication | Latency detection, meeting scheduling, handoff validation, context analysis and moderation |
 | Project Management | Project Management | Task creation and delegation, progress evaluation |
-| Meeting Intelligence | Meeting Intelligence | Transcript report, decision extraction, action extraction |
-| Product Management | Documentation | PRD extraction |
+| Meeting Intelligence | Meeting Intelligence | Transcript report, normalisation, decision extraction, action extraction, classification |
+| Product Management | Documentation | PRD extraction, SOP extraction |
 | Observability | Observability | Execution trace analysis |
 | Feedback | Observability | Feedback analysis |
-| Continuous Improvement | Documentation | Research to improvement, versioning |
+| Continuous Improvement | Observability | Research to improvement, versioning |
 | Agent and Skill Engineering | Orchestration | Versioning |

@@ -1,0 +1,34 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:32.008Z",
+  "output": {
+    "topic": "retro on what went well and process improvements around test cards",
+    "open_points": [
+      "Who will own and maintain the shared list and test cards process?"
+    ],
+    "signals": [
+      {
+        "timestamp": "00:00:24",
+        "kind": "recurring_problem",
+        "summary": "Test cards ran out again for the third time this month, causing lost time.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:37",
+        "kind": "action_without_owner",
+        "summary": "Test cards have no owner, so the team keeps sharing the same three cards.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      },
+      {
+        "timestamp": "00:00:46",
+        "kind": "missing_date",
+        "summary": "A shared list and someone to maintain it were proposed, but no owner or date was set.",
+        "for_person": "Rohan Desai",
+        "handled": false
+      }
+    ]
+  }
+}

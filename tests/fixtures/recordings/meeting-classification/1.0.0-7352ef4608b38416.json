@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:28.414Z",
+  "output": {
+    "type": "product_planning",
+    "confidence": "low",
+    "purpose": "To check remaining work and align on what must be completed before the release.",
+    "reason": "The conversation focuses on release readiness, unfinished scope, and assigning needed pre-release work, though it also has some status-update elements."
+  }
+}

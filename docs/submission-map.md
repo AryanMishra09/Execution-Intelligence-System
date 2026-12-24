@@ -1,0 +1,28 @@
+# Submission Map
+
+The 18 items in Section 10.2 of the brief, and where they are. SOPs, skills and prompts are drafts until a named person approves them.
+
+| No. | Item | Where | State |
+|---|---|---|---|
+| 1 | Research report | [Technology assessment](../research/technology-assessment/report.md), [decision records](../research/architecture-decisions/README.md) | Complete from documentation, with hands-on checks where I had access |
+| 2 | Architecture | [System architecture](../architecture/system-architecture/README.md), [integrations](../architecture/integrations/README.md) | Complete |
+| 3 | Communication SOP | [SOP](../sops/communication/communication-sop.md) | Complete draft: 15 interaction types, 8 meeting protocols |
+| 4 | Project Management SOP | [SOP](../sops/project-management/project-management-sop.md) | Complete draft |
+| 5 | Product Management SOP | [SOP](../sops/product-management/product-management-sop.md) | Short version |
+| 6 | Meeting Intelligence SOP | [SOP](../sops/meeting-intelligence/meeting-intelligence-sop.md) | Complete draft |
+| 7 | Observability SOP | [SOP](../sops/observability/observability-sop.md), [metrics](../observability/metrics/latency-and-interventions.md) | Complete draft |
+| 8 | Feedback and CI/CD framework | [Feedback](../sops/feedback/feedback-sop.md), [continuous improvement](../sops/continuous-improvement/continuous-improvement-sop.md) | Short version. Two improvements tested. Scenario D shows the whole path |
+| 9 | Agent specifications | [Agents](../architecture/agent-orchestration/README.md), [governance](../sops/governance.md) | Complete. Six agents, with reasons for combining the nine |
+| 10 | Agent skills | [18 skills](../skills/README.md) | All 18 built |
+| 11 | Prompt library | [Prompts](../prompts/), [rubric and results](../prompts/evaluation/rubric.md), [live assistant](../prompts/evaluation/live-assistant-1.0.0.md) | 6 prompts in 14 versions, 5 evaluations of the report prompt |
+| 12 | Source code | [src](../src/), [agents](../agents/), [integrations](../integrations/) | Complete for six scenarios |
+| 13 | Data architecture | [Data model](../architecture/data-model/README.md), [migrations](../migrations/) | Complete |
+| 14 | Integrations | [Integration code](../integrations/) | Model, GitHub, Fibery, Calendar, Drive and MCP used live. **Chat and Meet are simulated, so this item does not meet the P0 requirement yet** |
+| 15 | Dashboard | [Demonstration page](../observability/dashboards/demo-page.ts), [dashboard](../observability/dashboards/dashboard.ts), `http://localhost:3000` | A page that runs the scenarios step by step, the five views of the brief, and pages for Chat and Meet, KPIs, the live assistant and limits |
+| 16 | Test suite | [Tests](../tests/) | Unit, integration and end to end |
+| 17 | Demonstration | [Script](demonstration.md), [traces](../observability/execution-traces/) | Scenarios A to E, and F for functions that the first five do not show |
+| 18 | Evaluation report | [Report](../evaluation/performance/evaluation-report.md), [baseline](../evaluation/baseline/baseline.md), [roadmap](../evaluation/improvement-roadmap/README.md) | Complete for synthetic runs. Scores by a person are open |
+
+Also required: [execution journal](../execution-journal.md), [question log](../question-log.md), [limitations](../limitations.md) and [.env.example](../.env.example).
+
+The check of every section of the brief is in the [review record](day2/03-review.md#check-of-every-section-of-the-brief-24-december-2026).

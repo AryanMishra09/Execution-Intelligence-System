@@ -1,0 +1,17 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:38.400Z",
+  "output": {
+    "topic": "retention policy for partial onboarding data and documents",
+    "open_points": [
+      "How long incomplete onboarding form data should be retained",
+      "How long uploaded identity documents should be retained",
+      "Whether privacy/legal allows separate retention rules for form data and documents",
+      "Who the right legal/privacy person is to confirm the policy",
+      "Whether there is evidence to support a 7-day versus 30-day retention period",
+      "Final decision on whether to use 7 days, 30 days, or split retention"
+    ],
+    "signals": []
+  }
+}

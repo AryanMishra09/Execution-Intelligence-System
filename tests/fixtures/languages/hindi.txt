@@ -1,0 +1,26 @@
+Meeting ID: MTG-009
+Title: Login code delays
+Meeting type: Problem-solving discussion
+Transcript type: Entirely Hindi
+Date: 2027-01-07
+Start time: 12:00 IST
+Project: Customer Onboarding
+Participants: Priya Nair (Frontend Developer), Karan Malhotra (Backend Developer), Farah Sheikh (QA Engineer)
+Recording consent: recorded for all participants
+Source: synthetic, scripted
+Language: Hindi (Devanagari script)
+
+---
+
+[00:00:05] Farah Sheikh: नमस्ते, आज लॉगिन कोड की देरी पर बात करनी है। कल जाँच में दस में से तीन लोगों को कोड दो मिनट बाद मिला।
+[00:00:18] Karan Malhotra: मैंने देखा है। देरी हमारे सर्वर में नहीं है, संदेश भेजने वाली कंपनी की तरफ़ से है।
+[00:00:29] Priya Nair: और हमारी स्क्रीन पर कोड एक मिनट में ही बेकार हो जाता है। इसलिए लोग फँस जाते हैं।
+[00:00:40] Karan Malhotra: तो समय बढ़ा देते हैं। दस मिनट कर दें?
+[00:00:46] Farah Sheikh: दस मिनट सुरक्षा के हिसाब से ज़्यादा है। पाँच मिनट ठीक रहेगा।
+[00:00:55] Priya Nair: हाँ, पाँच मिनट से मैं सहमत हूँ।
+[00:01:01] Karan Malhotra: ठीक है, तय हुआ। लॉगिन कोड पाँच मिनट तक चलेगा, क्योंकि संदेश देर से पहुँचते हैं।
+[00:01:12] Karan Malhotra: सर्वर वाला बदलाव मैं कल शाम तक कर दूँगा।
+[00:01:19] Farah Sheikh: उसके बाद मैं सोमवार को दोबारा जाँच करूँगी।
+[00:01:26] Priya Nair: मैं शायद स्क्रीन पर बचा हुआ समय भी दिखा सकती हूँ, पर अभी वादा नहीं कर रही।
+[00:01:36] Farah Sheikh: क्या कंपनी से देरी का कारण किसी ने पूछा है?
+[00:01:42] Karan Malhotra: अभी तक नहीं। यह सवाल खुला है।

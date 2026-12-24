@@ -1,0 +1,270 @@
+{
+  "scenario": "F",
+  "title": "Live meeting, handoff and rework",
+  "synthetic": true,
+  "note": "Added after the check of every section of the brief. It shows the parts that Scenarios A to E do not: the assistant in a running meeting, an engineering task, a handoff, a change of date and a failed review.",
+  "transcripts": [
+    "MTG-001"
+  ],
+  "watch": true,
+  "until": "2027-01-04T17:00:00+05:30",
+  "calendars": {
+    "date": "2027-01-04",
+    "busy": {
+      "USR-02": [
+        [
+          "10:00",
+          "10:15"
+        ],
+        [
+          "11:00",
+          "12:00"
+        ],
+        [
+          "16:00",
+          "17:00"
+        ]
+      ],
+      "USR-03": [
+        [
+          "10:00",
+          "11:30"
+        ],
+        [
+          "12:00",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "18:00"
+        ]
+      ],
+      "USR-04": [
+        [
+          "10:00",
+          "10:15"
+        ],
+        [
+          "14:00",
+          "14:30"
+        ]
+      ]
+    }
+  },
+  "inputs": [
+    {
+      "at": "2027-01-04T10:00:00+05:30",
+      "kind": "meeting_started",
+      "user": "USR-02",
+      "meeting_id": "MTG-001"
+    },
+    {
+      "at": "2027-01-04T10:05:00+05:30",
+      "kind": "transcript_available",
+      "meeting_id": "MTG-001"
+    },
+    {
+      "at": "2027-01-04T10:12:00+05:30",
+      "kind": "extraction_confirmed",
+      "user": "USR-02",
+      "meeting_id": "MTG-001",
+      "text": "Yes, please make tickets for the postcode fix and the rerun.",
+      "tasks": [
+        {
+          "source_item": "MTG-001-A1",
+          "title": "Fix the postcode validation on the address screen",
+          "category": "engineering",
+          "owner": "USR-05",
+          "reviewer": "USR-06",
+          "project": "Customer Onboarding / Screens",
+          "priority": "critical",
+          "due": "2027-01-04T13:00:00+05:30",
+          "start_date": "2027-01-04",
+          "problem_statement": "The postcode field accepts five digits. An Indian postcode has six.",
+          "intended_outcome": "Customers can only enter a postcode that can exist.",
+          "scope": "The postcode field of the address screen.",
+          "out_of_scope": "Checking whether the postcode belongs to the city.",
+          "acceptance_criteria": [
+            "Five digits are refused.",
+            "Six digits are accepted.",
+            "Letters are refused.",
+            "The customer sees what is wrong."
+          ],
+          "expected_work_product": "A pull request with the change and its test",
+          "estimated_effort": "2 hours",
+          "dependencies": "None",
+          "required_inputs": [
+            "The screenshot of the failed case"
+          ],
+          "validation_requirements": "Farah runs the postcode cases again on the test build.",
+          "contributors": [
+            "USR-07"
+          ]
+        },
+        {
+          "source_item": "MTG-001-A2",
+          "title": "Run the failed postcode case again",
+          "category": "engineering",
+          "owner": "USR-06",
+          "reviewer": "USR-02",
+          "project": "Customer Onboarding / Screens",
+          "priority": "normal",
+          "due": "2027-01-05T17:00:00+05:30",
+          "problem_statement": "One of eighteen regression cases failed because of the postcode field.",
+          "intended_outcome": "The regression of the address screen is complete.",
+          "scope": "The failed case and the three cases next to it.",
+          "acceptance_criteria": [
+            "All eighteen cases have a result."
+          ],
+          "expected_work_product": "The updated regression report",
+          "estimated_effort": "1 hour",
+          "dependencies": "The corrected postcode validation",
+          "validation_requirements": "Rohan looks at the report."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-04T10:18:00+05:30",
+      "kind": "proposal_response",
+      "user": "USR-02",
+      "response": "accept",
+      "text": "Fine."
+    },
+    {
+      "at": "2027-01-04T10:19:00+05:30",
+      "kind": "task_acknowledged",
+      "user": "USR-05",
+      "text": "I'll take it."
+    },
+    {
+      "at": "2027-01-04T10:22:00+05:30",
+      "kind": "proposal_response",
+      "user": "USR-04",
+      "response": "accept",
+      "text": "Works for me."
+    },
+    {
+      "at": "2027-01-04T10:26:00+05:30",
+      "kind": "task_acknowledged",
+      "user": "USR-06",
+      "source_item": "MTG-001-A2",
+      "text": "Yes. I start when the fix is accepted."
+    },
+    {
+      "at": "2027-01-04T10:30:00+05:30",
+      "kind": "chat_reply",
+      "user": "USR-05",
+      "text": "Work is in progress, will finish soon."
+    },
+    {
+      "at": "2027-01-04T10:41:00+05:30",
+      "kind": "chat_reply",
+      "user": "USR-05",
+      "text": "I'm working on it now. The check for six digits is done in the branch fix/postcode. The error message still needs to be added. Ready today at 12:30, nothing blocks me."
+    },
+    {
+      "at": "2027-01-04T10:45:00+05:30",
+      "kind": "proposal_response",
+      "user": "USR-03",
+      "response": "accept",
+      "text": "Three o'clock is good."
+    },
+    {
+      "at": "2027-01-04T11:05:00+05:30",
+      "kind": "handoff_started",
+      "user": "USR-05",
+      "to": "USR-07",
+      "text": "",
+      "package": {
+        "done": "The check for six digits",
+        "receiver_should": "Add the error message"
+      }
+    },
+    {
+      "at": "2027-01-04T11:12:00+05:30",
+      "kind": "handoff_started",
+      "user": "USR-05",
+      "to": "USR-07",
+      "text": "",
+      "package": {
+        "done": "The check for six digits is in the branch fix/postcode.",
+        "requirements_met": "Five digits are refused, and six digits are accepted.",
+        "not_complete": "The message for the customer.",
+        "links": "Branch fix/postcode, screenshot of the failed case",
+        "known_issues": "I have not tried letters yet.",
+        "test_evidence": "Two new unit tests pass.",
+        "receiver_should": "Add the message and submit the work to Farah.",
+        "acceptance_criteria": "The four criteria on the ticket."
+      }
+    },
+    {
+      "at": "2027-01-04T11:20:00+05:30",
+      "kind": "handoff_answered",
+      "user": "USR-07",
+      "accepted": true,
+      "text": "That is everything I need. I'll take it from here."
+    },
+    {
+      "at": "2027-01-04T11:40:00+05:30",
+      "kind": "change_requested",
+      "user": "USR-07",
+      "change": {
+        "due": "2027-01-04T16:30:00+05:30"
+      },
+      "text": "I'm in the document upload review until two, and Farah tests in the afternoon anyway."
+    },
+    {
+      "at": "2027-01-04T11:52:00+05:30",
+      "kind": "change_answered",
+      "user": "USR-02",
+      "accepted": true,
+      "text": "Fine, as long as Farah can still run her case today."
+    },
+    {
+      "at": "2027-01-04T14:25:00+05:30",
+      "kind": "deliverable_submitted",
+      "user": "USR-07",
+      "document": "fix/postcode, pull request 41 (synthetic)",
+      "text": "The message is in, and all tests pass."
+    },
+    {
+      "at": "2027-01-04T14:50:00+05:30",
+      "kind": "validation_result",
+      "user": "USR-06",
+      "result": "failed",
+      "text": "Five digits are refused now, but the field still accepts letters. That is the third criterion."
+    },
+    {
+      "at": "2027-01-04T15:35:00+05:30",
+      "kind": "deliverable_submitted",
+      "user": "USR-07",
+      "document": "fix/postcode, pull request 41, second version (synthetic)",
+      "text": "Letters are refused too, with a test for it."
+    },
+    {
+      "at": "2027-01-04T15:58:00+05:30",
+      "kind": "validation_result",
+      "user": "USR-06",
+      "result": "accepted",
+      "text": "All four criteria are met."
+    }
+  ],
+  "expected": {
+    "meeting_type": "stand_up",
+    "spoken_in_meeting": 0,
+    "first_owner": "USR-05",
+    "final_owner": "USR-07",
+    "due_at": "2027-01-04T16:30:00+05:30",
+    "reviews": [
+      "failed",
+      "accepted"
+    ],
+    "final_task_status": "closed",
+    "waiting_task_released_at": "2027-01-04T15:58:00+05:30",
+    "handoff_latency_minutes": 8,
+    "validation_latency_minutes": [
+      25,
+      23
+    ]
+  }
+}

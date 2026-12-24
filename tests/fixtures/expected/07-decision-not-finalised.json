@@ -2,7 +2,7 @@
   "meeting_id": "MTG-007",
   "transcript": "07-decision-not-finalised.txt",
   "transcript_type": "decision_not_finalised",
-  "label_status": "draft, awaiting human review",
+  "label_status": "checked by AI reviewers on 2026-12-23 and 2026-12-24, awaiting human review",
   "decisions": [],
   "action_items": [
     {
@@ -122,12 +122,7 @@
     {
       "id": "MTG-007-F1",
       "description": "Decide how long saved progress is kept",
-      "required_participants": [
-        "Meera Kulkarni",
-        "Ananya Iyer",
-        "Priya Nair",
-        "Nikhil Rao"
-      ],
+      "required_participants": [],
       "duration_minutes": null,
       "preferred_date": "Week of 2027-01-11",
       "citations": [

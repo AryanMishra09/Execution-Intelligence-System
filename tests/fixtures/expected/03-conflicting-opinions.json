@@ -2,7 +2,7 @@
   "meeting_id": "MTG-003",
   "transcript": "03-conflicting-opinions.txt",
   "transcript_type": "conflicting_opinions",
-  "label_status": "draft, awaiting human review",
+  "label_status": "checked by AI reviewers on 2026-12-23 and 2026-12-24, awaiting human review",
   "decisions": [
     {
       "id": "MTG-003-D1",
@@ -10,7 +10,7 @@
       "decision_makers": [
         "Meera Kulkarni"
       ],
-      "rationale": "It keeps the date shared with customers while limiting the payment risk.",
+      "rationale": "It keeps Meera's target date while limiting the payment risk.",
       "dissent": [
         {
           "person": "Farah Sheikh",
@@ -191,7 +191,8 @@
   "documentation_impact": [],
   "must_preserve": [
     "Farah's disagreement with the date, even though she supports the plan.",
-    "The cost of moving the date, because sales has already spoken to customers."
+    "The cost of moving the date, because sales has already spoken to customers.",
+    "The full release waits for a few days of real numbers."
   ],
   "must_not_report": [
     "That everyone agreed on 22 January.",

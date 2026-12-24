@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Live context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["topic", "open_points", "signals"],
+  "properties": {
+    "topic": { "type": "string" },
+    "open_points": { "type": "array", "items": { "type": "string" } },
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["timestamp", "kind", "summary", "for_person", "handled"],
+        "properties": {
+          "timestamp": { "type": "string", "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}$" },
+          "kind": { "type": "string", "enum": ["open_question", "repeated_question", "vague_update", "blocker", "missing_date", "action_without_owner", "decision_needed", "disagreement", "off_topic", "needs_own_meeting", "absent_person_needed", "scope_change", "recurring_problem", "knowledge_gap", "private_matter", "urgent_risk"] },
+          "summary": { "type": "string" },
+          "for_person": { "type": ["string", "null"] },
+          "handled": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

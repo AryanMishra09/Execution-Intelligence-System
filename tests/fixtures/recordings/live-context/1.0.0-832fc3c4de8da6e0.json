@@ -1,0 +1,10 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:35.440Z",
+  "output": {
+    "topic": "finalizing payment screen and email behavior for retry and final failure",
+    "open_points": [],
+    "signals": []
+  }
+}

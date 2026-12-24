@@ -1,0 +1,11 @@
+{
+  "prompt": "meeting-classification@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:34.712Z",
+  "output": {
+    "type": "product_planning",
+    "confidence": "high",
+    "purpose": "To review remaining release tasks and coordinate what must be completed before the release.",
+    "reason": "The conversation focuses on what is left before a release, assigning ownership for unfinished work, and identifying release-readiness items like alerts, support documentation, and test data cleanup."
+  }
+}

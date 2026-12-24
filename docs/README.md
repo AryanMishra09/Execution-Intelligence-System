@@ -11,6 +11,10 @@ SOPs, decision records and final architecture documents are in `sops/`, `researc
 | [Architecture sketch](04-architecture-sketch.md) | Service, agents, entity chain, idempotency and permissions |
 | [Risk register](05-risk-register.md) | Risks and prepared responses |
 | [Requirements ledger](06-requirements-ledger.md) | Checklist of the brief's requirements |
+| [How it works](07-how-it-works.md) | Plain guide to the running system, with one run explained step by step |
+| [Demonstration script](demonstration.md) | The demonstration page, the order and the times |
+| [Submission map](submission-map.md) | The 18 required items and where they are |
 | [Working rules](WORKING-RULES.md) | How work is reviewed and recorded |
 | [Decision records](../research/architecture-decisions/README.md) | One record for each layer of the stack |
 | [Day 1 records](day1/) | Phase log, decisions, cross-check and access setup |
+| [Day 2 records](day2/00-phase-log.md) | Phase log, decisions, cross-check and [reviews](day2/03-review.md) |

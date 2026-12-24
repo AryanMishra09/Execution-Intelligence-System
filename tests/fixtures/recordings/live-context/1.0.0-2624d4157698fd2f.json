@@ -1,0 +1,12 @@
+{
+  "prompt": "live-context@1.0.0",
+  "model": "gpt-5.4-2026-03-05",
+  "recorded_at": "2026-12-24T03:34:32.261Z",
+  "output": {
+    "topic": "Account-opening document upload requirements",
+    "open_points": [
+      "Whether customers can upload the document later or skip it and come back to it during account opening."
+    ],
+    "signals": []
+  }
+}

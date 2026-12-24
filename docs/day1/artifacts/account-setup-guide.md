@@ -9,7 +9,7 @@ Facts below were checked on 23 December 2026. Menu names may differ slightly.
 | Step | Time | Depends on the Interviewer? |
 |---|---|---|
 | 1. Send the requirements document | 5 min | No |
-| 2. GitHub repository | 20 min | Visibility and approver (Q3) |
+| 2. GitHub repository | 20 min | Visibility and approver (Q2) |
 | 3. Fibery workspace | 15 min | No |
 | 4. AI model access | 5 min | Yes (Q19) |
 | 5. Google Cloud project | 25 min | No |
@@ -19,7 +19,7 @@ Facts below were checked on 23 December 2026. Menu names may differ slightly.
 
 ## 1. Send the requirements document
 
-- [ ] Send [Requirements, Clarifying Questions and Assumptions](../../00-requirements-gathering.md). Q1 to Q3 affect this setup.
+- [ ] Send [Requirements, Clarifying Questions and Assumptions](../../00-requirements-gathering.md). Q1 and Q2 affect this setup.
 
 ## 2. GitHub repository
 
@@ -40,12 +40,15 @@ The free plan has 10 databases and 10 users. The data model has 22 entities, so 
 
 ## 4. AI model access
 
-The main workflow uses Claude, but the Claude API has no free tier and the brief rules out paid plans. So I asked for a key or budget in Q19 rather than spending my own money.
+The main workflow uses Claude, but the Claude API has no free tier and the brief rules out paid plans. So I asked for a key or budget in Q19 rather than spending my own money. The model sits behind one interface, so any provider can be swapped in without changing the design.
+
+Pick the first option that applies:
 
 - [ ] If the Interviewer provides a Claude key or budget, create the key, set a spend limit, and record the exact model ID.
-- [ ] Otherwise, create a free Google AI Studio key for Gemini, which has a free tier, and record that this is a cost decision. The model stays behind one interface, so Claude can be used later.
+- [ ] Otherwise, if I already hold an OpenAI key, use that. It needs no new account and no free-tier request caps, and it supports JSON-schema structured outputs, which the pipeline relies on. Record the exact model ID.
+- [ ] Otherwise, create a free Google AI Studio key for Gemini, which has a free tier, and record that this is a cost decision.
 
-Do not add your own paid credit. If no key arrives today, the work still proceeds on the free-tier model.
+Do not add any new paid credit. If no key arrives today, the work still proceeds on a key I already hold or on the free-tier model, and Claude can replace it later.
 
 ## 5. Google Cloud project
 
