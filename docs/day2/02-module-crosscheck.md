@@ -10,7 +10,7 @@ Each P0 minimum of the brief, compared with what exists. "Simulated" means that 
 | 3 | Ingestion for one source | Built | Files and signed webhook |
 | 3 | Report, version 1, with traceable decisions and actions | Built | Every quote is checked |
 | 3 | Seven transcripts in one results table with five scores | Built. Scores by a person are open | [Table](../../prompts/evaluation/rubric.md#results). Three scores by script, fidelity and ambiguity by an AI reviewer |
-| 3 | One pull request from a decision | Built, used live | [Pull requests 1 to 11](https://github.com/AryanMishra09/Execution-Intelligence-System/pulls?q=is%3Apr). Only number 11 was merged, by me, into a copy of `main` |
+| 3 | One pull request from a decision | Built, used live | [Pull requests 1 to 12](https://github.com/AryanMishra09/Execution-Intelligence-System/pulls?q=is%3Apr). Only number 11 was merged, by me, into a copy of `main` |
 | 4 | SOP core | Written | [Project Management SOP](../../sops/project-management/project-management-sop.md) |
 | 4 | Task in the chosen platform, with key, dependency link and meeting reference | Built, used live | Scenarios A to E with live Fibery |
 | 4 | Overdue and acknowledgement checks | Built | Recovery tests, Scenario B |
