@@ -2,6 +2,7 @@
 id: meeting-scheduling
 version: 1.2.0
 status: draft
+author_approval: Aryan Mishra, 2026-12-25
 built: yes
 owner: Communication
 tool: find_meeting_slot

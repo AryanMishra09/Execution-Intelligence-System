@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.6.1 |
-| Status | Draft, awaiting approval |
-| Approver | To be confirmed (Q2) |
+| Version | 0.6.2 |
+| Status | Draft. Approved by the author, Aryan Mishra, on 25 December 2026. Final approval by the interviewer is open (Q2) |
+| Approver | The interviewer, to be confirmed (Q2) |
 
 ## Autonomy levels
 
@@ -33,7 +33,7 @@
 | Move knowledge from proposed to approved (added) | 4 | It creates an official decision |
 | Store a transcript report (added) | 1 | Its content stays proposed |
 | Update a task's recorded status (added) | 1 | It records what a person did |
-| Change the owner of a task (added) | 2 | The receiver must accept the handoff first |
+| Change the owner of a task in a handoff (added) | 2 | The receiver must accept the handoff first. If the Technical Lead names another owner instead, it counts as a change of the commitment, at level 3 |
 | Save a report as a working document (added) | 1 | It is marked as proposed, and approved documents do not change |
 | Add an entry to the improvement backlog (added) | 1 | A person decides what happens with it |
 | Send a work request to a team member (added) | 1 | It asks for a confirmation, an acceptance or a review, and changes nothing itself |
@@ -99,7 +99,7 @@ flowchart TD
 - Each file states its version, status and owner. The pull request states the author, reason and test evidence, in the [form](../.github/pull_request_template.md).
 - The [change log](changelog.md) gives the reason for each version. Git keeps the author, date and text from the first commit on. Older versions of SOPs and skills were replaced before that and exist only as an entry in the list. Every version of a prompt has its own file.
 - Git tags identify approved versions, for example `skill/transcript-report/1.0.0`.
-- Each event records the skill and prompt version it used. The rule for later is that agents load only approved versions. No version is approved yet, so the demonstration runs drafts, and the files say so.
+- Each event records the skill and prompt version it used. The rule for later is that agents load only approved versions. No version has the final approval yet, so the demonstration runs versions that only the author has approved, and the files say so.
 
 ## SOP set
 

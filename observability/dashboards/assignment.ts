@@ -27,8 +27,8 @@ export const MODULES: Module[] = [
     ['partly', 'Effect after a release. Needs real use over time', 'evaluation/performance/evaluation-report.md']] },
   { section: '9.8', name: 'Governance and versions', outcome: 'Nobody has to trust the AI blindly', items: [
     ['done', 'Eight SOPs, classified and mapped to agents and skills', 'sops/governance.md'], ['done', 'Four permission levels, enforced in one place, with an audit log', 'src/governance.ts'], ['done', 'Every run stores the version of model, prompt and skill', 'src/skills.ts'], ['done', 'Consent is needed, one-to-ones are not kept, and the words of a confidential meeting are not copied', 'agents/meeting-intelligence/agent.ts'],
-    ['partly', 'Approval by a named person and version 1.0. All SOPs and skills are drafts until then', 'sops/changelog.md'],
-    ['open', 'Tags. The freeze tag comes at the end of Day 4, the version tags after the approval', 'limitations.md'], ['open', 'Protection of the main branch. Off by my decision, because this is a test repository', 'limitations.md']] },
+    ['partly', 'Approval. I approved the SOPs and skills as their author. The final approval by the interviewer and version 1.0 are open', 'sops/changelog.md'],
+    ['open', 'Tags. The freeze tag comes at the end of Day 4, the version tags after the final approval', 'limitations.md'], ['open', 'Protection of the main branch. Off by my decision, because this is a test repository', 'limitations.md']] },
   { section: '9.9', name: 'End-to-end scenarios', outcome: 'The parts work together', items: [
     ['done', 'A: stand-up to closed task', '/demo'], ['done', 'B: missing answer', '/demo'], ['done', 'E: failure and recovery without duplicates', '/demo'], ['done', 'D: feedback to improvement', '/demo'], ['done', 'C: document correction. In a live run, I merged the pull request myself', 'observability/execution-traces/scenario-c-live.md']] },
   { section: '9.10', name: 'KPIs and impact', outcome: 'Honest evidence', items: [

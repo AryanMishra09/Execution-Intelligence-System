@@ -23,7 +23,7 @@ A skill is a reusable instruction with fixed inputs, outputs and rules. An agent
 | 17 | [Execution trace analysis](latency-detection/trace-analysis.skill.md) | 1.1.0 | Observability | `find_anomalies` | Yes |
 | 18 | [SOP and skill versioning](versioning/versioning.skill.md) | 1.0.0 | Orchestration | `list_skills` | Yes |
 
-All skills have the status "draft" until a person approves them.
+I approved all 18 skills as their author on 25 December 2026. They keep the status "draft" until the interviewer gives the final approval (Q2).
 
 ## How a skill is used
 

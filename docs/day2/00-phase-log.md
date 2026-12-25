@@ -212,6 +212,8 @@ Four AI agents compared every section of the brief with the repository again. Th
 - **Live run of Scenario A:** 12 of 12 checks passed with live Fibery, GitHub, Calendar and Drive. Approvals, Chat, Meet and the model answers were simulated. Claude Code then read the task pages directly from Fibery. The main task still has its scope and all five acceptance criteria. The pull request is number 10 and is not merged.
 - **Live run of Scenario C:** I merged pull request 11 on GitHub. The system noticed it, marked three decisions as approved knowledge and wrote the change record. 11 of 11 checks passed, see the [trace](../../observability/execution-traces/scenario-c-live.md). The merge went into a copy, so `main` still has the original text. The review by the document owner was simulated.
 - **Approvals in the terminal:** Claude Code tested the questions once with live services and "yes" (12 of 12 checks, pull request 12, not merged), and once with "no". After "no", the run stopped and assigned nothing. These answers were a test and not approvals by me, so that trace was not kept.
+- **Rehearsal of the demonstration page:** Claude Code ran the connection check, Scenario A with live Fibery, GitHub, Calendar and Drive, all five proofs, and Scenarios B, E and D from the page. All checks passed. The live run took two and a half minutes without explanations, and the script plans eight. Pull request 13 was not merged.
+- **Approvals:** I approved the expected results, the eight SOPs, the governance model and the 18 skills. For the SOPs and skills this is the approval of the author. The final approval by the interviewer is open (Q2). I also approved IMP-001 and kept report prompt 1.1.0 (D-30).
 - **Check:** all 371 tests and all 64 scenario checks pass. No prompt was changed. Details are in [Review 13](03-review.md#review-13-the-last-repairs-and-the-view-of-an-assessor).
 
 ## What did not work
@@ -220,11 +222,12 @@ Four AI agents compared every section of the brief with the repository again. Th
 - **Pull request 1 has a wrong sentence.** It was opened before the retry-gap error was found. It is closed now and was never merged.
 - **Two new prompt versions did not pass my own rule.** Version 1.3.0 solved both reported problems and made one action worse. Version 1.4.0 was meant to repair that action and lost a whole report. I stopped there and did not change the rule.
 - **Two runs could share one database schema.** A test failed once out of many runs. I repeated it in parallel until the cause was visible: two runs had started in the same millisecond.
+- **The tests on GitHub sometimes failed.** Three of 19 runs on 25 December stopped at Scenario D in the test of the demonstration page. The system was not stuck. Scenario D needs up to 18 seconds on the computers of GitHub, and the test gave up after about 15. With a slowed database the old test failed in the same way. The test now waits up to 60 seconds and checks the same things.
 - **Scenario E expected two tasks, and the model found three.** It counted Karan's "Farah can have it today" as a commitment. I did not change the expected result. The scenario now checks what it is meant to prove: the second delivery creates nothing, and each firm action has one task. The difference is listed in the evaluation for review.
 - **The model does not answer the same way twice.** Between two live runs on the same stand-up, it reported four actions and then three. This confirms D-08: store the first extraction and reuse it.
 
 ## Next
 
-1. A decision about prompt 1.3.0, best after a test on new transcripts.
+1. A test of prompt 1.3.0 on new transcripts.
 2. Chat and Meet, when Q1 is answered.
 3. A first practice of the demonstration with a clock.

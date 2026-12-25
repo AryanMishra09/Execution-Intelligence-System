@@ -72,7 +72,7 @@ None agreed. Three items would be P0 changes if the defaults stand:
 
 - Running Google Chat in simulated mode only (depends on Q1).
 - Using an OpenAI model instead of Claude in the main workflow (depends on Q19). This is a decision about access and cost, not about quality.
-- Versioning as GitHub conventions, only in part. Every SOP, skill and prompt has a version field, and a pull request form exists. The versions so far were committed directly to `main`, which is unprotected in this test repository, and no approved version has a tag, because nobody has approved one yet (depends on Q2, see L5, L38 and L48).
+- Versioning as GitHub conventions, only in part. Every SOP, skill and prompt has a version field, and a pull request form exists. The versions so far were committed directly to `main`, which is unprotected in this test repository, and no approved version has a tag, because the final approval by the interviewer is open (depends on Q2, see L5, L38 and L48).
 
 ## Dropped or moved P1 and P2 work
 

@@ -28,7 +28,8 @@ afterAll(async () => {
 });
 const click = (body: unknown, headers: Record<string, string> = { 'x-demo': '1' }) => fetch(`${url}/demo/do`, { method: 'POST', body: JSON.stringify(body), headers });
 async function view(): Promise<string> { const html = await (await fetch(`${url}/demo/view`)).text(); for (const [, s] of html.matchAll(/\/runs\/(run_\w+)\//g)) made.add(s!); return html; }
-async function until(what: (html: string) => boolean): Promise<string> { for (let i = 0; i < 400; i++) { const html = await view(); if (what(html)) return html; await new Promise((r) => setTimeout(r, 25)); } throw new Error('This never appeared'); }
+/** Scenario D needs up to 18 seconds on the computers of GitHub, so the limit is far above that. */
+async function until(what: (html: string) => boolean): Promise<string> { for (const since = Date.now(); Date.now() - since < 60_000;) { const html = await view(); if (what(html)) return html; await new Promise((r) => setTimeout(r, 25)); } throw new Error('This never appeared'); }
 const ready = (html: string) => /data-do="step">/.test(html);
 const ended = (html: string) => html.includes('data-do="new"');
 const start = (scenario: string, more: object = {}) => click({ do: 'start', scenario, live: [], ask: false, auto: false, seconds: 0, ...more });
@@ -57,7 +58,7 @@ test.each(SCENARIOS)('scenario %s completes every step of its story', async (nam
   const [, passed, all] = html.match(/<h2>(\d+) of (\d+) checks passed/)!;
   expect(passed).toBe(all);
   expect(html.match(/<li class="done/g)).toHaveLength(STORY[name]!.steps.length);
-}, 20_000);
+}, 90_000);
 test('one click is one step, a no stops the run, and the proofs work', async () => {
   await click({ do: 'new' });
   await start('c', { ask: true });
@@ -80,7 +81,7 @@ test('one click is one step, a no stops the run, and the proofs work', async () 
   expect(html).toContain('Tasks: 6 before, 6 after');
   expect(html).toContain('The server offers 18 tools');
   expect(html.match(/<h3><span class="state good"/g)).toHaveLength(5);
-}, 20_000);
+}, 90_000);
 test('every click shows something new', async () => {
   await click({ do: 'new' });
   await start('a');
@@ -95,7 +96,7 @@ test('every click shows something new', async () => {
   }
   expect(clicks).toBeGreaterThan(10);
   expect(clicks).toBeLessThan(32);
-}, 20_000);
+}, 90_000);
 test('a stop ends the run at once', async () => {
   await click({ do: 'new' });
   await start('b');
@@ -131,7 +132,7 @@ test('a person sees what the model found before they confirm it, and can read th
   expect(html).toContain('Fix postcode validation on the address screen');
   expect(html).toContain('Ah, yes, that&#39;s mine.');
   await click({ do: 'stop' });
-}, 20_000);
+}, 90_000);
 test('a run that the cleanup deleted does not block the page', async () => {
   for (const finished of [false, true]) {
     await click({ do: 'stop' }); await click({ do: 'new' });
@@ -143,4 +144,4 @@ test('a run that the cleanup deleted does not block the page', async () => {
   }
   expect((await start('e')).status).toBe(200);
   await until(ready);
-}, 20_000);
+}, 90_000);

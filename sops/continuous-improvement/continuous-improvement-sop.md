@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | ID and version | SOP-IMP-001, 0.2.0 |
-| Status | Draft, awaiting approval |
+| Status | Draft. Approved by the author, Aryan Mishra, on 25 December 2026. Final approval by the interviewer is open (Q2) |
 | Owner | Product Manager |
 
 ## Specification
@@ -72,6 +72,6 @@ The brief writes "CLCI/CD". I read it as CI/CD (SQ-12).
 | Integrate | GitHub Actions checks types and runs all tests | Yes, on every push and pull request |
 | Evaluate | The prompt runs on all prepared transcripts, and the scores of both versions are compared | Yes, with one command |
 | Approve | A person reviews the pull request | Yes, by hand |
-| Release | A Git tag marks the approved version | Convention only. No version is approved yet |
+| Release | A Git tag marks the approved version | Convention only. No version has the final approval yet |
 | Watch | Each event names the versions it used, so results can be compared by version | Yes |
 | Reverse | The earlier version is still in the repository | Yes. This was done with transcript-report 1.2.0 |

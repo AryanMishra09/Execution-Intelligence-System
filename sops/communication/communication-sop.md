@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | ID and version | SOP-COM-001, 0.6.2 |
-| Status | Draft, awaiting approval |
+| Status | Draft. Approved by the author, Aryan Mishra, on 25 December 2026. Final approval by the interviewer is open (Q2) |
 | Owner | Product Manager |
 
 ## Specification

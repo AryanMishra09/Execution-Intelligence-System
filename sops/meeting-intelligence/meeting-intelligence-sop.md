@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | ID and version | SOP-MTG-001, 0.4.0 |
-| Status | Draft, awaiting approval |
+| Status | Draft. Approved by the author, Aryan Mishra, on 25 December 2026. Final approval by the interviewer is open (Q2) |
 | Owner | Technical Lead |
 
 ## Specification

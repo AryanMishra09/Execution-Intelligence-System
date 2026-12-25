@@ -2,6 +2,7 @@
 id: task-delegation
 version: 1.2.0
 status: draft
+author_approval: Aryan Mishra, 2026-12-25
 built: yes
 owner: Project Management
 tool: check_task_details

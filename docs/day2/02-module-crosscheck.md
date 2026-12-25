@@ -10,7 +10,7 @@ Each P0 minimum of the brief, compared with what exists. "Simulated" means that 
 | 3 | Ingestion for one source | Built | Files and signed webhook |
 | 3 | Report, version 1, with traceable decisions and actions | Built | Every quote is checked |
 | 3 | Seven transcripts in one results table with five scores | Built. Scores by a person are open | [Table](../../prompts/evaluation/rubric.md#results). Three scores by script, fidelity and ambiguity by an AI reviewer |
-| 3 | One pull request from a decision | Built, used live | [Pull requests 1 to 12](https://github.com/AryanMishra09/Execution-Intelligence-System/pulls?q=is%3Apr). Only number 11 was merged, by me, into a copy of `main` |
+| 3 | One pull request from a decision | Built, used live | [Pull requests 1 to 13](https://github.com/AryanMishra09/Execution-Intelligence-System/pulls?q=is%3Apr). Only number 11 was merged, by me, into a copy of `main` |
 | 4 | SOP core | Written | [Project Management SOP](../../sops/project-management/project-management-sop.md) |
 | 4 | Task in the chosen platform, with key, dependency link and meeting reference | Built, used live | Scenarios A to E with live Fibery |
 | 4 | Overdue and acknowledgement checks | Built | Recovery tests, Scenario B |
@@ -23,10 +23,10 @@ Each P0 minimum of the brief, compared with what exists. "Simulated" means that 
 | 6 | Acknowledgement latency triggers a reminder | Built | Scenario B |
 | 6 | Intervention matrix | Written and built | [Latency and interventions](../../observability/metrics/latency-and-interventions.md) |
 | 7 | Feedback record with 14 fields, used once | Built | [Two records](../../evaluation/improvement-roadmap/feedback.json) from the review |
-| 7 | One change through steps 1 to 6 | Steps 1 to 5 done for real. Step 6, approval, is open. Scenario D shows all steps with a scripted approval | [IMP-001 and IMP-004](../../evaluation/improvement-roadmap/README.md) |
+| 7 | One change through steps 1 to 6 | Steps 1 to 6 done for real. I approved IMP-001 as the author on 25 December. Scenario D shows all steps with a scripted approval | [IMP-001 and IMP-004](../../evaluation/improvement-roadmap/README.md) |
 | 7 | Backlog with four levels | Written | Nine entries |
 | 8 | SOP set, classified | Written | [Governance](../../sops/governance.md) |
-| 8 | Versioning as GitHub conventions | Partly | Version fields exist. No tag yet, because nothing is approved |
+| 8 | Versioning as GitHub conventions | Partly | Version fields exist. No tag yet, because the final approval is open |
 | 8 | Change workflow as a flow | Written | Governance |
 | 9 | Scenarios A, B and E (P0), C (P1) and D (P2) | Built | 51 checks, and 13 more in Scenario F |
 | 10 | KPI definitions, baselines, ten answers, limitations | Written from generated figures | [Evaluation report](../../evaluation/performance/evaluation-report.md) |
@@ -35,7 +35,7 @@ Each P0 minimum of the brief, compared with what exists. "Simulated" means that 
 
 1. **Live Google Chat.** It needs a Workspace tenant (Q1).
 2. **Live Meet.** It needs a suitable Workspace edition.
-3. **Approval by a person** of SOPs, skills, prompts and expected results.
+3. **Final approval by the interviewer** of the SOPs and skills. I approved them as the author on 25 December, and also the expected results and IMP-001. Report prompt 1.1.0 stays in use.
 
 ## Events
 

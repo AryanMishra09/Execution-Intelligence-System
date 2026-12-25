@@ -1,8 +1,8 @@
 # Change Log of SOPs, Skills and Prompts
 
-This page gives the reason for each version. Git keeps the text from the first commit on, 24 December 2026. The SOP and skill versions before it were replaced in the files and exist only in this list. Every version of a prompt has its own file. Everything is a draft until a named person approves it. I am the author of all versions and wrote them with AI assistance.
+This page gives the reason for each version. Git keeps the text from the first commit on, 24 December 2026. The SOP and skill versions before it were replaced in the files and exist only in this list. Every version of a prompt has its own file. I am the author of all versions and wrote them with AI assistance. On 25 December 2026 I approved the eight SOPs, the governance model and the 18 skills in their current versions. This is the approval of an author and not an independent review, so they stay drafts until the interviewer approves them.
 
-**Evidence.** For SOPs and skills, the evidence is the test suite and the scenario checks. For prompts, it is the [results table](../prompts/evaluation/rubric.md#results). These versions were committed directly, without a pull request for each one. From the first approval on, every change uses the [pull request form](../.github/pull_request_template.md), which asks for version, reason, author, evidence and approver.
+**Evidence.** For SOPs and skills, the evidence is the test suite and the scenario checks. For prompts, it is the [results table](../prompts/evaluation/rubric.md#results). These versions were committed directly, without a pull request for each one. From the first final approval on, every change uses the [pull request form](../.github/pull_request_template.md), which asks for version, reason, author, evidence and approver.
 
 | Date | Item | Version | What changed and why |
 |---|---|---|---|
@@ -41,4 +41,6 @@ This page gives the reason for each version. Git keeps the text from the first c
 | 24 December 2026 | Communication SOP | 0.6.1 | Answers as normal messages, no reminders about finished work, and a message to the receiver of a withdrawn handoff |
 | 24 December 2026 | Project Management SOP | 0.6.1 | What happens after a step that stopped half-way, and project and workstream in one field |
 | 24 December 2026 | Governance | 0.6.1 | Two skills were missing in the table of SOPs, agents and skills |
+| 25 December 2026 | Prompt document-change | 1.3.0 | Approved by the author (IMP-001). No change of the text |
+| 25 December 2026 | Governance | 0.6.2 | The two ways to change the owner of a task have different levels, as in the code |
 | 25 December 2026 | Communication SOP | 0.6.2 | A promise to answer later is no answer. A former owner is not asked for updates |

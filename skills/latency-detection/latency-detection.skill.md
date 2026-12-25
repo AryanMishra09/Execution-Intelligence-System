@@ -2,6 +2,7 @@
 id: latency-detection
 version: 1.1.0
 status: draft
+author_approval: Aryan Mishra, 2026-12-25
 built: yes
 owner: Observability
 tool: measure_latency

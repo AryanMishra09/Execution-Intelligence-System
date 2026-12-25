@@ -349,7 +349,7 @@ Date: 25 December 2026. I approved the expected results of all eight meetings an
 |---|---|
 | 04: one more dependency | Added. The decision about PDF files waits for the number from Dev |
 | 08: "Farah can have it today" as an action of Karan | Not added. It is already a dependency of the tests |
-| 02: an action to pass on the question about the customer wording | Not added yet. Claude Code first told me that it would raise the score, and then measured it. The action score of prompt 1.1.0 would fall from 91% to 90%, and the score of 1.3.0 would rise from 89% to 91%. Version 1.3.0 would then pass the check that it failed. Changing the expected results after seeing the scores is what D-29 should prevent |
+| 02: an action to pass on the question about the customer wording | Not added, by my decision. Claude Code first told me that it would raise the score, and then measured it. The action score of prompt 1.1.0 would fall from 91% to 90%, and the score of 1.3.0 would rise from 89% to 91%. Version 1.3.0 would then pass the check that it failed. Changing the expected results after seeing the scores is what D-29 should prevent |
 
 The scores did not change, because dependencies are not scored.
 
@@ -373,7 +373,7 @@ The scores did not change, because dependencies are not scored.
 | 9.5 | Agents, 18 skills, MCP | Done | **Live Google Chat (P0)** |
 | 9.6 | Events, latency, interventions, dashboard | Done, with all five views | "Slower than similar work" needs history (L23). All twelve rules have a test |
 | 9.7 | Feedback and improvement | Done up to the approval | Approval, release and measurement with real users |
-| 9.8 | SOP versions and governance | Partly | Approval by a person, so there is no version 1.0 and no tag yet |
+| 9.8 | SOP versions and governance | Partly. Approved by the author on 25 December | Final approval by the interviewer, so there is no version 1.0 and no tag yet |
 | 9.9 | Scenarios A to E | A, B, D and E done. C done, on 25 December also with a real merge by me | |
 | 9.10 | KPIs, baselines, ten answers | Done from synthetic runs | Real users |
 | 10.2, 10.3 | 18 items, folder structure | Done, see the [submission map](../submission-map.md) | |
@@ -381,4 +381,4 @@ The scores did not change, because dependencies are not scored.
 | 11 | Demonstration | Prepared, with a page | Practice with a clock |
 | 12 | 15 clarifications | In the question log with defaults | Answers |
 
-Three kinds of work are left: what needs an account, what needs another person, and what I have to do myself, such as the approval of the SOPs and skills.
+Three kinds of work are left: what needs an account, what needs another person, and what I have to do myself, such as the practice with a clock.

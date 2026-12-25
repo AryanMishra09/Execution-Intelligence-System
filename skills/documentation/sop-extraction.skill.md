@@ -2,6 +2,7 @@
 id: sop-extraction
 version: 1.0.0
 status: draft
+author_approval: Aryan Mishra, 2026-12-25
 built: yes
 owner: Documentation
 tool: propose_improvement

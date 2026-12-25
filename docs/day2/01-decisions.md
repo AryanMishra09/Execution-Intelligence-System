@@ -200,6 +200,7 @@ The format follows the [Day 1 decisions](../day1/01-decisions.md).
 - **Technical trade-off:** a known weakness stays in the version in use.
 - **Product trade-off:** 1.3.0 gives a reason for all 13 decisions instead of 10, and finds all 13 decisions instead of 12. It also names a possible owner too early in one case. No task is created from such an item, so the harm is small. I would release it after a test on new transcripts.
 - **Cost to change:** one version number.
+- **Confirmed on 25 December 2026:** I keep 1.1.0. Version 1.3.0 is tested on new transcripts first.
 - **In one line:** two honest attempts are worth more than ten lucky ones.
 
 ## D-31: Simulated Chat and Meet use the formats of Google
