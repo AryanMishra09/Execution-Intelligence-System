@@ -209,6 +209,7 @@ Four AI agents compared every section of the brief with the repository again. Th
 - **Questions in chat:** "Let me check" from the lead closed the question of the owner, and the real answer then reached nobody. Now the question stays open.
 - **Former owners:** they were still reminded about updates for a task that they had given away. This has stopped.
 - **Evidence of live runs:** the submission map now links the pull requests. A live run from the terminal saves its trace under its own name and no longer replaces the simulated one.
+- **Live run of Scenario A:** 12 of 12 checks passed with live Fibery, GitHub, Calendar and Drive. Approvals, Chat, Meet and the model answers were simulated. Claude Code then read the task pages directly from Fibery. The main task still has its scope and all five acceptance criteria. The pull request is number 10 and is not merged.
 - **Check:** all 371 tests and all 64 scenario checks pass. No prompt was changed. Details are in [Review 13](03-review.md#review-13-the-last-repairs-and-the-view-of-an-assessor).
 
 ## What did not work

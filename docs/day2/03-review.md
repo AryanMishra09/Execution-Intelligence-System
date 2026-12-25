@@ -334,7 +334,7 @@ Date: 25 December 2026. Two agents worked at the same time and changed nothing.
 |---|---|
 | "Let me check", "Can we talk about it tomorrow?" or a thumbs-up from the lead closed the question of the owner. The real answer was lost | These messages leave the question open. Everything except polite words and symbols is passed on to the owner |
 | A former owner was still reminded about an update, up to the Product Manager | These requests end when the owner changes |
-| Nothing in the repository showed that live runs had taken place | Links to the pull requests. A live run from the terminal saves a trace of its own. A live trace is still missing |
+| Nothing in the repository showed that live runs had taken place | Links to the pull requests. A live run from the terminal saves a trace of its own. The [first live trace](../../observability/execution-traces/scenario-a-live.md) was saved afterwards on the same day |
 | `.env.example` has defaults, and the brief asks for names only | Kept, with the reason in the question log |
 | The description of the live test said that it writes to GitHub | It only reads there. Corrected in two files |
 | Wrong question numbers in three files, "all scenarios" for live Fibery, an old sentence about changes in Fibery, an open comparison that sounded finished, a missing entry in the change log, and the wrong moment for the freeze tag | Corrected |
