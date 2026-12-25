@@ -73,12 +73,12 @@
 
 ## Points raised as questions
 
-- [ ] Q13 — "All skills exposed through MCP" (P0) vs "≥3 implemented and tested" (P1).
-- [ ] Q12 — Spec task owner: Architect (§6.2, §3.4) vs Backend Dev (Scenario B storyline).
+- [ ] Q11 — "All skills exposed through MCP" (P0) vs "≥3 implemented and tested" (P1).
+- [ ] Q10 — Spec task owner: Architect (§6.2, §3.4) vs Backend Dev (Scenario B storyline).
 - [ ] A22 — Approval latency is named in §2.5 but has no definition in §6.3.
-- [ ] Q4 — Hindi-English transcript appears in both P0 and P1.
-- [ ] Q11 — §4.1 cuts P1 before P2, while §2.4 calls P2 the stretch tier.
-- [ ] Q14 — Documents freeze on Day 4, but baselines come from Day 5 runs.
+- [ ] Q3 — Hindi-English transcript appears in both P0 and P1.
+- [ ] Q9 — §4.1 cuts P1 before P2, while §2.4 calls P2 the stretch tier.
+- [ ] Documents freeze on Day 4, but baselines come from Day 5 runs.
 - [ ] §10.3 has no folder for the **Agent and Skill Engineering SOP** (§8.1). Add
   `sops/agent-skill-engineering/` and record it.
 
@@ -236,7 +236,7 @@ Levels: 1 independent · 2 after ack · 3 after approval · 4 recommend-only.
 - [ ] **[P1]** ≥10 of the 18 skills to the 11-element standard; ≥3 implemented and tested.
   **[P2]** All 18.
 - [ ] **[P0]** Skills exposed through **MCP**, with a **tool registry** recording scope and owner
-  (see Q13).
+  (see Q11).
 - [ ] **[ALL]** Skills are version-controlled and reusable across agents.
 - [ ] **[P0]** Integrations **run against the test tenant**, not just configured in an AI
   interface (§5.4).

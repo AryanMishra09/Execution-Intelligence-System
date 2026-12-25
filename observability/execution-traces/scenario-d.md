@@ -1,6 +1,6 @@
 # Chronology
 
-Execution EXE-run_d_20261224165511369389. All data is synthetic.
+Execution EXE-run_d_20261225034836554446. All data is synthetic.
 
 | Time (IST) | Mode | Event | Actor | Result | Versions |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Execution EXE-run_d_20261224165511369389. All data is synthetic.
 | 2027-01-06 12:10 | simulated | task_created | Project Management | sim-task-3: Return a clear FILE_TOO_LARGE code with 413 responses. | task-delegation@1.2.0 |
 | 2027-01-06 12:10 | simulated | task_created | Project Management | sim-task-4: Show a clear frontend message after the backend sends the FILE_TOO_LARGE code. | task-delegation@1.2.0 |
 | 2027-01-06 12:10 | simulated | task_created | Project Management | sim-task-5: Confirm with the KYC vendor what minimum resolution is required after compression. | task-delegation@1.2.0 |
-| 2027-01-06 12:10 | simulated | action_queued_for_approval | Project Management | create_and_assign_task on MTG-004: level 2, waits for a person (APR-68da7663) |  |
+| 2027-01-06 12:10 | simulated | action_queued_for_approval | Project Management | create_and_assign_task on MTG-004: level 2, waits for a person (APR-dffa7bf8) |  |
 | 2027-01-06 12:10 | simulated | working_document_saved | Meeting Intelligence | sim-document-7 |  |
 | 2027-01-06 16:10 | simulated | meeting_completed | Google Meet | "Payment failure message": known from its transcript |  |
 | 2027-01-06 16:10 | simulated | transcript_received | Google Meet | conferenceRecords/synthetic-mtg-005/transcripts/1 (synthetic) |  |
@@ -24,7 +24,7 @@ Execution EXE-run_d_20261224165511369389. All data is synthetic.
 | 2027-01-06 16:10 | simulated | task_created | Project Management | sim-task-8: Update the payment screen to show a pending state during retries, disable the pay button while pending, and show a failed state with another payment method after the last retry. | task-delegation@1.2.0 |
 | 2027-01-06 16:10 | simulated | task_created | Project Management | sim-task-9: Send wording for the payment screen and email content to Priya Nair and Dev Bhatt. | task-delegation@1.2.0 |
 | 2027-01-06 16:10 | simulated | task_created | Project Management | sim-task-10: Add the disabled-pay-button behavior during pending to QA test cases. | task-delegation@1.2.0 |
-| 2027-01-06 16:10 | simulated | action_queued_for_approval | Project Management | create_and_assign_task on MTG-005: level 2, waits for a person (APR-9a2ab1c3) |  |
+| 2027-01-06 16:10 | simulated | action_queued_for_approval | Project Management | create_and_assign_task on MTG-005: level 2, waits for a person (APR-04e314cc) |  |
 | 2027-01-06 16:10 | simulated | working_document_saved | Meeting Intelligence | sim-document-12 |  |
 | 2027-01-07 10:20 | simulated | feedback_received | Priya Nair | FB-MTG-005-1: "The report is missing important technical context about the pay button" | transcript-report@1.1.0, transcript-to-report@1.1.0, transcript-normalisation@1.1.0 |
 | 2027-01-07 10:35 | simulated | feedback_checked | Observability | FB-MTG-005-1: the reason at 00:01:46 is not cited under Decisions | transcript-report@1.1.0, transcript-to-report@1.1.0, transcript-normalisation@1.1.0 |
@@ -37,19 +37,19 @@ Execution EXE-run_d_20261224165511369389. All data is synthetic.
 | 2027-01-07 17:10 | simulated | anomaly_found | Observability | Action without an owner: Nobody has taken "Implement email versions for success and failure outcomes." from MTG-005 | latency-detection@1.1.0 |
 | 2027-01-11 11:00 | simulated | revision_received | Rohan Desai | IMP-transcript-report-1.1.0: version 1.3.0 is ready for its test | transcript-report@1.3.0 |
 | 2027-01-11 11:00 | simulated | improvement_tested | Observability | IMP-transcript-report-1.1.0: 4 of 5 checks passed. Failed: Actions are not worse (F1 91% before, 89% after) | gpt-5.4-2026-03-05, transcript-report@1.3.0, research-to-improvement@1.0.0, versioning@1.0.0 |
-| 2027-01-11 11:00 | simulated | action_queued_for_approval | Observability | release_prompt on IMP-transcript-report-1.1.0:1.3.0: level 3, waits for a person (APR-501b2049) |  |
-| 2027-01-11 11:30 | simulated | approval_recorded | Meera Kulkarni | release_prompt rejected by a simulated approver (APR-501b2049) |  |
+| 2027-01-11 11:00 | simulated | action_queued_for_approval | Observability | release_prompt on IMP-transcript-report-1.1.0:1.3.0: level 3, waits for a person (APR-6eeb6f37) |  |
+| 2027-01-11 11:30 | simulated | approval_recorded | Meera Kulkarni | release_prompt rejected by a simulated approver (APR-6eeb6f37) |  |
 | 2027-01-11 11:30 | simulated | improvement_decided | Meera Kulkarni | transcript-report@1.3.0: "Both examples are solved, but one action got a wrong owner. Can you repair that first?" |  |
 | 2027-01-11 13:00 | simulated | revision_received | Rohan Desai | IMP-transcript-report-1.1.0: version 1.4.0 is ready for its test | transcript-report@1.4.0 |
 | 2027-01-11 13:00 | simulated | improvement_tested | Observability | IMP-transcript-report-1.1.0: 2 of 5 checks passed. Failed: Every report passes its checks (Rejected: MTG-004). Failed: Every reported example is solved (0 of 2 before, 1 after). Failed: Actions are not worse (F1 91% before, 89% after) | gpt-5.4-2026-03-05, transcript-report@1.4.0, research-to-improvement@1.0.0, versioning@1.0.0 |
-| 2027-01-11 13:00 | simulated | action_queued_for_approval | Observability | release_prompt on IMP-transcript-report-1.1.0:1.4.0: level 3, waits for a person (APR-7126267e) |  |
+| 2027-01-11 13:00 | simulated | action_queued_for_approval | Observability | release_prompt on IMP-transcript-report-1.1.0:1.4.0: level 3, waits for a person (APR-0495cded) |  |
 | 2027-01-11 13:10 | simulated | anomaly_found | Observability | Questions from a meeting still open: 2 questions from MTG-004 had no follow-up | latency-detection@1.1.0 |
-| 2027-01-11 13:30 | simulated | approval_recorded | Meera Kulkarni | release_prompt rejected by a simulated approver (APR-7126267e) |  |
+| 2027-01-11 13:30 | simulated | approval_recorded | Meera Kulkarni | release_prompt rejected by a simulated approver (APR-0495cded) |  |
 | 2027-01-11 13:30 | simulated | improvement_decided | Meera Kulkarni | transcript-report@1.4.0: "The owner is right now, but one report was not accepted at all. The version before was better." |  |
 | 2027-01-11 14:00 | simulated | revision_received | Rohan Desai | IMP-transcript-report-1.1.0: version 1.3.0 is ready for its test | transcript-report@1.3.0 |
 | 2027-01-11 14:00 | simulated | improvement_tested | Observability | IMP-transcript-report-1.1.0: 4 of 5 checks passed. Failed: Actions are not worse (F1 91% before, 89% after) | gpt-5.4-2026-03-05, transcript-report@1.3.0, research-to-improvement@1.0.0, versioning@1.0.0 |
-| 2027-01-11 14:00 | simulated | action_queued_for_approval | Observability | release_prompt on IMP-transcript-report-1.1.0:1.3.0: level 3, waits for a person (APR-f331ec63) |  |
-| 2027-01-11 14:30 | simulated | approval_recorded | Meera Kulkarni | release_prompt approved by a simulated approver (APR-f331ec63) |  |
+| 2027-01-11 14:00 | simulated | action_queued_for_approval | Observability | release_prompt on IMP-transcript-report-1.1.0:1.3.0: level 3, waits for a person (APR-7a4a4d89) |  |
+| 2027-01-11 14:30 | simulated | approval_recorded | Meera Kulkarni | release_prompt approved by a simulated approver (APR-7a4a4d89) |  |
 | 2027-01-11 14:30 | simulated | improvement_decided | Meera Kulkarni | Released although a check failed: "Both examples are solved and every decision has its reason. The one worse item names a possible owner too early, but only firm actions become tasks, so nothing is assigned because of it." | transcript-report@1.3.0 |
 | 2027-01-11 16:00 | simulated | meeting_completed | Google Meet | "Daily stand-up": known from its transcript |  |
 | 2027-01-11 16:00 | simulated | transcript_received | Google Meet | conferenceRecords/synthetic-mtg-008/transcripts/1 (synthetic) |  |
@@ -59,7 +59,7 @@ Execution EXE-run_d_20261224165511369389. All data is synthetic.
 | 2027-01-11 16:00 | simulated | task_created | Project Management | sim-task-39: Create the shared test card list in the project folder and send Farah the link. | task-delegation@1.2.0 |
 | 2027-01-11 16:00 | simulated | task_created | Project Management | sim-task-40: Provide the duplicate check to Farah. | task-delegation@1.2.0 |
 | 2027-01-11 16:00 | simulated | task_created | Project Management | sim-task-41: Start duplicate-charge tests. | task-delegation@1.2.0 |
-| 2027-01-11 16:00 | simulated | action_queued_for_approval | Project Management | create_and_assign_task on MTG-008: level 2, waits for a person (APR-b787f1cd) |  |
+| 2027-01-11 16:00 | simulated | action_queued_for_approval | Project Management | create_and_assign_task on MTG-008: level 2, waits for a person (APR-f708d32d) |  |
 | 2027-01-11 16:00 | simulated | working_document_saved | Meeting Intelligence | sim-document-43 |  |
 | 2027-01-12 16:10 | simulated | anomaly_found | Observability | Decision pending too long: create and assign task: MTG-008 | latency-detection@1.1.0 |
 | 2027-01-18 14:30 | simulated | release_measured | Observability | 1.1.0: 2 confirmed complaints in 2 reports. 1.3.0: 0 in 1. Too few reports to judge, at least 5 are needed | transcript-report@1.3.0, research-to-improvement@1.0.0 |

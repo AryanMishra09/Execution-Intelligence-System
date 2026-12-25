@@ -11,14 +11,14 @@
 
 ## Test results
 
-| Suite | Tests | Passed | What it covers |
-|---|---:|---:|---|
-| Unit | 36 | 36 | Working time, permissions, citations, mandatory fields, progress updates, feedback, redaction, rules of the live assistant, skill files |
-| Integration | 297 | 297 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, escalation levels, milestones, cancelled meetings, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
-| End to end | 6 | 6 | All six scenarios from recorded model answers |
-| Scenario checks | 64 | 64 | Expected outcomes written in the scenario files |
+| Suite | Tests | Passed | Failed | What it covers |
+|---|---:|---:|---:|---|
+| Unit | 37 | 37 | 0 | Working time, permissions, citations, mandatory fields, progress updates, feedback, redaction, rules of the live assistant, skill files |
+| Integration | 328 | 328 | 0 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, escalation levels, milestones, cancelled meetings, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
+| End to end | 6 | 6 | 0 | All six scenarios from recorded model answers |
+| Scenario checks | 64 | 64 | 0 | Expected outcomes written in the scenario files |
 
-**What the passing tests do not show.** Fake servers prove that the code handles limits, lost replies and wrong tokens. They do not prove that a real service accepts the calls. The language model, GitHub, Fibery, Calendar and Drive have run live. `npm run test:live` writes one test record to each connected service and deletes it. I start it by hand. I did not repeat it after the last changes. The steps after a real merge on GitHub have not. The first live Fibery setup failed on a wrong field setting, which no test had covered.
+**What the passing tests do not show.** Fake servers prove that the code handles limits, lost replies and wrong tokens. They do not prove that a real service accepts the calls. The language model, GitHub, Fibery, Calendar and Drive have run live. `npm run test:live` writes one test record to Fibery, Calendar and Drive, reads it back and deletes it. From GitHub it only reads a document, because a pull request can never be deleted. I start it by hand. I repeated it on 24 December after the repairs of Review 12, and all four services answered as expected. The steps after a real merge on GitHub have not. The first live Fibery setup failed on a wrong field setting, which no test had covered.
 
 ### Failures on the way
 
@@ -42,11 +42,12 @@
 | A lost connection to the database stopped the whole service | Nobody handled the error of an idle connection | The service now survives it and starts again by itself. Tested by restarting the database |
 | 58 gaps in the last check against the brief, while all 254 tests passed | Mostly rules that were written in an SOP and only partly built | Repaired, with new tests. The next review found 17 points in these repairs, which are repaired too. Together that made 46 new tests. What stays open is in the [limitations](../../limitations.md) |
 | More gaps in one more check of every section, while all 300 tests passed | Mostly answers that had no way back into the system: a question of an owner, a draft that nobody needs, a change made in Fibery | Repaired. The next review found 13 points in these repairs, which are repaired too. Together that made 39 new tests. See [Reviews 10 and 11](../../docs/day2/03-review.md) |
+| More points in a third check, while all 339 tests passed | Two of my own figures were too friendly, four rules had no test, and the last repairs had never been reviewed | Repaired, and a last review found seven points in these repairs. Together that made 25 new tests. See [Review 12](../../docs/day2/03-review.md#review-12-the-third-check-of-every-section) |
 | Saved model answers were replaced by accident | A live evaluation wrote over them | Restored. A saved answer can no longer be replaced |
 
 ## Prompt results
 
-The comparison of five prompt versions is in the [rubric](../../prompts/evaluation/rubric.md#results). The AI reviewer scored [1.0.0](../../prompts/evaluation/review-1.0.0.md) and [1.1.0](../../prompts/evaluation/review-1.1.0.md): fidelity rose from 29 to 32 of 40, and ambiguity stayed at 34 of 40. Scores by a person are open.
+The comparison of five prompt versions is in the [rubric](../../prompts/evaluation/rubric.md#results). The AI reviewer scored [1.0.0](../../prompts/evaluation/review-1.0.0.md) and [1.1.0](../../prompts/evaluation/review-1.1.0.md): fidelity rose from 29 to 32 of 40, and ambiguity stayed at 34 of 40. Another AI reviewer scored [the four remaining parameters](../../prompts/evaluation/review-four-parameters-1.1.0.md) of 1.1.0: completeness 32, redundancy removal 28 and context 32 of 40, and language 4 of 5 for the one mixed transcript. The reports still repeat too much. Scores by a person are open.
 
 ### Live meeting assistant
 
@@ -66,7 +67,7 @@ The [baseline](../baseline/baseline.md) is generated from the runs. Three values
 | Extraction accuracy | F1 of 92% for decisions and 91% for actions | Eight short transcripts. A second run gave 96% and 90%, so a difference of a few points means little |
 | Time to detect a missing transcript | 0 min after it was due, 15 min after the meeting | The waiting time is a setting |
 
-"Tasks accepted by their due date" is 0% in Scenario A. Nikhil submitted on time, and Ananya accepted the work the next morning. The definition counts the review as part of delivery. This may be too strict, and the owner of the KPI should decide.
+"Tasks accepted by their original due date" is 0% in Scenarios A and F. In A, Nikhil submitted on time, and Ananya accepted the work the next morning. In F, the work met the new date and missed the first one. The definition counts the review as part of delivery, and a later date does not repair a missed one. This may be too strict, and the owner of the KPI should decide.
 
 ## Impact questions
 
@@ -85,7 +86,7 @@ The [baseline](../baseline/baseline.md) is generated from the runs. Three values
 
 ### Do the agents create more work?
 
-In Scenario A, the system took 44 actions without a person. It sent 14 messages, and 10 of them needed an answer. So a person was asked about once for every four actions. Two things worry me:
+In Scenario A, the system took 43 actions without a person. It sent 13 messages, and 12 of them needed an answer. So a person was asked about once for every three or four actions. Two things worry me:
 
 - **Drafts need a decision.** The lead has to assign each draft or say that it is not needed. In Scenarios A, B, C and F one draft stays open, in E three and in D eleven, because nobody in that story decides about them. After one working day, the lead is asked about them. If most drafts are not useful, the system moves work to the lead instead of removing it.
 - **Checking takes time.** The model gave wrong retry times in good English. A reader who trusts the text would miss it.

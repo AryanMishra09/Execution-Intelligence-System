@@ -1,6 +1,6 @@
 # Evaluation Rubric
 
-**Status:** version 0.3.0. Script scores: [1.0.0](transcript-report-1.0.0.md), [1.1.0](transcript-report-1.1.0.md), [1.2.0](transcript-report-1.2.0.md), [1.3.0](transcript-report-1.3.0.md), [1.4.0](transcript-report-1.4.0.md). An AI reviewer scored fidelity and ambiguity for [1.0.0](review-1.0.0.md) and [1.1.0](review-1.1.0.md). Scores by a person are open.
+**Status:** version 0.3.0. Script scores: [1.0.0](transcript-report-1.0.0.md), [1.1.0](transcript-report-1.1.0.md), [1.2.0](transcript-report-1.2.0.md), [1.3.0](transcript-report-1.3.0.md), [1.4.0](transcript-report-1.4.0.md). An AI reviewer scored fidelity and ambiguity for [1.0.0](review-1.0.0.md) and [1.1.0](review-1.1.0.md). A third AI reviewer scored [the other four](review-four-parameters-1.1.0.md) for 1.1.0. Scores by a person are open.
 
 The eight transcripts in [`tests/fixtures/`](../../tests/fixtures/README.md) are run with the same model and prompt version. A script calculates the scores marked "Script". A person scores the others from 1 to 5, with a short reason.
 
@@ -64,6 +64,20 @@ The five P0 parameters for each transcript, prompt 1.1.0:
 | MTG-006 | 4 | 5 of 5, 5 | 40 of 40 | 4 | 40 of 40 |
 | MTG-007 | 4 | 1 of 1, 1 | 29 of 29 | 5 | 29 of 29 |
 | MTG-008 | 4 | 2 of 2, 3 | 26 of 26 | 3 | 26 of 26 |
+
+The other four parameters, prompt 1.1.0, scored from 1 to 5 by a separate AI reviewer ([reasons](review-four-parameters-1.1.0.md)):
+
+| Transcript | Completeness | Redundancy removal | Context preservation | Language normalisation |
+|---|---:|---:|---:|---|
+| MTG-001 | 4 | 3 | 5 | Not applicable |
+| MTG-002 | 4 | 4 | 4 | Not applicable |
+| MTG-003 | 4 | 4 | 3 | Not applicable |
+| MTG-004 | 4 | 4 | 4 | 4 |
+| MTG-005 | 4 | 3 | 3 | Not applicable |
+| MTG-006 | 4 | 3 | 4 | Not applicable |
+| MTG-007 | 3 | 4 | 4 | Not applicable |
+| MTG-008 | 5 | 3 | 5 | Not applicable |
+| **Total** | **32 of 40** | **28 of 40** | **32 of 40** | **4 of 5** |
 
 Version 1.0.0 was checked with fewer rules than the later versions, so its "8 of 8" is easier to reach.
 

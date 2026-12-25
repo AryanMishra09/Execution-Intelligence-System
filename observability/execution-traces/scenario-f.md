@@ -1,6 +1,6 @@
 # Chronology: Fix the postcode validation on the address screen
 
-Task TSK-MTG-001-A1, execution EXE-run_f_20261224165511359354. Generated from execution events. All data is synthetic.
+Task TSK-MTG-001-A1, execution EXE-run_f_20261225034836553639. Generated from execution events. All data is synthetic.
 
 | Time (IST) | Mode | Event | Actor | State | Evidence | Versions |
 |---|---|---|---|---|---|---|
@@ -18,14 +18,14 @@ Task TSK-MTG-001-A1, execution EXE-run_f_20261224165511359354. Generated from ex
 | 2027-01-04 10:05 | simulated | report_generated | Meeting Intelligence | processing → reported | RPT-MTG-001-b68740b6, checks passed on attempt 1 | gpt-5.4-2026-03-05, transcript-report@1.1.0, transcript-to-report@1.1.0, transcript-normalisation@1.1.0 |
 | 2027-01-04 10:05 | simulated | intelligence_extracted | Meeting Intelligence |  | 0 decisions, 4 actions, 4 dependencies, 3 open questions | gpt-5.4-2026-03-05, transcript-report@1.1.0, decision-extraction@1.1.0, action-item-extraction@1.1.0 |
 | 2027-01-04 10:05 | simulated | task_created | Project Management | new → draft | sim-task-3: Fix postcode validation on the address screen. | task-delegation@1.2.0 |
-| 2027-01-04 10:05 | simulated | action_queued_for_approval | Project Management |  | create_and_assign_task on MTG-001: level 2, waits for a person (APR-87f9846b) |  |
+| 2027-01-04 10:05 | simulated | action_queued_for_approval | Project Management |  | create_and_assign_task on MTG-001: level 2, waits for a person (APR-851c8868) |  |
 | 2027-01-04 10:05 | simulated | follow_up_identified | Meeting Intelligence |  | Separate discussion on payment retry ownership and related failure handling. (Rohan Desai, Karan Malhotra, Ananya Iyer) |  |
 | 2027-01-04 10:05 | simulated | availability_checked | Communication |  | Busy: Rohan Desai (Technical Lead) 10:00-10:15, 11:00-12:00, 16:00-17:00; Ananya Iyer (Architect) 10:00-11:30, 12:00-15:00, 17:30-18:00; Karan Malhotra (Backend Developer) 10:00-10:15, 14:00-14:30. Earliest start 2027-01-04 12:05 IST |  |
-| 2027-01-04 10:05 | simulated | action_queued_for_approval | Communication |  | create_calendar_event on MTG-001-F1: level 3, waits for a person (APR-7d1dabe4) |  |
+| 2027-01-04 10:05 | simulated | action_queued_for_approval | Communication |  | create_calendar_event on MTG-001-F1: level 3, waits for a person (APR-a9ec8ee9) |  |
 | 2027-01-04 10:05 | simulated | meeting_proposed | Communication |  | MTG-001-F1: 2027-01-04 15:00 IST to 15:30, reply by 12:05 | meeting-scheduling@1.2.0 |
 | 2027-01-04 10:05 | simulated | working_document_saved | Meeting Intelligence |  | sim-document-10 |  |
 | 2027-01-04 10:12 | simulated | extraction_confirmed | Rohan Desai |  | "Yes, please make tickets for the postcode fix and the rerun." |  |
-| 2027-01-04 10:12 | simulated | approval_recorded | Rohan Desai | new → approved | create_and_assign_task approved by a simulated approver (APR-87f9846b) |  |
+| 2027-01-04 10:12 | simulated | approval_recorded | Rohan Desai | new → approved | create_and_assign_task approved by a simulated approver (APR-851c8868) |  |
 | 2027-01-04 10:12 | simulated | working_document_saved | Meeting Intelligence |  | sim-document-12, a revision with the state of each decision |  |
 | 2027-01-04 10:12 | simulated | task_assigned | Project Management | draft → assigned | Fix the postcode validation on the address screen. Owner Priya Nair, reviewer Farah Sheikh, due 2027-01-04T13:00 | task-delegation@1.2.0 |
 | 2027-01-04 10:18 | simulated | proposal_answered | Rohan Desai | new → accepted | "Fine." |  |
@@ -35,15 +35,15 @@ Task TSK-MTG-001-A1, execution EXE-run_f_20261224165511359354. Generated from ex
 | 2027-01-04 10:30 | simulated | update_requested | Project Management |  | "Work is in progress, will finish soon." gives no evidence of progress | progress-evaluation@1.1.1 |
 | 2027-01-04 10:41 | simulated | progress_reported | Priya Nair |  | "I'm working on it now. The check for six digits is done in the branch fix/postcode. The error message still needs to be added. Ready today at 12:30, nothing blocks me." | gpt-5.4-2026-03-05, reply-triage@1.0.0, progress-evaluation@1.1.1 |
 | 2027-01-04 10:45 | simulated | proposal_answered | Ananya Iyer | new → accepted | "Three o'clock is good." |  |
-| 2027-01-04 10:45 | simulated | approval_recorded | Ananya Iyer | new → approved | create_calendar_event approved by a simulated approver (APR-7d1dabe4) |  |
+| 2027-01-04 10:45 | simulated | approval_recorded | Ananya Iyer | new → approved | create_calendar_event approved by a simulated approver (APR-a9ec8ee9) |  |
 | 2027-01-04 10:45 | simulated | meeting_scheduled | Communication |  | sim-calendar-event-23 (MTG-001-F1) at 2027-01-04 15:00 IST. Everyone accepted. | meeting-scheduling@1.2.0 |
 | 2027-01-04 11:12 | simulated | handoff_initiated | Priya Nair |  | HOF-TSK-MTG-001-A1-1: Add the message and submit the work to Farah. | handoff-validation@1.1.0 |
-| 2027-01-04 11:20 | simulated | action_queued_for_approval | Project Management |  | transfer_ownership on TSK-MTG-001-A1: level 2, waits for a person (APR-967cf946) |  |
-| 2027-01-04 11:20 | simulated | approval_recorded | Dev Bhatt | new → approved | transfer_ownership approved by a simulated approver (APR-967cf946) |  |
+| 2027-01-04 11:20 | simulated | action_queued_for_approval | Project Management |  | transfer_ownership on TSK-MTG-001-A1: level 2, waits for a person (APR-0fd4e5e6) |  |
+| 2027-01-04 11:20 | simulated | approval_recorded | Dev Bhatt | new → approved | transfer_ownership approved by a simulated approver (APR-0fd4e5e6) |  |
 | 2027-01-04 11:20 | simulated | handoff_accepted | Dev Bhatt |  | Owner changed from Priya Nair to Dev Bhatt | handoff-validation@1.1.0 |
-| 2027-01-04 11:40 | simulated | action_queued_for_approval | Project Management |  | change_task_scope on TSK-MTG-001-A1: level 3, waits for a person (APR-4cfed0c3) |  |
+| 2027-01-04 11:40 | simulated | action_queued_for_approval | Project Management |  | change_task_scope on TSK-MTG-001-A1: level 3, waits for a person (APR-f72f6c46) |  |
 | 2027-01-04 11:40 | simulated | task_change_requested | Dev Bhatt |  | Due date: 2027-01-04 13:00 IST to 2027-01-04 16:30 IST. "I'm in the document upload review until two, and Farah tests in the afternoon anyway." |  |
-| 2027-01-04 11:52 | simulated | approval_recorded | Rohan Desai | new → approved | change_task_scope approved by a simulated approver (APR-4cfed0c3) |  |
+| 2027-01-04 11:52 | simulated | approval_recorded | Rohan Desai | new → approved | change_task_scope approved by a simulated approver (APR-f72f6c46) |  |
 | 2027-01-04 11:52 | simulated | task_changed | Project Management | 2027-01-04T13:00:00+05:30 → 2027-01-04T16:30:00+05:30 | Due date: 2027-01-04 13:00 IST to 2027-01-04 16:30 IST. Approved by Rohan Desai: "Fine, as long as Farah can still run her case today." |  |
 | 2027-01-04 14:00 | simulated | anomaly_found | Observability |  | Clarification pending: Dev Bhatt has not answered: confirm that you can continue alone, or say what is not clear | latency-detection@1.1.0 |
 | 2027-01-04 14:25 | simulated | deliverable_submitted | Dev Bhatt | in_progress → submitted | fix/postcode, pull request 41 (synthetic): "The message is in, and all tests pass." |  |
@@ -52,8 +52,8 @@ Task TSK-MTG-001-A1, execution EXE-run_f_20261224165511359354. Generated from ex
 | 2027-01-04 15:35 | simulated | deliverable_submitted | Dev Bhatt | in_progress → submitted | fix/postcode, pull request 41, second version (synthetic): "Letters are refused too, with a test for it." |  |
 | 2027-01-04 15:35 | simulated | validation_initiated | Project Management | submitted → in_validation | Farah Sheikh checks 4 acceptance criteria |  |
 | 2027-01-04 15:58 | simulated | task_accepted | Farah Sheikh | in_validation → accepted | "All four criteria are met." |  |
-| 2027-01-04 15:58 | simulated | action_queued_for_approval | Project Management |  | close_task on TSK-MTG-001-A1: level 3, waits for a person (APR-e109ad12) |  |
-| 2027-01-04 15:58 | simulated | approval_recorded | Farah Sheikh | new → approved | close_task approved by a simulated approver (APR-e109ad12) |  |
+| 2027-01-04 15:58 | simulated | action_queued_for_approval | Project Management |  | close_task on TSK-MTG-001-A1: level 3, waits for a person (APR-8cab68b2) |  |
+| 2027-01-04 15:58 | simulated | approval_recorded | Farah Sheikh | new → approved | close_task approved by a simulated approver (APR-8cab68b2) |  |
 | 2027-01-04 15:58 | simulated | task_closed | Project Management | accepted → closed | Work linked and accepted by Farah Sheikh |  |
 | 2027-01-04 17:00 | simulated | anomaly_found | Observability |  | Meeting not processed: "Separate discussion on payment retry ownership and related failure handling." (MTG-001-F1) should have ended, and nothing was received from it | latency-detection@1.1.0 |
 

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.6.0 |
+| Version | 0.6.1 |
 | Status | Draft, awaiting approval |
 | Approver | To be confirmed (Q2) |
 
@@ -119,10 +119,10 @@ flowchart TD
 | SOP | Agent | Skills |
 |---|---|---|
 | Communication | Communication | Latency detection, meeting scheduling, handoff validation, context analysis and moderation |
-| Project Management | Project Management | Task creation and delegation, progress evaluation |
+| Project Management | Project Management | Task creation and delegation, progress evaluation, handoff validation |
 | Meeting Intelligence | Meeting Intelligence | Transcript report, normalisation, decision extraction, action extraction, classification |
 | Product Management | Documentation | PRD extraction, SOP extraction |
-| Observability | Observability | Execution trace analysis |
+| Observability | Observability | Execution trace analysis, latency detection |
 | Feedback | Observability | Feedback analysis |
 | Continuous Improvement | Observability | Research to improvement, versioning |
 | Agent and Skill Engineering | Orchestration | Versioning |

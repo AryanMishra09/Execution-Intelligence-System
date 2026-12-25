@@ -30,7 +30,7 @@ const isMoment = (v: unknown) => typeof v === 'string' && WITH_OFFSET.test(v) &&
 
 /** Takes a number for a write to the task platform. See migration 004. */
 export const startWrite = async (ctx: Context, taskId: string): Promise<string> =>
-  (await ctx.db.outside(`INSERT INTO platform_write (task_id, number) VALUES ($1, nextval('platform_write_number')) ON CONFLICT (task_id) DO UPDATE SET number = EXCLUDED.number RETURNING number`, [taskId]))[0]!.number;
+  (await ctx.db.outside(`INSERT INTO platform_write (task_id, number, started_at) VALUES ($1, nextval('platform_write_number'), $2) ON CONFLICT (task_id) DO UPDATE SET number = EXCLUDED.number, started_at = EXCLUDED.started_at RETURNING number`, [taskId, ctx.clock.now()]))[0]!.number;
 
 export function missingFields(details: Partial<TaskDetails>, now?: Date): string[] {
   const long = now && WITH_OFFSET.test(details.due ?? '') && workingMinutesBetween(now, new Date(details.due!)) > MILESTONES_FROM_MINUTES;
@@ -83,8 +83,13 @@ async function meetingLinks(ctx: Context, meetingId: string): Promise<string[] |
 
 /** Brings the meeting links on the task pages up to date, after a report was saved or a follow-up was booked or cancelled. */
 export async function refreshMeetingLinks(ctx: Context, meetingId: string): Promise<void> {
-  const meetings = await meetingLinks(ctx, meetingId);
-  for (const t of await ctx.db.q('SELECT id, external_ref FROM task WHERE meeting_id = $1 ORDER BY id', [meetingId])) await act(ctx, 'project-management', 'update_task_status', t.id, () => ctx.ports.tasks.update(t.external_ref, { meetings }));
+  // The task platform replaces the whole page. So the page is written in full, and from the newest record: no other step of the task runs meanwhile.
+  for (const { id } of await ctx.db.q('SELECT id FROM task WHERE meeting_id = $1 ORDER BY id', [meetingId])) {
+    await ctx.db.tx(async () => {
+      const [t] = await ctx.db.q('SELECT * FROM task WHERE id = $1', [id]);
+      await act(ctx, 'project-management', 'update_task_status', id, async () => ctx.ports.tasks.update(t!.external_ref, await platformFields(ctx, t)));
+    }, `task:${id}`, true);
+  }
 }
 
 export const taskIdFor = (actionId: string) => `TSK-${actionId}`;

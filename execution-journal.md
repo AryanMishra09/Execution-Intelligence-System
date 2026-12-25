@@ -126,3 +126,31 @@ All records of 23 and 24 December are in the folder `docs/day2`, because I moved
 9. **What I would improve next:** live Google Chat and Meet, a merge by hand and scores by a person.
 
 **AI assistance:** Claude Code wrote the code, tests and documents under my direction. Five AI agents did the reviews. An OpenAI model produced the model answers.
+
+## Day 2: 24 December 2026, sixth part
+
+1. **What I understood from the assignment:** a figure that looks good needs the same check as a figure that looks bad.
+2. **What I researched:** the brief once more, section by section, and the way in which Fibery replaces the text of a page.
+3. **What assumptions I made:** a normal message of the lead answers a question if exactly one question is open.
+4. **What decisions I took:** D-59 in the [Day 2 decisions](docs/day2/01-decisions.md).
+5. **Why I took those decisions:** every protection against a rare error can hide another one, so it needs an end.
+6. **What I implemented:** the repairs in [Phase 22](docs/day2/00-phase-log.md), the missing scores and 25 tests.
+7. **What did not work:** the simulated task platform kept the old text of a page, and the real one replaces it. So all tests passed while the live page lost its scope. Two of my figures were also better than their own definition.
+8. **What I changed:** the figures are corrected in the evaluation report, although they look worse now.
+9. **What I would improve next:** live Google Chat and Meet, a merge by hand, scores by a person, and reports that say each point only once.
+
+**AI assistance:** Claude Code wrote the code, tests and documents under my direction. Five AI agents did the reviews and the scores. An OpenAI model produced the model answers.
+
+## Day 3: 25 December 2026
+
+1. **What I understood from the assignment:** a claim needs evidence that somebody else can open. "It ran live" is not enough without a link.
+2. **What I researched:** the brief once more from the view of an assessor, and the last repairs of the day before.
+3. **What assumptions I made:** if it is unclear whether a message is an answer, the question should stay open. One reminder too many is better than a lost answer.
+4. **What decisions I took:** `.env.example` keeps its defaults, although the brief asks for names only. The reason is in the [question log](question-log.md).
+5. **Why I took those decisions:** somebody who copies the file gets a safe start in simulated mode.
+6. **What I implemented:** the repairs in [Phase 23](docs/day2/00-phase-log.md), with seven new tests.
+7. **What did not work:** my repair of the evening before accepted "Let me check" as an answer.
+8. **What I changed:** live runs from the terminal save their own trace.
+9. **What I would improve next:** a saved trace of a live run, live Google Chat and Meet, a merge by hand and scores by a person.
+
+**AI assistance:** Claude Code wrote the code, tests and documents under my direction. Two AI agents did the reviews.

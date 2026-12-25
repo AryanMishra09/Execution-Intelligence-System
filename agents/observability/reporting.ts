@@ -30,10 +30,10 @@ export async function kpis(ctx: Context): Promise<Kpi[]> {
   const updates = (await ctx.db.q(`SELECT coalesce(sum(jsonb_array_length(details->'updates')), 0)::int AS n FROM task WHERE details ? 'updates'`))[0]!.n as number;
   const version = await activeVersion(ctx);
   const scores = JSON.parse(readFileSync(new URL('../../prompts/evaluation/scores.json', import.meta.url), 'utf8'))[version] as { decisions: number[]; actions: number[] } | undefined;
-  const accuracy = (id: number, name: string, s: number[] | undefined): Kpi => ({ id, name, value: s ? f1(s) : null, unit: '%', cases: s?.[1] ?? 0, note: s ? `F1 of ${version} on the test set, not from this run` : `${version} was not evaluated` });
+  const accuracy = (id: number, name: string, s: number[] | undefined): Kpi => ({ id, name, value: s ? f1(s) : null, unit: '%', cases: s?.[1] ?? 0, note: s ? `F1 of ${version} on the test set, not from this run. Results for each transcript: prompts/evaluation/${version.replace('@', '-')}.md` : `${version} was not evaluated` });
   const active = `task WHERE status <> 'draft'`;
   const validated = await ctx.db.q(`SELECT d.task_id, (array_agg(v.result ORDER BY v.started_at))[1] AS first FROM validation v JOIN deliverable d ON d.id = v.deliverable_id WHERE v.result IS NOT NULL GROUP BY d.task_id`);
-  const accepted = await ctx.db.q(`SELECT t.due_at, max(v.completed_at) AS at FROM validation v JOIN deliverable d ON d.id = v.deliverable_id JOIN task t ON t.id = d.task_id WHERE v.result = 'accepted' GROUP BY t.id, t.due_at`);
+  const accepted = await ctx.db.q(`SELECT coalesce((SELECT e.previous_state::timestamptz FROM execution_event e WHERE e.task_id = t.id AND e.type = 'task_changed' AND e.evidence LIKE 'Due date%' ORDER BY e.seq LIMIT 1), t.due_at) AS due_at, max(v.completed_at) AS at FROM validation v JOIN deliverable d ON d.id = v.deliverable_id JOIN task t ON t.id = d.task_id WHERE v.result = 'accepted' GROUP BY t.id, t.due_at`);
   return [
     share(1, 'Transcripts processed successfully', await count('transcript_report'), await count('transcript')),
     accuracy(2, 'Decision extraction accuracy', scores?.decisions), accuracy(3, 'Action-item extraction accuracy', scores?.actions),
@@ -42,7 +42,7 @@ export async function kpis(ctx: Context): Promise<Kpi[]> {
     share(7, 'Requests past their due time without an answer', requests.filter((r) => !r.responded_at && r.response_due_at && r.response_due_at < ctx.clock.now()).length, requests.length),
     share(10, 'Status updates without new information', await count(`execution_event WHERE type = 'update_requested' AND new_state IS NULL`), updates),
     share(8, 'Tasks with owner, reviewer and due date', await count(`task WHERE status NOT IN ('accepted','closed') AND owner_id IS NOT NULL AND reviewer_id IS NOT NULL AND due_at IS NOT NULL`), await count(`task WHERE status NOT IN ('accepted','closed')`), 'Open tasks. The rest are drafts that wait for the lead, because an assigned task always has all three'),
-    share(9, 'Tasks accepted by their due date', accepted.filter((a) => a.at <= a.due_at).length, accepted.length, 'Review time counts too. Work can be submitted on time and still miss this'),
+    share(9, 'Tasks accepted by their original due date', accepted.filter((a) => a.at <= a.due_at).length, accepted.length, 'A date that was moved later does not count. Review time counts too'),
     share(13, 'Work accepted at the first review', validated.filter((v) => v.first === 'accepted').length, validated.length),
     share(16, 'Actionable feedback', await count(`feedback WHERE (details->>'actionable')::boolean`), await count('feedback')),
     ...timed,
@@ -54,7 +54,7 @@ export async function agentCost(ctx: Context) {
   const n = async (sql: string) => (await ctx.db.q(`SELECT count(*)::int AS n FROM ${sql}`))[0]!.n as number;
   return {
     messagesSent: await n('communication_event'),
-    peopleAsked: await n(`communication_event WHERE type IN ('approval','meeting_proposal','delegation','clarification')`),
+    peopleAsked: await n(`communication_event WHERE expected_outcome <> 'None'`),
     approvalsRequested: await n('approval'), approvalsRejected: await n(`approval WHERE decision = 'rejected'`), approvalsWaiting: await n('approval WHERE decision IS NULL'),
     ownersCorrectedByAPerson: await n(`task t JOIN action_item a ON a.id = t.action_item_id WHERE t.status <> 'draft' AND t.details ? 'owner' AND a.owner_id IS DISTINCT FROM t.details->>'owner'`),
     stepsThatNeededAPerson: await n(`job WHERE status = 'dead_letter'`), refusedMergeRequests: await n(`approval WHERE action = 'merge_pull_request'`),

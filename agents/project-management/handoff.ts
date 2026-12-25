@@ -3,6 +3,7 @@ import { InputRefused } from '../../src/validate.ts';
 import { emit } from '../../src/events.ts';
 import { act, decide, requestApproval } from '../../src/governance.ts';
 import { userById } from '../../src/organisation.ts';
+import { send } from '../communication/agent.ts';
 import { startWrite } from './agent.ts';
 
 /** The eight parts of a handoff, from the Communication SOP. */
@@ -12,11 +13,13 @@ export const missingParts = (p: HandoffPackage) => HANDOFF_PARTS.filter((k) => t
 
 const OPEN = 'accepted_at IS NULL AND rejected_reason IS NULL';
 
-/** Ends an open handoff that was not answered. Returns who had received it. */
-export async function withdrawHandoff(ctx: Context, task: any, reason: string): Promise<string | undefined> {
-  const [h] = await ctx.db.q(`UPDATE handoff SET rejected_reason = $2 WHERE task_id = $1 AND ${OPEN} RETURNING to_user_id`, [task.id, reason]);
-  if (h) await emit(ctx, { type: 'handoff_rejected', actor: 'Project Management', taskId: task.id, meetingId: task.meeting_id, stakeholder: h.to_user_id, evidence: `Withdrawn: ${reason}` });
-  return h?.to_user_id;
+/** Ends an open handoff that was not answered. The receiver no longer has to answer, and is told so, unless `quiet` names them, because they get another message about the same task. */
+export async function withdrawHandoff(ctx: Context, task: any, reason: string, quiet?: string): Promise<void> {
+  const [h] = await ctx.db.q(`UPDATE handoff SET rejected_reason = $2 WHERE task_id = $1 AND ${OPEN} RETURNING id, to_user_id`, [task.id, reason]);
+  if (!h) return;
+  await ctx.db.q('UPDATE communication_event SET responded_at = $2 WHERE id = ANY($1) AND responded_at IS NULL', [[`COM-${h.id}:request`, `COM-${h.id}:reminder`], ctx.clock.now()]);
+  await emit(ctx, { type: 'handoff_rejected', actor: 'Project Management', taskId: task.id, meetingId: task.meeting_id, stakeholder: h.to_user_id, evidence: `Withdrawn: ${reason}` });
+  if (h.to_user_id !== quiet) await send(ctx, { key: `${h.id}:withdrawn`, type: 'handoff', action: 'send_request', to: h.to_user_id, taskId: task.id, meetingId: task.meeting_id, expected: 'None', text: `"${task.title}" is no longer offered to you. ${reason}. You do not need to answer.` });
 }
 
 /** Starts a handoff. The sender stays the owner until the receiver accepts. An incomplete package is refused. */
@@ -28,7 +31,8 @@ export async function startHandoff(ctx: Context, id: string, task: any, from: st
   userById(to);
   if ((await ctx.db.q(`SELECT 1 FROM handoff WHERE task_id = $1 AND to_user_id = $2 AND ${OPEN}`, [task.id, to])).length) throw new InputRefused('A handoff to this person is still open');
   if (to === task.reviewer_id || to === from) throw new InputRefused('The receiver must be a different person, and cannot be the reviewer');
-  await withdrawHandoff(ctx, task, 'The owner chose another person');
+  const [before] = await ctx.db.q(`SELECT to_user_id FROM handoff WHERE task_id = $1 AND ${OPEN}`, [task.id]);
+  await withdrawHandoff(ctx, task, 'The owner chose another person', before?.to_user_id);
   await ctx.db.q('INSERT INTO handoff (id, task_id, from_user_id, to_user_id, package, initiated_at) VALUES ($1,$2,$3,$4,$5,$6)', [id, task.id, from, to, pack, ctx.clock.now()]);
   await emit(ctx, { type: 'handoff_initiated', actor: userById(from).name, source: 'chat', taskId: task.id, meetingId: task.meeting_id, stakeholder: to, evidence: `${id}: ${pack.receiver_should}` });
   return [];

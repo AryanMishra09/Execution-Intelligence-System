@@ -1,6 +1,6 @@
 # Data Model
 
-**Status:** version 0.5.0, in use. The tables are in the [migrations](../../migrations/).
+**Status:** version 0.6.0, in use. The tables are in the [migrations](../../migrations/).
 
 ## Required chain
 
@@ -38,7 +38,7 @@ Supporting tables hold what the entities do not cover:
 | Purpose | Tables |
 |---|---|
 | Extracted work and documents | `action_item`, `document_change`, `document_seen` |
-| Safe repetition | `idempotency_key`, `job`, `received_message`, `platform_write` |
+| Safe repetition | `idempotency_key`, `job`, `received_message`, `platform_write`, `proposed_slot` |
 | Authority | `approval`, `audit_log`, `prompt_release` |
 | Live meetings | `live_meeting`, `moderation_note` |
 | Monitoring | `finding` |

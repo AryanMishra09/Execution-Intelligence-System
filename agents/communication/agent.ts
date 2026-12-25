@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { Context } from '../../src/context.ts';
 import { askModel } from '../../src/ask-model.ts';
 import { emit } from '../../src/events.ts';
@@ -84,10 +85,10 @@ export async function requestMeeting(ctx: Context, user: User, meetingId: string
   if (!(await ctx.db.q('SELECT 1 FROM transcript_report r JOIN transcript t ON t.id = r.transcript_id WHERE t.meeting_id = $1', [meetingId])).length) throw new InputRefused(`${meetingId} has no report yet`);
   const everybody = [...new Set([user.id, ...people.map((p) => userById(p).id)])];
   if (everybody.length < 2) throw new InputRefused('A meeting needs at least one other person');
-  // The report numbers its follow-ups from one. The requests of people go on from there.
+  // P marks a request of a person. The report numbers its own follow-ups with F, so the two never share a number.
   const [{ n }] = (await ctx.db.q(`SELECT count(*)::int + 1 AS n FROM execution_event WHERE meeting_id = $1 AND type = 'follow_up_identified' AND new_state IS NULL`, [meetingId])) as [{ n: number }];
   await emit(ctx, { type: 'follow_up_identified', actor: user.name, source: 'chat', meetingId, evidence: `${subject} (${everybody.map((p) => userById(p).name).join(', ')})` });
-  await coordinate(ctx, { target: `${meetingId}-F${n}`, people: everybody, minutes: minutes ?? DEFAULT_MEETING_MINUTES, title: subject, source_meeting: meetingId, round: 1 }, date ? atIst(date, organisation.working_hours.start) : undefined);
+  await coordinate(ctx, { target: `${meetingId}-P${n}`, people: everybody, minutes: minutes ?? DEFAULT_MEETING_MINUTES, title: subject, source_meeting: meetingId, round: 1 }, date ? atIst(date, organisation.working_hours.start) : undefined);
 }
 
 /** Joins a meeting about the same subject, or proposes a time. */
@@ -101,7 +102,7 @@ const coordinate = (ctx: Context, plan: Plan, wished?: Date): Promise<void> => c
   const secret = (await ctx.db.q('SELECT id FROM meeting WHERE confidential')).map((m) => m.id);
   const apart = (other: string) => other !== source && (secret.includes(other) || secret.includes(source));
   const same = planned.find((x) => !apart(x.payload.source_meeting) && (x.payload as Proposal).people.filter((p) => people.includes(p)).length >= 2 && [x.payload.title, ...(x.payload.also ?? [])].some((t) => sameSubject(t, title)));
-  if (!same) return proposeSlot(ctx, plan, wished && wished > window ? wished : window);
+  if (!same) return proposeSlot(ctx, plan, wished && wished > window ? wished : window, wished);
   const p = same.payload as Proposal;
   const also = [...(p.also ?? []), `${title} (from ${source})`];
   const longer = minutes > p.minutes;
@@ -117,7 +118,7 @@ const coordinate = (ctx: Context, plan: Plan, wished?: Date): Promise<void> => c
     const next = again ? ` ${added.length ? `${added.map((x) => userById(x).name).join(' and ')} should attend too` : `Both topics need ${minutes} minutes`}, so I propose a new time.` : longer ? ` It may need ${minutes} minutes, and ${p.minutes} are planned. A participant can ask for another time.` : '';
     await send(ctx, { key: `${target}:joined:${person}`, type: 'reporting', action: 'send_request', to: person, meetingId: source, expected: 'None', text: `${text} ${isNew ? `${userById(p.people[0]!).name} and others already plan` : 'You are already asked for'} "${p.title}" (${p.target}), so I added it there instead of proposing a second meeting.${next}${isNew && !again ? ` It is on ${when(new Date(p.from))}. I have asked ${userById(p.people[0]!).name} to include you.` : ''}${p.event_ref ? ' The calendar entry itself does not change, so please keep this message.' : ''}` });
   }
-  if (again) return proposeSlot(ctx, { ...nextRound(p), round: p.round, people: [...p.people, ...added], minutes: Math.max(minutes, p.minutes), also }, wished && wished > window ? wished : window);
+  if (again) return proposeSlot(ctx, { ...nextRound(p), round: p.round, people: [...p.people, ...added], minutes: Math.max(minutes, p.minutes), also }, wished && wished > window ? wished : window, wished);
   // An agreed meeting is not changed without the people who agreed to it.
   if (added.length) await send(ctx, { key: `${target}:include`, type: 'clarification', action: 'send_request', to: p.people[0]!, meetingId: source, expected: 'Say whether they can join at this time', text: `"${p.title}" on ${when(new Date(p.from))} is agreed. ${source} added the topic "${title}", which also needs ${added.map((x) => userById(x).name).join(' and ')}. Please tell them to join, or ask for another time. If the meeting moves, I invite them too.` });
 }, 'planning', true); // Two topics that belong together must see each other.
@@ -158,15 +159,18 @@ export async function continueMeeting(ctx: Context, user: string, about: AboutMe
   if (step === 'deadline' && !open) throw new InputRefused(`${plan.target} does not wait for answers any more`);
   const next: Plan = { ...plan, people, round: 1, target: step === 'people' || step === 'message' ? plan.target : nextRound({ ...plan, round: 1 }).target };
   if (step === 'people' || (step === 'message' && !time)) await coordinate(ctx, next, time);
-  else await proposeSlot(ctx, next, time ?? addWorkingMinutes(now, RESPONSE_WINDOW_MINUTES));
+  else await proposeSlot(ctx, next, time ?? addWorkingMinutes(now, RESPONSE_WINDOW_MINUTES), time);
   return 'A time is proposed to everyone.';
 }
 
 /** Proposes the first time from `earliest` that suits everyone. Nothing is booked yet. */
-async function proposeSlot(ctx: Context, p: Plan, earliest: Date): Promise<void> {
-  const deadline = addWorkingMinutes(ctx.clock.now(), RESPONSE_WINDOW_MINUTES);
+async function proposeSlot(ctx: Context, p: Plan, earliest: Date, wished?: Date): Promise<void> {
+  // An earlier attempt may have stopped after some people had read their message. Then everybody gets the time that was named there.
+  const plan = createHash('sha256').update(JSON.stringify([p.people, p.minutes, p.title, wished ?? null])).digest('hex'); // Not the words of the meeting.
+  const [named] = await ctx.db.outside('SELECT starts_at, ends_at, answer_by FROM proposed_slot WHERE target = $1 AND plan = $2 AND answer_by > $3', [p.target, plan, ctx.clock.now()]);
+  const deadline: Date = named?.answer_by ?? addWorkingMinutes(ctx.clock.now(), RESPONSE_WINDOW_MINUTES);
   const calendars = new Map<string, string[]>();
-  const slot = p.round <= MAX_ROUNDS ? await firstCommonSlot(p.people, p.minutes, earliest, async (user, date) => {
+  const slot = named ? { from: named.starts_at as Date, to: named.ends_at as Date } : p.round <= MAX_ROUNDS ? await firstCommonSlot(p.people, p.minutes, earliest, async (user, date) => {
     const busy = await ctx.ports.calendar.busy(user, date);
     calendars.set(user, [...(calendars.get(user) ?? []), ...busy.map((b) => `${calendars.has(user) ? `${date} ` : ''}${istTime(b.from)}-${istTime(b.to)}`)]);
     return busy;
@@ -176,6 +180,7 @@ async function proposeSlot(ctx: Context, p: Plan, earliest: Date): Promise<void>
     await emit(ctx, { type: 'step_failed', actor: ACTOR, source: 'calendar', meetingId: p.source_meeting, error: p.round > MAX_ROUNDS ? `No agreement after ${MAX_ROUNDS} proposals` : 'No common free slot in the next ten working days' });
     return send(ctx, { key: `${p.target}:no-slot`, type: 'escalation', action: 'escalate', to: p.people[0]!, meetingId: p.source_meeting, expected: 'Choose a time or settle it by message', about: { ...aboutOf(p), step: 'no-slot' }, text: `I could not find a time that works for "${p.title}". Please choose a time or settle it by message.` });
   }
+  if (!named) await ctx.db.outside('INSERT INTO proposed_slot (target, plan, starts_at, ends_at, answer_by) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (target, plan) DO UPDATE SET starts_at = $3, ends_at = $4, answer_by = $5', [p.target, plan, slot.from, slot.to, deadline]);
   await requestApproval(ctx, 'communication', 'create_calendar_event', p.target, { ...p, from: iso(slot.from), to: iso(slot.to), accepted: [] });
   for (const person of p.people) {
     await send(ctx, {
@@ -213,7 +218,7 @@ export async function answerProposal(ctx: Context, user: User, accepted: boolean
   await emit(ctx, { type: 'proposal_answered', actor: user.name, source: 'chat', meetingId: p.source_meeting, to: accepted ? 'accepted' : 'rejected', evidence: `"${text}"${wish ? ` Suggested instead: ${when(wish)}` : ''}` });
   if (!accepted) {
     await decide(ctx, id, user, 'rejected', 'create_calendar_event');
-    return proposeSlot(ctx, nextRound(p), wish ?? new Date(Math.max(new Date(p.to).getTime(), addWorkingMinutes(ctx.clock.now(), RESPONSE_WINDOW_MINUTES).getTime())));
+    return proposeSlot(ctx, nextRound(p), wish ?? new Date(Math.max(new Date(p.to).getTime(), addWorkingMinutes(ctx.clock.now(), RESPONSE_WINDOW_MINUTES).getTime())), wish);
   }
   if (!complete) return;
 

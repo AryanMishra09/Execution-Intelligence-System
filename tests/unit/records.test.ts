@@ -5,6 +5,7 @@ import { groupQuestions, severityOf } from '../../agents/communication/moderatio
 import { assessFeedback } from '../../agents/observability/feedback.ts';
 import type { Context } from '../../src/context.ts';
 import { once } from '../../src/idempotency.ts';
+import { traceFile } from '../../src/scenario.ts';
 import { validator } from '../../src/validate.ts';
 
 /** Section 10.4 of the brief names the keys and the event schema as unit tests. No database is needed here. */
@@ -63,4 +64,9 @@ test('feedback is rated on the eight criteria', () => {
   expect(Object.values(vague)).toEqual(Array(8).fill(false));
   const good = assessFeedback({ goal: 'g', expected: 'e', happened: 'h', missing: 'm', impact: 'i', evidence: 'MTG-002, 00:03:06', frequency: 'every week' }, true);
   expect(Object.values(good)).toEqual(Array(8).fill(true));
+});
+test('the trace of a run with live services does not replace the simulated one', () => {
+  const simulated = { meet: 'simulated', chat: 'simulated', calendar: 'simulated', drive: 'simulated', github: 'simulated', fibery: 'simulated', ai: 'live', approver: 'live' } as const;
+  expect(traceFile('a', simulated)).toBe('scenario-a.md');
+  expect(traceFile('a', { ...simulated, fibery: 'live' })).toBe('scenario-a-live.md');
 });

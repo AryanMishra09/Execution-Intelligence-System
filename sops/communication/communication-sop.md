@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-COM-001, 0.6.0 |
+| ID and version | SOP-COM-001, 0.6.2 |
 | Status | Draft, awaiting approval |
 | Owner | Product Manager |
 
@@ -56,6 +56,8 @@ These rules apply to every type:
 | Review | Look critically at work or a document | Author → reviewer | The change, its reason and what to look at | Findings are written, or the reviewer states that there are none | Findings and corrections | Author |
 | Meeting proposal (added) | Find a time that suits everyone | System → each participant | Subject, time, length and until when to answer | Everyone accepts, or names another time | Calendar event | Each participant |
 | Commitment confirmation (added) | Make an unclear promise clear | System → person who spoke | The quoted words, and the missing owner or date | The commitment becomes firm or is dropped | Task, if firm | Person who spoke |
+
+No type needs a formal decision unless its row says so. In the database, requests for a validation and for a review of a document are stored with the type `approval`, because both end with an accepted or refused answer from one named person. The text of the message says which of them it is.
 
 Validation asks "does it meet the criteria?". Verification asks "does it work?". Review looks for problems that nobody put into a criterion.
 
@@ -185,7 +187,9 @@ A pending decision goes to its decision-maker first. Limits count working time o
 
 ## Answers to questions
 
-- An owner who asks something about a task gets an answer from the lead. The answer is a note on the task.
+- An owner who asks something about a task gets an answer from the lead, with the button or as a normal message about the task. The answer is a note on the task. If the lead asks back or only promises to look at it, the owner sees that message and the question stays open.
+- When a task is closed or not needed, nobody is reminded about questions that belonged to it. A question of the owner also needs no reminder once the work is submitted. After a change of owner, the former owner is no longer asked for updates.
+- If a handoff is withdrawn, the receiver is told and does not have to answer.
 - The lead sees the questions that a meeting left open, and can name who decides each one.
 - If a follow-up has no people or no time, the person who was asked can name them, and the planning continues. "Not needed" ends it.
 - Anybody in the team can ask for a meeting after a meeting that has a report.

@@ -187,6 +187,30 @@ Four AI agents compared every section of the brief with the repository again. Th
 - **Second look:** another agent checked these repairs and found 13 more points. They are repaired, see [Review 11](03-review.md#review-11-the-repairs-of-review-10).
 - **Check:** all 339 tests and all 64 scenario checks pass. No prompt was changed.
 
+## Phase 22: figures and leftovers (24 December 2026)
+
+- **Three reviews at the same time:** two agents compared the repository with every section of the brief, and one checked the repairs of Phase 21, which nobody had reviewed.
+- **Fibery:** after a follow-up was booked, the page of a task lost its scope and its criteria. The simulated version had hidden it. The page is now always written in full.
+- **Figures:** on-time delivery used the moved date instead of the original one, and the number of requests to people left out some kinds of message. Both looked better than they were.
+- **Messages:** no more reminders about finished work. The lead can answer a question with a normal message. A repeated proposal names the same time to everybody.
+- **Task platform:** a refused message no longer loses what was found in Fibery, and a step that stopped half-way is noticed after an hour. See D-59.
+- **Tests:** the four rules without a test have one now.
+- **Evaluation:** the four missing parameters of the rubric have scores from an AI reviewer. Redundancy is the weakest, with 28 of 40.
+- **Dashboard:** the audit log is on the page with the measures, and the refused merge is in the trace of Scenario A.
+- **Demonstration page:** for a moment, it could ask for a decision without showing what was found. Each page is now built from one state of the run.
+- **Database:** migration 010.
+- **Second look:** one more agent found seven points in these repairs. They are repaired, see [Review 12](03-review.md#review-12-the-third-check-of-every-section).
+- **Check:** all 364 tests and all 64 scenario checks pass. The connection test ran live against Fibery, GitHub, Calendar and Drive. No prompt was changed.
+
+## Phase 23: the check on the next morning (25 December 2026)
+
+- **Two reviews at the same time:** one agent read the repository like a strict assessor, from Section 1 to 12. Another one checked the last repairs of Phase 22, which nobody had reviewed.
+- **Result against the brief:** no missing function was found, apart from the known open points. Eight statements in the documents were wrong or out of date, for example old question numbers. They are corrected.
+- **Questions in chat:** "Let me check" from the lead closed the question of the owner, and the real answer then reached nobody. Now the question stays open.
+- **Former owners:** they were still reminded about updates for a task that they had given away. This has stopped.
+- **Evidence of live runs:** the submission map now links the pull requests. A live run from the terminal saves its trace under its own name and no longer replaces the simulated one.
+- **Check:** all 371 tests and all 64 scenario checks pass. No prompt was changed. Details are in [Review 13](03-review.md#review-13-the-last-repairs-and-the-view-of-an-assessor).
+
 ## What did not work
 
 - **Branch protection.** GitHub refused it while the repository was private. I later decided to leave it off, because this is a test repository. See D-27.

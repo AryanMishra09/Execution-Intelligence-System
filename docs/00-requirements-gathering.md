@@ -195,7 +195,7 @@ I will work on these unless you tell me otherwise.
 
 1. While I wait for answers, I will set up the accounts I can create myself and complete the technology assessment. I have already drafted the assessment from public documentation, and will test the main points once access is ready.
 2. I will review the expected results for the sample transcripts, because they are the reference for the Day 3 evaluation. I can share the sample set if you would like to see it.
-3. I will not start building the integrations before the Day 1 checkpoint.
+3. I will not start building the integrations before the Day 1 checkpoint. *(Changed later: no checkpoint was scheduled, so I started without it. See D-11 in the [Day 2 decisions](day2/01-decisions.md).)*
 4. I will record each answer in the question log, with its date and what changed as a result.
 5. I will raise anything still open at the Day 1 checkpoint.
 

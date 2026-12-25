@@ -10,7 +10,7 @@ Each P0 minimum of the brief, compared with what exists. "Simulated" means that 
 | 3 | Ingestion for one source | Built | Files and signed webhook |
 | 3 | Report, version 1, with traceable decisions and actions | Built | Every quote is checked |
 | 3 | Seven transcripts in one results table with five scores | Built. Scores by a person are open | [Table](../../prompts/evaluation/rubric.md#results). Three scores by script, fidelity and ambiguity by an AI reviewer |
-| 3 | One pull request from a decision | Built, used live | Pull requests 1 to 3. All are closed and none was merged |
+| 3 | One pull request from a decision | Built, used live | [Pull requests 1 to 9](https://github.com/AryanMishra09/Execution-Intelligence-System/pulls?q=is%3Apr). All are closed and none was merged |
 | 4 | SOP core | Written | [Project Management SOP](../../sops/project-management/project-management-sop.md) |
 | 4 | Task in the chosen platform, with key, dependency link and meeting reference | Built, used live | Scenarios A to E with live Fibery |
 | 4 | Overdue and acknowledgement checks | Built | Recovery tests, Scenario B |
@@ -24,11 +24,11 @@ Each P0 minimum of the brief, compared with what exists. "Simulated" means that 
 | 6 | Intervention matrix | Written and built | [Latency and interventions](../../observability/metrics/latency-and-interventions.md) |
 | 7 | Feedback record with 14 fields, used once | Built | [Two records](../../evaluation/improvement-roadmap/feedback.json) from the review |
 | 7 | One change through steps 1 to 6 | Steps 1 to 5 done for real. Step 6, approval, is open. Scenario D shows all steps with a scripted approval | [IMP-001 and IMP-004](../../evaluation/improvement-roadmap/README.md) |
-| 7 | Backlog with four levels | Written | Eight entries |
+| 7 | Backlog with four levels | Written | Nine entries |
 | 8 | SOP set, classified | Written | [Governance](../../sops/governance.md) |
 | 8 | Versioning as GitHub conventions | Partly | Version fields exist. No tag yet, because nothing is approved |
 | 8 | Change workflow as a flow | Written | Governance |
-| 9 | Scenarios A, B and E (P0), C (P1) and D (P2) | Built | 50 checks, and 13 more in Scenario F |
+| 9 | Scenarios A, B and E (P0), C (P1) and D (P2) | Built | 51 checks, and 13 more in Scenario F |
 | 10 | KPI definitions, baselines, ten answers, limitations | Written from generated figures | [Evaluation report](../../evaluation/performance/evaluation-report.md) |
 
 ## P0 items that are not met
@@ -39,7 +39,7 @@ Each P0 minimum of the brief, compared with what exists. "Simulated" means that 
 
 ## Events
 
-All 17 events of the brief appear in the six scenario runs. Of my 43 additional events, six appear only in tests: `escalation_sent`, `step_failed`, `anomaly_found`, `status_synchronised`, `handoff_rejected` and `document_change_rejected`.
+All 17 events of the brief appear in the six scenario runs. Of my 48 additional events, nine do not occur in these six stories: `dependency_scheduled`, `question_asked`, `question_answered`, `transcript_not_kept`, `status_synchronised`, `handoff_rejected`, `step_failed`, `document_change_rejected` and `meeting_cancelled`.
 
 ## Scenario C, step by step
 

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-PM-001, 0.6.0 |
+| ID and version | SOP-PM-001, 0.6.1 |
 | Status | Draft, awaiting approval |
 | Owner | Technical Lead |
 
@@ -54,7 +54,7 @@ M = mandatory at assignment, S = mandatory at submission, O = optional.
 | # | Field | Engineering | Documentation |
 |---|---|:-:|:-:|
 | 1 | Unique task identifier | M | M |
-| 2 | Project and workstream | M | M |
+| 2 | Project and workstream, in one field, such as "Customer Onboarding / Payments" | M | M |
 | 3 | Title | M | M |
 | 4 | Problem statement | M | O |
 | 5 | Intended outcome | M | M |
@@ -188,7 +188,7 @@ After a corrected report, the lead is asked for one sentence about it. The same 
 
 ## Changes in the task platform
 
-Fibery owns the status, so people may change a task there. The service compares every open task once an hour, and before each step.
+Fibery owns the status, so people may change a task there. The service compares every open task once an hour, and before each step. If one of its own steps stopped half-way and is not repeated within an hour, the state in Fibery counts, and everybody hears about it like about any other change there.
 
 | Change in Fibery | What the service does |
 |---|---|

@@ -8,7 +8,7 @@
 
 **Rejected because:**
 
-- Gemini: has a free tier and close Workspace links. Compared on the same transcripts in P2
+- Gemini: has a free tier and close Workspace links. The comparison on the same transcripts is still open, because I have no key
 - Grok: less documentation confirmed for the tools needed here
 
 **Cost:** Prepaid credit, about $0.73 per seven-transcript run by estimate. About 6 hours.

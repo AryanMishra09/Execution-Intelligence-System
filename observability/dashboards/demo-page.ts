@@ -97,7 +97,7 @@ async function journey(s: Session, events: StoredEvent[]): Promise<Html> {
 
 async function waits(s: Session): Promise<Html> {
   const now = s.ctx!.clock.now();
-  const rows = await s.ctx!.db.q(`SELECT c.expected_outcome, c.sent_at, c.response_due_at, u.name FROM communication_event c JOIN app_user u ON u.id = c.responder_id WHERE c.responded_at IS NULL AND c.expected_outcome <> 'None' AND c.response_due_at IS NOT NULL ORDER BY c.response_due_at LIMIT 6`);
+  const rows = await s.ctx!.db.q(`SELECT c.expected_outcome, c.sent_at, c.response_due_at, u.name FROM communication_event c JOIN app_user u ON u.id = c.responder_id LEFT JOIN task t ON t.id = c.task_id WHERE c.responded_at IS NULL AND NOT (c.type = 'clarification' AND coalesce(t.status, '') = 'closed') AND c.expected_outcome <> 'None' AND c.response_due_at IS NOT NULL ORDER BY c.response_due_at LIMIT 6`);
   return h`<section class="card"><h2>Who has to answer</h2>${rows.length ? h`<div class="owe">${rows.map((r) => {
     const [used, all] = [workingMinutesBetween(r.sent_at, now), Math.max(1, workingMinutesBetween(r.sent_at, r.response_due_at))];
     const over = r.response_due_at < now;
@@ -147,9 +147,10 @@ function result(s: Session, merge = false): Html {
 
 export async function demoView(demo: Demo): Promise<string> {
   return demo.read(async () => {
-    const s = demo.session;
+    // The run goes on while the page is put together. One copy of its state keeps the parts of the page consistent.
+    const [s, active] = [demo.session && { ...demo.session }, demo.active];
     if (!s) return chooser(demo).text;
-    if (!s.ctx) return h`${controls(s, undefined, demo.active, 0)}${s.message ? result(s) : ''}`.text;
+    if (!s.ctx) return h`${controls(s, undefined, active, 0)}${s.message ? result(s) : ''}`.text;
     const { ctx } = s;
     const events = await withoutSecrets(ctx, await ctx.db.q<StoredEvent>('SELECT * FROM execution_event ORDER BY seq'), ['evidence', 'error']);
     const [way, open, links, docs, rights, board, messages, report, items] = await Promise.all([journey(s, events), waits(s), systems(s, events), documents(s), permissions(s), boardOf(ctx), conversation(ctx), reportsOf(ctx), itemsOf(ctx, /^You are the Technical Lead\. Confirm.*?(MTG-\d+)/.exec(s.question ?? '')?.[1] ?? '')]);
@@ -165,9 +166,9 @@ export async function demoView(demo: Demo): Promise<string> {
       ...(notes.length ? [['assistant', 'Meeting assistant', table(['Time', 'Assistant', 'Noticed', 'Why'], notes.map((n) => h`<tr><td class="t">${n.said_at}</td><td class="t"><strong>${PLACES[n.place]}</strong></td><td>${capital(n.signal)}: ${n.summary}</td><td>${n.reason}</td></tr>`), '')] as [string, string, Html]] : []),
       ['rights', 'Approvals', rights], ['links', 'Connections', links], ['log', `Event log (${events.length})`, log(events)],
     ];
-    return h`${controls(s, ctx.clock.now(), demo.active, done.filter((i) => i >= 0).length / done.length)}
+    return h`${controls(s, ctx.clock.now(), active, done.filter((i) => i >= 0).length / done.length)}
     ${s.question ? h`<section class="card ask"><h2>Your decision</h2><p>${s.question}</p>${items}<div class="row"><button class="main" data-do="reply" data-yes="1">Yes, go on</button><button data-do="reply">No, stop here</button></div></section>` : ''}
-    ${demo.active ? '' : result(s, events.some((e) => e.type === 'document_change_proposed'))}
+    ${active ? '' : result(s, events.some((e) => e.type === 'document_change_proposed'))}
     ${way}
     <div class="stagebox"><div>${scene(s, events)}${open}<details class="card" data-key="say"><summary>Speaker notes</summary><ul>${PITCH[s.name]!.say.map((x) => h`<li>${x}</li>`)}</ul></details></div><div>${story(s, events)}</div></div>
     <section class="card"><div class="tabs" role="tablist">${tabs.map(([key, name], i) => h`<button role="tab" data-tab="${key}" aria-selected="${i === 0}">${name}</button>`)}</div>${tabs.map(([key, , body], i) => h`<div role="tabpanel" data-panel="${key}"${i ? h` hidden` : ''}>${body}</div>`)}</section>`.text;

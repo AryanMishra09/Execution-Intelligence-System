@@ -13,8 +13,8 @@
 
 **Cost:** Free plan with 10 databases and 10 users. About 8 hours.
 
-**Risk and mitigation:** The free plan allows 10 databases, so only tasks go to Fibery. API access on the free plan works. Webhooks were not tested, so a change by a person is read when the service next works on the task.
+**Risk and mitigation:** The free plan allows 10 databases, so only tasks go to Fibery. API access on the free plan works. Webhooks were not tested, so the service compares every open task with Fibery once an hour, and also before it works on a task.
 
-**Verified on:** 23 December 2026, documentation. 24 December 2026, tested with all scenarios. [Source](https://fibery.com/pricing)
+**Verified on:** 23 December 2026, documentation. 24 December 2026, tested with Scenarios A to E. [Source](https://fibery.com/pricing)
 
 **Open question:** Q6

@@ -60,7 +60,8 @@ async function audit(ctx: Context, agent: AgentId, action: string, level: number
 async function subjectOf(ctx: Context, payload: { target: string; source_meeting?: string; meeting_id?: string }): Promise<{ taskId?: string; meetingId?: string }> {
   const [task] = await ctx.db.q('SELECT id, meeting_id FROM task WHERE id = $1', [payload.target]);
   if (task) return { taskId: task.id, meetingId: task.meeting_id };
-  const [meeting] = await ctx.db.q('SELECT id FROM meeting WHERE id = $1', [payload.source_meeting ?? payload.meeting_id ?? payload.target]);
+  const [change] = await ctx.db.q('SELECT meeting_id FROM document_change WHERE pull_request_url = $1 AND meeting_id IS NOT NULL LIMIT 1', [payload.target]);
+  const [meeting] = await ctx.db.q('SELECT id FROM meeting WHERE id = $1', [payload.source_meeting ?? payload.meeting_id ?? change?.meeting_id ?? payload.target]);
   return meeting ? { meetingId: meeting.id } : {};
 }
 

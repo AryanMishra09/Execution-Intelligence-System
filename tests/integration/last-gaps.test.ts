@@ -126,7 +126,7 @@ describe('milestones', () => {
     expect((await platformFields(ctx, await task())).milestones).toEqual(['Failure table, due 2027-01-08T19:00, reached 2027-01-07T12:00', 'Review copy, due 2027-01-14T19:00']);
     at('15T10:30');
     await watch(ctx); await watch(ctx);
-    expect((await findAnomalies(ctx)).filter((a) => a.kind === 'Milestone missed').map((a) => a.target)).toEqual([`${id}:Review copy`]);
+    expect((await findAnomalies(ctx)).filter((a) => a.kind === 'Milestone missed').map((a) => a.target)).toEqual([expect.stringMatching(new RegExp(`^${id}:M\\d$`))]);
     expect((await messages(`id LIKE 'COM-finding:Milestone%'`)).map((m) => m.responder_id)).toEqual([LEAD, OWNER]);
   });
 });

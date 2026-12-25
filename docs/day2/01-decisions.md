@@ -483,3 +483,13 @@ The format follows the [Day 1 decisions](../day1/01-decisions.md).
 - **Product trade-off:** more messages when nobody answers.
 - **Cost to change:** the limits are data.
 - **In one line:** a reminder without a next step is only a hope.
+
+## D-59: A half-finished step loses its protection after an hour
+
+- **Choice:** if one of the system's own writes to Fibery is not completed, the difference is ignored for one hour. After that, the state in Fibery counts, and people hear about it like about any other change. An acceptance is the exception: without the saved answer of the reviewer, the task goes back to the review.
+- **Alternative:** ignore the difference until the step is repeated, as before. Then a step that nobody repeats hides every later change.
+- **Reason:** all automatic attempts end within 35 minutes. After an hour, nobody is still working on the step.
+- **Technical trade-off:** one more time stamp in the database.
+- **Product trade-off:** in a rare case, people hear about a change that the lead started themselves.
+- **Cost to change:** one number.
+- **In one line:** protection needs an end date.

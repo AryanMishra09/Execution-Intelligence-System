@@ -102,7 +102,7 @@ npm test
 |---|---|
 | `docker compose up -d db` | Only the database |
 | `npm test` | All tests, without outside services |
-| `npm run test:live` | Write one test record to each connected service, read it and delete it |
+| `npm run test:live` | Write, read and delete one test record in Fibery, Calendar and Drive, and read one document from GitHub |
 | `npm run scenario a` | One scenario |
 | `npm run evaluate` | Scores of the report prompt |
 | `npm run evaluate:moderation`, `npm run evaluate:hindi` | The live meeting assistant, and a meeting in Hindi |

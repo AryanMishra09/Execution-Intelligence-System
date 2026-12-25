@@ -301,6 +301,46 @@ One more AI agent checked the repairs of review 10. It found 13 points and repro
 
 This is the third time that repairs brought new errors. No further review followed, so I expect that some small ones are left. The most likely place is a failure in the middle of a rare order of events.
 
+## Review 12: the third check of every section
+
+Three AI agents worked at the same time. Two compared the repository with the brief, and one checked the repairs of Review 11. No module was missing. All points below are repaired.
+
+| Finding | Repair |
+|---|---|
+| Booking a follow-up replaced the task page in Fibery with the meeting links only | The page is always written in full |
+| On-time delivery counted a moved date as the original one: 100% in Scenario F instead of 0% | The first date counts |
+| "10 of 14 messages needed an answer" left out handoffs, escalations and reports | Every message that needs an answer is counted |
+| Four of the twelve rules for anomalies had no test, and the limitations said that one of them had | Four tests |
+| Four of the ten evaluation parameters had no score | Scored by a separate AI reviewer |
+| People were reminded about work that was finished or not needed | Only open work is followed up |
+| The lead's answer was lost if it was a normal chat message | It counts as the answer if exactly one question is open |
+| A refused message over HTTP undid what was found in Fibery | The comparison is saved first |
+| A write that nobody repeated switched off the comparison for that task | After an hour the platform counts again |
+| A repeated proposal told people different times | The chosen time is saved at once |
+| A meeting that a person asked for could take the number of a follow-up | It has its own letter |
+| A person who got the same task twice was reminded only once | The key names the assignment |
+| A dismissed task told its owner to continue. The receiver of a withdrawn handoff heard nothing | Both are corrected |
+| The question log did not name the missing version tags as a change to P0 | Added |
+
+One more agent then checked these repairs and found seven points. The two important ones: every message of the lead counted as an answer, also a question back, and an acceptance that stopped half-way could close a task without its review. All seven are repaired. Each has a test, except the lock that keeps an older task page from replacing a newer one.
+
+This was the fourth time that repairs brought new errors. The last seven repairs were not reviewed again. They are small, but a rare order of events can still be wrong.
+
+## Review 13: the last repairs and the view of an assessor
+
+Date: 25 December 2026. Two agents worked at the same time and changed nothing.
+
+| Finding | Repair |
+|---|---|
+| "Let me check", "Can we talk about it tomorrow?" or a thumbs-up from the lead closed the question of the owner. The real answer was lost | These messages leave the question open. Everything except polite words and symbols is passed on to the owner |
+| A former owner was still reminded about an update, up to the Product Manager | These requests end when the owner changes |
+| Nothing in the repository showed that live runs had taken place | Links to the pull requests. A live run from the terminal saves a trace of its own. A live trace is still missing |
+| `.env.example` has defaults, and the brief asks for names only | Kept, with the reason in the question log |
+| The description of the live test said that it writes to GitHub | It only reads there. Corrected in two files |
+| Wrong question numbers in three files, "all scenarios" for live Fibery, an old sentence about changes in Fibery, an open comparison that sounded finished, a missing entry in the change log, and the wrong moment for the freeze tag | Corrected |
+
+Each of the two code repairs has tests, and so has the name of the trace file. One point was checked only by reading: that two steps never block each other while the meeting links of a task are written.
+
 ## Check of every section of the brief (24 December 2026)
 
 | Section | Asked for | State | What is missing |
@@ -319,7 +359,7 @@ This is the third time that repairs brought new errors. No further review follow
 | 9.3 | Transcripts, reports, extraction, languages | Done | Live Meet. Scores by a person. The meaning in Hindi was not checked |
 | 9.4 | Project Management SOP and tasks | Done, live in Fibery | Milestones and test evidence were built afterwards, in Phase 17 |
 | 9.5 | Agents, 18 skills, MCP | Done | **Live Google Chat (P0)** |
-| 9.6 | Events, latency, interventions, dashboard | Done, with all five views | "Slower than similar work" needs history (L23) |
+| 9.6 | Events, latency, interventions, dashboard | Done, with all five views | "Slower than similar work" needs history (L23). All twelve rules have a test |
 | 9.7 | Feedback and improvement | Done up to the approval | Approval, release and measurement with real users |
 | 9.8 | SOP versions and governance | Partly | Approval by a person, so there is no version 1.0 and no tag yet |
 | 9.9 | Scenarios A to E | A, B, D and E done. C done with a simulated merge | One real merge by a person in Scenario C |

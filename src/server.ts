@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { createMcpHandler } from '@modelcontextprotocol/server';
-import { handleInput, type Input } from '../agents/orchestration/orchestrator.ts';
+import { comparePlatform, handleInput, type Input } from '../agents/orchestration/orchestrator.ts';
 import { createMcpServer } from '../integrations/mcp/server.ts';
 import { dashboardPage, isView, olderRunPage, runsPage, type RunInfo } from '../observability/dashboards/dashboard.ts';
 import { demoShell, demoView } from '../observability/dashboards/demo-page.ts';
@@ -79,13 +79,16 @@ export function createService(ctx: Context, secrets: Secrets): Server {
    * Handles a message once. The signature and all effects are saved together or not at all. If the same message arrives
    * while the first one is still running, the second waits for the result: it is dropped after a success and handled after a failure.
    */
-  const handleOnce = (input: Input, signature: string) => ctx.db.tx(async (t) => {
-    const now = new Date();
-    const [first] = await t.q('INSERT INTO received_message (signature, received_at) VALUES ($1,$2) ON CONFLICT DO NOTHING RETURNING signature', [signature, now]);
-    if (!first) return;
-    await handleInput(ctx, input);
-    await t.q('DELETE FROM received_message WHERE signature IN (SELECT signature FROM received_message WHERE received_at < $1 FOR UPDATE SKIP LOCKED)', [new Date(now.getTime() - 4 * MAX_AGE_MS)]);
-  }, undefined, true);
+  const handleOnce = async (input: Input, signature: string) => {
+    await comparePlatform(ctx, input);
+    return ctx.db.tx(async (t) => {
+      const now = new Date();
+      const [first] = await t.q('INSERT INTO received_message (signature, received_at) VALUES ($1,$2) ON CONFLICT DO NOTHING RETURNING signature', [signature, now]);
+      if (!first) return;
+      await handleInput(ctx, input);
+      await t.q('DELETE FROM received_message WHERE signature IN (SELECT signature FROM received_message WHERE received_at < $1 FOR UPDATE SKIP LOCKED)', [new Date(now.getTime() - 4 * MAX_AGE_MS)]);
+    }, undefined, true);
+  };
 
   async function runs(only?: string): Promise<RunInfo[]> {
     const names = await ctx.db.q(`SELECT nspname AS name FROM pg_namespace n WHERE (nspname LIKE 'run\\_%' OR nspname = $1) AND EXISTS (SELECT 1 FROM pg_class c WHERE c.relnamespace = n.oid AND c.relname = 'execution_event') AND ($2::text IS NULL OR nspname = $2)`, [ctx.db.schema, only ?? null]);

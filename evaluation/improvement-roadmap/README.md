@@ -14,6 +14,7 @@ Each entry has one of the four levels in the [Continuous Improvement SOP](../../
 | IMP-006 | SOP | Add a due time to every request that waits for a person | Two requests in Scenario B had no due time, so they could never be late | The rule was missing in the Communication SOP | Built, awaiting approval. The default is one working day |
 | IMP-007 | Architecture | Update tasks when an approved document changes | Module 4.6 of the brief | It needs to know about the merge | Built. Tasks from the same decisions are updated (Scenario C). Owners of other open tasks that name the document are asked whether their task needs a change. Awaiting approval |
 | IMP-008 | Skill | Refuse text that the model copies from its instructions | MTG-003 in the [review of 1.1.0](../../prompts/evaluation/review-1.1.0.md). It happened in both runs | One check in one skill | Built and tested, awaiting approval |
+| IMP-009 | Skill | Say each point once: leave out key observations that repeat a topic | 28 of 40 for redundancy in the [review of four parameters](../../prompts/evaluation/review-four-parameters-1.1.0.md) | One prompt and one report format | Proposed. It needs a new version and a full test |
 
 ## IMP-001 through the eleven steps
 
@@ -30,6 +31,8 @@ Each entry has one of the four levels in the [Continuous Improvement SOP](../../
 | 7 and 8 again | document-change 1.2.0 receives the lines around each decision. The proposal then said "with gaps of 1 minute, 5 minutes, and 15 minutes after the first failure" |
 | 7 and 8, third time | The reviewer showed that this can still be read in two ways. document-change 1.3.0 must name the step before each wait. The proposal now says "1 minute, 5 minutes and 15 minutes after the failed attempt that they follow" |
 | 9 to 11 | Release, measurement and confirmation wait for approval |
+
+Scenario D shows step 6 and the steps after it with a scripted approval. For this real change, a named person still has to decide.
 
 What I learned: a second pair of eyes was needed twice. The first fix treated the place where the error was visible, not the place where the information was lost.
 

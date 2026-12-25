@@ -68,7 +68,14 @@ Added while building:
 
 ## Changes to P0 scope
 
-None agreed. Two items would be P0 changes if the defaults stand:
+None agreed. Three items would be P0 changes if the defaults stand:
 
 - Running Google Chat in simulated mode only (depends on Q1).
 - Using an OpenAI model instead of Claude in the main workflow (depends on Q19). This is a decision about access and cost, not about quality.
+- Versioning as GitHub conventions, only in part. Every SOP, skill and prompt has a version field, and a pull request form exists. The versions so far were committed directly to `main`, which is unprotected in this test repository, and no approved version has a tag, because nobody has approved one yet (depends on Q2, see L5, L38 and L48).
+
+## Dropped or moved P1 and P2 work
+
+- Zulip and Rocket.Chat were not assessed. The shortlist follows the window minimum of Module 1 (L43).
+- `.env.example` has defaults for settings that are not secret, for example the modes and the port. The brief asks for names only. With the defaults, a new copy starts in simulated mode after only the database fields are filled in. Fields for keys, tokens and passwords are empty.
+- The integration code was started before a Day 1 checkpoint took place, because no checkpoint was scheduled. The decision is D-11 in the [Day 2 decisions](docs/day2/01-decisions.md).

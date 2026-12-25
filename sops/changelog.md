@@ -20,6 +20,7 @@ This page gives the reason for each version. Git keeps the text from the first c
 | 24 December 2026 | PRD extraction | 1.4.0 | Compares the document with the decisions before it writes an edit |
 | 24 December 2026 | Delegation, progress, handoff, scheduling, latency and trace skills | 1.1.0 | New rules from the same check |
 | 24 December 2026 | Prompts meeting-classification, live-context, document-comparison | 1.0.0 | First version |
+| 24 December 2026 | Prompt reply-triage | 1.0.0 | First version. People answer in free text, so the system has to tell an update from a blocker or a question |
 | 24 December 2026 | Communication SOP | 0.4.0 | Escalation levels 2 and 3, cancelling a meeting, and three message types are built, so their rules are exact now |
 | 24 December 2026 | Project Management SOP | 0.4.0 | Milestones belong to one assignment. Test evidence is asked for |
 | 24 December 2026 | Governance | 0.4.0 | Cancelling a meeting is an action of level 3. Retention covers events |
@@ -37,3 +38,7 @@ This page gives the reason for each version. Git keeps the text from the first c
 | 24 December 2026 | Feedback SOP | 0.3.0 | All three triggers are built |
 | 24 December 2026 | Meeting scheduling, task delegation, progress evaluation | 1.2.0, 1.2.0, 1.1.1 | They follow the two SOPs above |
 | 24 December 2026 | Meeting Intelligence, Observability SOP | 0.4.0 | Confidential meetings, what the lead is asked, and the levels for unanswered requests |
+| 24 December 2026 | Communication SOP | 0.6.1 | Answers as normal messages, no reminders about finished work, and a message to the receiver of a withdrawn handoff |
+| 24 December 2026 | Project Management SOP | 0.6.1 | What happens after a step that stopped half-way, and project and workstream in one field |
+| 24 December 2026 | Governance | 0.6.1 | Two skills were missing in the table of SOPs, agents and skills |
+| 25 December 2026 | Communication SOP | 0.6.2 | A promise to answer later is no answer. A former owner is not asked for updates |

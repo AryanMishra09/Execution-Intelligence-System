@@ -80,15 +80,17 @@ async function taskRow(ctx: Context, id: string) {
   const [task] = await ctx.db.q('SELECT * FROM task WHERE id = $1', [id]);
   if (!task) throw new InputRefused(`Unknown task ${id}`);
   // The platform owns the status. If somebody changed it there, the copy follows. After a step of our own that stopped
-  // half-way, the platform can also be ahead. That is not a person's change, and the step is done again.
-  const [halfWay] = await ctx.db.outside('SELECT 1 FROM platform_write WHERE task_id = $1 AND number > $2', [id, task.platform_write]);
-  if (task.status !== 'draft' && !halfWay) {
+  // half-way, the platform can also be ahead. That is not a person's change, and the step is done again. All attempts of a job
+  // end within an hour. After that nobody repeats the step, so the platform counts again and the people hear about the change.
+  const [ahead] = await ctx.db.outside('SELECT number, started_at > $3 AS fresh FROM platform_write WHERE task_id = $1 AND number > $2', [id, task.platform_write, addMinutes(ctx.clock.now(), -60)]);
+  if (task.status !== 'draft' && !ahead?.fresh) {
     const seen = await ctx.ports.tasks.read(task.external_ref);
     const owned = seen.status;
     if (owned !== task.status && STATUSES.includes(owned)) {
       const what = `The status was changed in the task platform from ${task.status.replace('_', ' ')} to ${owned.replace('_', ' ')}`;
       // Submitting and accepting need the work and the reviewer, so nobody can set them by hand. Closing is possible once work was submitted.
-      if (OPEN.includes(task.status) ? OPEN.includes(owned) : owned === 'closed') {
+      // If it was our own step that stopped after the review, the answer of the reviewer was not saved, so the task goes back to the review.
+      if (OPEN.includes(task.status) ? OPEN.includes(owned) : owned === 'closed' && !(ahead && task.status !== 'accepted')) {
         await ctx.db.q('UPDATE task SET status = $2 WHERE id = $1', [id, owned]);
         await emit(ctx, { type: 'status_synchronised', actor: 'Project Management', source: 'fibery', taskId: id, meetingId: task.meeting_id, from: task.status, to: owned, evidence: what });
         task.status = owned;
@@ -101,6 +103,7 @@ async function taskRow(ctx: Context, id: string) {
         for (const to of new Set([task.owner_id, technicalLead().id].filter(Boolean))) await send(ctx, { key: `${id}:status-kept:${owned}:${n}:${to}`, type: 'reporting', action: 'send_request', to, taskId: id, meetingId: task.meeting_id, expected: 'None', text: `${what}. I set "${task.title}" back, because ${why}` });
       }
     }
+    if (ahead) await ctx.db.q('UPDATE task SET platform_write = $2 WHERE id = $1', [id, ahead.number]); // Compared, so the next change is a person's again.
     if (task.details.dismissed) return task;
     // A name that is not in the team, or that is the reviewer, is not taken over. The owner must stay a person who can do the work.
     const owner = seen.owner ? userByName(seen.owner)?.id : undefined;
@@ -126,13 +129,15 @@ async function lookAtPlatform(ctx: Context): Promise<void> {
 }
 /** Work of one task happens one step at a time, and each step is saved completely or not at all. */
 const forTask = <T>(ctx: Context, taskId: string, step: () => Promise<T>) => ctx.db.tx(step, `task:${taskId}`, true);
+/** Changes from the task platform are saved first, for themselves. A step that is refused or has to wait does not undo them. */
+const afterPlatform = async <T>(ctx: Context, taskId: string, step: () => Promise<T>) => { await forTask(ctx, taskId, () => taskRow(ctx, taskId)); return forTask(ctx, taskId, step); };
 
 /** Tasks that waited for this one can continue. */
 async function releaseWaiting(ctx: Context, task: any, outcome = 'is accepted'): Promise<void> {
   for (const d of await ctx.db.q('UPDATE dependency d SET resolved_at = $2 FROM task t WHERE d.needs_task_id = $1 AND d.resolved_at IS NULL AND t.id = d.task_id RETURNING d.task_id, d.description, t.status, t.owner_id, t.title, t.meeting_id', [task.id, ctx.clock.now()])) {
     await emit(ctx, { type: 'dependency_resolved', actor: 'Project Management', taskId: d.task_id, meetingId: d.meeting_id, stakeholder: d.owner_id, evidence: `${d.description.replace(/\.$/, '')}: "${task.title}" ${outcome}` });
     if (d.status === 'accepted') await closeIfComplete(ctx, d.task_id);
-    else if (d.status !== 'draft') await send(ctx, { key: `${d.task_id}:ready:${task.id}`, type: 'handoff', action: 'send_request', to: d.owner_id, taskId: d.task_id, meetingId: d.meeting_id, expected: 'Start the task', text: `"${task.title}" ${outcome}. You can continue with "${d.title}".` });
+    else if (!['draft', 'closed'].includes(d.status)) await send(ctx, { key: `${d.task_id}:ready:${task.id}`, type: 'handoff', action: 'send_request', to: d.owner_id, taskId: d.task_id, meetingId: d.meeting_id, expected: 'Start the task', text: `"${task.title}" ${outcome}. You can continue with "${d.title}".` });
   }
 }
 /**
@@ -184,7 +189,7 @@ async function deliverTranscript(ctx: Context, content: string, sourceRef: strin
   if (received.status === 'new' || received.status === 'repeat') await enqueue(ctx, `process:${received.transcriptId}`, 'process_transcript', { transcriptId: received.transcriptId });
   for (const person of received.people ?? []) await send(ctx, { key: `${received.meetingId}:private:${person}`, type: 'reporting', action: 'send_request', to: person, expected: 'None', text: 'A transcript of your one-to-one arrived. I did not read or keep it. If you agreed on something that others need to know, please write it down yourselves.' });
   if (received.status === 'changed') {
-    await send(ctx, { key: `${received.meetingId}:changed:${received.transcriptId}`, type: 'approval', action: 'escalate', to: technicalLead().id, meetingId: received.meetingId, expected: 'Decide whether the correction changes any task', text: `A different transcript arrived for ${received.meetingId}. I have not processed it, because tasks may already exist. Please check it.` });
+    await send(ctx, { key: `${received.meetingId}:changed:${received.transcriptId}`, type: 'clarification', action: 'escalate', to: technicalLead().id, meetingId: received.meetingId, expected: 'Decide whether the correction changes any task', text: `A different transcript arrived for ${received.meetingId}. I have not processed it, because tasks may already exist. Please check it.` });
   }
 }
 
@@ -240,8 +245,8 @@ const handlers = (ctx: Context): Record<string, Handler> => ({
   proposal_deadline: ({ target }) => proposalDeadline(ctx, target),
   book_meeting: ({ approvalId }) => bookMeeting(ctx, approvalId),
   cancel_meeting: ({ approvalId, permission }) => withdrawMeeting(ctx, approvalId, permission),
-  escalate_further: ({ level, ...matter }) => forTask(ctx, matter.taskId, async () => {
-    const task = await taskRow(ctx, matter.taskId); // Reads the task platform first. Somebody may have accepted the task there.
+  escalate_further: ({ level, ...matter }) => afterPlatform(ctx, matter.taskId, async () => {
+    const task = await taskRow(ctx, matter.taskId); // Somebody may have accepted the task in the platform.
     if (matter.kind === 'acknowledgement' && task.status === 'assigned' && await waitsForAnswer(ctx, task.id, task.owner_id)) throw new Later(addWorkingMinutes(ctx.clock.now(), 30));
     await escalate(ctx, matter as Matter, level);
   }),
@@ -279,7 +284,7 @@ const handlers = (ctx: Context): Record<string, Handler> => ({
     await forTask(ctx, taskId, async () => {
       const open = await openTo(ctx, user, taskId, ['delegation', 'reporting', 'escalation', 'clarification', 'handoff', 'approval'], new Date(at));
       // "OK?" does not answer a question, so it does not stop the clock.
-      if (await applyReply(ctx, await taskRow(ctx, taskId), userById(user), text, read)) await markAnswered(ctx, open, new Date(at));
+      if (await applyReply(ctx, await taskRow(ctx, taskId), userById(user), text, read, new Date(at))) await markAnswered(ctx, open, new Date(at));
     });
   },
 
@@ -302,13 +307,13 @@ const handlers = (ctx: Context): Record<string, Handler> => ({
     await planEscalation(ctx, matter, 2, { priority: task.priority, context: task.details.context });
   }),
 
-  check_acknowledgement: ({ taskId, assignedAt, level, owner: asked }) => forTask(ctx, taskId, async () => {
+  check_acknowledgement: ({ taskId, assignedAt, level, owner: asked }) => afterPlatform(ctx, taskId, async () => {
     const task = await taskRow(ctx, taskId);
     // After a change of owner only the check for the new owner counts.
     if (task.status !== 'assigned' || (await lastAssignment(ctx, taskId))! > new Date(assignedAt)) return;
     // The owner asked something first. Until the answer is there, the silence is not theirs.
     if (await waitsForAnswer(ctx, taskId, task.owner_id)) throw new Later(addWorkingMinutes(ctx.clock.now(), 30));
-    const suffix = asked ? `:${asked}` : '';
+    const suffix = asked ? `:${asked}:${new Date(assignedAt).getTime()}` : ''; // The same person can get a task twice.
     const now = ctx.clock.now();
     const waited = workingMinutesBetween(new Date(assignedAt), now);
     const owner = userById(task.owner_id);
@@ -400,7 +405,7 @@ async function jobFailed(ctx: Context, job: Job, error: Error, final: boolean): 
 
 /** Which messages an answer closes. A question of a person is closed only by a written answer to it. Response latency is measured from this. An answer to a proposal closes its own message in `answerProposal`. */
 const ANSWERS: Partial<Record<Input['kind'], string[]>> = {
-  task_acknowledged: ['delegation'], change_requested: ['escalation'], change_answered: ['approval'], deliverable_submitted: ['delegation', 'reporting', 'escalation', 'knowledge_transfer'], validation_result: ['approval'], handoff_started: ['handoff'], handoff_answered: ['handoff'], dependency_scheduled: ['escalation', 'clarification'],
+  task_acknowledged: ['delegation'], change_requested: ['escalation'], change_answered: ['approval'], deliverable_submitted: ['delegation', 'reporting', 'escalation', 'knowledge_transfer'], validation_result: ['approval'], handoff_started: ['handoff'], handoff_answered: ['handoff', 'delegation'], dependency_scheduled: ['escalation', 'clarification'],
 };
 const openWhere = async (ctx: Context, where: string, params: unknown[]) => (await ctx.db.q(`SELECT id FROM communication_event WHERE responded_at IS NULL AND expected_outcome <> 'None' AND NOT starts_with(id, 'COM-question:') AND ${where}`, params)).map((r) => r.id as string);
 const openTo = (ctx: Context, user: string, taskId: string, types: string[], until: Date) => openWhere(ctx, 'responder_id = $1 AND task_id = $2 AND type = ANY($3) AND sent_at <= $4', [user, taskId, types, until]);
@@ -414,20 +419,30 @@ async function openRequests(ctx: Context, input: Input): Promise<string[]> {
   if (input.kind === 'feedback_answered') return openWhere(ctx, 'id = $1', [`COM-${input.feedback_id}:questions`]);
   if (input.kind === 'revision_ready') return openWhere(ctx, `(id = $1 OR (starts_with(id, $2) AND expected_outcome LIKE 'Write another version%'))`, [`COM-${input.proposal_id}:revise`, `COM-${input.proposal_id}:`]);
   if (input.kind === 'improvement_decided') return openWhere(ctx, 'starts_with(id, $1)', [`COM-${input.proposal_id}:${input.version}:tested:`]);
+  // Submitted work answers "Can you continue?" and "Give a specific update" as well.
+  if (input.kind === 'deliverable_submitted') return openWhere(ctx, `responder_id = $1 AND task_id = $2 AND (type = ANY($3) OR expected_outcome IN ('Continue the task', 'Give a specific update'))`, [input.user, input.task_id, ANSWERS.deliverable_submitted]);
   const types = ANSWERS[input.kind];
   return types && 'task_id' in input ? openTo(ctx, input.user, input.task_id, types, ctx.clock.now()) : [];
+}
+
+/** An answer names only the request. Its task counts too, because the answer becomes a note on it. */
+async function taskOf(ctx: Context, input: Input): Promise<{ taskId?: string; meetingId?: string }> {
+  const about = input.kind === 'request_answered' || input.kind === 'message_answered' ? (await ctx.db.q('SELECT task_id, meeting_id FROM communication_event WHERE id = $1', [input.request]))[0] : undefined;
+  const matter = input.kind === 'escalation_answered' ? (await ctx.db.q(`SELECT payload->'matter'->>'taskId' AS id FROM approval WHERE id = $1`, [input.approval_id]))[0]?.id : undefined;
+  return { taskId: matter ?? about?.task_id ?? ('task_id' in input ? input.task_id : undefined), meetingId: about?.meeting_id ?? undefined };
+}
+/** Saves the changes that were made in the task platform, before a message about the task is handled. Call it outside a transaction. Otherwise a refused message undoes them, and people hear about them twice. */
+export async function comparePlatform(ctx: Context, input: Input): Promise<void> {
+  const { taskId } = await taskOf(ctx, input);
+  if (taskId) await forTask(ctx, taskId, () => taskRow(ctx, taskId));
 }
 
 /** One message from outside. Everything it changes is saved together. If a step fails, nothing is saved and the sender can try again. */
 export async function handleInput(ctx: Context, input: Input): Promise<void> {
   const safe = redactAll(input); // Credentials in any message are removed before they are stored or sent to the model.
-  // An answer names only the request. Its task is locked too, because the answer becomes a note on it.
-  const about = safe.kind === 'request_answered' || safe.kind === 'message_answered' ? (await ctx.db.q('SELECT task_id, meeting_id FROM communication_event WHERE id = $1', [safe.request]))[0] : undefined;
-  const matter = safe.kind === 'escalation_answered' ? (await ctx.db.q(`SELECT payload->'matter'->>'taskId' AS id FROM approval WHERE id = $1`, [safe.approval_id]))[0]?.id : undefined;
-  const taskId: string | undefined = matter ?? about?.task_id ?? ('task_id' in safe ? safe.task_id : undefined);
-  // Changes made in the task platform are saved first, for themselves. A refused message does not undo them, and nobody hears about them twice.
-  if (taskId) await forTask(ctx, taskId, () => taskRow(ctx, taskId));
-  const subject = taskId ? `task:${taskId}` : about?.meeting_id ? `meeting:${about.meeting_id}` : 'meeting_id' in safe ? `meeting:${safe.meeting_id}` : 'change_id' in safe ? `document:${safe.change_id}` : 'feedback_id' in safe || 'proposal_id' in safe ? 'improvement' : undefined;
+  if (!ctx.db.inTransaction) await comparePlatform(ctx, safe);
+  const { taskId, meetingId } = await taskOf(ctx, safe);
+  const subject = taskId ? `task:${taskId}` : meetingId ? `meeting:${meetingId}` : 'meeting_id' in safe ? `meeting:${safe.meeting_id}` : 'change_id' in safe ? `document:${safe.change_id}` : 'feedback_id' in safe || 'proposal_id' in safe ? 'improvement' : undefined;
   await ctx.db.tx(async () => {
     const open = await openRequests(ctx, safe);
     const answered = (await applyInput(ctx, safe)) !== false;
@@ -579,6 +594,8 @@ async function applyInput(ctx: Context, input: Input): Promise<void | false> {
 
     case 'handoff_answered': {
       const task = await taskRow(ctx, input.task_id);
+      // The receiver is already the owner, for example because the lead decided it in the meantime. Then the answer accepts the task.
+      if (input.accepted && task.owner_id === input.user && task.status === 'assigned') return void (await setStatus(ctx, task.id, 'acknowledged', { type: 'task_acknowledged', actor: userById(input.user).name, source: 'chat', evidence: `"${input.text}"` }));
       const answered = await answerHandoff(ctx, task.id, input.user, input.accepted, input.text, (id) => userById(id).name);
       if (input.accepted) {
         const [h] = await ctx.db.q('SELECT * FROM handoff WHERE task_id = $1 AND to_user_id = $2 AND accepted_at IS NOT NULL ORDER BY accepted_at DESC LIMIT 1', [task.id, input.user]);
@@ -670,6 +687,10 @@ async function applyInput(ctx: Context, input: Input): Promise<void | false> {
   }
 }
 
+/** Polite words answer nothing. "Yes" and "no" do. */
+const COURTESY = /^(\W*\b(ok|okay|thanks|thank you|noted|got it|sure|all|everyone)\b)+\W*$/i;
+/** "I will check" promises an answer, and is none. */
+const PROMISE = /\b(let me|i will|i'll|i’ll|we will|we'll|we’ll)\s+(first\s+)?(check|look|ask|find out|think|see|tell|let you know|get back|come back|answer|reply)\b|\b(one|a|just a) (moment|minute|second)\b|\b(talk|speak|discuss)\b.*\b(later|tomorrow)\b/i;
 /** "OK?" asks nothing. A sentence with a question mark does, unless it also reports work or a date. */
 const isQuestion = (text: string) => /\?/.test(text) && (text.match(/[\p{L}\p{N}]+/gu) ?? []).length >= 4 && !evaluateProgress(text, []).useful;
 
@@ -694,7 +715,7 @@ async function learnFromCorrections(ctx: Context, meetingId: string, decisions: 
 }
 
 /** The model has read the reply. The code decides whether this person may cause that change. Returns whether the reply said anything. */
-async function applyReply(ctx: Context, task: any, author: User, text: string, { triage, model, prompt }: Awaited<ReturnType<typeof triageReply>>): Promise<boolean> {
+async function applyReply(ctx: Context, task: any, author: User, text: string, { triage, model, prompt }: Awaited<ReturnType<typeof triageReply>>, at: Date): Promise<boolean> {
   const now = ctx.clock.now();
   const userId = author.id;
   const quoted = { actor: author.name, source: 'chat' as const, evidence: `"${text}"`, model, prompt };
@@ -743,6 +764,16 @@ async function applyReply(ctx: Context, task: any, author: User, text: string, {
   if (isOwner && !triage.resolves_dependency && (accepting || !triage.resumes_work) && OPEN.includes(task.status) && isQuestion(text)) {
     await askAboutTask(ctx, task, author.id, text);
     return accepting;
+  }
+
+  // A question of the owner can be answered with a normal message in the thread of the task. Only what was written after the question counts.
+  if (!isOwner && !triage.resolves_dependency && OPEN.includes(task.status) && /[\p{L}\p{N}]/u.test(text) && !COURTESY.test(text)) {
+    const asked = await ctx.db.q(`SELECT id FROM communication_event WHERE starts_with(id, $1) AND responder_id = $2 AND asked_by = $3 AND sent_at <= $4 AND responded_at IS NULL ORDER BY sent_at, id`, [`COM-question:${task.id}:`, userId, task.owner_id, at]);
+    const say = (to: string, what: string) => send(ctx, { key: `${task.id}:thread:${now.getTime()}:${to}`, type: 'reporting', action: 'send_request', to, askedBy: userId, taskId: task.id, meetingId: task.meeting_id, expected: 'None', text: what });
+    // A question mark is enough here. An answer taken for a question only stays open, but a question taken for an answer would close the request.
+    if (asked.length && (text.includes('?') || PROMISE.test(text))) await say(task.owner_id, `${author.name} ${text.includes('?') ? 'asks back' : 'writes'} about "${task.title}": "${text}" Your question stays open.`);
+    else if (asked.length === 1) await answerMessage(ctx, userId, asked[0]!.id, text, {});
+    else if (asked.length) await say(userId, `${userById(task.owner_id).name} has ${asked.length} open questions about "${task.title}", so I do not know which one you mean. Please use the answer button of the question.`);
   }
 
   // What is left is a progress update. An empty or repeated one gets a question, not a silent "thank you".

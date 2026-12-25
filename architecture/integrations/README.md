@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Language model | Recorded answers | [openai.ts](../../integrations/ai/openai.ts) | Yes |
 | GitHub | Yes | [github.ts](../../integrations/github/github.ts) | Yes, several pull requests. A merge has not happened in a live run |
-| Fibery | Yes | [fibery.ts](../../integrations/project-management/fibery.ts) | Yes, all scenarios |
+| Fibery | Yes | [fibery.ts](../../integrations/project-management/fibery.ts) | Yes, Scenarios A to E |
 | Google Calendar | Yes | [calendar.ts](../../integrations/google-workspace/calendar.ts) | Yes, with one test calendar |
 | Google Drive | Yes | [drive.ts](../../integrations/google-workspace/drive.ts) | Yes |
 | Google Meet | Yes. A [signed webhook](../../src/server.ts) also accepts transcripts | No | No |

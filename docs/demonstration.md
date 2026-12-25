@@ -100,7 +100,7 @@ The page shows the error, and the event is stored. Say what it means, then run t
 |---|---|
 | All scenarios in Docker | `docker compose run --rm app node src/main.ts scenario all` |
 | One scenario | `npm run scenario a` |
-| One scenario with live services, approvals in the terminal | `TASKS_MODE=live GITHUB_MODE=live APPROVER_MODE=live npm run scenario a` |
+| One scenario with live services, approvals in the terminal | `TASKS_MODE=live GITHUB_MODE=live CALENDAR_MODE=live DRIVE_MODE=live APPROVER_MODE=live npm run scenario a`. Its trace is saved as `scenario-a-live.md`, next to the simulated one |
 | Slower, for an audience | `DEMO_CLOCK_SCALE=60 DEMO_MAX_WAIT_SECONDS=2 npm run scenario b` |
 | Tests | `npm test` |
 | Prompt scores, live assistant, Hindi meeting | `npm run evaluate`, `npm run evaluate:moderation`, `npm run evaluate:hindi` |

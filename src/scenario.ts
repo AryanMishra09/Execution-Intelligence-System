@@ -326,6 +326,10 @@ async function check(ctx: Context, name: string, expected: any, taskId: string |
   return checks;
 }
 
+/** A run with live services gets a file of its own, so that it does not replace the trace that everybody can repeat. */
+export const traceFile = (name: string, modes: ScenarioRun['ctx']['config']['modes']) =>
+  `scenario-${name}${[modes.github, modes.fibery, modes.calendar, modes.drive].includes('live') ? '-live' : ''}.md`;
+
 /** Keeps the trace of a run in the repository. */
 export async function saveTrace(name: string, run: ScenarioRun): Promise<string> {
   const { ctx, taskId, checks } = run;
@@ -339,6 +343,7 @@ export async function saveTrace(name: string, run: ScenarioRun): Promise<string>
     '## Messages', '', 'Chat is simulated. These are the texts that people would receive.', '', '| Time (IST) | To | Kind | Text | Answered |', '|---|---|---|---|---|', ...messages.map((m) => `| ${istDate(m.sent_at)} ${istTime(m.sent_at)} | ${userById(m.responder_id).name} | ${m.type.replace('_', ' ')} | ${cell(m.body)} | ${m.expected_outcome === 'None' ? 'Not needed' : m.responded_at ? `${istDate(m.responded_at)} ${istTime(m.responded_at)}` : 'Not yet'} |`), '',
     '## Checks against the expected outcome', '', '| Check | Result |', '|---|---|', ...checks.map((c) => `| ${c.name} | ${c.passed ? 'Passed' : `Failed, found ${JSON.stringify(c.found)}`} |`), '',
   ].join('\n');
-  writeFileSync(new URL(`scenario-${name}.md`, folder), text);
-  return `observability/execution-traces/scenario-${name}.md`;
+  const file = traceFile(name, ctx.config.modes);
+  writeFileSync(new URL(file, folder), text);
+  return `observability/execution-traces/${file}`;
 }

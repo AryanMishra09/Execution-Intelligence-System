@@ -1,6 +1,6 @@
 # Chronology: Add the retry rules to the payment specification
 
-Task TSK-MTG-002-A2, execution EXE-run_b_20261224165511357552. Generated from execution events. All data is synthetic.
+Task TSK-MTG-002-A2, execution EXE-run_b_20261225034836547548. Generated from execution events. All data is synthetic.
 
 | Time (IST) | Mode | Event | Actor | State | Evidence | Versions |
 |---|---|---|---|---|---|---|
@@ -9,19 +9,19 @@ Task TSK-MTG-002-A2, execution EXE-run_b_20261224165511357552. Generated from ex
 | 2027-01-04 10:05 | simulated | transcript_processing_started | Meeting Intelligence | received → processing |  | transcript-report@1.1.0 |
 | 2027-01-04 10:05 | simulated | report_generated | Meeting Intelligence | processing → reported | RPT-MTG-001-b68740b6, checks passed on attempt 1 | gpt-5.4-2026-03-05, transcript-report@1.1.0, transcript-to-report@1.1.0, transcript-normalisation@1.1.0 |
 | 2027-01-04 10:05 | simulated | intelligence_extracted | Meeting Intelligence |  | 0 decisions, 4 actions, 4 dependencies, 3 open questions | gpt-5.4-2026-03-05, transcript-report@1.1.0, decision-extraction@1.1.0, action-item-extraction@1.1.0 |
-| 2027-01-04 10:05 | simulated | action_queued_for_approval | Project Management |  | create_and_assign_task on MTG-001: level 2, waits for a person (APR-bfa704f0) |  |
+| 2027-01-04 10:05 | simulated | action_queued_for_approval | Project Management |  | create_and_assign_task on MTG-001: level 2, waits for a person (APR-3d5d9631) |  |
 | 2027-01-04 10:05 | simulated | follow_up_identified | Meeting Intelligence |  | Separate discussion on payment retry ownership and related failure handling. (Rohan Desai, Karan Malhotra, Ananya Iyer) |  |
-| 2027-01-04 10:05 | simulated | availability_checked | Communication |  | Busy: Rohan Desai (Technical Lead) 10:00-10:15, 11:00-12:00, 16:00-17:00; Karan Malhotra (Backend Developer) 10:00-10:15, 14:00-14:30; Ananya Iyer (Architect) 10:00-11:30, 12:00-15:00, 17:30-18:00. Earliest start 2027-01-04 12:05 IST |  |
-| 2027-01-04 10:05 | simulated | action_queued_for_approval | Communication |  | create_calendar_event on MTG-001-F1: level 3, waits for a person (APR-569431cd) |  |
+| 2027-01-04 10:05 | simulated | availability_checked | Communication |  | Busy: Rohan Desai (Technical Lead) 10:00-10:15, 11:00-12:00, 16:00-17:00; Ananya Iyer (Architect) 10:00-11:30, 12:00-15:00, 17:30-18:00; Karan Malhotra (Backend Developer) 10:00-10:15, 14:00-14:30. Earliest start 2027-01-04 12:05 IST |  |
+| 2027-01-04 10:05 | simulated | action_queued_for_approval | Communication |  | create_calendar_event on MTG-001-F1: level 3, waits for a person (APR-5f17f460) |  |
 | 2027-01-04 10:05 | simulated | meeting_proposed | Communication |  | MTG-001-F1: 2027-01-04 15:00 IST to 15:30, reply by 12:05 | meeting-scheduling@1.2.0 |
 | 2027-01-04 10:05 | simulated | working_document_saved | Meeting Intelligence |  | sim-document-8 |  |
 | 2027-01-04 10:14 | simulated | extraction_confirmed | Rohan Desai |  | "Correct. None of the three needs a ticket. Priya and Farah settle the postcode fix today, and Karan brings the test results to the discussion." Not needed: MTG-001-A1, MTG-001-A2, MTG-001-A3 |  |
-| 2027-01-04 10:14 | simulated | approval_recorded | Rohan Desai | new → approved | create_and_assign_task approved by a simulated approver (APR-bfa704f0) |  |
+| 2027-01-04 10:14 | simulated | approval_recorded | Rohan Desai | new → approved | create_and_assign_task approved by a simulated approver (APR-3d5d9631) |  |
 | 2027-01-04 10:14 | simulated | working_document_saved | Meeting Intelligence |  | sim-document-10, a revision with the state of each decision |  |
 | 2027-01-04 10:20 | simulated | proposal_answered | Karan Malhotra | new → accepted | "Works for me." |  |
 | 2027-01-04 10:26 | simulated | proposal_answered | Rohan Desai | new → accepted | "Fine." |  |
 | 2027-01-04 11:34 | simulated | proposal_answered | Ananya Iyer | new → accepted | "I'm free from three. Please share the test results before that." |  |
-| 2027-01-04 11:34 | simulated | approval_recorded | Ananya Iyer | new → approved | create_calendar_event approved by a simulated approver (APR-569431cd) |  |
+| 2027-01-04 11:34 | simulated | approval_recorded | Ananya Iyer | new → approved | create_calendar_event approved by a simulated approver (APR-5f17f460) |  |
 | 2027-01-04 11:34 | simulated | meeting_scheduled | Communication |  | sim-calendar-event-14 (MTG-001-F1) at 2027-01-04 15:00 IST. Everyone accepted. | meeting-scheduling@1.2.0 |
 | 2027-01-04 15:36 | simulated | meeting_completed | Google Meet |  | "Payment retry behaviour": known from its transcript. It is the meeting booked after MTG-001 |  |
 | 2027-01-04 15:36 | simulated | transcript_received | Google Meet | new → received | conferenceRecords/synthetic-mtg-002/transcripts/1 (synthetic) |  |
@@ -29,10 +29,10 @@ Task TSK-MTG-002-A2, execution EXE-run_b_20261224165511357552. Generated from ex
 | 2027-01-04 15:36 | simulated | report_generated | Meeting Intelligence | processing → reported | RPT-MTG-002-28642802, checks passed on attempt 1 | gpt-5.4-2026-03-05, transcript-report@1.1.0, transcript-to-report@1.1.0, transcript-normalisation@1.1.0 |
 | 2027-01-04 15:36 | simulated | intelligence_extracted | Meeting Intelligence |  | 4 decisions, 4 actions, 2 dependencies, 2 open questions | gpt-5.4-2026-03-05, transcript-report@1.1.0, decision-extraction@1.1.0, action-item-extraction@1.1.0 |
 | 2027-01-04 15:36 | simulated | task_created | Project Management | new → draft | sim-task-16: Draft the retry section of the payment technical specification, including a table of failure types that are retried and not retried. | task-delegation@1.2.0 |
-| 2027-01-04 15:36 | simulated | action_queued_for_approval | Project Management |  | create_and_assign_task on MTG-002: level 2, waits for a person (APR-1081fb54) |  |
+| 2027-01-04 15:36 | simulated | action_queued_for_approval | Project Management |  | create_and_assign_task on MTG-002: level 2, waits for a person (APR-071e17bd) |  |
 | 2027-01-04 15:36 | simulated | working_document_saved | Meeting Intelligence |  | sim-document-19 |  |
 | 2027-01-04 15:43 | simulated | extraction_confirmed | Rohan Desai |  | "The decisions and tasks are correct. Go ahead. Ananya's review belongs to the draft, so it needs no task of its own." Not needed: MTG-002-A3 |  |
-| 2027-01-04 15:43 | simulated | approval_recorded | Rohan Desai | new → approved | create_and_assign_task approved by a simulated approver (APR-1081fb54) |  |
+| 2027-01-04 15:43 | simulated | approval_recorded | Rohan Desai | new → approved | create_and_assign_task approved by a simulated approver (APR-071e17bd) |  |
 | 2027-01-04 15:43 | simulated | document_change_proposed | Documentation | new → proposed | sim-pull-request-21 for PRD-ONB-001, sections 5.2 First payment; 6. Assumptions. The search found the subject in PRD-ONB-001, SPEC-PAY-001, SOP-REL-001. Differences found: outdated, missing | gpt-5.4-2026-03-05, document-change@1.3.0, prd-extraction@1.4.0 |
 | 2027-01-04 15:43 | simulated | working_document_saved | Meeting Intelligence |  | sim-document-23, a revision with the state of each decision |  |
 | 2027-01-04 15:43 | simulated | task_assigned | Project Management | draft → assigned | Add the retry rules to the payment specification. Owner Karan Malhotra, reviewer Ananya Iyer, due 2027-01-05T19:00 | task-delegation@1.2.0 |

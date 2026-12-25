@@ -68,7 +68,7 @@ export async function ownerChangedInPlatform(ctx: Context, task: any, owner: str
   const [before, after] = [userById(task.owner_id), userById(owner)];
   const open = OPEN.includes(task.status);
   if (open) {
-    await withdrawHandoff(ctx, task, 'Another owner was named in the task platform');
+    await withdrawHandoff(ctx, task, 'Another owner was named in the task platform', owner);
     // Written without a number of its own. If this step is undone, the platform still shows the new owner, and the change is found again.
     await act(ctx, 'project-management', 'update_task_status', task.id, () => ctx.ports.tasks.update(task.external_ref, { status: 'assigned' }));
   }
@@ -101,7 +101,7 @@ export async function answerChange(ctx: Context, task: any, user: string, accept
   if (!accepted) return tell(asked, `"${task.title}" stays as it was. ${decider.name} did not agree: "${text}"`);
   if (!OPEN.includes(task.status)) throw new InputRefused(`The task is ${task.status.replace('_', ' ')} now, so the change no longer applies`);
   const reassigned = 'owner' in change;
-  if (reassigned) await withdrawHandoff(ctx, task, `${decider.name} named another owner`);
+  if (reassigned) await withdrawHandoff(ctx, task, `${decider.name} named another owner`, change.owner);
   const details = { ...task.details, ...(reassigned ? {} : change) };
   const outcome = await act(ctx, 'project-management', 'change_task_scope', task.id, async () => {
     const write = await startWrite(ctx, task.id);

@@ -345,7 +345,7 @@ describe('repairs of the repairs', () => {
     at('04T15:36');
     const real = ctx.ports.tasks;
     let failed = false;
-    ctx.ports.tasks = { ...real, update: async (ref, fields) => { if (!failed && 'meetings' in fields && Object.keys(fields).length === 1) { failed = true; throw new Error('Fibery is down'); } return real.update(ref, fields); } };
+    ctx.ports.tasks = { ...real, update: async (ref, fields) => { if (!failed && 'meetings' in fields) { failed = true; throw new Error('Fibery is down'); } return real.update(ref, fields); } };
     await read('MTG-002');
     await until('04T16:00');
     expect(failed).toBe(true);
