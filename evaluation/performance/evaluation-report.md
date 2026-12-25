@@ -18,7 +18,7 @@
 | End to end | 6 | 6 | 0 | All six scenarios from recorded model answers |
 | Scenario checks | 64 | 64 | 0 | Expected outcomes written in the scenario files |
 
-**What the passing tests do not show.** Fake servers prove that the code handles limits, lost replies and wrong tokens. They do not prove that a real service accepts the calls. The language model, GitHub, Fibery, Calendar and Drive have run live. `npm run test:live` writes one test record to Fibery, Calendar and Drive, reads it back and deletes it. From GitHub it only reads a document, because a pull request can never be deleted. I start it by hand. I repeated it on 24 December after the repairs of Review 12, and all four services answered as expected. The steps after a real merge on GitHub have not. The first live Fibery setup failed on a wrong field setting, which no test had covered.
+**What the passing tests do not show.** Fake servers prove that the code handles limits, lost replies and wrong tokens. They do not prove that a real service accepts the calls. The language model, GitHub, Fibery, Calendar and Drive have run live. `npm run test:live` writes one test record to Fibery, Calendar and Drive, reads it back and deletes it. From GitHub it only reads a document, because a pull request can never be deleted. I start it by hand. I repeated it on 24 December after the repairs of Review 12, and all four services answered as expected. The steps after a real merge on GitHub ran live once, on 25 December, see the [trace](../../observability/execution-traces/scenario-c-live.md). The first live Fibery setup failed on a wrong field setting, which no test had covered.
 
 ### Failures on the way
 

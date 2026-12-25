@@ -150,7 +150,7 @@ All records of 23 and 24 December are in the folder `docs/day2`, because I moved
 5. **Why I took those decisions:** somebody who copies the file gets a safe start in simulated mode.
 6. **What I implemented:** the repairs in [Phase 23](docs/day2/00-phase-log.md), with seven new tests.
 7. **What did not work:** my repair of the evening before accepted "Let me check" as an answer.
-8. **What I changed:** live runs from the terminal save their own trace.
-9. **What I would improve next:** a saved trace of a live run, live Google Chat and Meet, a merge by hand and scores by a person.
+8. **What I changed:** live runs from the terminal save their own trace. Scenarios A and C have one now. In Scenario C, I merged the pull request myself.
+9. **What I would improve next:** live Google Chat and Meet, and scores by a person.
 
 **AI assistance:** Claude Code wrote the code, tests and documents under my direction. Two AI agents did the reviews.

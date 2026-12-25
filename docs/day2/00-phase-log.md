@@ -210,6 +210,7 @@ Four AI agents compared every section of the brief with the repository again. Th
 - **Former owners:** they were still reminded about updates for a task that they had given away. This has stopped.
 - **Evidence of live runs:** the submission map now links the pull requests. A live run from the terminal saves its trace under its own name and no longer replaces the simulated one.
 - **Live run of Scenario A:** 12 of 12 checks passed with live Fibery, GitHub, Calendar and Drive. Approvals, Chat, Meet and the model answers were simulated. Claude Code then read the task pages directly from Fibery. The main task still has its scope and all five acceptance criteria. The pull request is number 10 and is not merged.
+- **Live run of Scenario C:** I merged pull request 11 on GitHub. The system noticed it, marked three decisions as approved knowledge and wrote the change record. 11 of 11 checks passed, see the [trace](../../observability/execution-traces/scenario-c-live.md). The merge went into a copy, so `main` still has the original text. The review by the document owner was simulated.
 - **Check:** all 371 tests and all 64 scenario checks pass. No prompt was changed. Details are in [Review 13](03-review.md#review-13-the-last-repairs-and-the-view-of-an-assessor).
 
 ## What did not work
@@ -225,6 +226,5 @@ Four AI agents compared every section of the brief with the repository again. Th
 
 1. Review of the expected results by me.
 2. A decision about prompt 1.3.0, best after a test on new transcripts.
-3. One live run of Scenario C in which I merge by hand.
-4. Chat and Meet, when Q1 is answered.
-5. A first practice of the demonstration with a clock.
+3. Chat and Meet, when Q1 is answered.
+4. A first practice of the demonstration with a clock.

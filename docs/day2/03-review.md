@@ -362,11 +362,11 @@ Each of the two code repairs has tests, and so has the name of the trace file. O
 | 9.6 | Events, latency, interventions, dashboard | Done, with all five views | "Slower than similar work" needs history (L23). All twelve rules have a test |
 | 9.7 | Feedback and improvement | Done up to the approval | Approval, release and measurement with real users |
 | 9.8 | SOP versions and governance | Partly | Approval by a person, so there is no version 1.0 and no tag yet |
-| 9.9 | Scenarios A to E | A, B, D and E done. C done with a simulated merge | One real merge by a person in Scenario C |
+| 9.9 | Scenarios A to E | A, B, D and E done. C done, on 25 December also with a real merge by me | |
 | 9.10 | KPIs, baselines, ten answers | Done from synthetic runs | Real users |
 | 10.2, 10.3 | 18 items, folder structure | Done, see the [submission map](../submission-map.md) | |
 | 10.4 | Tests | Done against fake servers. `npm run test:live` tests the connected services and is started by hand | A test against a Workspace tenant |
 | 11 | Demonstration | Prepared, with a page | Practice with a clock |
 | 12 | 15 clarifications | In the question log with defaults | Answers |
 
-Three kinds of work are left: what needs an account, what needs another person, and what I have to do myself, such as the merge, the push and the review of the expected results.
+Three kinds of work are left: what needs an account, what needs another person, and what I have to do myself, such as the push and the review of the expected results.

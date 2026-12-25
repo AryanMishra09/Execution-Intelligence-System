@@ -30,7 +30,7 @@ export const MODULES: Module[] = [
     ['partly', 'Approval by a named person and version 1.0. All SOPs and skills are drafts until then', 'sops/changelog.md'],
     ['open', 'Tags. The freeze tag comes at the end of Day 4, the version tags after the approval', 'limitations.md'], ['open', 'Protection of the main branch. Off by my decision, because this is a test repository', 'limitations.md']] },
   { section: '9.9', name: 'End-to-end scenarios', outcome: 'The parts work together', items: [
-    ['done', 'A: stand-up to closed task', '/demo'], ['done', 'B: missing answer', '/demo'], ['done', 'E: failure and recovery without duplicates', '/demo'], ['done', 'D: feedback to improvement', '/demo'], ['partly', 'C: document correction. The merge was simulated, because only a person may merge for real', '/demo']] },
+    ['done', 'A: stand-up to closed task', '/demo'], ['done', 'B: missing answer', '/demo'], ['done', 'E: failure and recovery without duplicates', '/demo'], ['done', 'D: feedback to improvement', '/demo'], ['done', 'C: document correction. In a live run, I merged the pull request myself', 'observability/execution-traces/scenario-c-live.md']] },
   { section: '9.10', name: 'KPIs and impact', outcome: 'Honest evidence', items: [
     ['done', '17 KPIs with formula, source, owner and target method', 'evaluation/baseline/kpi-definitions.md'], ['done', 'Baseline from the runs', 'evaluation/baseline/baseline.md'], ['done', 'Ten impact questions answered with evidence', 'evaluation/performance/evaluation-report.md'], ['partly', 'Figures from real people. All runs use scripted people', 'limitations.md']] },
 ];
