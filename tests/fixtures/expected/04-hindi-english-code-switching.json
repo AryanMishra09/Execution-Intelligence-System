@@ -2,7 +2,7 @@
   "meeting_id": "MTG-004",
   "transcript": "04-hindi-english-code-switching.txt",
   "transcript_type": "hindi_english_code_switching",
-  "label_status": "checked by AI reviewers on 2026-12-23 and 2026-12-24, awaiting human review",
+  "label_status": "checked by AI reviewers on 2026-12-23 and 2026-12-24, approved by Aryan Mishra on 2026-12-25",
   "decisions": [
     {
       "id": "MTG-004-D1",
@@ -157,6 +157,28 @@
           "timestamp": "00:02:19",
           "speaker": "Priya Nair",
           "quote": "Uske baad main sahi message dikha dungi."
+        }
+      ]
+    },
+    {
+      "id": "MTG-004-DEP3",
+      "description": "The decision about PDF files waits for the number of people who upload PDFs",
+      "affected": [
+        "Priya Nair"
+      ],
+      "needed_from": [
+        "Dev Bhatt"
+      ],
+      "citations": [
+        {
+          "timestamp": "00:01:52",
+          "speaker": "Priya Nair",
+          "quote": "पहले देखते हैं कि कितने लोग PDF upload करते हैं"
+        },
+        {
+          "timestamp": "00:02:03",
+          "speaker": "Dev Bhatt",
+          "quote": "Woh number main nikaal deta hoon, kal tak."
         }
       ]
     }

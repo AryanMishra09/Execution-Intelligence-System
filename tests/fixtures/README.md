@@ -21,7 +21,7 @@ Timestamps count from the start of the meeting.
 
 Each file in `expected/` lists the decisions, actions, dependencies, open questions, risks, follow-up meetings and document changes that a correct report should contain. Every item cites a timestamp, a speaker and an exact quote. Two more lists cover what the report must preserve and what it must not claim.
 
-The citations have been checked against the transcripts by script. Two AI reviewers checked the judgements, and the corrections are recorded for [the first](../../prompts/evaluation/review-1.0.0.md) and [the second check](../../docs/day2/03-review.md). They stay drafts until a person has reviewed them, and each file says so in `label_status`.
+The citations have been checked against the transcripts by script. Two AI reviewers checked the judgements, and the corrections are recorded for [the first](../../prompts/evaluation/review-1.0.0.md) and [the second check](../../docs/day2/03-review.md). I approved them on 25 December 2026, and each file says so in `label_status`.
 
 ## Other files
 

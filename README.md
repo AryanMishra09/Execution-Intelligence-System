@@ -74,7 +74,7 @@ The same stories run in the terminal with `docker compose run --rm app node src/
 |---|---|
 | Works with the real service | AI model (OpenAI), Fibery, GitHub, Google Calendar, Google Drive, MCP server |
 | Simulated | Google Chat and Google Meet. They need a Google Workspace account. The people in the scenarios answer from a script |
-| Waits for a person | Approval of the SOPs, skills and expected results, and the answers to my clarifying questions |
+| Waits for a person | Approval of the SOPs and skills, and the answers to my clarifying questions |
 
 Live Google Chat is a P0 item of the brief, so this gap matters. All gaps are listed in [limitations](limitations.md).
 

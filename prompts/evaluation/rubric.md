@@ -21,7 +21,7 @@ The eight transcripts in [`tests/fixtures/`](../../tests/fixtures/README.md) are
 
 ## Rules
 
-- The expected results are not changed to improve a score. If one is wrong, the correction and reason are recorded. I planned a review by a person before the first run. That did not happen. AI reviewers checked them afterwards, and the corrections are listed for [the first](review-1.0.0.md) and [the second check](../../docs/day2/03-review.md).
+- The expected results are not changed to improve a score. If one is wrong, the correction and reason are recorded. I planned a review by a person before the first run. That did not happen. AI reviewers checked them afterwards, and the corrections are listed for [the first](review-1.0.0.md) and [the second check](../../docs/day2/03-review.md). I approved the expected results on 25 December 2026, when the scores were already known.
 - The full table is reported, including failures. Averages do not hide a failed transcript.
 - When the prompt changes, all eight transcripts are run again and both versions are compared.
 - One test set can lead to a prompt that fits only these meetings. New transcripts are needed to check this.

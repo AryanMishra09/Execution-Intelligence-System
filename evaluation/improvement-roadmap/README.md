@@ -42,7 +42,7 @@ Each iteration has one question. The next one starts only when the measure says 
 
 | # | When | Question | Work | Measure | Continue if |
 |---|---|---|---|---|---|
-| 1 | Before the demonstration | Is the test set right? | I review the expected results. Decision about 1.3.0 | Changed items in the expected results | The scores are calculated on reviewed data |
+| 1 | Before the demonstration | Is the test set right? | I approved the expected results on 25 December. Decision about 1.3.0 | Changed items in the expected results | The scores are calculated on reviewed data |
 | 2 | Weeks 1 and 2 | Does it work with real tools? | Live Chat and Meet with a test team. Confirmation of tentative commitments (IMP-005) | KPI 1, 5 and 6 with real people | 95 of 100 transcripts are processed, and no message goes to a wrong person |
 | 3 | Weeks 3 and 4 | Do the drafts save work? | One team, real and authorised meetings, 10 new transcripts for the test set | Share of drafts that the lead confirms without a change. KPI 2, 3 and 16 | At least 7 of 10 drafts are confirmed unchanged |
 | 4 | Month 2 | Are the limits right? | Change the reminder limits from the data. Compare the model with Claude on the same set | KPI 7 and 12, and reminders that were not needed | Fewer than 1 of 10 reminders were not needed |

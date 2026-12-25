@@ -41,7 +41,7 @@ The order, times and commands are in the [demonstration script](demonstration.md
 
 | Item | State |
 |---|---|
-| Eight transcripts, their Google Meet records, expected results and six scenario files | Drafted. Two AI reviewers checked the expected results, and a person still has to review them |
+| Eight transcripts, their Google Meet records, expected results and six scenario files | Done. Two AI reviewers checked the expected results, and I approved them on 25 December 2026 |
 | Sample PRD, specification and SOP | Drafted |
 | Simulated connections | Built |
 | Live connections | Written and used live for the language model, GitHub, Fibery, Calendar and Drive |

@@ -225,7 +225,6 @@ Four AI agents compared every section of the brief with the repository again. Th
 
 ## Next
 
-1. Review of the expected results by me.
-2. A decision about prompt 1.3.0, best after a test on new transcripts.
-3. Chat and Meet, when Q1 is answered.
-4. A first practice of the demonstration with a clock.
+1. A decision about prompt 1.3.0, best after a test on new transcripts.
+2. Chat and Meet, when Q1 is answered.
+3. A first practice of the demonstration with a clock.
