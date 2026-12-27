@@ -49,7 +49,7 @@ All 17 events of the brief appear in the six scenario runs. Of my 48 additional 
 | 3, 4. Search the documents and find the outdated one | The report chooses from the document list by scope. The agent reads the file from GitHub | Built. A word search runs over the project documents, and its result is stored next to the choice of the report. The list is short, so the search has little to do |
 | 5, 6. Exact sections and a proposed revision | Sections 5.2 and 6, as a pull request | Built, used live |
 | 7. A reviewer checks | Only the document owner can answer | Built. The answer is scripted, or given in the terminal |
-| 8. Approved and merged | A person merges on GitHub | Built. The live runs so far stopped here, because nobody merged |
+| 8. Approved and merged | A person merges on GitHub | Built, used live once. I merged pull request 11 on 25 December 2026, see the [trace](../../observability/execution-traces/scenario-c-live.md) |
 | 9. Records and history | Decisions, tasks and the meeting are updated after GitHub shows the merge | Built, with live Fibery and Drive |
 
 ## Scenario D, step by step

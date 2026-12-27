@@ -1,17 +1,17 @@
 # Submission Map
 
-The 18 items in Section 10.2 of the brief, and where they are. SOPs, skills and prompts are drafts until a named person approves them.
+The 18 items in Section 10.2 of the brief, and where they are. I approved the SOPs and skills as their author on 25 December 2026. The approval by the interviewer is open (Q2).
 
 | No. | Item | Where | State |
 |---|---|---|---|
 | 1 | Research report | [Technology assessment](../research/technology-assessment/report.md), [decision records](../research/architecture-decisions/README.md) | Complete from documentation, with hands-on checks where I had access. 20 decision records. The 16 sources of the brief were checked again |
 | 2 | Architecture | [System architecture](../architecture/system-architecture/README.md), [integrations](../architecture/integrations/README.md) | Complete |
-| 3 | Communication SOP | [SOP](../sops/communication/communication-sop.md) | Complete draft: 16 interaction types, 8 meeting protocols |
-| 4 | Project Management SOP | [SOP](../sops/project-management/project-management-sop.md) | Complete draft |
-| 5 | Product Management SOP | [SOP](../sops/product-management/product-management-sop.md) | Complete draft, short: all 16 parts of the specification |
-| 6 | Meeting Intelligence SOP | [SOP](../sops/meeting-intelligence/meeting-intelligence-sop.md) | Complete draft |
-| 7 | Observability SOP | [SOP](../sops/observability/observability-sop.md), [metrics](../observability/metrics/latency-and-interventions.md) | Complete draft |
-| 8 | Feedback and CI/CD framework | [Feedback](../sops/feedback/feedback-sop.md), [continuous improvement](../sops/continuous-improvement/continuous-improvement-sop.md) | Complete drafts, short: all 16 parts of the specification. Two improvements tested. Scenario D shows the whole path |
+| 3 | Communication SOP | [SOP](../sops/communication/communication-sop.md) | Complete, approved by the author: 16 interaction types, 8 meeting protocols |
+| 4 | Project Management SOP | [SOP](../sops/project-management/project-management-sop.md) | Complete, approved by the author |
+| 5 | Product Management SOP | [SOP](../sops/product-management/product-management-sop.md) | Complete, approved by the author, short: all 16 parts of the specification |
+| 6 | Meeting Intelligence SOP | [SOP](../sops/meeting-intelligence/meeting-intelligence-sop.md) | Complete, approved by the author |
+| 7 | Observability SOP | [SOP](../sops/observability/observability-sop.md), [metrics](../observability/metrics/latency-and-interventions.md) | Complete, approved by the author |
+| 8 | Feedback and CI/CD framework | [Feedback](../sops/feedback/feedback-sop.md), [continuous improvement](../sops/continuous-improvement/continuous-improvement-sop.md) | Complete, approved by the author, short: all 16 parts of the specification. Two improvements tested. Scenario D shows the whole path |
 | 9 | Agent specifications | [Agents](../architecture/agent-orchestration/README.md), [governance](../sops/governance.md) | Complete. Six agents, with reasons for combining the nine |
 | 10 | Agent skills | [18 skills](../skills/README.md) | All 18 built |
 | 11 | Prompt library | [Prompts](../prompts/), [rubric and results](../prompts/evaluation/rubric.md), [live assistant](../prompts/evaluation/live-assistant-1.0.0.md) | 6 prompts in 14 versions, 5 evaluations of the report prompt |

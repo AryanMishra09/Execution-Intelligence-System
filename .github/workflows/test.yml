@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
+      # The test database is thrown away, so it does not have to wait for the slow disk of the runner.
+      - run: docker exec ${{ job.services.postgres.id }} psql -U eis -c "ALTER SYSTEM SET fsync = off" -c "SELECT pg_reload_conf()"
       - run: npm ci
       - run: npm run typecheck
       - run: npm test

@@ -1,6 +1,6 @@
 # Technology Assessment
 
-**Status:** version 0.4.0. **Facts checked:** 23 December 2026, from documentation. The sources of the brief were checked again on 24 December 2026. **Tested by me on 24 December 2026:** Fibery, GitHub, Google Calendar and Google Drive.
+**Status:** version 0.5.0. **Facts checked:** 23 December 2026, from documentation. Zulip, Rocket.Chat and Fibery as a chat tool were added on 27 December 2026. The sources of the brief were checked again on 24 December 2026. **Tested by me on 24 December 2026:** Fibery, GitHub, Google Calendar and Google Drive.
 
 ## Recommendation
 
@@ -18,19 +18,19 @@ Scores run from 0 to 5. They are my judgement from public documentation, not fro
 
 ## Communication platforms
 
-| Criterion | Weight | Google Chat | Slack | Mattermost | Huly |
-|---|---:|---:|---:|---:|---:|
-| Conversations and threads | 10 | 4 | 5 | 4 | 3 |
-| Bots and interactive agents | 15 | 4 | 5 | 4 | 2 |
-| API and webhooks | 15 | 5 | 5 | 4 | 2 |
-| MCP | 10 | 4 | 4 | 2 | 1 |
-| Meetings and calendar | 15 | 5 | 3 | 2 | 3 |
-| Task tracking | 5 | 2 | 2 | 3 | 4 |
-| Identity, roles and permissions | 10 | 5 | 4 | 4 | 3 |
-| Search of past conversations | 5 | 4 | 2 | 3 | 3 |
-| Event-based automation | 10 | 5 | 5 | 4 | 2 |
-| Self-hosting or free use | 5 | 1 | 3 | 5 | 5 |
-| **Weighted total (out of 5)** | **100** | **4.25** | **4.10** | **3.45** | **2.55** |
+| Criterion | Weight | Google Chat | Slack | Mattermost | Huly | Zulip | Rocket.Chat | Fibery as chat |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Conversations and threads | 10 | 4 | 5 | 4 | 3 | 5 | 4 | 1 |
+| Bots and interactive agents | 15 | 4 | 5 | 4 | 2 | 3 | 4 | 1 |
+| API and webhooks | 15 | 5 | 5 | 4 | 2 | 4 | 4 | 4 |
+| MCP | 10 | 4 | 4 | 2 | 1 | 3 | 2 | 5 |
+| Meetings and calendar | 15 | 5 | 3 | 2 | 3 | 2 | 3 | 2 |
+| Task tracking | 5 | 2 | 2 | 3 | 4 | 2 | 1 | 5 |
+| Identity, roles and permissions | 10 | 5 | 4 | 4 | 3 | 4 | 4 | 3 |
+| Search of past conversations | 5 | 4 | 2 | 3 | 3 | 3 | 3 | 2 |
+| Event-based automation | 10 | 5 | 5 | 4 | 2 | 4 | 4 | 4 |
+| Self-hosting or free use | 5 | 1 | 3 | 5 | 5 | 5 | 4 | 3 |
+| **Weighted total (out of 5)** | **100** | **4.25** | **4.10** | **3.45** | **2.55** | **3.45** | **3.45** | **2.85** |
 
 Google Chat and Slack are close. Without the meetings and calendar criterion, Slack leads with 4.29 against 4.12. So the choice depends on the team using Google Workspace, as the brief sets out.
 
@@ -40,20 +40,23 @@ Google Chat and Slack are close. Without the meetings and calendar criterion, Sl
 | Slack | The free plan has 90 days of history and up to 10 apps. An official MCP server exists; the pages read do not state its plan requirement. [Limits](https://slack.com/help/articles/27204752526611), [MCP](https://docs.slack.dev/ai/slack-mcp-server) |
 | Mattermost | Free self-hosted editions exist. MCP tools that change data need an Enterprise licence. [Editions](https://docs.mattermost.com/product-overview/editions-and-offerings), [MCP](https://docs.mattermost.com/agents/docs/mcp_integrations) |
 | Huly | Free plan with unlimited users, and self-hosting from 2 vCPU and 8 GB of memory. The pages read mention no MCP server. [Pricing](https://huly.io/pricing), [self-hosting](https://github.com/hcengineering/huly-selfhost) |
+| Zulip | Channels with topics. Bots can answer in the topic or write to one person; buttons for bots were not found. The free cloud plan searches the last 10,000 messages. The self-hosted version is open source. An MCP server is in Zulip's GitHub organisation and can post as a bot. Google Meet can be the call provider, and a script posts calendar reminders. [Plans](https://zulip.com/plans/), [bots](https://zulip.com/help/interactive-bots-api), [events](https://zulip.com/api/real-time-events), [MCP](https://github.com/zulip/zulipmcp), [calendar](https://zulip.com/integrations/google-calendar) |
+| Rocket.Chat | The free Starter plan is self-managed, for up to 50 users. Messages can contain buttons. Incoming and outgoing webhooks exist. The MCP server is an alpha version, off by default, and needs a licence with the AI add-on. The Google Calendar app is marked as premium. [Plans](https://docs.rocket.chat/v1/docs/our-plans), [buttons](https://docs.rocket.chat/docs/block-elements), [webhooks](https://docs.rocket.chat/docs/integrations), [MCP](https://docs.rocket.chat/docs/mcp-server), [calendar](https://docs.rocket.chat/docs/rocketchat-public-apps-guides-google-calendar) |
+| Fibery as chat | People comment on records. Channels and direct messages were not found. It can copy Slack threads and calendar events into its databases. The free plan has 10 users. [Pricing](https://fibery.com/pricing), [MCP](https://fibery.com/features/mcp-server) |
 
-**Not scored: Zulip, Rocket.Chat and Fibery as a chat tool.** This is my decision, to keep the comparison short. The brief names all three. Zulip is a reference for topic-based threads. Rocket.Chat overlaps with Mattermost as a self-hosted option. Fibery is scored below as a task platform. I did not check the facts of Zulip and Rocket.Chat, so I make no claim about them.
+**Zulip, Rocket.Chat and Fibery as a chat tool** were added later, with the same criteria and weights. They do not change the choice. Mattermost, Zulip and Rocket.Chat have the same total, so the scores do not rank them. Zulip is best for threads by topic, and Rocket.Chat has buttons in messages. Fibery gets points for its API, MCP and tasks, but I found no channels or direct messages in it, so it cannot be the chat tool alone.
 
 **The "B" Slack alternative:** I do not assume it is Berty, because the brief describes Berty as mainly a decentralised messaging project (Q18).
 
 ### Can each workflow be built?
 
-| Workflow | Google Chat | Slack | Mattermost | Huly |
-|---|---|---|---|---|
-| Bot replies in a thread | Yes | Yes | Yes | To be tested |
-| Reminder to one person | Yes | Yes | Yes | To be tested |
-| Accept or reject with a button | Yes, with cards | Yes | Yes | Not found in the pages read |
-| Check calendars and book | Yes, with Calendar | Needs Calendar as well | Needs Calendar as well | To be tested |
-| Agent writes through MCP | Yes, with a configured Chat app | Yes, for approved apps | Enterprise licence | Would need a custom server |
+| Workflow | Google Chat | Slack | Mattermost | Huly | Zulip | Rocket.Chat | Fibery as chat |
+|---|---|---|---|---|---|---|---|
+| Bot replies in a thread | Yes | Yes | Yes | To be tested | Yes, in the topic | To be tested | No chat found |
+| Reminder to one person | Yes | Yes | Yes | To be tested | Yes | To be tested | No chat found |
+| Accept or reject with a button | Yes, with cards | Yes | Yes | Not found in the pages read | Not found, a text reply works | Yes | Not in a message |
+| Check calendars and book | Yes, with Calendar | Needs Calendar as well | Needs Calendar as well | To be tested | Needs Calendar as well | Needs Calendar as well | Needs Calendar as well |
+| Agent writes through MCP | Yes, with a configured Chat app | Yes, for approved apps | Enterprise licence | Would need a custom server | Yes, as a bot | Alpha version, with a paid add-on | Yes, records only |
 
 What limits each platform, and what I would have to build. The hours are estimates and not measured.
 
@@ -63,6 +66,9 @@ What limits each platform, and what I would have to build. The hours are estimat
 | Slack | Free plan: 90 days of history, 10 apps | The bot, and Google Calendar as a second service | About 10 hours |
 | Mattermost | MCP tools that change data need an Enterprise licence | The bot, a calendar connection, and a server to run | About 14 hours |
 | Huly | None found for the free plan | Events and MCP. Both would need a custom server | More than 20 hours, with a high risk |
+| Zulip | Free cloud plan: search in the last 10,000 messages | The bot, answers by text instead of buttons, and a calendar connection | About 12 hours |
+| Rocket.Chat | The MCP server and the calendar app are not free | The bot, a calendar connection, and a server to run | About 14 hours |
+| Fibery as chat | It has no chat that I could find | A second product for the conversation | Not estimated, because it cannot do this job alone |
 
 ## Project management platforms
 
@@ -209,6 +215,6 @@ As an estimate, one transcript report with 6,000 input and 4,000 output tokens o
 
 ## Limits of this assessment
 
-- Google Chat, Google Meet, Slack, Mattermost, Huly, Zoho Projects, Claude, Gemini and Grok were not tested hands-on.
+- Google Chat, Google Meet, Slack, Mattermost, Huly, Zulip, Rocket.Chat, Zoho Projects, Claude, Gemini and Grok were not tested hands-on. Fibery was tested for tasks, not as a chat tool.
 - "Not found" means the pages I read do not mention it. It does not prove that the feature is missing.
 - Fibery request limits, and webhook access on its free plan, are not stated in the pages read.

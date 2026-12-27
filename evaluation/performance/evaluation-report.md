@@ -1,6 +1,6 @@
 # System Evaluation Report
 
-**Status:** version 0.6.0, 24 December 2026. All results come from synthetic runs with scripted people. They show how the system behaves, not how it affects a real team.
+**Status:** version 0.6.1, 27 December 2026. All results come from synthetic runs with scripted people. They show how the system behaves, not how it affects a real team.
 
 ## Summary
 
@@ -14,9 +14,11 @@
 | Suite | Tests | Passed | Failed | What it covers |
 |---|---:|---:|---:|---|
 | Unit | 37 | 37 | 0 | Working time, permissions, citations, mandatory fields, progress updates, feedback, redaction, rules of the live assistant, skill files |
-| Integration | 328 | 328 | 0 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, escalation levels, milestones, cancelled meetings, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
+| Integration | 329 | 329 | 0 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, escalation levels, milestones, cancelled meetings, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
 | End to end | 6 | 6 | 0 | All six scenarios from recorded model answers |
 | Scenario checks | 64 | 64 | 0 | Expected outcomes written in the scenario files |
+
+These are the results on my computer. On GitHub, five of the first 27 runs failed. Two on 24 December had a cause that is repaired. The three on 25 December are the first entry in the next table. Other runs of the same commits passed.
 
 **What the passing tests do not show.** Fake servers prove that the code handles limits, lost replies and wrong tokens. They do not prove that a real service accepts the calls. The language model, GitHub, Fibery, Calendar and Drive have run live. `npm run test:live` writes one test record to Fibery, Calendar and Drive, reads it back and deletes it. From GitHub it only reads a document, because a pull request can never be deleted. I start it by hand. I repeated it on 24 December after the repairs of Review 12, and all four services answered as expected. The steps after a real merge on GitHub ran live once, on 25 December, see the [trace](../../observability/execution-traces/scenario-c-live.md). The first live Fibery setup failed on a wrong field setting, which no test had covered.
 
@@ -24,6 +26,7 @@
 
 | Failure | Cause | Result |
 |---|---|---|
+| Three runs on GitHub failed on 25 December: Scenario D did not finish within 60 seconds on the demonstration page, and the tests after it failed too | Not proven. I could not repeat it on my computer, where the scenario takes two seconds. With slower writes to the disk it takes more than three times as long, so a slow disk at GitHub is likely | The test database at GitHub no longer waits for the disk. A slow run no longer makes the next test fail, and the message now shows where it stopped. Open until more runs have passed |
 | The duplicate test passed without its lock | The simulated service answered too fast for requests to overlap | A delay was added. The test now fails without the lock |
 | The proposal gave retry times from the start | The documentation step did not see the question in the meeting | Fixed on the third attempt. See [IMP-001](../improvement-roadmap/README.md) |
 | Prompt 1.2.0: two of eight reports not accepted | MTG-003 cited a time that was two seconds off, twice. The run then stopped before MTG-004 had an accepted report | Version rejected. One failed report no longer stops the evaluation |

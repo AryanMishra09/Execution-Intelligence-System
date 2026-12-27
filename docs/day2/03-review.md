@@ -366,7 +366,7 @@ The scores did not change, because dependencies are not scored.
 | 8.3 to 8.6 | Definitions, lifecycle, authority, entity chain | Done | |
 | 8.7, 8.8 | Autonomy levels, governance | Done. 25 actions with a level | Protection of `main` is off by my decision (D-27) |
 | 8.9 | Nine agents | Combined into six, with a reason for each | |
-| 9.1 | Technology research | Done from documentation, with the sources of the brief checked again | Hands-on checks of Chat, Meet, Gemini and Grok. Zulip and Rocket.Chat are not scored |
+| 9.1 | Technology research | Done from documentation, with the sources of the brief checked again | Hands-on checks of Chat, Meet, Gemini and Grok. Zulip and Rocket.Chat were scored on 27 December, from documentation |
 | 9.2 | Communication SOP and behaviour | Done | Escalation levels 2 and 3 were built afterwards, in Phase 17 |
 | 9.3 | Transcripts, reports, extraction, languages | Done | Live Meet. Scores by a person. The meaning in Hindi was not checked |
 | 9.4 | Project Management SOP and tasks | Done, live in Fibery | Milestones and test evidence were built afterwards, in Phase 17 |

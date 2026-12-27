@@ -10,7 +10,7 @@ docker compose up -d --build
 
 | Page | Use it for |
 |---|---|
-| Overview | The first two minutes: the problem, the answer, and who does what |
+| Overview | Who does what. Only if somebody asks for the background |
 | Scenarios | The live run |
 | Live meeting | Play one of 14 meetings and see when the assistant speaks |
 | Assignment check | Any question of the type "did you build this?" |
@@ -37,17 +37,21 @@ docker compose up -d --build
 2. Run `npm run clean:demo`, look at the list, then `npm run clean:demo -- --yes`. Every line must say "none left".
 3. Run `npm test`, then click "Check all connections". Note which services answer.
 4. Practise Scenario C once with GitHub ticked, including the merge. It goes into a copy of `main` (D-28). Then clean up again. Do not merge the pull request of a live Scenario A or B: it goes to `main`, and the next live run would find the PRD already corrected. If it happens, use "Revert" on the merged pull request in GitHub.
-5. Open tabs for Fibery, the test calendar on 4 January 2027, the Drive folder and the GitHub repository. Close `.env`.
+5. Run Scenario A once, simulated, with "Play", and leave the finished run open. The walkthrough starts there.
+6. Open tabs for Fibery, the test calendar on 4 January 2027, the Drive folder and the GitHub repository. Close `.env`.
 
 ## Walkthrough, 10 minutes
 
 | Minutes | Show | Main point |
 |---|---|---|
-| 2 | Overview page | The model reads, the code decides, people commit |
-| 3 | [Architecture](../architecture/system-architecture/README.md) | One service, one database, live or simulated connections |
+| 2 | The finished Scenario A: tab "Task board", then "Trace one task from the meeting to the result" | One decision, followed to accepted work. The model reads, the code decides, people commit |
+| 2 | [Architecture](../architecture/system-architecture/README.md) | One service, one database, live or simulated connections |
+| 1 | [Stack decisions](../research/architecture-decisions/README.md) | Google Chat narrowly before Slack, because the team uses Workspace. Fibery before Zoho, because of custom fields on the free plan. PostgreSQL from the start. Claude recommended, OpenAI in use |
 | 2 | Authority table and core terms on the same page | Each kind of information has one owner system. SOP, agent, skill and execution instance, each with an example |
 | 2 | Scenarios, the eight stages in the large card | Each lifecycle stage and its component |
 | 1 | [Decisions](day2/01-decisions.md) | One choice I would make differently |
+
+Do not explain the background of the assignment. Start with the result, the decisions and what is still missing.
 
 The table [Lifecycle](../architecture/system-architecture/README.md#lifecycle) names the component of each stage and its example in Scenario A. The page lights up the same stages.
 
@@ -86,7 +90,7 @@ If somebody asks "where is this enforced?", this table answers it.
 
 ## Questions, 10 minutes
 
-- [Question log](../question-log.md). No answers have arrived yet. The open question that shaped the design most is Q1, about the Workspace account: because of it, every connection has a live and a simulated version behind the same interface.
+- [Question log](../question-log.md). Eight questions were answered by the brief, nine are my decisions, and three are open and not needed. The one that shaped the design most is Q1, about the Workspace account. I had none, so every connection has a live and a simulated version behind the same interface.
 - One limitation: live Google Chat (L2).
 - The next step: measure how many drafts a real lead confirms without a change.
 

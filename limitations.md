@@ -1,6 +1,6 @@
 # Limitations
 
-Each entry gives the item affected, the reason, its impact and the next step. SOPs, skills and prompts are drafts until a named person approves them.
+Each entry gives the item affected, the reason, its impact and the next step. I approved the SOPs and skills as their author on 25 December 2026. They stay drafts until the interviewer approves them.
 
 ## Access and live connections
 
@@ -13,7 +13,7 @@ Each entry gives the item affected, the reason, its impact and the next step. SO
 | L5 | Branch protection on GitHub | This is a test repository, and I decided to leave `main` unprotected | The code has no merge operation, but the token itself could write to `main` | Protect `main` in any repository that a team uses |
 | L6 | Merge in a live run of Scenario C | Only a person may merge | Done once, on 25 December 2026: I merged pull request 11, and the steps after it ran, see the [trace](observability/execution-traces/scenario-c-live.md). The merge goes into a copy of `main`, and the review by the document owner was simulated | Repeat it with a real document owner |
 | L7 | Language model | No Claude key is available | An OpenAI model is used. Its scores say nothing about Claude | Record and score again if a key arrives (Q19) |
-| L8 | Continuous integration | It runs on every push since 24 December 2026, but nothing enforces it | A pull request with a red check could still be merged | Require the check when `main` is protected (L5) |
+| L8 | Continuous integration | It runs on every push since 24 December 2026, but nothing enforces it. Three runs on 25 December failed because Scenario D did not finish within 60 seconds on the demonstration page. The cause is not proven | A pull request with a red check could still be merged, and a red check does not always mean a defect | Watch the next runs after the change of 27 December, see the [evaluation report](evaluation/performance/evaluation-report.md#failures-on-the-way). Require the check when `main` is protected (L5) |
 
 ## Quality of the evidence
 
@@ -58,13 +58,15 @@ Each entry gives the item affected, the reason, its impact and the next step. SO
 | L40 | Changes in Drive by other people | The service sees only files that it created | A change in another Drive document is not noticed. Changes of the project documents on GitHub are | Decide on the access with a tenant (Q1) |
 | L41 | Older versions of SOPs and skills | They were replaced before the first commit | Only the reason is in the change log. The text exists from the first commit on. Prompts keep every version | None |
 | L42 | Webinar questions and severity | Both follow word rules | Questions in different words stay apart. A severity in unusual words is asked for once more | Test with real meetings |
-| L43 | Products that I only read about | No account for Slack, Mattermost, Huly, Zoho, Claude Meetings, Duet, Gemini and Grok | The assessment of these products rests on documents and press. Zulip and Rocket.Chat are named in the brief and were not assessed | Try the two favourites before a purchase |
+| L43 | Products that I only read about | No account for Slack, Mattermost, Huly, Zulip, Rocket.Chat, Zoho, Claude Meetings, Duet, Gemini and Grok | The assessment of these products rests on documents and press. Zulip and Rocket.Chat were added on 27 December 2026 | Try the two favourites before a purchase |
 | L44 | Time zones | All eight people work in IST | Times are shown in IST only | Store a time zone for each person |
 | L45 | Topic added to a booked meeting | The connection to the calendar can create and cancel events, and cannot change them | The people read about the added topic in a message, and the calendar entry stays as it was | Add a change of the event |
 | L46 | Cancelling an assigned task | There is no request for it in the chat. If somebody closes an open task in Fibery without submitted work, the service sets it back | A task that is no longer needed has to be submitted and accepted, or stays open | Add a cancellation with the approval of the lead |
 | L47 | Questions in chat | A message with a question mark and at least four words counts as a question, if it is not a useful update | "Which date do you want" without the sign is missed. When the lead answers a question, any question mark counts, and phrases such as "let me check" are recognised from a list. A phrase outside the list closes the question too early | Let the model decide, tested on real replies |
 | L48 | Pull requests for SOP, skill and prompt versions | The versions so far were committed directly | The rule of the governance model was not followed for them. The change log gives the reasons | Use the pull request form from the first final approval on |
 | L49 | Repeating a failed request with another date | A message that was already delivered cannot be changed | If a proposal failed half-way and the person then asks for another date, those who had read the first message keep the old time in their chat | Edit the message, once Chat is live |
+| L50 | Email | The brief names it in the communication layer. Chat came first, and no scenario needs email | An agreement made by email is not seen, and nobody gets a reminder by email | Decide after live Chat whether the team needs it |
+| L51 | Link from tasks to goals | A task states its intended outcome. The goals in the PRD are plain text, and no task refers to one of them | The dashboard cannot show progress for each goal, or work that serves no goal | Give each goal an ID and ask for it when a task is assigned |
 
 ## Simulated steps in the demonstration
 

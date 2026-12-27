@@ -1,6 +1,6 @@
 # System Architecture
 
-**Status:** version 0.4.0, built. Meet and Chat are simulated. The language model, GitHub, Fibery, Calendar and Drive have run live. The diagram shows Claude, the target model. OpenAI is used today ([D-12](../../docs/day2/01-decisions.md)).
+**Status:** version 0.4.1, built. Meet and Chat are simulated. The language model, GitHub, Fibery, Calendar and Drive have run live. OpenAI is the model today, and Claude is the target ([D-12](../../docs/day2/01-decisions.md)). The numbers in the diagram are the six layers of Section 8.1 of the brief.
 
 ## Overview
 
@@ -9,12 +9,16 @@ flowchart TB
   subgraph L1["1. Communication and interaction"]
     Meet[Google Meet]
     Chat[Google Chat]
+    Mail[Email: not built, L50]
   end
   subgraph SVC["Docker Compose: one TypeScript service and one database"]
     Hook[Webhook endpoint]
     Worker[Worker and job table]
-    Orch[Orchestration and permission checks]
-    subgraph L2["2 and 4. Intelligence, agents and skills"]
+    subgraph L2["2. Intelligence and context"]
+      CTX[Transcript report, decision extraction, reply sorting, document search]
+    end
+    subgraph L4["4. Agents, with 18 skills"]
+      Orch[Orchestration and permission checks]
       MI[Meeting Intelligence]
       COM[Communication]
       PM[Project Management]
@@ -25,7 +29,10 @@ flowchart TB
     DB[(PostgreSQL: entities, events, audit log)]
   end
   subgraph L3["3. SOPs"]
-    SOP[Rules, thresholds and autonomy levels]
+    S1[Communication SOP]
+    S2[Project Management SOP]
+    S3[Product Management SOP]
+    S4[Continuous Improvement SOP]
   end
   subgraph L5["5. Sources of truth"]
     Fib[Fibery: tasks]
@@ -33,17 +40,17 @@ flowchart TB
     Drive[Drive: working documents]
     Cal[Calendar: commitments]
   end
-  Claude[Claude API]
+  Model[AI model: OpenAI today, Claude is the target]
   Human[Named approver]
-  subgraph L6["6. Governance and learning"]
-    Dash[Chronology, KPIs and dashboard]
+  subgraph L6["6. Observability, governance and learning"]
+    Dash[Chronology, delays, KPIs, feedback and dashboard]
   end
   Meet --> Hook
   Chat <--> Hook
   Hook --> Worker --> Orch
-  SOP --> Orch
+  L3 -- rules, limits and autonomy levels --> Orch
   Orch --> MI & COM & PM & DOC & OBS
-  MI --> Claude
+  MI & COM & DOC --> CTX --> Model
   MI & COM & PM & DOC & OBS --> Conn[Connections with one permission check]
   Conn --> Fib & GH & Drive & Cal & Chat
   Client[MCP client] --> MCP --> Orch
@@ -53,6 +60,8 @@ flowchart TB
   DB --> OBS
   DB --> Dash
 ```
+
+The four SOPs in the diagram are the four areas of the brief. The rules for [meetings](../../sops/meeting-intelligence/meeting-intelligence-sop.md), [observability](../../sops/observability/observability-sop.md), [feedback](../../sops/feedback/feedback-sop.md), [agents and skills](../../sops/agent-skill-engineering/agent-skill-engineering-sop.md) and [governance](../../sops/governance.md) have documents of their own.
 
 The agents call the connections directly in code. The MCP server offers the same functions to outside clients, behind the same permission check. See [D-20](../../docs/day2/01-decisions.md).
 
@@ -136,4 +145,5 @@ I would connect Observability first. It only sends, it has a schema, and nothing
 ## Known gaps
 
 - The live meeting assistant is built and was tested with simulated captions only. It has not listened to a real meeting.
+- Email is part of layer 1 in the brief. It is not built, see L50 in the [limitations](../../limitations.md).
 - The Learn stage works for the report prompt only. Changes to other prompts, skills and SOPs are tested by hand.

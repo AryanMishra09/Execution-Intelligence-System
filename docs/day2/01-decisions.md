@@ -494,3 +494,13 @@ The format follows the [Day 1 decisions](../day1/01-decisions.md).
 - **Product trade-off:** in a rare case, people hear about a change that the lead started themselves.
 - **Cost to change:** one number.
 - **In one line:** protection needs an end date.
+
+## D-60: Continue with simulated Chat and Meet, and with OpenAI
+
+- **Choice:** on 27 December 2026 I decided to finish the work with Google Chat and Meet simulated, and with the OpenAI model.
+- **Alternative:** wait for a Workspace account and a Claude key.
+- **Reason:** waiting would not improve the parts that already work. Both sit behind an interface, so they can be connected later.
+- **Technical trade-off:** the real sign-in, limits and errors of Chat and Meet stay untested. The scores say nothing about Claude.
+- **Product trade-off:** two points of the brief are not met, live Chat and Claude as the main model. The interviewer has not agreed to this change yet.
+- **Cost to change:** one new connection for each. The test set has to run again with Claude.
+- **In one line:** show clearly what is simulated, and do not wait.

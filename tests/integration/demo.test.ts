@@ -20,8 +20,7 @@ beforeAll(async () => {
   url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 });
 afterAll(async () => {
-  await click({ do: 'stop' });
-  await click({ do: 'new' });
+  await fresh();
   server.closeAllConnections(); server.close();
   for (const schema of made) { const db = new Db(testConfig().databaseUrl, schema); await db.drop(); await db.close(); }
   await dispose(ctx);
@@ -29,7 +28,9 @@ afterAll(async () => {
 const click = (body: unknown, headers: Record<string, string> = { 'x-demo': '1' }) => fetch(`${url}/demo/do`, { method: 'POST', body: JSON.stringify(body), headers });
 async function view(): Promise<string> { const html = await (await fetch(`${url}/demo/view`)).text(); for (const [, s] of html.matchAll(/\/runs\/(run_\w+)\//g)) made.add(s!); return html; }
 /** Scenario D needs up to 18 seconds on the computers of GitHub, so the limit is far above that. */
-async function until(what: (html: string) => boolean): Promise<string> { for (const since = Date.now(); Date.now() - since < 60_000;) { const html = await view(); if (what(html)) return html; await new Promise((r) => setTimeout(r, 25)); } throw new Error('This never appeared'); }
+async function until(what: (html: string) => boolean): Promise<string> { let html = ''; for (const since = Date.now(); Date.now() - since < 60_000;) { html = await view(); if (what(html)) return html; await new Promise((r) => setTimeout(r, 25)); } throw new Error(`This never appeared. The page showed: ${html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 1500)}`); }
+/** Ends a run that an earlier test left behind, so one failure does not cause the next. */
+const fresh = async () => { await click({ do: 'stop' }); await click({ do: 'new' }); };
 const ready = (html: string) => /data-do="step">/.test(html);
 const ended = (html: string) => html.includes('data-do="new"');
 const start = (scenario: string, more: object = {}) => click({ do: 'start', scenario, live: [], ask: false, auto: false, seconds: 0, ...more });
@@ -52,7 +53,7 @@ test('another website cannot start a run, and a wrong click is refused', async (
   expect((await click({ do: 'extra', kind: 'merge' })).status).toBe(422);
 });
 test.each(SCENARIOS)('scenario %s completes every step of its story', async (name) => {
-  await click({ do: 'new' });
+  await fresh();
   expect((await start(name, { auto: true })).status).toBe(200);
   const html = await until(ended);
   const [, passed, all] = html.match(/<h2>(\d+) of (\d+) checks passed/)!;
@@ -60,7 +61,7 @@ test.each(SCENARIOS)('scenario %s completes every step of its story', async (nam
   expect(html.match(/<li class="done/g)).toHaveLength(STORY[name]!.steps.length);
 }, 90_000);
 test('one click is one step, a no stops the run, and the proofs work', async () => {
-  await click({ do: 'new' });
+  await fresh();
   await start('c', { ask: true });
   let html = await until(ready);
   expect(html).toContain('The run is ready');
@@ -71,7 +72,7 @@ test('one click is one step, a no stops the run, and the proofs work', async () 
   expect(html).not.toContain('The task has an owner');
   await click({ do: 'reply', yes: false });
   expect(await until(ended)).toContain('You said no, so the system stopped here');
-  await click({ do: 'new' });
+  await fresh();
   await start('a', { auto: true });
   await until(ended);
   for (const kind of ['merge', 'unknown', 'again', 'consent', 'mcp']) expect((await click({ do: 'extra', kind })).status, kind).toBe(200);
@@ -83,7 +84,7 @@ test('one click is one step, a no stops the run, and the proofs work', async () 
   expect(html.match(/<h3><span class="state good"/g)).toHaveLength(5);
 }, 90_000);
 test('every click shows something new', async () => {
-  await click({ do: 'new' });
+  await fresh();
   await start('a');
   const events = async (html: string) => { const schema = html.match(/\/runs\/(run_\w+)\//)?.[1]; if (!schema) return 0; const db = new Db(testConfig().databaseUrl, schema); const [r] = await db.q('SELECT count(*)::int AS n FROM execution_event'); await db.close(); return r!.n; };
   let html = await until(ready), before = await events(html), clicks = 0;
@@ -98,7 +99,7 @@ test('every click shows something new', async () => {
   expect(clicks).toBeLessThan(32);
 }, 90_000);
 test('a stop ends the run at once', async () => {
-  await click({ do: 'new' });
+  await fresh();
   await start('b');
   await until(ready);
   await click({ do: 'stop' });
@@ -120,7 +121,7 @@ test('every proof named on the assignment page exists', async () => {
   for (const path of new Set([...all.map(([, , w]) => w), ...SHOW.map(([, , , w]) => w)].filter((w) => w.startsWith('/')))) expect((await fetch(url + path)).status, path).toBe(200);
 });
 test('a person sees what the model found before they confirm it, and can read the report', async () => {
-  await click({ do: 'new' });
+  await fresh();
   await start('a', { ask: true });
   let html = '';
   for (let i = 0; i < 12; i++) {

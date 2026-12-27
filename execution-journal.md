@@ -154,3 +154,17 @@ All records of 23 and 24 December are in the folder `docs/day2`, because I moved
 9. **What I would improve next:** live Google Chat and Meet, and scores by a person.
 
 **AI assistance:** Claude Code wrote the code, tests and documents under my direction. Two AI agents did the reviews.
+
+## After Day 3: 27 December 2026
+
+1. **What I understood from the assignment:** the six layers of Section 8.1 must be visible in the diagram, not only present in the code.
+2. **What I researched:** the brief once more against the deliverables, the technology table and the layers, the failed runs on GitHub, and Zulip, Rocket.Chat and Fibery as chat tools.
+3. **What assumptions I made:** a slow disk is the likely reason for the failed runs. This is not proven.
+4. **What decisions I took:** I continue with simulated Chat and Meet and with OpenAI (D-60). I closed the questions that the brief answers or that are mine to decide. Email and the link from tasks to goals are recorded as limitations (L50, L51) and not built.
+5. **Why I took those decisions:** no scenario needs them, and live Chat and Meet are more important.
+6. **What I implemented:** three more platforms in the communication comparison, a diagram with the six layers, a test database at GitHub that does not wait for the disk, tests that no longer fail because of an earlier one, a target method for each KPI, and links from each message figure to its events.
+7. **What did not work:** I could not repeat the failure of Scenario D on my computer.
+8. **What I changed:** the evaluation report now names the failed runs, an outdated line about Scenario C is corrected, and the demonstration starts with a result.
+9. **What I would improve next:** live Google Chat and Meet, and protection of `main`.
+
+**AI assistance:** Claude Code checked the work against the brief and wrote these changes under my direction.

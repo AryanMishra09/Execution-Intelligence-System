@@ -109,6 +109,17 @@ describe('figures', () => {
     await accepted();
     expect((await agentCost(ctx)).peopleAsked).toBe(await count(ctx, `communication_event WHERE expected_outcome <> 'None'`));
   });
+  test('the figure of each person opens their messages, and every message opens its events', async () => {
+    await accepted();
+    const show = async (query: Record<string, string>) => String(await dashboardPage(ctx, 'communication', new URLSearchParams(query)));
+    const rows = (html: string) => html.split('id="all"')[1]!.match(/<tr><td.*?<\/tr>/gs)!;
+    const all = await show({}), one = await show({ person: OWNER });
+    expect(all).toContain(`/communication?person=${OWNER}#all`);
+    expect(rows(all)).toHaveLength(await count(ctx, 'communication_event'));
+    expect(rows(one)).toHaveLength(await count(ctx, `communication_event WHERE responder_id = '${OWNER}'`));
+    expect(rows(one).length).toBeLessThan(rows(all).length);
+    for (const row of rows(all)) expect(row).toMatch(/\/events\?(task|meeting)=\w/);
+  });
   test('a refused merge is in the events of its meeting, and the audit log opens from the figures', async () => {
     await accepted();
     const [change] = await ctx.db.q('SELECT pull_request_url AS ref FROM document_change WHERE pull_request_url IS NOT NULL');
