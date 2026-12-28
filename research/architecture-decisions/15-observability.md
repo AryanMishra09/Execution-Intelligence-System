@@ -16,4 +16,4 @@
 
 **Verified on:** 24 December 2026, in use. The running service writes JSON lines. Basis: Brief, Section 7.2
 
-**Open question:** Q12, Q13
+**Open question:** None. Q12 and Q13 are decided

@@ -1,6 +1,6 @@
 # Latency, Anomalies and Interventions
 
-**Status:** version 0.8.0. All ten kinds of latency are measured for each task or meeting. The limits are proposals until Q12 is answered. They count working hours, 10:00 to 19:00 IST. The service reads them from [thresholds.json](thresholds.json).
+**Status:** version 0.9.0. All ten kinds of latency are measured for each task or meeting. The limits are my decision (Q12), and real data will show if they are right. They count working hours, 10:00 to 19:00 IST, without weekends and public holidays. The service reads them from [thresholds.json](thresholds.json).
 
 ## Latency metrics
 
@@ -39,6 +39,8 @@ The kind of message and the context change a limit:
 | 1 | Technical Lead | Half the limit, at least 15 min | 45 min |
 | 2 | Product Manager | One full limit, at least 15 min | 75 min |
 | 3 | Product Manager and Architect | Not at all, for an incident or a payment risk. For a privacy risk, until the lead or the Product Manager agrees | 30 min |
+
+A reminder names the earlier of two times: its own response limit, or the moment when the next level is told. So nobody is escalated before the time that they were given.
 
 An assignment of more than five working days needs milestones. This limit is in the same file.
 

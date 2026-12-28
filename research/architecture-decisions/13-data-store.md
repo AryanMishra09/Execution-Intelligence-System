@@ -19,4 +19,4 @@
 
 **Verified on:** 24 December 2026, in use with PostgreSQL 18 in Docker. Brief, Sections 7.2 and 7.5
 
-**Open question:** Q17
+**Open question:** None. Q17 is decided

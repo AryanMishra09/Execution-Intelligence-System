@@ -17,4 +17,4 @@
 
 **Verified on:** 23 December 2026 from documentation. 24 December 2026 in use: the service offers 18 tools, and a client test calls them. [Source](https://github.com/modelcontextprotocol/typescript-sdk)
 
-**Open question:** Q11
+**Open question:** None. Q11 is decided

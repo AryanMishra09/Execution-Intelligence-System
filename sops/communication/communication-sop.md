@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-COM-001, 0.6.2 |
-| Status | Draft. Approved by the author, Aryan Mishra, on 25 December 2026. Final approval by the interviewer is open (Q2) |
+| ID and version | SOP-COM-001, 0.7.0 |
+| Status | Draft. The author, Aryan Mishra, approved version 0.6.2 on 25 December 2026. The changes since then are not approved yet. Final approval by the interviewer is open (Q2) |
 | Owner | Product Manager |
 
 ## Specification
@@ -79,7 +79,7 @@ Validation asks "does it meet the criteria?". Verification asks "does it work?".
 | Creates a task or dependency | Task |
 | Next action | Karan |
 | Complete when | Karan acknowledges ownership |
-| If there is no response | Reminder at 30 minutes, then Rohan |
+| If there is no response | Reminder at 30 minutes, which names the time of the next step. Rohan is told at 45 minutes |
 
 ## Handoffs
 
@@ -178,12 +178,33 @@ After the meeting, the organiser gets one message with the points that are still
 A pending decision goes to its decision-maker first. Limits count working time only, also in an incident. The message at level 3 is sent in the moment the problem is known.
 
 - The levels, their roles and their waiting times are in [thresholds.json](../../observability/metrics/thresholds.json).
+- A reminder never names a later time than the next level. If the lead is told at 16:28, the reminder says 16:28.
 - Before each level, the system looks again. If the matter is settled, nobody else is told.
 - Level 3 applies to tasks with the context incident, payment risk or privacy risk. It is used when somebody reports a blocker, and when the limit for an acceptance, a handoff, a blocker, a review or the due date passes. Level 1 still follows, and level 2 is left out.
 - **Private data:** more people hear about a privacy risk only after somebody agreed. The Technical Lead is asked at once, or the Product Manager if the lead is the person concerned. The question does not name the content. Only the person who was asked can decide, only that person is reminded, and a no is respected. Incidents and payment risks do not wait, because a delay costs more than one message too many.
 - For late work, the lead is told together with the owner. The Product Manager follows one response limit later.
 - Nobody is told about their own delay as if it were somebody else's. If the Technical Lead is late, the next message goes to the Product Manager.
 - A question, a request for advice, a verification, a knowledge transfer and the review of a document change have no job of their own. The hourly check sends one reminder when the answer is late. Then it tells the Technical Lead, and later the Product Manager. A question about private data stops at the Technical Lead.
+
+## When somebody is away
+
+A limit is fair only if the person can answer. So an absence is handled before the clock starts, and not after a reminder.
+
+| Situation | Rule |
+|---|---|
+| Public holiday | It is no working day. No limit runs, and no meeting is proposed |
+| Planned absence | The person names a deputy and the dates before leaving. New requests go to the deputy, and the reminder does too |
+| Unplanned absence | The first missed limit reaches the lead, as always. The lead marks the person as away and names who takes over |
+| The Technical Lead is away | The deputy confirms tasks, answers questions and receives level 1. My proposal is the Architect |
+| The Product Manager is away | The Technical Lead may decide about dates and priority. A change of scope or of an approved document waits, unless the Product Manager named a deputy for it in writing |
+| A reviewer is away | The lead names another reviewer, who is never the owner of the work |
+| A required participant is away | The meeting waits, or the organiser says that this person is not needed. The system never decides this |
+| The deputy is also the owner or the late person | The request goes one level higher. Nobody decides about their own work or their own delay |
+| The person comes back | They get one list of what the deputy decided, and what is still open. A decision of the deputy stays valid |
+
+An absence is recorded with its dates only. The reason is private and is not asked for.
+
+An incident does not wait for a deputy: level 3 goes to the Product Manager and the Architect together, so one absence does not stop it. If both are away, the Technical Lead decides.
 
 ## Answers to questions
 
@@ -230,6 +251,9 @@ A pending decision goes to its decision-maker first. Limits count working time o
 | One meeting for the same discussion, and a time suggested by a participant | Built |
 | Written answers to questions, and meetings that a person asks for | Built and tested. No scenario shows them |
 | Escalation levels 0 to 3 | Built for late answers, handoffs, blockers, reviews and late work |
+| A reminder names the time of the next level | Built, for acceptance, handoff, blocker, review and unanswered questions |
+| Public holidays | Built. The dates are in the team file |
+| Planned and unplanned absence, deputies | Written only. Today, the lead changes the owner by hand (L52) |
 | Commitment confirmation | Written only. The lead sees tentative actions in the summary |
 | Cancelling and moving a booked meeting | Built. Tested with the simulated calendar. The live call has only been tested against prepared answers |
 

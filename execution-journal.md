@@ -168,3 +168,17 @@ All records of 23 and 24 December are in the folder `docs/day2`, because I moved
 9. **What I would improve next:** live Google Chat and Meet, and protection of `main`.
 
 **AI assistance:** Claude Code checked the work against the brief and wrote these changes under my direction.
+
+## Day 4: 28 December 2026
+
+1. **What I understood from the assignment:** a rule can be right in each document and wrong between two of them. The interviewer reads them side by side.
+2. **What I researched:** the SOPs, the traces and the decisions once more, from the view of an interviewer who judges the thinking and not the code.
+3. **What assumptions I made:** the Architect can stand in for the Technical Lead. A public holiday is no working day.
+4. **What decisions I took:** D-61 to D-63 in the [Day 2 decisions](docs/day2/01-decisions.md). D-62 and D-63 are proposals.
+5. **Why I took those decisions:** a reminder must not promise time that the person does not have, and one person on leave must not stop the team.
+6. **What I implemented:** the time in reminders, public holidays, the median next to each mean, rules for absence and for consent that is taken back, one main measure, and a [summary on one page](docs/summary.md).
+7. **What did not work:** the reminder in Scenario B gave Karan until 17:13, and the lead would have been told at 16:28. No test had compared the two times, and the scripted answer came four minutes before it would have shown.
+8. **What I changed:** the order of cutting, old question numbers and the place of the approval now say the same everywhere. The rubric says that the result of prompt 1.3.0 depends on a gap in the expected results.
+9. **What I would improve next:** deputies in the code (L52), consent that is taken back (L53), and new transcripts for the prompt.
+
+**AI assistance:** Claude Code reviewed the work in the role of the interviewer, found these points and made the changes at my request.

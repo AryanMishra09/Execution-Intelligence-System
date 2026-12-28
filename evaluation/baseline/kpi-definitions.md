@@ -1,6 +1,19 @@
 # KPI Definitions
 
-**Status:** draft, version 0.3.0. The first [baseline](baseline.md) comes from synthetic runs, so it describes the system's behaviour and not business results.
+**Status:** draft, version 0.4.0. The first [baseline](baseline.md) comes from synthetic runs, so it describes the system's behaviour and not business results.
+
+## The one measure that decides
+
+**Share of drafts that the lead confirms without a change** = drafts assigned as written ÷ drafts that the lead decided about.
+
+- **Why this one:** the system is worth having only if it takes work away from people. A draft that needs a correction, or is not needed, moves work to the lead.
+- **What it covers:** a wrong decision, owner, date or scope all show here, so it also reflects KPI 2, 3 and 8.
+- **What it can hide:** a lead who confirms without reading. So it is read together with KPI 13, and with tasks whose scope or owner changes after the assignment.
+- **State:** not measured yet. Scripted people would confirm what the script says. The [roadmap](../improvement-roadmap/README.md#iteration-plan) measures it in weeks 3 and 4, and proposes at least 7 of 10. If it stays below, I would stop adding functions.
+
+The 17 KPIs of the brief below explain why this figure moves.
+
+## The KPIs of the brief
 
 **Targets:** none are set, because a target from scripted people would mean nothing. The general method for a real team:
 
@@ -32,15 +45,17 @@ The last two columns of the table apply this method to each KPI. They are my pro
 | 17 | Improvement effectiveness | Share of released versions that got fewer confirmed complaints for each report than the version before. A version is judged after at least five reports made with it, or when it is taken back | Feedback and events | Each improvement | Product Manager | No target before five versions were judged. Then more than half should help | KPI 2 and 3 |
 | Extra | Approval latency | Mean of decided − requested. Steps that are approved in the moment they are requested do not count | Approvals | Weekly | Product Manager | Median of two weeks for each priority. The first target is that nine of ten approvals stay within their limit | Approvals that are later reversed |
 
-The F1 score combines precision and recall in one number. Averages are reported with the number of cases and the highest value, because a small set can hide one long delay. KPIs with no cases are reported as "no data", not as zero.
+The F1 score combines precision and recall in one number. **Mean and median:** the brief asks for averages, so the value of a latency KPI is the mean. The baseline also gives the number of cases, the median and the longest case. Targets use the median, because one very long wait moves the mean and not the median. The longest case is always shown, so that the median cannot hide it. KPIs with no cases are reported as "no data", not as zero.
 
 ## Cost of the agents
 
-The brief asks whether the agents create more work than they save. Four counts from each run will support the answer:
+The brief asks whether the agents create more work than they save. Four counts support the answer:
 
-- Corrections made by a person to a report, task or proposal
-- Approvals requested, and how many were rejected
-- Reminders that were not needed
-- Failures that needed a person
+| Count | In the baseline today |
+|---|---|
+| Corrections made by a person | Partly. Only corrected owners are counted |
+| Approvals requested, and how many were rejected | Yes |
+| Reminders that were not needed | No. Only the reminders sent are counted. Whether one was needed is known only to the person who got it, so a real team has to say so. The roadmap plans this for month 2 |
+| Failures that needed a person | Yes |
 
 The answer is in the [evaluation report](../performance/evaluation-report.md).

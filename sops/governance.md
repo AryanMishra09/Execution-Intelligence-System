@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.6.2 |
-| Status | Draft. Approved by the author, Aryan Mishra, on 25 December 2026. Final approval by the interviewer is open (Q2) |
+| Version | 0.7.0 |
+| Status | Draft. The author, Aryan Mishra, approved version 0.6.2 on 25 December 2026. The changes since then are not approved yet. Final approval by the interviewer is open (Q2) |
 | Approver | The interviewer, to be confirmed (Q2) |
 
 ## Autonomy levels
@@ -47,8 +47,8 @@ If an action is not in this table, it is refused and logged.
 
 | Topic | Position | How it is enforced today | State |
 |---|---|---|---|
-| Recording consent | A meeting without recorded consent is not processed | Check before a transcript is stored | Built |
-| Confidential discussions | Access is limited to participants and the document owner | A meeting with the line `Confidential: yes` leaves no copy of its words: not in Drive, not in a pull request or a calendar entry, and neither the dashboard nor MCP shows them. The titles of its tasks are normal records, and the database and the log keep its words. The dashboard opens only on the computer that runs the service and has no user accounts | Built. Separate access for each reader needs accounts (Q17) |
+| Recording consent | A meeting without recorded consent is not processed | Check before a transcript is stored. The rules for consent that is taken back later are in the [Meeting Intelligence SOP](meeting-intelligence/meeting-intelligence-sop.md#if-somebody-withdraws-consent) | Built. Withdrawal is written only (L53) |
+| Confidential discussions | Access is limited to participants and the document owner | A meeting with the line `Confidential: yes` leaves no copy of its words: not in Drive, not in a pull request or a calendar entry, and neither the dashboard nor MCP shows them. The titles of its tasks are normal records, and the database and the log keep its words. The dashboard opens only on the computer that runs the service and has no user accounts | Built. Separate access for each reader needs accounts (L15) |
 | Private conversations | Content is never posted to a shared space | All messages go to one person. The transcript of a one-to-one is not read, stored or sent to the model. In a live one-to-one, the content is not noted. The private flag for chats in the database is not used yet | Built for meetings |
 | Data retention | Transcripts 90 days, events one year, decisions for the life of the project (Q17) | A daily job proposes the deletion of old transcripts and old events, and the Product Manager approves. Short quotes stay in reports and decisions. Events of open tasks and of the meetings they came from stay. The audit log is never changed | Built |
 | Role-based access | Each role approves only what it may | Fixed checks: the lead confirms, the owner accepts, the reviewer validates, the Product Manager decides about scope. An approval can be decided only for the action it was asked for | Built for these steps |
@@ -79,17 +79,21 @@ Knowledge changes its state by these events, and never by an agent alone:
 ```mermaid
 flowchart TD
   I[Problem, feedback or research] --> P[Proposal with reason and level]
-  P --> B[Branch and new version number]
+  P --> G{Go-ahead: is it worth working on?}
+  G -- No --> X[Closed, with the reason]
+  G -- Yes --> B[Branch and new version number]
   B --> T{Tests or evaluation pass?}
   T -- No --> P
   T -- Yes --> PR[Pull request]
-  PR --> H{Person approves?}
+  PR --> H{Release: a person approves this text?}
   H -- No --> P
   H -- Yes --> M[Merge and tag]
   M --> U[Agents use the new approved version]
   U --> E[Measure the effect]
   E -- Worse --> RB[Return to the previous version]
 ```
+
+A person decides twice. The **go-ahead** comes before the work and costs little: is the problem worth solving? The **release** comes after the test and looks at the exact text and its results. A go-ahead is never a release.
 
 **Exception to the test:** the Product Manager can release a version that failed a check. This needs a clear "I accept this" and a reason, and both are stored (D-29).
 

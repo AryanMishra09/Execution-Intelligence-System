@@ -4,7 +4,7 @@ import { InputRefused } from './validate.ts';
 export type User = { id: string; name: string; role: string; responsibility: string; email: string };
 type Organisation = {
   organisation: { id: string; name: string }; team: { id: string; name: string }; project: { id: string; name: string };
-  working_hours: { start: string; end: string; days: string[] }; users: User[]; document_owners: Record<string, string>;
+  working_hours: { start: string; end: string; days: string[]; holidays?: string[] }; users: User[]; document_owners: Record<string, string>;
 };
 
 export const organisation: Organisation = JSON.parse(readFileSync(new URL('../tests/fixtures/organisation.json', import.meta.url), 'utf8'));

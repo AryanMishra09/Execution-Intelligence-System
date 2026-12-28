@@ -17,4 +17,4 @@
 
 **Verified on:** 23 December 2026, documentation. 24 December 2026, tested with Scenarios A to E. [Source](https://fibery.com/pricing)
 
-**Open question:** Q6
+**Open question:** None. The brief answers Q6

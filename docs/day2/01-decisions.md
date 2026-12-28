@@ -504,3 +504,35 @@ The format follows the [Day 1 decisions](../day1/01-decisions.md).
 - **Product trade-off:** two points of the brief are not met, live Chat and Claude as the main model. The interviewer has not agreed to this change yet.
 - **Cost to change:** one new connection for each. The test set has to run again with Claude.
 - **In one line:** show clearly what is simulated, and do not wait.
+
+## D-61: A reminder names the time of the next step
+
+- **Choice:** a reminder asks for an answer by the moment when the next level is told, if this is earlier than the normal response limit.
+- **Alternative:** move the escalation to the time in the reminder. For a critical task, the lead would then hear of it 90 minutes after the assignment instead of 45.
+- **Reason:** in Scenario B, the reminder gave Karan until 17:13, and the lead would have been told at 16:28. Somebody who trusts the message would be reported 45 minutes too early.
+- **Technical trade-off:** two limits have to be compared for each kind of reminder.
+- **Product trade-off:** the time in a reminder is short, 15 minutes for a critical task. It is honest.
+- **Cost to change:** one function.
+- **In one line:** do not promise time that the person does not have.
+
+## D-62: An absence is handled before the clock starts
+
+- **Status:** proposed on 28 December 2026. The rules are written. Only public holidays are built.
+- **Choice:** a deputy is named before a planned absence. A deputy can confirm tasks and answer for the lead. A change of scope waits for the Product Manager, unless that person named a deputy in writing.
+- **Alternatives:** let the escalation find it, as today, or let any other person in the team decide.
+- **Reason:** the Technical Lead confirms every task. One day of absence stops all new work, and the escalation would report a person for being on leave.
+- **Technical trade-off:** each request has to look up who answers today.
+- **Product trade-off:** the Architect gets more work as the deputy, and reviews specifications too. If both roles meet in one task, it goes one level higher.
+- **Cost to change:** low while it is a rule, medium once it is built.
+- **In one line:** a person on leave is not late.
+
+## D-63: One measure decides whether the system is worth keeping
+
+- **Status:** proposed on 28 December 2026.
+- **Choice:** the share of drafts that the lead confirms without a change. The 17 KPIs of the brief explain why it moves.
+- **Alternatives:** acknowledgement latency, or the accuracy of the extraction.
+- **Reason:** latency can improve because people are reminded more often. Accuracy is measured on my own test set. This measure shows whether a person was really spared work.
+- **Technical trade-off:** each change that the lead makes before the assignment has to be stored.
+- **Product trade-off:** a lead who confirms without reading makes it look good. It is read together with the first-pass acceptance rate.
+- **Cost to change:** low.
+- **In one line:** if the lead has to rewrite the draft, the system saved nothing.

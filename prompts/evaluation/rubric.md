@@ -50,7 +50,9 @@ The number of decisions that have a reason, where the expected result has one: 1
 | Actions are not worse (F1) | 91% | 89% | Failed |
 | Reasons are not lost | 10 of 13 | 13 of 13 | Passed |
 
-The failed check is one item. In MTG-006, Nikhil says "I might be able to look at it", and 1.3.0 makes Nikhil the tentative owner of the alerts. The expected result has no owner. Nobody has scored 1.3.0 for fidelity and ambiguity yet, so 1.1.0 stays in use (D-30).
+The failed check is one item. In MTG-006, Nikhil says "I might be able to look at it", and 1.3.0 makes Nikhil the tentative owner of the alerts. The expected result has no owner. **This result depends on the expected results, and I know one gap in them.** In MTG-002, somebody has to pass on the question about the customer wording. The expected results do not list this action. Version 1.3.0 finds it and 1.1.0 does not. With it, the action score would be 90% for 1.1.0 and 91% for 1.3.0, and 1.3.0 would pass all five checks. I found this after I had seen the scores, so I did not change the expected results ([record](../../docs/day2/03-review.md#approval-of-the-expected-results)). The fair reading is that the two versions cannot be separated on this test set. New transcripts decide, with expected results that are approved first.
+
+Nobody has scored 1.3.0 for fidelity and ambiguity yet, so 1.1.0 stays in use (D-30).
 
 The five P0 parameters for each transcript, prompt 1.1.0:
 

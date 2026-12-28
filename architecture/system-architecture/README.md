@@ -108,7 +108,7 @@ If a stored status differs from its owner system, the owner system is correct.
 
 ## Company Context OS V4
 
-This system is an initial implementation of Company Context OS V4. The connections below are design only in this window (Q4).
+This system is an initial implementation of Company Context OS V4. The connections below are design only in this window (SQ-9).
 
 ```mermaid
 flowchart LR
@@ -140,7 +140,7 @@ Rules for all connections, so that they can be built one after the other:
 3. **Every record can arrive twice.** The shared key makes the second one harmless.
 4. **MCP for questions, events for changes.** Another system can already ask through the MCP server. Sending events needs an outbox table, which does not exist yet.
 
-I would connect Observability first. It only sends, it has a schema, and nothing breaks here if the other side is not ready. What V4 expects is still open (Q4), so the names on its side may differ.
+I would connect Observability first. It only sends, it has a schema, and nothing breaks here if the other side is not ready. What V4 expects is not known yet, so the names on its side may differ.
 
 ## Known gaps
 

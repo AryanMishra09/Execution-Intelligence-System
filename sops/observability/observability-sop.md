@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-OBS-001, 0.4.0 |
-| Status | Draft. Approved by the author, Aryan Mishra, on 25 December 2026. Final approval by the interviewer is open (Q2) |
+| ID and version | SOP-OBS-001, 0.4.1 |
+| Status | Draft. The author, Aryan Mishra, approved version 0.4.0 on 25 December 2026. The changes since then are not approved yet. Final approval by the interviewer is open (Q2) |
 | Owner | Technical Lead |
 
 ## Specification
@@ -32,7 +32,7 @@
 1. An event is written when something happens, not when somebody reports it.
 2. An event is never changed. A correction is a new event.
 3. Each event states whether the step was live or simulated.
-4. Time counts in working minutes. A task assigned at 18:50 is not late at 19:20.
+4. Time counts in working minutes, without weekends and public holidays. A task assigned at 18:50 is not late at 19:20.
 5. A delay belongs to its cause. If a task waits for someone else, its owner is not reported as late.
 6. One condition leads to one reminder. After that comes the next level, not another reminder.
 7. Timers find a missing answer at the exact minute. Once an hour, a check of all open work finds problems without a timer, such as silence or a date that keeps moving.

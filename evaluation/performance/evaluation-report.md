@@ -1,6 +1,6 @@
 # System Evaluation Report
 
-**Status:** version 0.6.1, 27 December 2026. All results come from synthetic runs with scripted people. They show how the system behaves, not how it affects a real team.
+**Status:** version 0.7.0, 28 December 2026. All results come from synthetic runs with scripted people. They show how the system behaves, not how it affects a real team.
 
 ## Summary
 
@@ -13,8 +13,8 @@
 
 | Suite | Tests | Passed | Failed | What it covers |
 |---|---:|---:|---:|---|
-| Unit | 37 | 37 | 0 | Working time, permissions, citations, mandatory fields, progress updates, feedback, redaction, rules of the live assistant, skill files |
-| Integration | 329 | 329 | 0 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, escalation levels, milestones, cancelled meetings, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
+| Unit | 40 | 40 | 0 | Working time and holidays, times named in reminders, permissions, citations, mandatory fields, progress updates, feedback, redaction, rules of the live assistant, skill files |
+| Integration | 330 | 330 | 0 | Real PostgreSQL, duplicates, approvals, recovery, handoffs, scheduling, task changes, escalation levels, milestones, cancelled meetings, MCP client, HTTP service, dashboard, demonstration page, a meeting in Hindi, and the live connections against fake servers |
 | End to end | 6 | 6 | 0 | All six scenarios from recorded model answers |
 | Scenario checks | 64 | 64 | 0 | Expected outcomes written in the scenario files |
 
@@ -37,7 +37,7 @@ These are the results on my computer. On GitHub, five of the first 27 runs faile
 | Four of these repairs were incomplete, and some added new errors | One message changed many records, one after the other | Found by a further review. Each message is now saved completely or not at all |
 | A sentence from the prompt appeared in a report | The model copied a rule instead of a name | The code refuses copied instructions |
 | 16 points in the new Scenarios C and D, and nine more in their repairs | An approval did not belong to an exact text, and unusual orders of events were not tested | Fixed, with regression tests. For 12 protections I checked that a test fails without them |
-| Report prompts 1.3.0 and 1.4.0 did not pass the rule for a release | One item more or less changes a score by two points, and each version solved one problem and showed another | 1.3.0 is a candidate, 1.4.0 is rejected, 1.1.0 stays in use. See [D-30](../../docs/day2/01-decisions.md) |
+| Report prompts 1.3.0 and 1.4.0 did not pass the rule for a release | One item more or less changes a score by two points, and each version solved one problem and showed another | 1.3.0 is a candidate, 1.4.0 is rejected, 1.1.0 stays in use. The failed check of 1.3.0 depends on one action that is missing in the expected results, see the [rubric](../../prompts/evaluation/rubric.md#results). See [D-30](../../docs/day2/01-decisions.md) |
 | The report of the Hindi meeting was refused twice | The model wrote the full stop of another script (。) instead of the Hindi one (।), so the quotes did not match | The check treats both as the same sign. The words must still match exactly |
 | The live assistant missed two signals | A quiet disagreement in MTG-007, and a knowledge gap in the knowledge-sharing meeting | Not repaired. The prompt has only one version, and I did not want to fit it to these meetings |
 | The first demonstration page needed a click for each silent check | The system asks GitHub every hour, and most answers are "not yet" | One click now goes on until something happens |
@@ -46,6 +46,7 @@ These are the results on my computer. On GitHub, five of the first 27 runs faile
 | 58 gaps in the last check against the brief, while all 254 tests passed | Mostly rules that were written in an SOP and only partly built | Repaired, with new tests. The next review found 17 points in these repairs, which are repaired too. Together that made 46 new tests. What stays open is in the [limitations](../../limitations.md) |
 | More gaps in one more check of every section, while all 300 tests passed | Mostly answers that had no way back into the system: a question of an owner, a draft that nobody needs, a change made in Fibery | Repaired. The next review found 13 points in these repairs, which are repaired too. Together that made 39 new tests. See [Reviews 10 and 11](../../docs/day2/03-review.md) |
 | More points in a third check, while all 339 tests passed | Two of my own figures were too friendly, four rules had no test, and the last repairs had never been reviewed | Repaired, and a last review found seven points in these repairs. Together that made 25 new tests. See [Review 12](../../docs/day2/03-review.md#review-12-the-third-check-of-every-section) |
+| A reminder promised more time than the person had, while all tests passed | In Scenario B, the reminder of 16:13 asked for an answer by 17:13, and the lead would have been told at 16:28. The two times came from two different limits. The scripted answer at 16:24 hid it | Repaired for acceptance, handoff, blocker and review. The next check found the same conflict in reminders about unanswered questions, which is repaired too. A test compares both times for every priority |
 | Saved model answers were replaced by accident | A live evaluation wrote over them | Restored. A saved answer can no longer be replaced |
 
 ## Prompt results
@@ -94,7 +95,7 @@ In Scenario A, the system took 43 actions without a person. It sent 13 messages,
 - **Drafts need a decision.** The lead has to assign each draft or say that it is not needed. In Scenarios A, B, C and F one draft stays open, in E three and in D eleven, because nobody in that story decides about them. After one working day, the lead is asked about them. If most drafts are not useful, the system moves work to the lead instead of removing it.
 - **Checking takes time.** The model gave wrong retry times in good English. A reader who trusts the text would miss it.
 
-My answer: the system saves work where the rule is clear, such as reminders, duplicates and links between records. It has not yet shown that it saves work where judgement is needed. The first number I would measure with a real team is the share of drafts that the lead confirms without a change.
+My answer: the system saves work where the rule is clear, such as reminders, duplicates and links between records. It has not yet shown that it saves work where judgement is needed. The first number I would measure with a real team is the share of drafts that the lead confirms without a change. It is my [main measure](../baseline/kpi-definitions.md#the-one-measure-that-decides).
 
 ## Where automation is not appropriate
 

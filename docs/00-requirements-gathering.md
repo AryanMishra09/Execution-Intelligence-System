@@ -81,7 +81,7 @@ This affects recording consent, retention and access. India's Digital Personal D
 
 **Q9. What should I cut first if time runs short?**
 Section 4.1 says to cut P1 and then P2, while Section 2.4 describes P2 as the stretch tier.
-*Default:* I work in the order P0, P1, P2, so P2 is dropped first. P0 stays protected.
+*Default:* I work in the order P0, P1, P2, so P2 is dropped first. P0 stays protected. *(Changed later: Section 4.1 is explicit, so P1 would be cut first. Nothing had to be cut.)*
 
 **Q10. Who owns the specification task?**
 The role list gives technical specifications to the Architect, and the sample trace asks the Architect for one. Scenario B assigns the specification task to the Backend Developer.

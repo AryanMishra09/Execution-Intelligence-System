@@ -4,6 +4,7 @@ SOPs, decision records and final architecture documents are in `sops/`, `researc
 
 | Document | Content |
 |---|---|
+| [Summary on one page](summary.md) | Five decisions, one measure and three risks |
 | [Requirements, questions and assumptions](00-requirements-gathering.md) | My understanding of the brief, 20 questions with defaults, and a set of assumptions |
 | [Demonstration modes](01-demo-modes.md) | How live and simulated modes work, and how both are shown |
 | [Scope](02-locked-scope.md) | What is in and out, and what is dropped first |

@@ -63,7 +63,7 @@ I bring the outputs due that day, the question log, any blocker with the work I 
 
 ## If time runs short
 
-1. Drop P2 items.
-2. Drop P1 items, starting with the dashboard.
+1. Drop P1 items, starting with the dashboard, as Section 4.1 of the brief says.
+2. Drop P2 items.
 3. Keep P0 work to its stated minimum. All seven transcripts, Modules 7 and 8, duplicate protection and the permission boundary stay.
 4. If a P0 item is still at risk, raise it the same day and agree the change with the Interviewer.

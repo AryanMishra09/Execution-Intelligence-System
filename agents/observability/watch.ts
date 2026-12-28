@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { DOCUMENTS, organisation, userById, userByRole } from '../../src/organisation.ts';
 import { send } from '../communication/agent.ts';
 import { NAMING_TASKS } from '../project-management/agent.ts';
-import { escalateAt } from './agent.ts';
+import { escalateAt, reminderDue } from './agent.ts';
 import { findAnomalies, type Anomaly } from './anomalies.ts';
 
 /** Who has to decide about an open approval, if nobody was asked by name. */
@@ -95,10 +95,13 @@ async function report(ctx: Context, a: Anomaly): Promise<void> {
   if (before && !before.cleared_at) { if (a.kind === 'Clarification pending') await escalateUnanswered(ctx, a, before.first_seen, before.stage); return; }
   await ctx.db.q('INSERT INTO finding (kind, target, detail, first_seen) VALUES ($1,$2,$3,$4) ON CONFLICT (kind, target) DO UPDATE SET first_seen = $4, detail = $3, cleared_at = NULL, stage = 0', [a.kind, a.target, a.detail, now]);
   const ask = await askFor(ctx, a);
+  // The next level is told by `escalateUnanswered`. The reminder must not name a later time than that.
+  const [r] = a.kind === 'Clarification pending' ? await ctx.db.q(`SELECT c.type, c.responder_id, coalesce(t.priority, 'normal') AS priority, t.details->>'context' AS context FROM communication_event c LEFT JOIN task t ON t.id = c.task_id WHERE c.id = $1`, [a.target]) : [];
+  const responseDue = r && reminderDue('response', r.priority, now, r.type, r.context, r.responder_id === userByRole('Technical Lead').id ? 2 : 1);
   await emit(ctx, { type: 'anomaly_found', actor: 'Observability', taskId: a.taskId, meetingId: a.meetingId, evidence: `${a.kind}: ${a.detail}` });
   // The key names the case and not the time of this attempt. If a later step fails, the next attempt does not write to anybody twice.
   const key = `finding:${a.kind}:${a.target}:${before ? before.cleared_at.getTime() : 'first'}`;
-  for (const to of new Set(ask?.to ?? [])) await send(ctx, { key: `${key}:${to}`, type: ask!.type ?? 'clarification', action: ask!.type === 'escalation' ? 'escalate' : 'send_reminder', to, taskId: a.taskId ?? undefined, meetingId: a.meetingId ?? undefined, expected: ask!.expected, text: ask!.text });
+  for (const to of new Set(ask?.to ?? [])) await send(ctx, { key: `${key}:${to}`, type: ask!.type ?? 'clarification', action: ask!.type === 'escalation' ? 'escalate' : 'send_reminder', to, taskId: a.taskId ?? undefined, meetingId: a.meetingId ?? undefined, expected: ask!.expected, responseDue, text: ask!.text });
 }
 
 /** Runs every hour. A problem is reported once. It is reported again only if it went away and came back. */

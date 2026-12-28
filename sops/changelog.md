@@ -44,3 +44,9 @@ This page gives the reason for each version. Git keeps the text from the first c
 | 25 December 2026 | Prompt document-change | 1.3.0 | Approved by the author (IMP-001). No change of the text |
 | 25 December 2026 | Governance | 0.6.2 | The two ways to change the owner of a task have different levels, as in the code |
 | 25 December 2026 | Communication SOP | 0.6.2 | A promise to answer later is no answer. A former owner is not asked for updates |
+| 28 December 2026 | Communication SOP | 0.7.0 | Rules for absence, deputies and holidays, because the lead was a single point of failure. A reminder names the time of the next level, because it had promised a later one. Not approved yet |
+| 28 December 2026 | Project Management SOP | 0.7.0 | Work during an absence. Nobody agrees to their own new date. Not approved yet |
+| 28 December 2026 | Meeting Intelligence SOP | 0.5.0 | What happens if somebody takes consent back. Not approved yet |
+| 28 December 2026 | Governance, Continuous Improvement SOP | 0.7.0, 0.3.0 | Go-ahead and release are two decisions. The two documents had placed one approval at different points. Not approved yet |
+| 28 December 2026 | Observability SOP | 0.4.1 | Public holidays do not count. Not approved yet |
+| 28 December 2026 | Communication latency detection | 1.2.0 | It follows the Communication SOP 0.7.0: the time in a reminder, and holidays. Not approved yet |

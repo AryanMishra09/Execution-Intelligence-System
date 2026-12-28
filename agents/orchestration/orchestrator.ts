@@ -9,7 +9,7 @@ import { checkMerge, proposeForReview, reviewChange, saveChangeRecord, updateTas
 import { isConfidential } from '../../src/confidential.ts';
 import { processTranscript, receiveTranscript } from '../meeting-intelligence/agent.ts';
 import { saveRevision, saveWorkingDocument } from '../meeting-intelligence/working-document.ts';
-import { dueAt, escalateAt, type Priority } from '../observability/agent.ts';
+import { dueAt, escalateAt, reminderDue, type Priority } from '../observability/agent.ts';
 import { watch } from '../observability/watch.ts';
 import { answerChange, askNewOwner, endOpenChange, OPEN, ownerChangedInPlatform, requestChange, type TaskChange } from '../project-management/change.ts';
 import { proposeImprovement, type FeedbackExtras } from '../observability/feedback.ts';
@@ -320,7 +320,7 @@ const handlers = (ctx: Context): Record<string, Handler> => ({
     const matter: Matter = { kind: 'acknowledgement', id: taskId, taskId, mark: new Date(assignedAt).toISOString() };
     if (level === 0) {
       await emit(ctx, { type: 'threshold_exceeded', actor: 'Observability', taskId, meetingId: task.meeting_id, stakeholder: owner.id, evidence: `Acknowledgement: ${waited} minutes without a reply. The limit for a ${task.priority} task is reached.` });
-      await send(ctx, { key: `${taskId}:reminder${suffix}`, type: 'delegation', action: 'send_reminder', to: owner.id, taskId, meetingId: task.meeting_id, expected: 'Accept the task or name a blocker', text: `Reminder: "${task.title}" is waiting for you. It comes from ${task.meeting_id} and is due ${when(task.due_at)}. Can you take it, or is something blocking you?` });
+      await send(ctx, { key: `${taskId}:reminder${suffix}`, type: 'delegation', action: 'send_reminder', to: owner.id, responseDue: reminderDue('acknowledgement', task.priority, now, 'delegation', task.details.context, owner.id === technicalLead().id ? 2 : 1), taskId, meetingId: task.meeting_id, expected: 'Accept the task or name a blocker', text: `Reminder: "${task.title}" is waiting for you. It comes from ${task.meeting_id} and is due ${when(task.due_at)}. Can you take it, or is something blocking you?` });
       await emit(ctx, { type: 'reminder_sent', actor: 'Communication', source: 'chat', taskId, meetingId: task.meeting_id, stakeholder: owner.id, evidence: 'One reminder with the task, its due date and its meeting' });
       // Telling the lead about the lead's own delay is no help. The next person is the Product Manager.
       if (owner.id === technicalLead().id) await planEscalation(ctx, matter, 2, { priority: task.priority, context: task.details.context });
@@ -341,7 +341,7 @@ const handlers = (ctx: Context): Record<string, Handler> => ({
     const mark = `${d.expected_at ? `:${d.expected_at.getTime()}` : ''}${accepted ? ':accepted' : ''}`;
     await emit(ctx, { type: 'threshold_exceeded', actor: 'Observability', taskId: d.task_id, meetingId: d.meeting_id, stakeholder: d.owner_id, evidence: `Resolution: "${d.description}" is still open${d.expected_at ? ', and the promised date has passed' : ''}. This delay belongs to the dependency, not to the task owner.` });
     const holder = d.owner_id ?? technicalLead().id;
-    await send(ctx, { key: `${dependencyId}:overdue${mark}`, type: 'escalation', action: 'escalate', to: holder, taskId: d.task_id, meetingId: d.meeting_id, expected: 'Resolve it or give a date', text: `"${d.title}" is still waiting for: ${d.description}. Please resolve it or give a date.` });
+    await send(ctx, { key: `${dependencyId}:overdue${mark}`, type: 'escalation', action: 'escalate', to: holder, responseDue: reminderDue('resolution', d.priority, ctx.clock.now(), 'escalation', d.context, holder === technicalLead().id ? 2 : 1), taskId: d.task_id, meetingId: d.meeting_id, expected: 'Resolve it or give a date', text: `"${d.title}" is still waiting for: ${d.description}. Please resolve it or give a date.` });
     await send(ctx, { key: `${dependencyId}:overdue${mark}:owner`, type: 'reporting', action: 'notify_dependency_owner', to: d.task_owner, taskId: d.task_id, meetingId: d.meeting_id, expected: 'None', text: `Still open: ${d.description}. ${userById(holder).name} has been asked again. This delay is recorded as a dependency, not against you.` });
     const matter: Matter = { kind: 'resolution', id: dependencyId, taskId: d.task_id, ...(mark ? { mark: mark.slice(1) } : {}) };
     await escalateAtOnce(ctx, matter, d.context);
@@ -362,7 +362,7 @@ const handlers = (ctx: Context): Record<string, Handler> => ({
     }
     await enqueue(ctx, `handoff:${handoffId}:1`, 'check_handoff', { handoffId, taskId, level: 1 }, escalateAt('handoff', h.priority, ctx.clock.now(), { context: h.context }));
     await emit(ctx, { type: 'threshold_exceeded', actor: 'Observability', taskId: h.task_id, meetingId: h.meeting_id, stakeholder: h.to_user_id, evidence: 'Handoff: the receiver has not answered in time. The sender is still the owner.' });
-    await send(ctx, { key: `${handoffId}:reminder`, type: 'handoff', action: 'send_reminder', to: h.to_user_id, taskId: h.task_id, meetingId: h.meeting_id, expected: 'Accept the handoff or say what is missing', text: `"${h.title}" is waiting for you. ${userById(h.from_user_id).name} stays the owner until you accept.` });
+    await send(ctx, { key: `${handoffId}:reminder`, type: 'handoff', action: 'send_reminder', to: h.to_user_id, responseDue: reminderDue('handoff', h.priority, ctx.clock.now(), 'handoff', h.context, 1), taskId: h.task_id, meetingId: h.meeting_id, expected: 'Accept the handoff or say what is missing', text: `"${h.title}" is waiting for you. ${userById(h.from_user_id).name} stays the owner until you accept.` });
     await escalateAtOnce(ctx, { kind: 'handoff', id: handoffId, taskId }, h.context);
   }),
 
@@ -384,7 +384,7 @@ const handlers = (ctx: Context): Record<string, Handler> => ({
     const [open] = await ctx.db.q('SELECT 1 FROM validation WHERE deliverable_id = $1 AND result IS NULL', [deliverableId]);
     if (!open) return;
     await emit(ctx, { type: 'threshold_exceeded', actor: 'Observability', taskId, meetingId: task.meeting_id, stakeholder: task.reviewer_id, evidence: 'Validation: the reviewer has not answered in time' });
-    await send(ctx, { key: `${deliverableId}:reminder`, type: 'approval', action: 'send_reminder', to: task.reviewer_id, taskId, meetingId: task.meeting_id, expected: 'Accept the work or say what is missing', text: `"${task.title}" is waiting for your review.` });
+    await send(ctx, { key: `${deliverableId}:reminder`, type: 'approval', action: 'send_reminder', to: task.reviewer_id, responseDue: reminderDue('validation', task.priority, ctx.clock.now(), 'approval', task.details.context, task.reviewer_id === technicalLead().id ? 2 : 1), taskId, meetingId: task.meeting_id, expected: 'Accept the work or say what is missing', text: `"${task.title}" is waiting for your review.` });
     const matter: Matter = { kind: 'validation', id: deliverableId, taskId };
     await escalateAtOnce(ctx, matter, task.details.context);
     await planEscalation(ctx, matter, task.reviewer_id === technicalLead().id ? 2 : 1, { priority: task.priority, context: task.details.context });

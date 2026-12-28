@@ -23,10 +23,10 @@ Each P0 minimum of the brief, compared with what exists. "Simulated" means that 
 | 6 | Acknowledgement latency triggers a reminder | Built | Scenario B |
 | 6 | Intervention matrix | Written and built | [Latency and interventions](../../observability/metrics/latency-and-interventions.md) |
 | 7 | Feedback record with 14 fields, used once | Built | [Two records](../../evaluation/improvement-roadmap/feedback.json) from the review |
-| 7 | One change through steps 1 to 6 | Steps 1 to 6 done for real. I approved IMP-001 as the author on 25 December. Scenario D shows all steps with a scripted approval | [IMP-001 and IMP-004](../../evaluation/improvement-roadmap/README.md) |
+| 7 | One change through steps 1 to 6 | Steps 1 to 5, 7 and 8 done for real. No separate go-ahead (step 6) was recorded. I approved the release of IMP-001 as the author on 25 December, after the test. Scenario D shows all steps with a scripted approval | [IMP-001 and IMP-004](../../evaluation/improvement-roadmap/README.md) |
 | 7 | Backlog with four levels | Written | Nine entries |
 | 8 | SOP set, classified | Written | [Governance](../../sops/governance.md) |
-| 8 | Versioning as GitHub conventions | Partly | Version fields exist. No tag yet, because the final approval is open |
+| 8 | Versioning as GitHub conventions | Partly | Version fields exist. No version tag yet, because the final approval is open |
 | 8 | Change workflow as a flow | Written | Governance |
 | 9 | Scenarios A, B and E (P0), C (P1) and D (P2) | Built | 51 checks, and 13 more in Scenario F |
 | 10 | KPI definitions, baselines, ten answers, limitations | Written from generated figures | [Evaluation report](../../evaluation/performance/evaluation-report.md) |

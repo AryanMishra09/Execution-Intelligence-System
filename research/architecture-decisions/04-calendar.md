@@ -16,4 +16,4 @@
 
 **Verified on:** 23 December 2026, documentation. 24 December 2026, tested with a personal account and one calendar. [Source](https://developers.google.com/workspace/guides/configure-mcp-servers)
 
-**Open question:** Q1, Q15
+**Open question:** Q1

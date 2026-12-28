@@ -64,7 +64,7 @@ Tick "Ask me at the main approvals" before a story to make the decisions yoursel
 
 ## Find your way
 
-**If you have 20 minutes,** read [How it works](docs/07-how-it-works.md), the [architecture](architecture/system-architecture/README.md) and the [evaluation report](evaluation/performance/evaluation-report.md).
+**If you have two minutes,** read the [summary](docs/summary.md). **If you have 20 minutes,** read [How it works](docs/07-how-it-works.md), the [architecture](architecture/system-architecture/README.md) and the [evaluation report](evaluation/performance/evaluation-report.md).
 
 | You want to see | Open |
 |---|---|

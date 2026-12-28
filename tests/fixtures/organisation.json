@@ -22,6 +22,9 @@
       "Wed",
       "Thu",
       "Fri"
+    ],
+    "holidays": [
+      "2027-01-26"
     ]
   },
   "users": [

@@ -171,6 +171,16 @@ describe('requests that nobody has to answer any more', () => {
     at('06T12:00'); await watch(ctx);
     expect(await messages(`id LIKE 'COM-finding:Clarification pending:COM-question:%'`)).toHaveLength(1);
   });
+  test('nobody is escalated before the time that the reminder named', async () => {
+    await accepted(LONG);
+    await ctx.db.q(`UPDATE task SET priority = 'normal' WHERE id = $1`, [id]); // With a critical task, the hourly check hides the difference.
+    await reply(OWNER, 'I need the sandbox credentials from Ananya', { blocker: { description: 'Sandbox credentials', needed_from: 'Ananya Iyer' } });
+    await reply(ARCHITECT, 'They are in the vault', { resolves_dependency: true }); // The owner is asked whether the work can continue, and stays silent.
+    for (const day of ['05', '06', '07', '08']) for (let h = 10; h < 19; h++) { at(`${day}T${h}:00`); await watch(ctx); }
+    const [reminder] = await ctx.db.q(`SELECT response_due_at FROM communication_event WHERE responder_id = $1 AND body LIKE 'Reminder:%continue%' ORDER BY sent_at LIMIT 1`, [OWNER]);
+    const [next] = await ctx.db.q(`SELECT sent_at FROM communication_event WHERE body LIKE 'Level 1:%' AND body LIKE '%continue%' ORDER BY sent_at LIMIT 1`);
+    expect(next!.sent_at.getTime()).toBeGreaterThanOrEqual(reminder!.response_due_at.getTime());
+  });
   test('the receiver of a withdrawn handoff is told, and the request is closed', async () => {
     await accepted();
     await onTask('handoff_started', OWNER, { to: FRONTEND, package: pack });

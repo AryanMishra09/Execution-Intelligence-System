@@ -1,11 +1,11 @@
 # Chronology
 
-Execution EXE-run_e_20261225034836553420. All data is synthetic.
+Execution EXE-run_e_20261228052721107104. All data is synthetic.
 
 | Time (IST) | Mode | Event | Actor | Result | Versions |
 |---|---|---|---|---|---|
 | 2027-01-11 10:01 | simulated | meeting_completed | Google Meet | The transcript is expected within 15 minutes |  |
-| 2027-01-11 10:16 | simulated | expected_event_missing | Observability | Error: Transcript of MTG-008: not_found | latency-detection@1.1.0 |
+| 2027-01-11 10:16 | simulated | expected_event_missing | Observability | Error: Transcript of MTG-008: not_found | latency-detection@1.2.0 |
 | 2027-01-11 10:21 | simulated | retry_started | Orchestration | Retry 1 of 3 |  |
 | 2027-01-11 10:21 | simulated | transcript_received | Google Meet | conferenceRecords/synthetic-mtg-008/transcripts/1 (synthetic) |  |
 | 2027-01-11 10:21 | simulated | transcript_processing_started | Meeting Intelligence |  | transcript-report@1.1.0 |
@@ -14,7 +14,7 @@ Execution EXE-run_e_20261225034836553420. All data is synthetic.
 | 2027-01-11 10:21 | simulated | task_created | Project Management | sim-task-1: Provide the duplicate check to Farah. | task-delegation@1.2.0 |
 | 2027-01-11 10:21 | simulated | task_created | Project Management | sim-task-2: Create the shared failed-payment test card list in the project folder and send Farah the link. | task-delegation@1.2.0 |
 | 2027-01-11 10:21 | simulated | task_created | Project Management | sim-task-3: Start duplicate-charge tests. | task-delegation@1.2.0 |
-| 2027-01-11 10:21 | simulated | action_queued_for_approval | Project Management | create_and_assign_task on MTG-008: level 2, waits for a person (APR-00d614e5) |  |
+| 2027-01-11 10:21 | simulated | action_queued_for_approval | Project Management | create_and_assign_task on MTG-008: level 2, waits for a person (APR-712b6bf7) |  |
 | 2027-01-11 10:21 | simulated | recovery_verified | Observability | The late transcript was processed. 3 draft tasks exist. |  |
 | 2027-01-11 10:21 | simulated | improvement_logged | Observability | IMP-MTG-008-late-transcript (execution): A transcript arrived late and a retry recovered it. Watch whether it happens again before changing the waiting time. | research-to-improvement@1.0.0 |
 | 2027-01-11 10:21 | simulated | working_document_saved | Meeting Intelligence | sim-document-5 |  |

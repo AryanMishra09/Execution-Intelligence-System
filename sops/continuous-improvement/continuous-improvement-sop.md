@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-IMP-001, 0.2.0 |
-| Status | Draft. Approved by the author, Aryan Mishra, on 25 December 2026. Final approval by the interviewer is open (Q2) |
+| ID and version | SOP-IMP-001, 0.3.0 |
+| Status | Draft. The author, Aryan Mishra, approved version 0.2.0 on 25 December 2026. The changes since then are not approved yet. Final approval by the interviewer is open (Q2) |
 | Owner | Product Manager |
 
 ## Specification
@@ -31,12 +31,14 @@
 
 ```mermaid
 flowchart LR
-  A[1. Observe] --> B[2. Collect evidence] --> C[3. Find the pattern] --> D[4. Judge effect and priority] --> E[5. Propose] --> F{6. A person approves?}
-  F -- Yes --> G[7. Change] --> H[8. Test] --> I[9. Release] --> J[10. Measure] --> K{11. Better?}
+  A[1. Observe] --> B[2. Collect evidence] --> C[3. Find the pattern] --> D[4. Judge effect and priority] --> E[5. Propose] --> F{6. Go-ahead by a person?}
+  F -- Yes --> G[7. Change] --> H[8. Test] --> I[9. A person approves the release] --> J[10. Measure] --> K{11. Better?}
   K -- Yes --> A
   K -- No --> D
   F -- No --> D
 ```
+
+Step 6 allows the work. Step 9 allows the tested version, see [governance](../governance.md#changing-an-sop-skill-or-prompt).
 
 ## Levels
 
@@ -71,7 +73,7 @@ The brief writes "CLCI/CD". I read it as CI/CD (SQ-12).
 | Change | A branch with a new version of the file | Yes |
 | Integrate | GitHub Actions checks types and runs all tests | Yes, on every push and pull request |
 | Evaluate | The prompt runs on all prepared transcripts, and the scores of both versions are compared | Yes, with one command |
-| Approve | A person reviews the pull request | Yes, by hand |
+| Approve | A person reviews the pull request and the test results (step 9) | Yes, by hand |
 | Release | A Git tag marks the approved version | Convention only. No version has the final approval yet |
 | Watch | Each event names the versions it used, so results can be compared by version | Yes |
 | Reverse | The earlier version is still in the repository | Yes. This was done with transcript-report 1.2.0 |

@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| ID and version | SOP-PM-001, 0.6.1 |
-| Status | Draft. Approved by the author, Aryan Mishra, on 25 December 2026. Final approval by the interviewer is open (Q2) |
+| ID and version | SOP-PM-001, 0.7.0 |
+| Status | Draft. The author, Aryan Mishra, approved version 0.6.1 on 25 December 2026. The changes since then are not approved yet. Final approval by the interviewer is open (Q2) |
 | Owner | Technical Lead |
 
 ## Specification
@@ -112,9 +112,16 @@ The system compares each update with the previous one. An update needs at least 
 | 6 | How is work divided? | One primary owner. Contributors have named parts |
 | 7 | Who validates? | The named reviewer, who is never the owner |
 | 8 | Who approves completion? | The reviewer. The Product Manager also approves a change to a requirement |
-| 9 | What if someone is unavailable? | The lead names a new owner, who must accept |
+| 9 | What if someone is unavailable? | For a short absence, the deputy answers and the owner stays. If the work cannot wait, the lead names a new owner, who must accept. See [When somebody is away](../communication/communication-sop.md#when-somebody-is-away) |
 | 10 | What if a dependency is late? | Its owner is alerted and the task is marked as a dependency delay |
 | 11 | How are overdue tasks escalated? | Through the matrix in the Communication SOP |
+
+**Work during an absence**
+
+- Before a planned absence, the owner hands over each task that is due before the return, with the eight-item handoff. The other tasks stay, and their dates are checked with the lead.
+- The lead does not assign a critical task to somebody who is away.
+- If the lead owns a task, the deputy agrees to a new date. Nobody approves their own change.
+- An absence adds no fourth cause of delay. Work that waits for somebody who is away is a dependency delay. It is not reported as an execution delay of the owner.
 
 ## Causes of delay
 
@@ -217,6 +224,7 @@ Each task links to its source meeting, decision, documents, pull request and val
 | Overdue work, with dependency delays separated | Built |
 | Scope delays | Built. A change of scope is recorded, and later delay is counted separately |
 | Change of date, scope or owner with approval | Built. Part of Scenario F for the date |
+| Work during an absence | Written only. Handoff and change of owner are built, and the lead starts them by hand (L52) |
 | Reporting rhythm | Built. The hourly check asks for a missing update |
 | Contributors, start date, required inputs and out of scope | Stored and shown on the task page. No rule uses them yet |
 | Milestones | Built for one assignment. A milestone across several tasks is not built |

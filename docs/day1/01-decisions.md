@@ -47,7 +47,7 @@ Each decision has the choice, the alternatives, the reason, and its technical an
 - **Alternatives:** a few access questions only, or repeating every clarification in the brief.
 - **Reason:** some points change the build, such as Workspace access and task ownership. The defaults let work continue.
 - **Technical trade-off:** a late answer can still cause rework.
-- **Product trade-off:** the document takes longer to read, so the four urgent questions come first.
+- **Product trade-off:** the document takes longer to read, so the three urgent questions come first.
 - **In one line:** I asked what I needed and was never blocked by waiting.
 
 ## D-06: Backend Developer drafts the specification, Architect owns it
@@ -68,6 +68,7 @@ Each decision has the choice, the alternatives, the reason, and its technical an
 - **Technical trade-off:** none of note.
 - **Product trade-off:** later-stage ideas such as prompt improvement may not be shown.
 - **Cost to change:** low.
+- **Changed on 27 December 2026:** Section 4.1 of the brief is explicit and cuts P1 first, so it replaces this choice. Nothing had to be cut, so the work did not change.
 - **In one line:** I keep the higher-priority work and record every cut.
 
 ## D-08: Store the first extraction and reuse it

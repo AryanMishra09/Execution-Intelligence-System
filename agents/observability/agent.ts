@@ -31,6 +31,12 @@ export const dueAt = (metric: Metric, priority: Priority, from: Date, more: Circ
 /** The escalation matrix: a level comes a share of the limit after the one before it, and never faster than the smallest wait. */
 export const escalateAt = (metric: Metric, priority: Priority, from: Date, more: Circumstances = {}, level: Level = 1) => addWorkingMinutes(from, Math.max(ESCALATION.levels[level].wait_at_least, limitFor(metric, priority, more) * ESCALATION.levels[level].wait_share_of_limit));
 
+/** Until when a reminder can be answered. The next level is told at that moment, so a reminder never names a later time than that. */
+export function reminderDue(metric: Metric, priority: Priority, from: Date, type: string, context: string | null | undefined, level: Level): Date {
+  const [answer, next] = [dueAt('response', priority, from, { type, context }), escalateAt(metric, priority, from, { type, context }, level)];
+  return answer < next ? answer : next;
+}
+
 const PAIRS: Partial<Record<Metric, [start: string, ends: string[]]>> = {
   acknowledgement: ['task_assigned', ['task_acknowledged']],
   scheduling: ['follow_up_identified', ['meeting_scheduled']],

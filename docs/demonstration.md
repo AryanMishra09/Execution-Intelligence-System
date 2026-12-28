@@ -37,7 +37,7 @@ docker compose up -d --build
 2. Run `npm run clean:demo`, look at the list, then `npm run clean:demo -- --yes`. Every line must say "none left".
 3. Run `npm test`, then click "Check all connections". Note which services answer.
 4. Practise Scenario C once with GitHub ticked, including the merge. It goes into a copy of `main` (D-28). Then clean up again. Do not merge the pull request of a live Scenario A or B: it goes to `main`, and the next live run would find the PRD already corrected. If it happens, use "Revert" on the merged pull request in GitHub.
-5. Run Scenario A once, simulated, with "Play", and leave the finished run open. The walkthrough starts there.
+5. Run Scenario A once, simulated, with "Play", and leave the finished run open. The walkthrough starts there. Run Scenario B once too, so that a stored run is ready if I am late.
 6. Open tabs for Fibery, the test calendar on 4 January 2027, the Drive folder and the GitHub repository. Close `.env`.
 
 ## Walkthrough, 10 minutes
@@ -49,13 +49,23 @@ docker compose up -d --build
 | 1 | [Stack decisions](../research/architecture-decisions/README.md) | Google Chat narrowly before Slack, because the team uses Workspace. Fibery before Zoho, because of custom fields on the free plan. PostgreSQL from the start. Claude recommended, OpenAI in use |
 | 2 | Authority table and core terms on the same page | Each kind of information has one owner system. SOP, agent, skill and execution instance, each with an example |
 | 2 | Scenarios, the eight stages in the large card | Each lifecycle stage and its component |
-| 1 | [Decisions](day2/01-decisions.md) | One choice I would make differently |
+| 1 | [Summary](summary.md), then the [rubric](../prompts/evaluation/rubric.md) | The one measure that decides, and one choice I would make differently, see below |
+
+**The choice I would make differently.** I would approve the expected results before the first scoring run. I approved them on 25 December 2026, when the scores were already known. AI reviewers also checked them only after the first run, and corrected some. One gap is still open: an action in MTG-002 is missing, and the result of prompt 1.3.0 depends on it. So the scores are useful to compare versions, and they are weak proof of quality. Next time a person approves the answers first, and nobody sees a score before that.
 
 Do not explain the background of the assignment. Start with the result, the decisions and what is still missing.
 
 The table [Lifecycle](../architecture/system-architecture/README.md#lifecycle) names the component of each stage and its example in Scenario A. The page lights up the same stages.
 
 ## Live run, 25 minutes
+
+Steps 1 to 7 and 9 take 22 minutes and cover all eight items of Section 11.2. Step 8 is extra. The three minutes for it are my reserve, because a live connection can be slow.
+
+| If I am late | Then |
+|---|---|
+| After step 2, by more than two minutes | Leave out step 8 |
+| After step 5, by more than four minutes | Leave out step 8, and show the stored run of Scenario B under "All runs" instead of a new one |
+| At any time | Never leave out step 4, step 7 or step 9. They show the limits of the system, and nobody can see those in a slide |
 
 | # | Min | On the page | What to point at | Item in Section 11.2 |
 |---|---|---|---|---|
@@ -66,7 +76,7 @@ The table [Lifecycle](../architecture/system-architecture/README.md#lifecycle) n
 | 5 | 1 | "Ask through MCP" | An MCP client inside the service asks for the latency of this task. The connection check used the HTTP address | 1 |
 | 6 | 3 | Start B, simulated, "Play" | Late at 16:13, one reminder in the same minute, 41 minutes against a limit of 30 | 3 |
 | 7 | 2 | Start E, simulated, then "Deliver the transcript again" | Failure, retry, recovery. The second delivery creates nothing | 4 |
-| 8 | 3 | Start D or F, simulated, "Play" | D: a complaint becomes a tested change. F: the assistant in a meeting, a new date and a failed review | 8 |
+| 8 | 3, optional | Start D or F, simulated, "Play" | D: a complaint becomes a tested change. F: the assistant in a meeting, a new date and a failed review | 8 |
 | 9 | 2 | "Limits", then "Measures" | What did not work, where automation is not appropriate and where a person is needed | 8 |
 
 Scenario C with live GitHub shows a real merge by a person. The page waits up to 15 minutes for it. I show it if there is time or if somebody asks. It needs about four minutes.
@@ -92,6 +102,7 @@ If somebody asks "where is this enforced?", this table answers it.
 
 - [Question log](../question-log.md). Eight questions were answered by the brief, nine are my decisions, and three are open and not needed. The one that shaped the design most is Q1, about the Workspace account. I had none, so every connection has a live and a simulated version behind the same interface.
 - One limitation: live Google Chat (L2).
+- The weakest point of the design: the Technical Lead confirms every task. If the lead is away, new work stops. The rules for a deputy are written and not built (L52, D-62). I did not add them this close to the demonstration, because they change who may approve something in about 45 places.
 - The next step: measure how many drafts a real lead confirms without a change.
 
 ## If something fails

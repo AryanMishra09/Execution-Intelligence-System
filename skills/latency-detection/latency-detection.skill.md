@@ -1,8 +1,8 @@
 ---
 id: latency-detection
-version: 1.1.0
+version: 1.2.0
 status: draft
-author_approval: Aryan Mishra, 2026-12-25
+author_approval: open, 1.1.0 was approved by Aryan Mishra on 2026-12-25
 built: yes
 owner: Observability
 tool: measure_latency
@@ -42,9 +42,10 @@ The service database and Chat.
 
 ## 7. Decision rules
 
-- Count working hours only.
+- Count working hours only, without weekends and public holidays.
 - The priority, the kind of message and an incident change the limit.
 - One reminder for each condition. The next step is an escalation, not another reminder.
+- A reminder never names a later time than the moment when the next level is told.
 - A dependency delay belongs to the dependency owner.
 
 ## 8. Error handling
@@ -62,4 +63,4 @@ None for a reminder. Changing a due date needs approval (level 3).
 ## 11. Test cases
 
 - Scenario B.
-- `tests/unit/time.test.ts`: weekends and evenings do not count.
+- `tests/unit/time.test.ts`: weekends, evenings and holidays do not count, and a reminder names the right time.

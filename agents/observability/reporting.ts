@@ -5,7 +5,7 @@ import { activeVersion } from './improvement.ts';
 import { workingMinutesBetween } from '../../src/time.ts';
 
 /** Every figure comes from stored records, and each one can be traced to them. */
-export type Kpi = { id: number; name: string; value: number | null; unit: string; cases: number; max?: number; note?: string };
+export type Kpi = { id: number; name: string; value: number | null; unit: string; cases: number; max?: number; median?: number; note?: string };
 /** Each query returns the start and the end of every finished case. */
 const TIMED: { id: number; name: string; sql: string; elapsed?: boolean; less?: number; note?: string }[] = [
   { id: 5, name: 'Acknowledgement latency', sql: `SELECT s.occurred_at AS a, min(e.occurred_at) AS b FROM execution_event s JOIN execution_event e ON e.task_id = s.task_id AND e.type = 'task_acknowledged' AND e.seq > s.seq WHERE s.type = 'task_assigned' GROUP BY s.seq, s.occurred_at` },
@@ -18,13 +18,18 @@ const TIMED: { id: number; name: string; sql: string; elapsed?: boolean; less?: 
   { id: 0, name: 'Approval latency', sql: `SELECT requested_at AS a, decided_at AS b FROM approval WHERE decided_at IS NOT NULL AND action NOT IN ('close_task', 'transfer_ownership', 'cancel_calendar_event')`, note: 'Without steps that are approved in the moment they are requested' },
 ];
 const mean = (n: number[]) => (n.length ? Math.round((n.reduce((a, b) => a + b, 0) / n.length) * 10) / 10 : null);
+/** The middle case. One very long wait moves the mean and not the median, so targets use the median. */
+export function median(n: number[]): number | undefined {
+  const s = [...n].sort((a, b) => a - b);
+  return s.length ? (s[Math.floor((s.length - 1) / 2)]! + s[Math.ceil((s.length - 1) / 2)]!) / 2 : undefined;
+}
 
 export async function kpis(ctx: Context): Promise<Kpi[]> {
   const count = async (sql: string) => (await ctx.db.q(`SELECT count(*)::int AS n FROM ${sql}`))[0]!.n as number;
   const share = (id: number, name: string, part: number, whole: number, note?: string): Kpi => ({ id, name, value: whole ? Math.round((part / whole) * 100) : null, unit: '%', cases: whole, note });
   const timed = await Promise.all(TIMED.map(async ({ id, name, sql, elapsed, less = 0, note }): Promise<Kpi> => {
     const minutes = (await ctx.db.q(sql)).map(({ a, b }) => (elapsed ? Math.round((b.getTime() - a.getTime()) / 60_000) : workingMinutesBetween(a, b)) - less);
-    return { id, name, value: mean(minutes), unit: elapsed ? 'minutes' : 'working minutes', cases: minutes.length, max: minutes.length ? Math.max(...minutes) : undefined, note };
+    return { id, name, value: mean(minutes), unit: elapsed ? 'minutes' : 'working minutes', cases: minutes.length, max: minutes.length ? Math.max(...minutes) : undefined, median: median(minutes), note };
   }));
   const requests = await ctx.db.q(`SELECT sent_at, responded_at, response_due_at FROM communication_event WHERE expected_outcome <> 'None' AND NOT starts_with(id, 'COM-finding:')`);
   const updates = (await ctx.db.q(`SELECT coalesce(sum(jsonb_array_length(details->'updates')), 0)::int AS n FROM task WHERE details ? 'updates'`))[0]!.n as number;

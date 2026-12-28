@@ -5,7 +5,7 @@ const MINUTE = 60_000;
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const toMinutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
 
-const { start, end, days } = organisation.working_hours;
+const { start, end, days, holidays = [] } = organisation.working_hours;
 const DAY_START = toMinutes(start);
 const DAY_END = toMinutes(end);
 
@@ -17,7 +17,7 @@ export const istTime = (at: Date) => iso(at).slice(11, 16);
 export const atIst = (date: string, hhmm: string) => new Date(`${date}T${hhmm}:00+05:30`);
 
 const minuteOfDay = (at: Date) => toMinutes(istTime(at)) + at.getUTCSeconds() / 60;
-const isWorkday = (at: Date) => days.includes(DAY_NAMES[addMinutes(at, IST_MINUTES).getUTCDay()]!);
+const isWorkday = (at: Date) => days.includes(DAY_NAMES[addMinutes(at, IST_MINUTES).getUTCDay()]!) && !holidays.includes(istDate(at));
 const startOfDay = (at: Date) => atIst(istDate(at), start);
 
 /** Moves a time outside working hours to the next working minute. */

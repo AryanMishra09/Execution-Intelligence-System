@@ -64,7 +64,7 @@ The detailed checklist is in the [requirements ledger](06-requirements-ledger.md
 ## Changes to scope
 
 - A P0 item changes only with the Interviewer's agreement, requested on the same day.
-- P2 is dropped before P1, as proposed in Q9. Every dropped item is recorded in [`limitations.md`](../limitations.md).
+- P1 is dropped first and then P2, as Section 4.1 of the brief says. My first plan was the other way round (D-07). Nothing had to be dropped for lack of time. Every dropped item is recorded in [`limitations.md`](../limitations.md).
 - I also ask before using real or production-like data, or changing a canonical document.
 
 ## Agents

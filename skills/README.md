@@ -16,14 +16,14 @@ A skill is a reusable instruction with fixed inputs, outputs and rules. An agent
 | 10 | [Task creation and delegation](delegation/task-delegation.skill.md) | 1.2.0 | Project Management | `check_task_details` | Yes |
 | 11 | [Task progress evaluation](delegation/progress-evaluation.skill.md) | 1.1.1 | Project Management | `check_progress_update` | Yes |
 | 12 | [Handoff validation](handoffs/handoff-validation.skill.md) | 1.1.0 | Project Management | `check_handoff` | Yes |
-| 13 | [Communication latency detection](latency-detection/latency-detection.skill.md) | 1.1.0 | Observability | `measure_latency` | Yes |
+| 13 | [Communication latency detection](latency-detection/latency-detection.skill.md) | 1.2.0 | Observability | `measure_latency` | Yes |
 | 14 | [Meeting scheduling](scheduling/meeting-scheduling.skill.md) | 1.2.0 | Communication | `find_meeting_slot` | Yes |
 | 15 | [User feedback analysis](feedback-analysis/feedback-analysis.skill.md) | 1.0.0 | Observability | `check_feedback` | Yes |
 | 16 | [Research to improvement](continuous-improvement/research-to-improvement.skill.md) | 1.0.0 | Observability | `propose_improvement` | Yes |
 | 17 | [Execution trace analysis](latency-detection/trace-analysis.skill.md) | 1.1.0 | Observability | `find_anomalies` | Yes |
 | 18 | [SOP and skill versioning](versioning/versioning.skill.md) | 1.0.0 | Orchestration | `list_skills` | Yes |
 
-I approved all 18 skills as their author on 25 December 2026. They keep the status "draft" until the interviewer gives the final approval (Q2).
+I approved all 18 skills as their author on 25 December 2026. Version 1.2.0 of latency detection is newer and not approved yet. They keep the status "draft" until the interviewer gives the final approval (Q2).
 
 ## How a skill is used
 

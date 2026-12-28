@@ -26,12 +26,14 @@ Open `http://localhost:3000`. The first page explains the idea with pictures. "W
 |---|---|---|
 | 4 Jan, 10:05 | The stand-up transcript arrives. The report finds no decision and one follow-up meeting | The system does not invent a decision |
 | 10:05 | It checks three calendars and proposes 15:00 | This is the first time that is free for all three and leaves two hours to reply |
+| 10:14 | The Technical Lead looks at the three open actions of the stand-up and says that none of them needs a ticket | A small promise in a meeting does not have to become a task |
 | 10:20 to 11:34 | Three people accept. Only then is the event created | No reply never counts as yes |
 | 15:36 | The second transcript arrives. The report finds four decisions and drafts three tasks | Drafts commit nobody |
 | 15:41 | The Technical Lead confirms. A pull request proposes the PRD correction, and the task goes to Karan | The approved PRD itself has not changed |
 | 15:52 | Karan accepts | The 30-minute clock stops |
 | 5 Jan, 11:30 | Karan hands the task to Nikhil, with the state of the work and the open question | A handoff without its eight parts is refused |
 | 11:45 | Nikhil accepts, and becomes the owner | Until then, Karan stays responsible |
+| 16:05 | The hourly check finds two open points: a draft that nobody confirmed or dismissed, and a pull request that Meera has not reviewed | Work that nobody mentions is still visible |
 | 16:40 | Nikhil submits. Ananya gets the acceptance criteria | "Done" from the owner does not close a task |
 | 6 Jan, 11:10 | Ananya accepts, and the task closes | The reviewer is never the owner |
 | After | The agent asks to merge the pull request. The request waits for a person | The agent cannot change approved knowledge |
@@ -69,7 +71,7 @@ The stored trace is in [scenario-a.md](../observability/execution-traces/scenari
 
 **3. The job table.** "Check at 16:13 whether Karan has accepted" is a row in a table. If the service restarts, the row is still there. Each message is saved completely or not at all, so a failure in the middle leaves nothing half-done. A failed job is tried again after 5, 10 and 20 minutes. Then it stops, and a person is told.
 
-**4. The scenario clock.** A scenario covers three days but runs in about a second, because the clock jumps to the next event. Time limits count working minutes, 10:00 to 19:00 on weekdays. `DEMO_CLOCK_SCALE` and `DEMO_MAX_WAIT_SECONDS` slow it down for an audience.
+**4. The scenario clock.** A scenario covers three days but runs in about a second, because the clock jumps to the next event. Time limits count working minutes, 10:00 to 19:00 on weekdays, without public holidays. `DEMO_CLOCK_SCALE` and `DEMO_MAX_WAIT_SECONDS` slow it down for an audience.
 
 **5. Recorded answers.** Simulated mode replays answers that a real model gave earlier to exactly the same request. If a prompt changes, the old answer no longer fits and the run stops with a message. An old answer can never be shown for a new prompt.
 
@@ -79,7 +81,7 @@ The stored trace is in [scenario-a.md](../observability/execution-traces/scenari
 
 **8. Some conversations stay out.** A one-to-one is not kept: no report, no transcript, only a note that it was left out. If somebody does not agree to the recording, nothing is processed. A private matter goes to a higher level only after a person has approved it. A meeting marked as confidential gets its tasks, but its words are not copied to Drive, GitHub, the calendar or the dashboard.
 
-**9. Every request has a way back.** An owner can ask a question, and the lead's answer becomes a note on the task. The lead can say that a draft is not needed. Who gives no answer gets one reminder. Then the next person is told.
+**9. Every request has a way back.** An owner can ask a question, and the lead's answer becomes a note on the task. The lead can say that a draft is not needed. Who gives no answer gets one reminder. It names the time when the next person is told, so nobody is reported before that time. The system does not know yet that somebody is on leave ([L52](../limitations.md)).
 
 **10. Fibery owns the task, but not the approval.** If somebody changes the owner or the date there, the system follows within an hour. If somebody sets a task to "accepted" by hand, the system sets it back, because the reviewer has not answered.
 

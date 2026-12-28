@@ -9,7 +9,7 @@ Each entry has one of the four levels in the [Continuous Improvement SOP](../../
 | IMP-001 | Skill | Show the documentation step the conversation around each decision | [FB-001](feedback.json) | One skill lacked information | Built, tested and approved by the author on 25 December 2026 |
 | IMP-002 | Skill | Allow only mitigations, reasons and document changes that the meeting supports | [FB-002](feedback.json) | The rule belongs in one prompt | Built and tested, awaiting approval |
 | IMP-003 | Execution | Watch late transcripts before changing the 15-minute waiting time | Scenario E | It happened once | Proposed. The system adds this entry itself |
-| IMP-004 | Skill | Report the conditions and the reasons of decisions | MTG-004: a condition was reported only as a dependency. MTG-005: the reason for the disabled button was missing | One prompt | Tested. 1.3.0 passes four of five checks. I decided on 25 December to keep 1.1.0 until 1.3.0 is tested on new transcripts. Scenario D shows this case |
+| IMP-004 | Skill | Report the conditions and the reasons of decisions | MTG-004: a condition was reported only as a dependency. MTG-005: the reason for the disabled button was missing | One prompt | Tested. 1.3.0 passes four of five checks, and the fifth depends on a known gap in the expected results ([rubric](../../prompts/evaluation/rubric.md#results)). I decided on 25 December to keep 1.1.0 until 1.3.0 is tested on new transcripts. Scenario D shows this case |
 | IMP-005 | Architecture | Ask the person who spoke to confirm a tentative commitment | MTG-006. Tentative actions stay in the report today | It needs a new message, a new answer and a new state | Proposed |
 | IMP-006 | SOP | Add a due time to every request that waits for a person | Two requests in Scenario B had no due time, so they could never be late | The rule was missing in the Communication SOP | Built, awaiting approval. The default is one working day |
 | IMP-007 | Architecture | Update tasks when an approved document changes | Module 4.6 of the brief | It needs to know about the merge | Built. Tasks from the same decisions are updated (Scenario C). Owners of other open tasks that name the document are asked whether their task needs a change. Awaiting approval |
@@ -32,7 +32,7 @@ Each entry has one of the four levels in the [Continuous Improvement SOP](../../
 | 6. Approve | Aryan Mishra approved document-change 1.3.0 as the author on 25 December 2026, after the test. The final approval by the interviewer is open |
 | 9 to 11 | The version is already used in this system. Measuring its effect needs real meetings |
 
-Scenario D shows step 6 and the steps after it with a scripted approval. For this real change, I decided as the author.
+Step 6 is the go-ahead, and step 9 is the approval of the release. For this change, no separate go-ahead was recorded before the work. The approval of 25 December came after the test, so it is the release. Scenario D shows the steps with a scripted approval.
 
 What I learned: a second pair of eyes was needed twice. The first fix treated the place where the error was visible, not the place where the information was lost.
 

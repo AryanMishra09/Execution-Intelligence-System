@@ -1,6 +1,6 @@
 # Submission Map
 
-The 18 items in Section 10.2 of the brief, and where they are. I approved the SOPs and skills as their author on 25 December 2026. The approval by the interviewer is open (Q2).
+The 18 items in Section 10.2 of the brief, and where they are. I approved the SOPs and skills as their author on 25 December 2026. Five SOPs and the governance model changed on 28 December, and these changes are not approved yet. The approval by the interviewer is open (Q2).
 
 | No. | Item | Where | State |
 |---|---|---|---|
